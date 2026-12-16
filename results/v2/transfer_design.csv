@@ -1,0 +1,4 @@
+system,comparator,strongest,margin,n_raw,seeds_raw,n,seeds
+push,average,raw,0.04098061534,4,1,384,16
+spring,base,raw,0.006753398918,2,1,384,16
+pixels,base,base,0.04098061534,16,16,384,16
