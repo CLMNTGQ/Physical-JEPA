@@ -15,6 +15,10 @@ A robot has walked on a rigid floor with and without a payload. It has also walk
 
 Each known cell contains action and sensor histories. The model sees how the sessions are related and a pre-action observation. It gets **zero transitions** from the missing cell, even for calibration. A decision can select a whole sequence of commands.
 
+## Prospective extension
+
+[Replica theorem and proof](research/replication.md) · [Study design](research/pilot-protocol.md) · [Independent check](experiments/exact.py)
+
 ## Current result
 
 > How much predictive capacity does a world model need to keep the physical effect that changes the first decision?
