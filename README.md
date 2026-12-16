@@ -1,10 +1,27 @@
 # Physical-JEPA
 
-**What should travel with the robot?**
+## Which physical histories should change a world model’s first decision?
 
-*Compositional memory for a first decision under unseen physical combinations*
+[Manuscript](paper/main.tex) · [Held-out scores](results/mechanics_test.csv) · [Paired effects](results/effects.csv) · [Forecast intervention](research/forecast.md) · [Run the study](#run-the-study)
 
-Research note · 16 December 2026 · Theory and initial finite-law optimization tests. Physical evaluation in development.
+Research draft · 16 December 2026 · Theory, two reduced simulations and a negative primary result
+
+**The shared reference helps. Our proposed JEPA loss loses to direct cost prediction in both simulations.** In a separate analysis, making the learned forecast more accurate for the same latent target helped grasping and hurt alternating stance. The central open question is which physical effects the target must encode to preserve the ranking of plans.
+
+| Held-out simulation | Groups | JEPA with replicated action effects | Direct cost, same 128 labeled groups | Direct cost, 512 labeled groups |
+| --- | ---: | ---: | ---: | ---: |
+| Grasp and lift | 416 | 0.061743 | 0.001551 | 0.000939 |
+| Alternating stance | 1,024 | 0.027663 | 0.000007 | 0.000004 |
+
+Numbers are mean first-decision regret across five trained initializations. Regret is the extra cost over the best available plan in that world. Lower is better. Units differ by task. The JEPA uses 512 groups of future observations plus 128 groups of cost labels. The 128-label control uses only the latter groups. The full-label comparator was selected on development data and fixed before test evaluation. Both adjusted 97.5% intervals favor it. A known-law observer attains zero regret here.
+
+**Why accuracy can mislead.** In grasping the replicated loss raised accuracy from 37.3% to 67.2% over simple latent prediction. Mean cost per mistake rose from 0.0953 to 0.1880. Overall regret increased slightly.
+
+**A further test, after looking at the results.** Freeze each fitted encoder and cost readout, then replace the forecast with its conditional mean using the simulator. The [intervention](results/substitution.csv) reduced mean grasp regret to 0.052517 and raised mean stance regret to 0.039872. All five seeds agree on each endpoint direction. This privileged test needs replication on fresh tasks. It is excluded from method rankings.
+
+Both mechanics use the same additive rule and noiseless physical histories. The stance simulation uses a MuJoCo trunk and prescribed contacts. No physical robot was tested. No general method advantage or readiness for deployment is claimed.
+
+## The problem
 
 A robot has walked on a rigid floor with and without a payload. It has also walked on a compliant floor without the payload. On its first visit to the compliant floor **with** the payload, should it choose a short or a long stride?
 
@@ -15,11 +32,13 @@ A robot has walked on a rigid floor with and without a payload. It has also walk
 
 Each known cell contains action and sensor histories. The model sees how the sessions are related and a pre-action observation. It gets **zero transitions** from the missing cell, even for calibration. A decision can select a whole sequence of commands.
 
-## Current experiments
+## Study history
 
 [Replica theorem and proof](research/replication.md) · [Study design](research/pilot-protocol.md) · [Initial fits](results/finite_mlp.csv) · [Order comparison protocol](research/order-protocol.md) · [Mechanical pilot protocol](research/mechanical-protocol.md) · [Independent check](experiments/exact.py)
 
-## Current result
+The [training design](https://github.com/CLMNTGQ/Physical-JEPA/commit/c24dce917a961b63dc6f9062fc98a936690ed74b), [order comparison](https://github.com/CLMNTGQ/Physical-JEPA/commit/4e333d88953cad41580c1cc57f2d27b12d559db1) and [mechanical test design](https://github.com/CLMNTGQ/Physical-JEPA/commit/debb13fd5e98007d91c15fa466ade76c2a4b9767) are successive project checkpoints. The primary order comparison was [inconclusive](results/order_summary.csv). The [model-ranking diagnostic](results/rankings.csv) also failed its joint criterion. The design documents below record the questions as they evolved.
+
+## The analytical result
 
 > How much predictive capacity does a world model need to keep the physical effect that changes the first decision?
 
@@ -63,7 +82,7 @@ The [worked example](research/theory.md#4-a-slider-with-a-hard-stop) gives an ex
 | [Evaluation plan](research/evaluation.md) | Matched comparisons, leakage checks, primary outcome and reasons to abandon a claim |
 | [Position in the literature](research/related-work.md) | Closest precedents and the narrower contribution still to be tested |
 
-The intended scope is locomotion and manipulation. MicroDuck is a candidate for later physical validation. The finite-law results concern a constructed distribution. Generalization to physical tasks requires separate evidence.
+The [replicated objective](research/replication.md) yields a change of optimal target at marker retention 0.863799 in a constructed distribution. This number has no direct interpretation in a robot. The [fitted-target guarantee](research/forecast.md) instead bounds when an exact forecast suffices for the first decision. Near the change of optimal target, the learned network and the population optimum often disagree.
 
 ## Reproduce the algebra
 
@@ -73,3 +92,64 @@ Run from the repository root with Python 3.10 or later, NumPy and SymPy. The che
     python -B research/check_capacity.py
 
 The [scalar check](research/check_identities.py) verifies the finite probability identities. The [width and loss checks](research/check_capacity.py) use rational calculations, symbolic derivatives and fixed matrices to test the [NumPy objective](research/paired_objective.py). Neither command trains a network or runs a simulator.
+
+## Run the study
+
+Use a fresh checkout with Python 3.12.16 on Linux x86-64. The reported fits used CPU PyTorch 2.8.0. A normal TeX Live installation with Latin Modern, booktabs, geometry, graphicx, fancyhdr, microtype, hyperref, xcolor and AMS packages builds the article.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements.txt
+python experiments/report.py
+(cd paper && pdflatex -halt-on-error main.tex && pdflatex -halt-on-error main.tex)
+```
+
+The report command rebuilds all three vector figures from the archived tables and rechecks the primary bootstrap. The following full run regenerates the tables, figures, a model cache and a standalone French-language replay. It rewrites the CSV files. Keep the original checkout for comparison.
+
+```bash
+JOBS=4 bash experiments/reproduce.sh
+git diff -- results
+```
+
+Run from the root with a single BLAS thread as in the script. Repeatability was checked in the same software environment. Numerical and optimization differences are possible on another machine. The finite substitution checks compare the replay to the current finite fit table. Keep assertions enabled.
+
+### Replay frozen decisions
+
+With the companion archive extracted in the project root, run the following commands. Alternatively create the same archive after a training run with `python experiments/bridge.py export`. The cache paths below refer to the extracted folder.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+python experiments/verify_bundle.py Physical-JEPA-Frozen
+python experiments/demo.py --cache Physical-JEPA-Frozen/cache
+```
+
+Open `Physical-JEPA-Demo.html` in a browser. Choose a compression before seeing either trajectory. Change recording markers, change the reference, inspect an unnecessary switch and try an indistinguishable pair. The guide illustrates selected successes and failures for initialization 500. The explorer includes every held-out grasp group. The [generator](experiments/demo.py) verifies the scores for all five displayed rules against the archived run.
+
+### Test an external policy
+
+Only share `inputs` with an already trained policy. [The interface](experiments/bridge.py) provides an independent copy of a float32 array with shape (2, 220) per decision. Each row represents a candidate. The first 216 values reshape to (3 edges, 2 support plans, 12 times, 3 channels) with edge order 10, 01, 00. The last four are T, S1, S2 and the command sign. See [measurements and costs](research/mechanical-protocol.md). Return two finite costs in candidate order. The smaller wins and a tie chooses A. Use no other record, observation or update.
+
+The example always selects A. Replace `policy` with a stateless callable. Execute from the repository root.
+
+```python
+from experiments.bridge import apply_policy
+import numpy as np
+
+def policy(pair):
+    return pair[:, -1]
+
+predictions = apply_policy("Physical-JEPA-Frozen/inputs/grasp-dev.npy", policy)
+np.save("forecasts.npy", predictions)
+```
+
+```bash
+python experiments/bridge.py score --forecasts forecasts.npy --domain grasp --split dev
+```
+
+The control gives development regret 0.333908 in grasping. Use the same domain and split for inputs and scoring. Alternatives are `walk` and `test`. These partitions and their seeds are already known. Reserve fresh independent data for any new confirmatory claim.
+
+### Review before submission
+
+Reviewers should independently assess the question, novelty, rigor, empirical strength, clarity and reproducibility on a five-point scale with written reasons. The internal target of at least four on every dimension has yet to be verified. Two reduced tasks, one shared composition rule and a scalar latent output limit the empirical case. MicroDuck remains conditional on a successful new simulation and sensor study.

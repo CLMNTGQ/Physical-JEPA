@@ -66,7 +66,7 @@ def metrics(z, pred, gap, err):
                 flip=np.mean(2*q*(1-q)), deficit=gap, mse=err)
 
 
-def network(job):
+def network(job, *, inspect_fit=None):
     """Full-batch integration of the loss on the finite support, without eigenvector input."""
     import torch
     from torch import nn
@@ -156,8 +156,12 @@ def network(job):
     top = spectrum[-k:].sum()
     gap = top-np.trace(z.T@operator@z) if method != 'direct' else 0
     assert gap > -1e-7
-    return dict(method=method, t=t, k=k, seed=seed, **metrics(
+    row = dict(method=method, t=t, k=k, seed=seed, **metrics(
         z, p, gap, ((p-m)**2).sum()/len(p)))
+    # Optional post-fit audit. All training and original metrics are complete.
+    if inspect_fit is not None:
+        return inspect_fit(row, z, p, m)
+    return row
 
 
 def sampled(seed, t, n):

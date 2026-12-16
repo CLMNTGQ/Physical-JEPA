@@ -1,0 +1,35 @@
+Physical-JEPA | Frozen mechanical study | 16 December 2026
+
+Use the matching source at https://github.com/CLMNTGQ/Physical-JEPA
+Access to the repository is required. This archive contains synthetic data,
+trained models and the checksums of the files. It contains no robot recordings.
+
+1. Extract the archive in the project root. With the dependencies in README.md
+   installed, verify the checksums and replay the fitted decisions.
+
+   (cd Physical-JEPA-Frozen && sha256sum -c SHA256SUMS)
+   python experiments/demo.py --cache Physical-JEPA-Frozen/cache
+
+2. To recalculate the test tables without training, run in a clean checkout.
+   The command rewrites the test CSV files. Use the archived selection.csv.
+
+   python experiments/evaluate.py --cache Physical-JEPA-Frozen/cache --split test
+   python experiments/report.py
+
+3. To evaluate another model, see experiments/bridge.py and README.md. Only
+   inputs/*.npy should be given to an already fitted system. Each row has two
+   plans and 220 numbers per plan. Rows are permuted. Keep the output in the
+   same row order. Never use adjacent queries or adapt on test measurements.
+   The samples are deterministic and the split is public within the project.
+   This provides a reproducibility check. A new claim needs fresh groups.
+
+   cache/*.npz contains the train and separate readout populations, including
+   cost labels. Use labels only as allowed by the stated comparison.
+   cache/*.pt contains 21 configurations x 5 initializations x 2 domains.
+   Each suffix 0 through 4 denotes initialization 500 through 504. The fits
+   are from a clean rerun. Load on CPU with weights_only=True. The training,
+   readout, development and test seed assignments are in experiments/records.py.
+
+The grasp task uses two compressions. The stance task uses six prescribed
+supports and a MuJoCo trunk. Both tasks use a shared additive coordinate.
+No result establishes robustness in real locomotion or manipulation.

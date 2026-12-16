@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physical-JEPA · Le premier geste</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#123143;--green:#00675e;--pale:#e2f2ed;--orange:#b34518;--line:#cfdedb;--muted:#456170}
+body{margin:0;background:#f3f6f4;color:var(--ink);font:16px/1.48 system-ui,sans-serif}
+main{width:min(1110px,93%);margin:0 auto 38px}
+header,.row,nav,.action,.cols,.head{display:flex;align-items:center;gap:12px}
+header,.row,.head{justify-content:space-between}
+header{padding:18px 0;border-bottom:1px solid var(--line);font-size:13px;font-weight:650}
+.logo,.kicker{font:bold 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.2px;color:var(--green)}
+.logo{font-size:15px;letter-spacing:.5px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(31px,4.4vw,47px);letter-spacing:-.05em;line-height:1.06;margin:23px 0 11px;text-wrap:balance}
+h2{font-size:22px;letter-spacing:-.035em;line-height:1.23}
+h3{font-size:16px;margin:12px 0 4px}
+p{color:var(--muted)}
+.lead{max-width:875px}
+nav{flex-wrap:wrap;gap:7px;margin:20px auto 16px}
+button,input{font:inherit;border:1px solid #aebfbe;color:var(--ink);background:white;border-radius:7px;min-height:42px}
+button{padding:8px 13px;font-size:14px;font-weight:600;cursor:pointer}
+button:hover{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #087ab1;outline-offset:3px}
+button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+button:disabled{opacity:.55;cursor:default}
+.cols{align-items:stretch;display:grid;grid-template-columns:1fr 1.06fr;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;min-width:0}
+.head{margin-bottom:13px}
+.head span{font-size:13px;color:var(--muted)}
+.guidance{min-height:46px;color:var(--muted);font-size:15px}
+.row{margin:12px 0;font-size:15px}
+.row b{font-weight:600}
+.action{gap:5px}
+.action button{padding:6px 12px;font-size:14px}
+label,input{font-size:15px}
+input{max-width:86px;padding-left:9px}
+.kicker{margin:12px 0 5px}
+.memo{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0}
+.memo div{border-radius:7px;background:#eff4f4;padding:9px 5px 11px;font-size:13px;text-align:center}
+.memo div:last-child{background:var(--pale);color:var(--green)}
+.memo strong{font-size:19px;display:block;font-variant-numeric:tabular-nums}
+small,.small{font-size:13px;line-height:1.45;color:var(--muted)}
+code{color:var(--green);font:600 14px ui-monospace,monospace}
+hr{border:none;border-top:1px solid var(--line);margin:16px 0}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 5px}
+.plans button{font-size:17px;color:var(--green);background:var(--pale);border-color:var(--green);padding:11px 6px}
+.plans button:last-child{color:var(--orange);background:#fcf1ec;border-color:var(--orange)}
+.plans button[aria-pressed=true]{background:var(--green);color:white}
+.plans button:last-child[aria-pressed=true]{background:var(--orange)}
+.hide{display:none!important}
+.blank{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:17px;text-align:center;min-height:400px}
+.blank svg{width:min(265px,85%)}
+.blank p{max-width:355px}
+#chart{display:block;width:100%;margin:3px 0}
+.legend{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:600}
+.legend span:first-child,.ok{color:var(--green)}
+.legend span:last-child,.bad{color:var(--orange)}
+table{font-size:14px;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:5px 0 5px 3px;border-bottom:1px solid #e3ebe9}
+th{font-size:13px;color:var(--muted);font-weight:600}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+#decisions tr:nth-child(2){font-weight:650}
+#detail{border-left:3px solid var(--green);margin-top:11px;padding-left:12px;font-size:14px}
+details{margin-top:14px;border-top:1px solid var(--line);padding:13px 0}
+summary{font-size:16px;font-weight:650;cursor:pointer}
+details p{margin:9px 0}
+footer{padding-top:10px}
+@media(max-width:810px){
+ .cols{grid-template-columns:1fr}
+ .blank{min-height:0;padding:13px 0}.blank svg{display:none}
+ .card{padding:16px}
+ .head{margin-bottom:9px}
+ nav{display:grid;grid-template-columns:1fr 1fr}
+ nav button{padding:8px 4px;font-size:13px}
+ nav button:last-child{grid-column:span 2}
+ .lead,.row{font-size:14px}
+ header{font-size:12px}
+ .action button{padding:6px 9px}
+ .guidance{min-height:0;font-size:14px}
+ .memo strong{font-size:16px}
+ .row{flex-wrap:wrap;gap:5px}
+ .legend,table{font-size:13px}
+}
+</style>
+<main>
+<header><span class="logo">PHYSICAL-JEPA</span><span>Préhension · Simulation</span></header>
+<h1>Quelle force choisir au premier geste&nbsp;?</h1>
+<p class="lead">Une pince doit soulever 250&nbsp;g en 0,6&nbsp;s. Trop peu de pression, la charge glisse. Trop de pression, le coût augmente. Vous disposez de trois essais passés, mais la pince et l’objet visés n’ont jamais été testés ensemble.</p>
+<nav aria-label="Expériences" id="tabs"></nav>
+<div class="cols">
+<section class="card">
+<div class="head"><h2>Avant le geste</h2><span id="group"></span></div>
+<p class="guidance" id="guide"></p>
+<div class="row hide" id="browse">
+<label for="index">Groupe de test</label>
+<div class="action"><button id="prev" aria-label="Groupe précédent">−</button><input id="index" type="number" step="1" min="0"><button id="next" aria-label="Groupe suivant">+</button></div>
+</div>
+<div class="row" id="world"><b>Référence physique</b><div class="action" id="records"></div></div>
+<div class="row" id="session"><b>Enregistrement</b><div class="action" id="replicas"></div></div>
+<h3>Forces mesurées à 2,2&nbsp;mm</h3>
+<div id="forces" class="memo"></div>
+<p class="small">La pince visée a serré un autre objet. Une autre pince a serré l’objet visé. La référence associe cette autre pince à cet autre objet.</p>
+<div class="row"><span>Marqueurs enregistrés</span><code id="marks"></code></div>
+<hr>
+<h2>Choisissez la compression</h2>
+<div class="plans" id="plans"></div>
+<div class="row"><small>Le plan choisi révèle les deux trajectoires.</small><button id="reset">Effacer</button></div>
+</section>
+<section class="card" id="right" aria-live="polite">
+<div class="blank" id="blank">
+<svg viewBox="0 0 240 162" role="img" aria-label="Schéma de la pince à deux mors et de la charge">
+<g fill="none" stroke="#bfd3d1"><path d="M10 150H230M120 4V146" stroke-dasharray="4 4"/><path d="M17 142h206"/></g>
+<rect x="81" y="75" width="78" height="66" rx="8" fill="#e1f1ec" stroke="#00675e" stroke-width="2"/>
+<path d="M60 112V49H180V112M120 49V24" fill="none" stroke="#123143" stroke-width="10" stroke-linejoin="round"/>
+<path d="M72 85V122M168 85V122" stroke="#00675e" stroke-width="9"/>
+<path d="M13 104H44l-7-6m7 6-7 6M227 104H196l7-6m-7 6 7 6" fill="none" stroke="#b34518" stroke-width="2"/>
+<text x="120" y="113" fill="#00675e" text-anchor="middle" font-family="system-ui" font-weight="600">250 g</text></svg>
+<h2>Quel plan tiendra la charge&nbsp;?</h2>
+<p>Faites votre choix avant de découvrir les décisions des modèles. Vous pourrez ensuite modifier les conditions et comparer les résultats.</p>
+</div>
+<div id="out" class="hide">
+<div class="head"><h2 id="best"></h2><span id="verdict"></span></div>
+<div id="hiddenSwitch" class="row"><b>Réponse cachée</b><div class="action" id="hiddenWorld"></div></div>
+<p class="small">Hauteur de l’objet en centimètres · Cible de 10,8 cm</p>
+<svg id="chart" viewBox="0 0 430 153" role="img" aria-label="Trajectoire de chaque plan de 50 à 600 millisecondes"></svg>
+<div class="legend" id="legend"></div>
+<table><thead><tr><th>Décision</th><th>Plan</th><th>Surcoût</th></tr></thead><tbody id="decisions"></tbody></table>
+<p id="detail"></p>
+</div>
+</section>
+</div>
+<details open>
+<summary id="total"></summary>
+<p class="small">Moyennes sur les cinq initialisations, les deux références et les deux enregistrements. Le surcoût, ou regret, correspond au coût du plan choisi moins celui du meilleur plan disponible dans le même monde.</p>
+<table><thead><tr><th>Méthode</th><th>Plans optimaux</th><th>Surcoût moyen</th></tr></thead><tbody id="results"></tbody></table>
+<p class="small" id="meaning"></p>
+</details>
+<details>
+<summary>Origine des données et limites</summary>
+<p>Chaque exemple rejoue les choix de la première initialisation (500). Le parcours guidé sélectionne des groupes où les deux prédicteurs directs choisissent correctement dans le premier enregistrement. L’explorateur donne accès à tous les groupes, y compris ceux où ces modèles se trompent. Les numéros commencent à zéro. Le scénario d’ambiguïté est un contrôle artificiel distinct des résultats agrégés.</p>
+<p>Les réseaux voient les trois historiques de capteurs complets et les signes des marqueurs. Pour vous aider à choisir, cette vue résume chaque historique par sa force normale par mors sous le plan A. À compression fixe, plus l’ensemble est souple, plus cette force est faible. Le coût additionne le carré de l’écart à 1 du rapport entre la hauteur finale et la cible et 0,09 fois le carré de la force divisée par 4&nbsp;N.</p>
+<p>Le JEPA répliqué et la prédiction latente simple utilisent une lecture linéaire ajustée sur 128 groupes étiquetés. Les modèles directs apprennent les coûts sur 128 ou 512 groupes. Le dernier modèle prédit les mesures physiques et applique le coût connu. Les nombres de sorties et les informations fournies diffèrent.</p>
+<p>Les trajectoires proviennent d’une simulation de préhension sur un seul axe. Les points sont espacés de 50&nbsp;ms. Les traits relient les mesures et peuvent se superposer. La page fonctionne hors ligne avec les choix précalculés et les coûts simulés. Le code de génération se trouve dans <code>experiments/demo.py</code>.</p>
+</details>
+<footer class="small">Physical-JEPA &nbsp; / &nbsp; Étude du 16 décembre 2026 &nbsp; / &nbsp; Simulation hors ligne</footer>
+</main>
+<script>
+'use strict';
+const data=__RESULTS__;
+
+const el=id=>document.getElementById(id);
+const fmt=(x,k=4)=>x.toFixed(k).replace('.',',');
+const plan=['A','B'];
+const labels=['JEPA répliqué','Prédiction latente simple','Coût direct · 128 groupes','Coût direct · 512 groupes','Trajectoire et coût connu'];
+const titles=['01 · Marqueurs','02 · Référence','03 · Erreur','04 · Ambiguïté','Explorer les '+data.n+' groupes'];
+const notes=[
+ 'Alternez les enregistrements. Seuls les marqueurs changent, les forces et les trajectoires restent identiques.',
+ 'Comparez les références 1 et 2. Les deux autres historiques sont identiques. Une référence différente peut modifier la réponse de la nouvelle paire.',
+ 'Changez la référence puis comparez les décisions. Le changement de force justifie-t-il de changer de plan ?',
+ 'Deux mondes équiprobables donnent exactement les mêmes indices. Choisissez un plan, puis révélez les deux réponses cachées.',
+ 'Choisissez un groupe. Les références modifient la physique. Deux enregistrements de la même référence peuvent différer par leurs marqueurs.'
+];
+let tab, group, record, replica, hidden, selected;
+function buttons(id,names,onclick){
+  el(id).replaceChildren();
+  names.forEach((name,i)=>{
+    const b=document.createElement('button');
+    b.textContent=name;
+    b.onclick=()=>onclick(i);
+    el(id).appendChild(b);
+  });
+}
+function pressed(id,idx){
+  Array.from(el(id).children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===idx)));
+}
+function visible(id,show){el(id).classList.toggle('hide',!show)}
+function setTab(i){
+  tab=i; group=i<3?data.ids[i]:i===3?data.ids[1]:0;
+  record=i===0?data.focus:0;
+  replica=0; selected=-1; hidden=0;
+  draw();
+}
+function browse(i){
+  group=Number.isFinite(i)?Math.max(0,Math.min(data.n-1,Math.trunc(i))):group;
+  selected=-1; draw();
+}
+function chart(series){
+  const x=i=>43+33*i, y=h=>121-10*h;
+  let svg='<g fill="#456170" font-family="system-ui" font-size="12">';
+  for (const v of [0,5.4,10.8]){
+    svg+='<text x="35" y="'+(y(v)+4)+'" text-anchor="end">'+fmt(v,1)+'</text>';
+    svg+='<path stroke="#d7e1e2" d="M43 '+y(v)+'h363"/>';
+  }
+  for(const i of [0,3,7,11]) svg+='<text x="'+x(i)+'" y="146" text-anchor="middle">'+(i+1)*50+' ms</text>';
+  svg+='</g>';
+  for(const i of [0,1]){
+    const c=i?'#b34518':'#00675e', ps=series[i].map((h,j)=>[x(j),y(h)]);
+    svg+='<polyline points="'+ps.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+(i?2.3:3.3)+'" stroke-dasharray="'+(i?'6 5':'none')+'"/>';
+    for(const [a,b] of ps)svg+=i?'<rect x="'+(a-2.85)+'" y="'+(b-2.85)+'" width="5.7" height="5.7" fill="white" stroke="'+c+'" stroke-width="1.7"/>':'<circle cx="'+a+'" cy="'+b+'" r="3" fill="'+c+'"/>';
+  }
+  el('chart').innerHTML=svg;
+}
+function draw(){
+  const ambiguous=tab===3;
+  const chosen=selected!==-1;
+  const target=ambiguous?data.hidden:{height:data.height[group],costs:data.costs[group]};
+  const k=ambiguous?hidden:record, costs=target.costs[k], best=+(costs[1]<costs[0]);
+  const actions=data.choices[group][replica][record];
+  pressed('tabs',tab); pressed('plans',selected); pressed('records',record);
+  pressed('replicas',replica); pressed('hiddenWorld',hidden);
+  visible('browse',tab===4); visible('world',[1,2,4].includes(tab));
+  visible('session',tab===0||tab===4); visible('hiddenSwitch',ambiguous);
+  el('index').value=group;
+  el('prev').disabled=group===0; el('next').disabled=group===data.n-1;
+  el('group').textContent=ambiguous?'Hors test · contrôle':'Groupe '+group;
+  el('guide').textContent=notes[tab];
+  el('forces').innerHTML=data.force[group][record].map((f,i)=>'<div>'+['Pince visée','Objet visé','Référence'][i]+'<strong>'+fmt(f,3)+' N</strong></div>').join('');
+  el('marks').textContent=data.markers[group][replica][record].map(v=>v>0?'+1':'−1').join('  ·  ');
+  el('reset').disabled=!chosen;
+  visible('blank',!chosen); visible('out',chosen);
+  if(!chosen)return;
+  el('best').textContent='Meilleur plan · '+plan[best];
+  el('verdict').textContent=selected===best?'Choix optimal':'Surcoût de '+fmt(costs[selected]-costs[best]);
+  chart(target.height[k]);
+  el('legend').innerHTML=costs.map((v,i)=>'<span>'+(i?'□ B':'● A')+' · coût '+fmt(v)+'</span>').join('');
+  el('decisions').innerHTML=[selected,...actions].map((p,i)=>
+    '<tr><td>'+(i===0?'Votre choix':labels[i-1])+'</td><td>'+plan[p]+'</td><td class="'+(p===best?'ok':'bad')+'">'+fmt(costs[p]-costs[best])+'</td></tr>').join('');
+  const first=data.costs[group].map(c=>plan[+(c[1]<c[0])]).join(' puis ');
+  const second=data.choices[group][0].map(c=>plan[c[0]]).join(' puis ');
+  const messages=[
+   'À physique identique, le JEPA répliqué choisit '+plan[data.choices[group][0][record][0]]+' puis '+plan[data.choices[group][1][record][0]]+' selon les marqueurs. Le plan optimal reste '+plan[best]+'. Cette sensibilité est rare sur le test complet.',
+   'Pour les références 1 et 2, les plans optimaux sont '+first+'. Le JEPA répliqué change de plan à bon escient. Les deux modèles directs y parviennent aussi.',
+   'Le plan '+plan[best]+' reste optimal dans les deux cas. Le JEPA répliqué choisit '+second+'. Le changement de référence provoque une erreur évitable.',
+   'Alternez les mondes. Aucun historique ne permet de les distinguer. Les choix restent fixes et le meilleur plan s’inverse. À chances égales, même une règle idéale ne réussit qu’une fois sur deux.',
+   'Pour les références 1 et 2, les plans optimaux sont '+first+'. Un même taux de réussite peut cacher des erreurs de coûts très différents.'
+  ];
+  el('detail').textContent=messages[tab];
+}
+buttons('tabs',titles,setTab);
+buttons('records',['1','2'],i=>{record=i;draw()});
+buttons('replicas',['1','2'],i=>{replica=i;draw()});
+buttons('hiddenWorld',['Monde 1','Monde 2'],i=>{hidden=i;draw()});
+buttons('plans',['A · 2,2 mm','B · 3,8 mm'],i=>{
+  selected=i;draw();
+  if(innerWidth<=810)el('right').scrollIntoView({block:'nearest'});
+});
+el('reset').onclick=()=>{selected=-1;hidden=0;draw()};
+el('prev').onclick=()=>browse(group-1);
+el('next').onclick=()=>browse(group+1);
+el('index').max=data.n-1;el('index').onchange=e=>browse(e.target.valueAsNumber);
+el('total').textContent='Résultats sur les '+data.n+' groupes de préhension';
+el('results').innerHTML=data.means.map(([accuracy,regret],i)=>
+  '<tr><td>'+labels[i]+'</td><td>'+fmt(100*accuracy,1)+' %</td><td>'+fmt(regret,6)+'</td></tr>').join('');
+el('meaning').textContent='Le JEPA répliqué gagne '+fmt(100*(data.means[0][0]-data.means[1][0]),1)+' points de réussite sur la prédiction latente simple. Son erreur moyenne, quand il se trompe, coûte '+fmt(data.means[0][1]/(1-data.means[0][0]))+' contre '+fmt(data.means[1][1]/(1-data.means[1][0]))+'.';
+setTab(0);
+</script>
+</html>
