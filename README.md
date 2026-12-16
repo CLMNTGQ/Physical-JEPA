@@ -15,7 +15,17 @@ A robot has walked on a rigid floor with and without a payload. It has also walk
 
 Each known cell contains action and sensor histories. The model sees how the sessions are related and a pre-action observation. It gets **zero transitions** from the missing cell, even for calibration. A decision can select a whole sequence of commands.
 
-## Research question
+## Current assessment
+
+**[Read the critical review](research/review.md).** The missing combination has a close precedent in a 2022 physical prediction study. A direct predictor can reproduce the deployed JEPA decision. We therefore ask a narrower question.
+
+> When a predictor has room for only one future feature, can the shared reference reveal which action effect is worth preserving?
+
+The shared reference in the table is the unloaded robot on rigid ground. It shares neither target factor. Its value lies in connecting the two other experiences. If the robot's past movement changes the size of an expected error but never changes the preferred stride, that history has no value for this particular choice.
+
+The [new analysis](research/reference-information.md) gives a finite example with a precise success region and a failure region. A cue identifying the command can combine with a cue identifying the session and fool the proposed training criterion. A direct predictor of a suitable physical moment also solves the example. This leaves an empirical question about the allocation of limited prediction capacity.
+
+## Original question
 
 Which parts of past trajectories must a predictive world model retain to choose between actions under a new combination of familiar mechanisms?
 
@@ -32,6 +42,8 @@ The [worked example](research/theory.md#4-a-slider-with-a-hard-stop) gives an ex
 
 | Note | What it establishes |
 | --- | --- |
+| [Critical review](research/review.md) | Which claims survive, why a direct predictor can match the decision, and what would change the verdict |
+| [Reference information](research/reference-information.md) | A new derivation comparing four idealized learning criteria under the same restriction |
 | [Problem](research/problem.md) | Information available before action, target quantity, assumptions and failure cases |
 | [Theory and proofs](research/theory.md) | Worst-case decision regret, a geometric criterion for sufficient memory and a constructive counterexample |
 | [Proposed JEPA](research/method.md) | How source histories condition latent predictions and how predictions determine a choice |

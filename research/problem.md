@@ -62,6 +62,12 @@ Regret is zero for ties. A wrong decision costs the absolute gap. Each method fa
 
 We ask whether the preferred plan is determined by the evidence. Multiple sets of physical parameters may yield that same choice. In particular, even if a product $b_i s_j$ is known, rescaling all body factors by a positive constant and dividing all surface factors by it leaves the products unchanged. Interpretable labels on memory slots cannot resolve this ambiguity.
 
+### Does the reference change a plan?
+
+For a fixed menu and goal, compare the optimal expected regret with all histories to the optimal expected regret when the reference alone is hidden. In the [review](review.md#what-changes-when-the-primary-score-is-average-regret) these are $\mathcal B(I)$ and $\mathcal B(I^-)$. Their difference measures decision value before committing to a learning architecture.
+
+Consider two equally likely physical instances whose outer histories are identical. A reference distinguishes them perfectly. If their signed gaps are $d_+>0$ and $d_-<0$, the reference saves exactly $\min(d_+,|d_-|)/2$ in expected regret. With the reference the decision is exact, while without it each fixed plan is wrong in one instance. For worlds L and R of the [slider](theory.md#4-a-slider-with-a-hard-stop), keeping full source motion, this is $1/32$. The deterministic worst-case value for the same two choices without the reference is $1/16$. The distinction follows from the different criteria, with no change in data.
+
 ## 4. The simplest competing explanation
 
 Fix the start, plans, horizon and objective across a rectangle. Let $D_{ij}$ denote its expected cost gap. Write

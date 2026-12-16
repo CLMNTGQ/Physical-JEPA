@@ -4,6 +4,23 @@
 
 Focused review, 16 December 2026. Conference links point to proceedings. An arXiv link identifies the consulted manuscript and makes no claim about peer review. The selection is targeted and cannot establish priority.
 
+## Closest challenges to the claim
+
+The [internal review](review.md) narrows the claim in light of these precedents. The two authors surnamed Wang below refer to different papers.
+
+| Prior work | Overlap and remaining distinction |
+| --- | --- |
+| [H. Wang, Allen, Vul and Fan, Generalizing physical prediction by composing forces and objects](https://haoliangwang.github.io/assets/papers/Generalizing_physical_prediction_by_composing_forces_and_objects.pdf) · CogSci 2022, Fig. 1 and Procedure | Five mass–environment pairs inform a sixth. The participant chooses before launch, with outcomes subsequently visible. The missing-cell design is a precedent. We isolate the history connecting two other histories and forbid any information from previous target trials. |
+| [Wei et al., What Must a World Model Distinguish for Planning?](https://arxiv.org/abs/2609.33030) · arXiv 2026 | Mechanism, response and decision sufficiency, sensitivity to candidate sets and query placement. Our binary analysis asks about minimax regret for objectives revealed after a history is compressed. This distinction alone does not establish priority. |
+| [Armstrong, Task-Sufficient Contraction](https://arxiv.org/abs/2610.08884) · arXiv 2026 | Preserving the entire regret profile is a stronger requirement than preserving an optimal binary choice. We analyze the latter and make no rate–regret claim. |
+| [Liu et al., D-JEPA](https://arxiv.org/abs/2609.24749) · arXiv 2026 | Decision alignment from relations between candidate futures already exists. The proposed comparison concerns the *additional* action information carried by a particular source history. |
+| [T. Wang et al., Denoised MDPs](https://proceedings.mlr.press/v162/wang22c.html) · ICML 2022, [Pendharkar, Predictive Objectives Discard Exogenous Control-Relevant Features](https://arxiv.org/abs/2606.30068) · arXiv 2026, [Li and Song, Invariance Is Not Enough](https://arxiv.org/abs/2612.07779) · arXiv 2026 | Controllability, physical relevance and predictability can come apart. The new example also allows an action-linked nuisance to combine with a reference-linked nuisance. |
+| [Cui et al., A Generalization Theory for JEPA-Based World Models](https://arxiv.org/abs/2606.27014) and [Achituve et al., Adaptive Latent Capacity for World Models](https://arxiv.org/abs/2609.32921) · arXiv 2026 | Spectral descriptions and capacity constraints already have precedents. Our finite calculation derives a specific feature-selection boundary under four scores. |
+| [Hines, Diaz-Ordaz and Vansteelandt, Variable importance measures for heterogeneous causal effects](https://arxiv.org/abs/2204.06030) · Section 2.1, [journal version](https://doi.org/10.1093/biomtc/ujaf140) | For a fixed scalar target our proposed score $X$ is their unscaled importance divided by four. A potential contribution lies in optimizing over future features and predicting the effect of this choice on physical decisions. |
+| [Gallagher and Guglielmi, Toward Goal-Agnostic Joint-Embedding Predictive Control of Partial Differential Equations](https://arxiv.org/abs/2607.21644) · arXiv 2026 | Using a frozen world model with a physical readout also has prior work. An unseen linear reweighting alone cannot show transfer to a new observable. |
+
+The full scope of each paper should be checked again before submission. The review treats recent indexed manuscripts as competition, independently of publication status.
+
 ## Nearby world models
 
 | Source | Relevant precedent | Distinction to test here |
@@ -35,6 +52,6 @@ Focused review, 16 December 2026. Conference links point to proceedings. An arXi
 
 ## What remains a research question
 
-The candidate contribution combines an explicit information restriction, a decision criterion for a memory before a goal is given, and a masked-pair predictive model. The geometric result and the clipped-motion example are derivations for this problem. Their publication-level originality still needs independent scrutiny. An empirical claim requires the comparisons in the [evaluation plan](evaluation.md).
+The candidate contribution is a [testable boundary](reference-information.md) for when extra information from a reference changes which effect a limited predictor preserves. The geometric result and the clipped-motion example support the diagnosis. Priority of the exact results is open. An empirical claim requires the comparisons in the [evaluation plan](evaluation.md).
 
 For later hardware work, Pollen Robotics documents [MicroDuck simulation](https://github.com/pollen-robotics/microduck_rl) and [sensor access in the runtime](https://github.com/pollen-robotics/microduck/blob/main/docs/design/robotd-design.md). These resources establish a possible route to data collection. They do not establish transfer to the robot.

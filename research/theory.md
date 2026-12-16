@@ -4,6 +4,8 @@
 
 The results below concern information available to a decision maker. They hold for any encoder, learned or analytic. The proposed JEPA has no privileged status in these proofs. The minimax and matrix-completion ingredients have established precedents. The derivations here specify the exact claims to check in this setting.
 
+**Scope after review.** Proposition 2 optimizes over unrestricted decision rules for each objective. A model decoding one predicted vector with a linear cost can have strictly larger worst-case regret, as the [three-vector example](review.md#a-counterexample-to-treating-the-bound-as-a-model-guarantee) shows. For the expected regret reported in the study, use the [average-case decomposition](review.md#what-changes-when-the-primary-score-is-average-regret). The [separate finite model](reference-information.md) analyzes a specific population learning criterion.
+
 ## 1. Two sources of ambiguity
 
 Fix the two plans and the physical feature map. A **case** specifies a physical instance and an admissible realization of its pre-decision evidence. For an observed record $m$, let

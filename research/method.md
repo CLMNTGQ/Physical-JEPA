@@ -4,6 +4,8 @@
 
 **Status.** This is a specification for a candidate model. It has not been implemented or evaluated. The inductive bias is that a history about a body and a history about an environment become more useful when interpreted relative to a shared reference.
 
+**Role after review.** This architecture is a reference implementation proposal for the [revised question](review.md). With enough width the two messages can relay the outer histories unchanged. Even a trained model that always uses the reference could be doing direct regression. Treat the learning objective, memory organization and decoder as distinct interventions.
+
 ## 1. Predict a missing physical episode
 
 Make many small support graphs during training. In each, remove every episode of one body–environment pair from the context. Give the predictor only the remaining histories, their equality relations, the initial observation on the hidden pair and a candidate plan. Use the subsequent trace of the hidden pair only as a **training target**. Entire test groups, including their source episodes, are absent from fitting.
@@ -66,7 +68,7 @@ This follows by adding and subtracting the two decoded target means. The [decisi
 
 ## 4. Separate the potential sources of improvement
 
-The proposed primary learner uses the masked-pair latent loss plus anti-collapse regularization. Fit the readout afterward. Two controlled changes identify what contributes.
+The baseline JEPA uses the masked-pair latent loss plus anti-collapse regularization. Fit the readout afterward. Two controlled changes identify what contributes.
 
 - **Change the memory.** Keep the predictor and target loss. Replace the two reference comparisons by a single attention pool with the same edge information, tokens and relation tags.
 - **Change the loss.** Keep the reference comparisons. Predict the physical features or the full observed trace directly. Also train a direct predictor of $\mu^a-\mu^b$ with the same paired training outcomes. These alternatives can succeed without reconstructing a JEPA representation.
@@ -104,3 +106,13 @@ For each case, compare the predicted gap to uncertainty in the **contrast**. A v
 One possible empirical radius uses independent calibration groups. Take the maximum contrast-error norm over the fixed query set within each group. For $n$ exchangeable calibration groups use the order statistic at rank $\lceil(n+1)(1-\alpha)\rceil$, with infinity if the rank exceeds $n$. Symmetry of ranks gives marginal coverage for another exchangeable group, with conservative ties. Select the confidence level before scoring.
 
 This statement requires the scored target itself to be observed. Calibration on a finite rollout average covers a comparable noisy average. To cover the underlying expected contrast one must also bound rollout estimation error. Distribution shifts, selected subgroups and conditional accuracy among accepted decisions require separate checks. Path agreement alone cannot establish reliability.
+
+## 7. A capacity-matched alternative
+
+The [new analysis](reference-information.md) motivates four comparisons that preserve the same prediction interface. They ask whether a candidate feature is predictable, sensitive to the command, informed by the reference, or useful for predicting how the reference changes a command effect. The last criterion is $X$. It requires both a full predictor and a predictor deprived of the shared history. The deployed predictor still receives all three histories.
+
+Start conceptually with a fixed set of standardized scalar future observables derived without the task label. Include a nonlinear motion feature and combinations of nuisance channels. Select one feature using a training-only population-score estimate for each criterion. Evaluate the same frozen prediction and readout interface. This isolates feature choice from optimization. A larger representation and learned encoders are separate extensions.
+
+For a new encoder objective, the population target $P+\gamma X$ is a hypothesis. A practicable estimator would need nested conditional fits on different groups and a check for bias from a weak predictor of the reduced context. A naive loss that rewards the two predictors for disagreeing can increase simply because one becomes worse. Keep that loss out of the primary comparison. The supervised separation penalty in section 5 tests a different idea.
+
+For any claim about capacity, specify whether it limits the stored histories, the future representation or the numerical precision at the planner interface. The proof constrains a single standardized **future feature**. It does not impose a one-bit constraint on stored memory. Log the inputs to the readout and disallow shortcuts through the full context during that comparison.
