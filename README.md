@@ -17,7 +17,7 @@ Each known cell contains action and sensor histories. The model sees how the ses
 
 ## Current experiments
 
-[Replica theorem and proof](research/replication.md) · [Study design](research/pilot-protocol.md) · [Initial fits](results/finite_mlp.csv) · [Order comparison protocol](research/order-protocol.md) · [Independent check](experiments/exact.py)
+[Replica theorem and proof](research/replication.md) · [Study design](research/pilot-protocol.md) · [Initial fits](results/finite_mlp.csv) · [Order comparison protocol](research/order-protocol.md) · [Mechanical pilot protocol](research/mechanical-protocol.md) · [Independent check](experiments/exact.py)
 
 ## Current result
 
