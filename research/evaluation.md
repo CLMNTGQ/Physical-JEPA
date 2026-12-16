@@ -4,7 +4,7 @@
 
 **Prospective design.** This document specifies questions and interpretation before model training. Preregistration is pending. Physical ranges, sample sizes, feature scales, confidence level and smallest meaningful effect remain open until the measurement process is specified.
 
-**Reading order after review.** Start with the [go/no-go criteria](#7-review-gates-before-training). The [mathematical audit](review.md) narrows H3 to finite resources and a declared prediction interface. The hypotheses here are prospective. No decision to run the physical study follows from the proofs.
+**Reading order after review.** Start with the [go/no-go criteria](#7-review-gates-before-training) and [width predictions](#8-what-the-width-theorem-would-predict). The [mathematical audit](review.md) narrows H3 to finite resources and a declared prediction interface. The hypotheses here are prospective. No decision to run the physical study follows from the proofs.
 
 ## 1. Claims in order of dependence
 
@@ -94,3 +94,29 @@ In physical domains vary the strength of the source measurements and the nuisanc
 For a separate low-label claim, pretrain all eligible models on identical histories and action traces, freeze them, then disclose a new observable outside the span of the old readouts. Match the available labels for each observable and report the label–regret curve. A new weighting of the same physical features belongs to the original test. Direct raw-trajectory models must also receive the full pretraining data.
 
 **Decision rule.** If the reference has no plausible role in reversing a preference, stop the proposed physical task. If the effect disappears under matched information budgets, drop the architecture claim. Advance a general world-model claim only if the resulting prediction holds beyond the algebraic example and independently of a convenient choice of nuisance.
+
+## 8. What the width theorem would predict
+
+These are prospective checks of the [finite family](capacity.md). They separate three questions. Is the information present? Does a specified loss select it? Can a fitted system exploit it on new groups? The first two admit analytical controls. None of these checks has been run as a learning experiment.
+
+### Before a comparison
+
+- **Lock the observation law.** Declare the useful amplitude $r$, the command and session channels, the marker locations and the distribution $\pi$ over deletions. Hold the underlying motion law fixed when changing only irrelevant indicators. Apply the same marginal law of histories and plans to all methods.
+- **Document record generation.** Identify the retained observations, random variables drawn again and hidden quantities integrated out for each deletion. Keep a companion pair, all its plan branches and every shared physical entity in one split. The [paired loss](paired-objective.md) requires independent draws conditional on the retained record. Reusing the same world twice or forcing a different hidden sign changes the quantity estimated. If the correct law is unavailable, drop the exact loss interpretation for that domain.
+- **Separate data access from inductive bias.** Give eligible controls both records and both plans during training. Report unique worlds, branches, forecast width, readout labels, computation and numerical precision. Disclose whether the features include the true cost statistic. For an objective comparison use the same feature bank including all candidate products. A later raw-sensor comparison must state which nonlinear features the learner must discover. No test-time companion is available.
+- **Fix the comparison.** Use the same joint-gradient training procedure at $\gamma=0$ and at positive, validation-selected $\gamma$. Keep the frozen-bank comparison of $P,A,R_\pi,X_\pi$ separate from learning $P+\gamma X_\pi$. Include each deletion alone and the declared mixture. A moving-average target changes the optimization rule.
+
+### Falsifiable checks
+
+| Controlled condition | Exact implication at optimum | Diagnostic if a fitted model differs |
+| --- | --- | --- |
+| All $q$ session markers on the reference, deletion of that reference alone, $p$ action cues, common amplitude $s$, $s^3<r<s^2$ | For $X_\pi$, moving from $k=pq$ to $k=pq+1$ restores $F$. For $P$ the required width is $1+p+q+\binom{p+q}{2}$. Assume $p,q\ge1$. | Verify the bank contains the interactions, then check spectral gaps, optimization and the readout. |
+| One action cue and two session markers on distinct edges with uniform deletion, $s=9/10$, $r=1/2$ | Under $X_\pi$ only the triple product outranks $F$. The optimum drops $F$ at width one and preserves it at width two. | Test for accidental removal of products, a changed deletion law or extra information at the decoder. |
+| Same three cues with the actual paired loss $P+\gamma X_\pi$ | Required width drops from eight at $\gamma=0$ to two at $\gamma=13$. Two competitors tie with $F$ at $\gamma=4061/313$. | Distinguish the strict inequality from a resolvable gap. At 13 the lead over each pair is only $1/1250$. Test robustness to estimation error. |
+| A stronger product responds to the action and always disappears on deletion | No finite $\gamma\ge0$ in $P+\gamma X_\pi$ puts $F$ ahead of that product. | Inspect any apparent rescue at width one for residual signal or a changed feature class. |
+| The useful direction ties at the cutoff | Both extreme decisions may be attained by different optimal subspaces. | Separate ties from strict predictions. A single fitted outcome cannot disprove the tie. |
+| Same prior and evidence with a correctly specified observer, a direct conditional second moment and an exact calibrated forecast containing $F$ | All three achieve mean regret $\delta(1-\rho)$ against the informed oracle. | An apparent improvement over the Bayes rule calls for a check of evaluation noise, access and prior specification. |
+
+For a population subspace report $\|\Pi F\|^2$, the gap at the useful eigenvalue, forecast error, readout error and first-choice regret. For fitted features estimate the projection on separate groups and disclose rank and whitening errors. A high-dimensional readout that accesses the full history invalidates this comparison. With approximate solutions, a very small coefficient can carry a sign. Apply the [decision bounds](decision-bounds.md) only under their stated premises and test identical precision constraints on all methods.
+
+**Interpretation.** Recovery of the finite-law thresholds supports a mechanism for selecting features. Advancing H3 additionally requires a prespecified benefit against strong direct methods on independent physical dynamics at matched resources. If a method wins only against prediction of mean signed displacement, report the failure of that statistic. It vanishes identically in this construction.

@@ -15,15 +15,21 @@ A robot has walked on a rigid floor with and without a payload. It has also walk
 
 Each known cell contains action and sensor histories. The model sees how the sessions are related and a pre-action observation. It gets **zero transitions** from the missing cell, even for calibration. A decision can select a whole sequence of commands.
 
-## Current assessment
+## Current result
 
-**[Read the critical review](research/review.md).** The missing combination has a close precedent in a 2022 physical prediction study. A direct predictor can reproduce the deployed JEPA decision. We therefore ask a narrower question.
+> How much predictive capacity does a world model need to keep the physical effect that changes the first decision?
 
-> When a predictor has room for only one future feature, can the shared reference reveal which action effect is worth preserving?
+Suppose a light indicates which gait was requested and another sensor identifies the recording session. Neither helps predict slip. Together they can mimic a change in the effect of the command from one session to the next. A predictor with limited output width can give their combination priority over the movement that matters.
 
-The shared reference in the table is the unloaded robot on rigid ground. It shares neither target factor. Its value lies in connecting the two other experiences. If the robot's past movement changes the size of an expected error but never changes the preferred stride, that history has no value for this particular choice.
+The [width theorem](research/capacity.md) counts how many such combinations can displace the useful signal. In the finite model, the smallest width that preserves it at **every** population optimum equals one plus the number of nuisance products that score at least as highly. Width counts standardized, mutually orthogonal future features. Both plans are scored without a shortcut from the histories to the decision.
 
-The [new analysis](research/reference-information.md) gives a finite example with a precise success region and a failure region. A cue identifying the command can combine with a cue identifying the session and fool the proposed training criterion. A direct predictor of a suitable physical moment also solves the example. This leaves an empirical question about the allocation of limited prediction capacity.
+| Finding | Limit of the claim |
+| --- | --- |
+| [Three distracting cues can beat the physical signal](research/capacity.md#a-higher-order-reversal) even when every pair loses. In this example the [paired objective reduces the required width from eight to two](research/capacity.md#how-much-can-the-paired-loss-save) at the population optimum. | The count depends on the strength of the cues, their location and the chosen training criterion. |
+| [A paired loss](research/paired-objective.md) rewards predictable changes in an action effect when one source history varies. | Training needs conditionally independent, physically coherent records with matching retained evidence. Inference uses one record. |
+| [The Bayes rule, direct prediction of squared displacement and an adequate embedding](research/decision-bounds.md) reach the same best expected decision. | A benefit for JEPA with finite data, limited computation or a new observable remains unproven. |
+
+The [critical review](research/review.md) explains why the missing combination alone cannot support a novelty claim. A model can also predict how much a cost changes without ever changing the preferred stride. Both the information available and the actual decision have to be checked.
 
 ## Original question
 
@@ -42,8 +48,11 @@ The [worked example](research/theory.md#4-a-slider-with-a-hard-stop) gives an ex
 
 | Note | What it establishes |
 | --- | --- |
+| [Capacity and simultaneous distractions](research/capacity.md) | Width thresholds, ties, higher-order interactions and a limitation of loss reweighting |
+| [Decision bounds](research/decision-bounds.md) | Exact competitors, imperfect forecasts and the role of numerical precision |
+| [Paired objective](research/paired-objective.md) | Sampling conditions, population proof, gradients and failure cases |
 | [Critical review](research/review.md) | Which claims survive, why a direct predictor can match the decision, and what would change the verdict |
-| [Reference information](research/reference-information.md) | A new derivation comparing four idealized learning criteria under the same restriction |
+| [Reference information](research/reference-information.md) | The scalar case and its four feature-selection criteria |
 | [Problem](research/problem.md) | Information available before action, target quantity, assumptions and failure cases |
 | [Theory and proofs](research/theory.md) | Worst-case decision regret, a geometric criterion for sufficient memory and a constructive counterexample |
 | [Proposed JEPA](research/method.md) | How source histories condition latent predictions and how predictions determine a choice |
@@ -51,3 +60,12 @@ The [worked example](research/theory.md#4-a-slider-with-a-hard-stop) gives an ex
 | [Position in the literature](research/related-work.md) | Closest precedents and the narrower contribution still to be tested |
 
 The intended scope is locomotion and manipulation. MicroDuck is a candidate for later physical validation. All claims about learned performance remain hypotheses.
+
+## Reproduce the algebra
+
+Run from the repository root with Python 3.10 or later, NumPy and SymPy. The checks were run with Python 3.12.16, NumPy 2.3.5 and SymPy 1.14.0.
+
+    python -B research/check_identities.py
+    python -B research/check_capacity.py
+
+The [scalar check](research/check_identities.py) verifies the finite probability identities. The [width and loss checks](research/check_capacity.py) use rational calculations, symbolic derivatives and fixed matrices to test the [NumPy objective](research/paired_objective.py). Neither command trains a network or runs a simulator.

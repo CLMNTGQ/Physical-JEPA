@@ -4,6 +4,8 @@
 
 **Analytical proposal.** The following finite model gives a prediction to falsify. All quantities are derived from specified probability laws. The analysis assumes a scalar standardized target and optimal conditional expectations. It does not describe the training dynamics of any particular JEPA implementation.
 
+The [width theorem](capacity.md) generalizes this scalar case to several simultaneous indicators and arbitrary output width. The [paired objective](paired-objective.md) gives another way to estimate the training signal when conditional records can be generated.
+
 ## 1. Why the distinction matters
 
 Imagine that a robot's indicator light reliably changes with the commanded gait. A separate sensor reports which recording session the robot is in. The first is informative about the action. The second can be predicted from the shared reference. Neither alone tells the robot which gait will slip. With room for only one predictive feature, which signal should a learner preserve?

@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [Problem](problem.md) · [Theory](theory.md) · [Evaluation](evaluation.md) · [Prior work](related-work.md)
 
-**Status.** This is a specification for a candidate model. It has not been implemented or evaluated. The inductive bias is that a history about a body and a history about an environment become more useful when interpreted relative to a shared reference.
+**Status.** The full architecture remains a proposal. A standalone [loss and gradient calculation](paired_objective.py) is available for the variant in section 7. The inductive bias is that a history about a body and a history about an environment become more useful when interpreted relative to a shared reference.
 
 **Role after review.** This architecture is a reference implementation proposal for the [revised question](review.md). With enough width the two messages can relay the outer histories unchanged. Even a trained model that always uses the reference could be doing direct regression. Treat the learning objective, memory organization and decoder as distinct interventions.
 
@@ -109,10 +109,12 @@ This statement requires the scored target itself to be observed. Calibration on 
 
 ## 7. A capacity-matched alternative
 
-The [new analysis](reference-information.md) motivates four comparisons that preserve the same prediction interface. They ask whether a candidate feature is predictable, sensitive to the command, informed by the reference, or useful for predicting how the reference changes a command effect. The last criterion is $X$. It requires both a full predictor and a predictor deprived of the shared history. The deployed predictor still receives all three histories.
+The [scalar example](reference-information.md) distinguishes predictability $P$, sensitivity to the plan $A$, dependence on a deleted history $R$, and the part of the predicted plan effect explained by that history $X$. The [width theorem](capacity.md) extends these scores to an orthonormal target with $k$ outputs and a fixed distribution $\pi$ over deletions. The combined score is $P+\gamma X_\pi$.
 
-Start conceptually with a fixed set of standardized scalar future observables derived without the task label. Include a nonlinear motion feature and combinations of nuisance channels. Select one feature using a training-only population-score estimate for each criterion. Evaluate the same frozen prediction and readout interface. This isolates feature choice from optimization. A larger representation and learned encoders are separate extensions.
+**Feature selection.** Start with a common, train-only basis of observed future windows, including nonlinear motion features and products of nuisance channels. Fit the same number of orthonormal outputs for each score. A fixed bank makes it possible to compare the criteria on exactly the same features. The full finite-law theorem assumes access to the entire centered basis. A restricted bank can miss the useful direction.
 
-For a new encoder objective, the population target $P+\gamma X$ is a hypothesis. A practicable estimator would need nested conditional fits on different groups and a check for bias from a weak predictor of the reduced context. A naive loss that rewards the two predictors for disagreeing can increase simply because one becomes worse. Keep that loss out of the primary comparison. The supervised separation penalty in section 5 tests a different idea.
+**Joint learning.** The [paired loss and proof](paired-objective.md) use one action-conditioned predictor on two records that share all retained evidence. Each record supplies futures for both plans. Gradients reach both the predictor and the constrained projection of future features. The primary control sets $\gamma=0$ and keeps the same projection, paired data and prediction architecture. The moving-average teacher in section 2 and the supervised separation penalty in section 5 require separate comparisons.
 
-For any claim about capacity, specify whether it limits the stored histories, the future representation or the numerical precision at the planner interface. The proof constrains a single standardized **future feature**. It does not impose a one-bit constraint on stored memory. Log the inputs to the readout and disallow shortcuts through the full context during that comparison.
+**Access to companions.** Independent draws conditional on the retained evidence are essential to this identity. If they cannot be obtained, use the [nested conditional fits](reference-information.md#6-what-a-fair-test-would-require-later) as a separate diagnostic and measure their approximation error. A poor reduced predictor can exaggerate the apparent contribution of a source.
+
+**Deployment.** Use a single full record. Give the readout only the predictions for the requested plans. Report the dimension of the stored history separately from the width and numerical precision of each predicted future. The [error analysis](decision-bounds.md) shows why even a tiny residual signal can affect the decision at high precision.
