@@ -4,7 +4,7 @@
 
 *Compositional memory for a first decision under unseen physical combinations*
 
-Research note · 16 December 2026 · Theory and proposed study. No empirical results yet.
+Research note · 16 December 2026 · Theory and initial finite-law optimization tests. Physical evaluation in development.
 
 A robot has walked on a rigid floor with and without a payload. It has also walked on a compliant floor without the payload. On its first visit to the compliant floor **with** the payload, should it choose a short or a long stride?
 
@@ -15,9 +15,9 @@ A robot has walked on a rigid floor with and without a payload. It has also walk
 
 Each known cell contains action and sensor histories. The model sees how the sessions are related and a pre-action observation. It gets **zero transitions** from the missing cell, even for calibration. A decision can select a whole sequence of commands.
 
-## Prospective extension
+## Current experiments
 
-[Replica theorem and proof](research/replication.md) · [Study design](research/pilot-protocol.md) · [Independent check](experiments/exact.py)
+[Replica theorem and proof](research/replication.md) · [Study design](research/pilot-protocol.md) · [Initial fits](results/finite_mlp.csv) · [Order comparison protocol](research/order-protocol.md) · [Independent check](experiments/exact.py)
 
 ## Current result
 
@@ -63,7 +63,7 @@ The [worked example](research/theory.md#4-a-slider-with-a-hard-stop) gives an ex
 | [Evaluation plan](research/evaluation.md) | Matched comparisons, leakage checks, primary outcome and reasons to abandon a claim |
 | [Position in the literature](research/related-work.md) | Closest precedents and the narrower contribution still to be tested |
 
-The intended scope is locomotion and manipulation. MicroDuck is a candidate for later physical validation. All claims about learned performance remain hypotheses.
+The intended scope is locomotion and manipulation. MicroDuck is a candidate for later physical validation. The finite-law results concern a constructed distribution. Generalization to physical tasks requires separate evidence.
 
 ## Reproduce the algebra
 
