@@ -129,7 +129,7 @@ def regret(c, a):
     return c[np.arange(len(c)), a]-c.min(-1)
 
 
-def reference(d):
+def reference(d, ridge=0.):
     """Common fixed target space and training-only, goal-free linear readout."""
     f = Families(d, 2048, 201701+DOMAINS.index(d))
     amp = (np.arange(f.n) % 2).astype(float)
@@ -138,6 +138,9 @@ def reference(d):
     mu, w, val = project(ref, y)
     z = ((y-mu)@w).reshape(f.n, -1)
     decoder = np.linalg.lstsq(z, (y-mu).reshape(f.n, -1), rcond=1e-6)[0]
+    if ridge:
+        decoder = np.linalg.solve(z.T@z/f.n+ridge*np.eye(16),
+                                  z.T@(y-mu).reshape(f.n, -1)/f.n)
     return dict(mu=mu, w=w, val=val, decoder=decoder, center=ref.mean(0),
                 sd=ref.std(0).clip(1e-5), unit=ref.std(0).dot(ref.std(0))**.5/np.sqrt(32),
                 scale=np.sqrt(np.mean((y-mu)**2)))
