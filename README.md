@@ -1,6 +1,16 @@
 # Physical-JEPA
 
-## When better latent forecasts lead to worse first decisions
+## Research direction A · Physical memory and transfer
+
+**Can a JEPA combine past interactions to predict previously unseen body–environment dynamics before its first action?** The central contribution must concern the world model itself. Small pivots are welcome within this question.
+
+[Standing research directive](AGENTS.md) · [Active plan and decisions](research/direction-a.md) · [Original formulation](research/problem.md)
+
+## Previous study · Predictor and decoder compatibility
+
+This study is retained as a diagnostic and an audit trail. The active research direction is above.
+
+### When better latent forecasts lead to worse first decisions
 
 [Research draft](paper/main.tex) · [Results and checks](research/transfer-results.md) · [Transfer test protocol](research/transfer-lock.md) · [Reproduce the study](#run-the-study) · [Review guide](research/independent-review.md)
 
