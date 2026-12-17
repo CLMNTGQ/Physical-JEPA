@@ -37,3 +37,7 @@ Only scalar stance retains enough headroom against these alternatives. Direct re
 ## Next bounded test
 
 The plan requires limiting conclusions to the mechanism if the original reversal fails. Additional tasks will be independent **exploratory transfer checks** of decoder compatibility after a real, non-oracle refinement. They cannot rescue the original hypothesis. Use a sliding body with off-center forcing and a driven nonlinear oscillator with different physical compositions. Train the representation before exposing task costs. Reserve a new goal family and fresh physical families. Include a small pixel-based, action-conditioned JEPA adaptation as a separate transfer control. Lock the test sizes, scoring and comparator rule after development, before generating test groups. A gain in a fixed-readout control alone will never suffice to support a method claim.
+
+## Outcome
+
+The [direct control](../results/v2/direct_bound.csv) scored 0.000033 in scalar stance against 0.004163 for the perfect switch. The selector was stopped. See the [subsequent transfer results](transfer-results.md) for the separate study of decoder compatibility.

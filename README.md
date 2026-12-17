@@ -1,12 +1,30 @@
 # Physical-JEPA
 
-## Which physical histories should change a world model’s first decision?
+## When better latent forecasts lead to worse first decisions
 
-[Manuscript](paper/main.tex) · [Held-out scores](results/mechanics_test.csv) · [Paired effects](results/effects.csv) · [Forecast intervention](research/forecast.md) · [Run the study](#run-the-study)
+[Research draft](paper/main.tex) · [Results and checks](research/transfer-results.md) · [Transfer test protocol](research/transfer-lock.md) · [Reproduce the study](#run-the-study) · [Review guide](research/independent-review.md)
 
-Research draft · 16 December 2026 · Theory, two reduced simulations and a negative primary result
+**Can a robot keep an old cost decoder when it updates its world model?** We test the first plan for a familiar body and environment in a previously unseen combination. The model sees only histories from related pairs. All experiments use simulation.
 
-**The shared reference helps. Our proposed JEPA loss loses to direct cost prediction in both simulations.** In a separate analysis, making the learned forecast more accurate for the same latent target helped grasping and hurt alternating stance. The central open question is which physical effects the target must encode to preserve the ranking of plans.
+The predictor update reduces held-out latent mean squared error in all 48 transfer fits. Keeping the original decoder increases mean regret in all three settings. Refitting the decoder on **the same 128 labeled families** recovers much of that increase. The comparison against the complete original system remains inconclusive on sensor inputs.
+
+| Peak-sensitive goal | Initial system | Updated predictor, old decoder | Updated predictor, refit | Reduction relative to old decoder after update |
+| --- | ---: | ---: | ---: | ---: |
+| Disk pushing, sensors | 0.022053 | 0.056571 | 0.017310 | 69.4% |
+| Driven spring, sensors | 0.004354 | 0.006044 | 0.004024 | 33.4% |
+| Disk pushing, images | 0.011536 | 0.064964 | 0.008022 | 87.7% |
+
+Regret is extra cost over the best of four plans. Lower is better. The two sensor domains have 384 new physical families each. Sixteen paired initializations and two horizons share those families. The visual adaptation observes the same disk families. This is labeled goal adaptation after pretraining, with a compact model inspired by [LeWorldModel](https://arxiv.org/abs/2603.19312).
+
+**Limits of the result.** Neither sensor system passes its [predefined system margin](results/v2/transfer_design.csv). Each selected comparator's test regret is already smaller than the required gain. Trace prediction with a known cost on the disk and direct nonlinear regression on the spring reach lower observed regret than even a perfect switch between the two matched versions. We make no claim of a stronger general planner, hardware readiness or external replication.
+
+## How we got here
+
+[Original study](results/mechanics_test.csv) · [Initial forecast intervention](research/forecast.md) · [New width tests](results/v2/test_effects.csv) · [Stopping the selector](research/path-decision.md)
+
+The original scalar JEPA loss loses to direct cost prediction in both reduced simulations. A simulator-only intervention on frozen targets gives opposite effects in the two tasks. This prompted the [decoder and capacity experiment](research/decoder-protocol.md). On fresh groups the harmful effect in stance is inconclusive at 8 and 32 dimensions with separately refitted nonlinear decoders. We retained the original negative results. The transfer study asks a distinct question about an actual predictor update.
+
+### Original results with two plans
 
 | Held-out simulation | Groups | JEPA with replicated action effects | Direct cost, same 128 labeled groups | Direct cost, 512 labeled groups |
 | --- | ---: | ---: | ---: | ---: |
@@ -17,7 +35,7 @@ Numbers are mean first-decision regret across five trained initializations. Regr
 
 **Why accuracy can mislead.** In grasping the replicated loss raised accuracy from 37.3% to 67.2% over simple latent prediction. Mean cost per mistake rose from 0.0953 to 0.1880. Overall regret increased slightly.
 
-**A further test, after looking at the results.** Freeze each fitted encoder and cost readout, then replace the forecast with its conditional mean using the simulator. The [intervention](results/substitution.csv) reduced mean grasp regret to 0.052517 and raised mean stance regret to 0.039872. All five seeds agree on each endpoint direction. This privileged test needs replication on fresh tasks. It is excluded from method rankings.
+**A further test, after looking at the results.** Freeze each fitted encoder and cost readout, then replace the forecast with its conditional mean using the simulator. The [intervention](results/substitution.csv) reduced mean grasp regret to 0.052517 and raised mean stance regret to 0.039872. All five seeds agree on each endpoint direction. The [fresh test](research/path-decision.md) limits this claim to the scalar case. Privileged tests are excluded from method rankings.
 
 Both mechanics use the same additive rule and noiseless physical histories. The stance simulation uses a MuJoCo trunk and prescribed contacts. No physical robot was tested. No general method advantage or readiness for deployment is claimed.
 
@@ -103,19 +121,34 @@ source .venv/bin/activate
 python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -r requirements.txt
 python experiments/report.py
+python experiments/report_v2.py
 (cd paper && pdflatex -halt-on-error main.tex && pdflatex -halt-on-error main.tex)
 ```
 
-The report command rebuilds all three vector figures from the archived tables and rechecks the primary bootstrap. The following full run regenerates the tables, figures, a model cache and a standalone French-language replay. It rewrites the CSV files. Keep the original checkout for comparison.
+The two report commands check the tables and generate six figures. The second runs the deterministic development simulator for Figure 2. Neither trains a model. Keep the original checkout for comparison. The following commands regenerate the CSV files and model caches, including the original study and both extensions.
 
 ```bash
 JOBS=4 bash experiments/reproduce.sh
+JOBS=4 bash experiments/reproduce_width.sh
+JOBS=4 bash experiments/reproduce_transfer.sh
+python experiments/report_v2.py
 git diff -- results
 ```
 
-Run from the root with a single BLAS thread as in the script. Repeatability was checked in the same software environment. Numerical and optimization differences are possible on another machine. The finite substitution checks compare the replay to the current finite fit table. Keep assertions enabled.
+For the width experiment alone, an extracted scalar study cache can be passed as the first argument to `reproduce_width.sh`. The transfer study has no dependency on that cache. All scripts should be run from the project root. Numerical differences are possible on another machine. Keep assertions enabled.
 
-### Replay frozen decisions
+### Replay the width and transfer studies
+
+The separate companion archive contains 120 width and 48 transfer checkpoints. Each contains the original and updated predictor for a single fit. To rebuild the archive after both training runs, use `python experiments/package_transfer.py`. To check a supplied archive, extract it at the project root and run the replay.
+
+```bash
+python -m zipfile -e Physical-JEPA-Transfer-Frozen.zip .
+bash experiments/replay_transfer.sh
+```
+
+The replay checks 168 hashes, regenerates simulations, fits the readouts and compares 18 CSVs byte for byte in a temporary directory. It excludes the original ten scalar replays and separate direct bound. A second implementation recalculates peak-goal regret from the stored plan scores and checks bootstrap intervals. See [independent review](research/independent-review.md) for what still requires outside evaluation.
+
+### Replay the original scalar study
 
 With the companion archive extracted in the project root, run the following commands. Alternatively create the same archive after a training run with `python experiments/bridge.py export`. The cache paths below refer to the extracted folder.
 
@@ -152,4 +185,4 @@ The control gives development regret 0.333908 in grasping. Use the same domain a
 
 ### Review before submission
 
-Reviewers should independently assess the question, novelty, rigor, empirical strength, clarity and reproducibility on a five-point scale with written reasons. The internal target of at least four on every dimension has yet to be verified. Two reduced tasks, one shared composition rule and a scalar latent output limit the empirical case. MicroDuck remains conditional on a successful new simulation and sensor study.
+The internal target of at least four on every dimension has yet to be verified. The [review guide](research/independent-review.md) separates reproduction, assessment of novelty and evaluation of the six criteria. MicroDuck remains conditional on a reproducible advantage that is measurable with its sensors.

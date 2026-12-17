@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run with bash experiments/reproduce.sh from a checkout. All learned outputs
+# Run with bash experiments/reproduce.sh from a checkout. Original pilot outputs
 # are regenerated. Model snapshots and auxiliary arrays stay in the local cache.
 set -euo pipefail
 cd "$(dirname "$0")/.."
