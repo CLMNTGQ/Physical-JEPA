@@ -29,6 +29,8 @@ The initial task is the shortest path through the memory graph. Longer paths ask
 
 ## Next decision within direction A
 
+[Next experiment and decision criteria](transferability-plan.md) · Proposed design, no new results. Compare repeated measurements with distinct histories at equal cost.
+
 The next question is whether a predictive memory can learn **which physical effects transfer when separability is only approximate**. The design above gives the learners a known graph and exactly composable physics. Relax these conditions in a measured way before making a generalization claim.
 
 1. Vary an interaction term independently of the noise in measured histories. Include a completely invisible interaction as a negative control and a partly observed interaction that leaves evidence in other related pairs. Keep the target pair unseen.
