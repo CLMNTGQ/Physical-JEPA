@@ -1,0 +1,3 @@
+domain,n,latent_energy,random_regret,exact_embedding_regret,hidden_conflict,hidden_bound,half_step_agreement,id_raw_regret_3,id_raw_regret_5,id_raw_regret_7
+platform,384,0.9518168085,0.01466651771,1.540569592e-07,1,0.006719867838,0.9973958333,0,0,0
+spring,384,1.012693062,0.1611581899,0.01070618095,0.9114583333,0.03670297725,1,0,2.317823399e-05,2.121869272e-05
