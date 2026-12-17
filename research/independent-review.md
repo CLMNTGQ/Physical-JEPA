@@ -1,6 +1,6 @@
 # Independent review of Physical-JEPA
 
-This is a review form for the [current manuscript](../paper/main.tex). No external reviewer has completed it. A same-machine rerun or second implementation of a metric checks reproducibility of the computation. It cannot supply an independent scientific assessment.
+This is a review form for the [decoder study](../paper/decoder-transfer.tex). No external reviewer has completed it. A same-machine rerun or second implementation of a metric checks reproducibility of the computation. It cannot supply an independent scientific assessment.
 
 ## Reproduction on a fresh machine
 

@@ -12,7 +12,7 @@ from pairs import twins
 SCORES = Path(__file__).resolve().parents[2]/'results/composition'
 
 
-def summary(deltas):
+def summary(deltas, tail=.0125):
     """Match the locked resampling stream using counts as bootstrap weights."""
     gen = np.random.default_rng(85531)
     ns, n = deltas.shape
@@ -23,7 +23,7 @@ def summary(deltas):
         a = np.array([np.bincount(j, minlength=ns) for j in ii])
         b = np.array([np.bincount(j, minlength=n) for j in jj])
         values.extend(np.einsum('bi,ij,bj->b', a, deltas, b, optimize=True)/(n*ns))
-    return np.array([deltas.mean(), *np.quantile(values, [.0125,.9875])])
+    return np.array([deltas.mean(), *np.quantile(values, [tail,1-tail])])
 
 
 def close(x, y):
@@ -94,6 +94,13 @@ def check(folder, d, k):
             pick = ((p+(mu[None]-g[:,None])@w)**2).sum(-1).argmin(-1)
             close(np.mean((pick[:,change] == opt[:,change]).all(0)), row.both_correct_on_switch)
             assert change.sum()==row.switch_n
+    more = pd.read_csv(SCORES/'relocation.csv').query('domain==@d and primary==1')
+    assert len(more) == 2
+    with np.load(folder/f'{d}-relocation.npz') as data:
+        for row in more.itertuples():
+            gaps = data['bound_'+row.metric]-np.max(data['matrix_'+row.metric], axis=1)
+            close(summary(gaps, .00625), [row.gap, row.lo9875, row.hi9875])
+    print(d, 'checked both relocation intervals.')
     print(d, 'verified', len(stat), 'forecasts,', len(pairs), 'intervention rows and both intervals')
 
 

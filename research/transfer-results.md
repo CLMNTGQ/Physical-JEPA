@@ -1,6 +1,6 @@
 # Can the original cost decoder survive a predictor update?
 
-17 December 2026 · [Manuscript](../paper/main.tex) · [Test design](transfer-lock.md) · [Review guide](independent-review.md)
+17 December 2026 · [Manuscript](../paper/decoder-transfer.tex) · [Test design](transfer-lock.md) · [Review guide](independent-review.md)
 
 **Decision.** Refit the cost decoder when assessing this predictor update. The original 128 labeled families suffice to reduce the mean penalty from keeping the previous decoder. Neither sensor system passes the planned test of practical superiority. The evidence supports a diagnostic for this experiment. It does not show that the JEPA is the preferred planner.
 

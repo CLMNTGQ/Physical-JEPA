@@ -5,11 +5,11 @@
 \definecolor{ink}{HTML}{153447}
 \definecolor{teal}{HTML}{006F68}
 \usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
-\hypersetup{pdftitle={When Better Latent Forecasts Lead to Worse First Decisions},pdfauthor={Physical-JEPA research project}}
+\hypersetup{pdftitle={Which Physical Histories Can a World Model Recombine?},pdfauthor={Physical-JEPA research project}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\small\bfseries\color{teal} PHYSICAL-JEPA}
 \fancyhead[R]{\sffamily\small\color{ink} Research draft \enspace / \enspace 17 December 2026}
-\fancyfoot[L]{\small\sffamily\color{ink} Controlled study \enspace / \enspace Theory and reduced simulations}
+\fancyfoot[L]{\small\sffamily\color{ink} Physical memory and transfer \enspace / \enspace Controlled simulations}
 \fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \setlength{\parskip}{5.3pt}\setlength{\parindent}{0pt}
@@ -24,423 +24,187 @@
 \newcommand{\gh}[2]{\href{https://github.com/CLMNTGQ/Physical-JEPA/#1}{#2}}
 \raggedbottom
 \begin{document}
-{\color{ink}\sffamily\bfseries\fontsize{23}{26}\selectfont When Better Latent Forecasts Lead to\\Worse First Decisions\par}
-{\sffamily\large Testing predictor updates and cost decoders in physical world models\par}
+{\color{ink}\sffamily\bfseries\fontsize{23}{26}\selectfont Which Physical Histories Can a\\World Model Recombine?\par}
+{\sffamily\large Moving the evidence while keeping the future fixed\par}
 \vspace{2pt}
 \lab{Abstract}
-A robot must choose a plan before trying a familiar body on a familiar surface in a new combination. Can it keep its existing cost decoder after its world model improves? We freeze the target representation of a joint-embedding predictive architecture (JEPA), update only its predictor, and reuse the original labels to fit a second decoder. Across 16 initializations each for disk pushing and a driven spring, the update reduces held-out latent error in every fit. Mean decision regret rises when the old decoder is retained. Refitting on the same labels lowers regret relative to that deployment by 69.4\% and 33.4\%, respectively. A secondary experiment on simulated images shows the same direction. Neither sensor system clears its predefined margin against development-selected alternatives. A separate experiment with privileged exact forecasts finds that a harmful effect seen with a scalar target is inconclusive at larger widths. Together these results motivate testing how a predictor and decoder work together before deploying a change to either.
+A robot encounters a familiar load and a familiar floor together for the first time. What could demonstrate that a world model uses the specific memory linking these experiences? We study action-conditioned joint-embedding prediction across a graph of physical interactions. Models trained on chains of three observed pairs forecast a missing pair along chains of five or seven. A matrix memory does not beat the strongest development-selected neural comparison on either of two simulated systems. We then construct paired worlds in which one observed history changes. The location of this change can move while the two required futures stay fixed. We derive an error floor for any predictor that ignores the informative history. Several learned models beat that floor even at their worst location. The corresponding physical decision test remains unresolved on a planar platform and fails on a driven spring. The results distinguish measurable use of physical memory from an advantage for a particular architecture or planner.
 
-\head{1\quad A first decision without local experience}
-A robot has walked on a rigid floor with and without a load. It has also walked on a compliant floor without that load. How far should it step when carrying the load on the compliant floor for the first time? We give the robot action and observation histories on the other three pairs. No transition on the missing pair is available, even for calibration. It commits to one command sequence from a fixed menu $\mathcal C$.
+\head{1\quad The missing physical interaction}
+A loaded robot has walked on a rigid floor. The unloaded robot has walked on the same floor and on foam. Can it predict its first loaded movement on foam? Each experience links a body to an environment. The unloaded robot on rigid ground supplies a reference even though neither its body configuration nor its environment is the one queried.
 
-For histories $I$, plan $c$ and goal $g$, let $p_i(I,c)$ predict a frozen future embedding $z(O_c)$ and $h_{jg}$ map a forecast to cost. Index $i$ denotes predictor version and $j$ the version used to fit the decoder. With true cost $C_g$ the choice and expected regret are
-\[
- \hat c_{ij}=\arg\min_{c\in\mathcal C}h_{jg}(p_i(I,c)),\qquad
- R_{ij}=\E\big[C_g(\hat c_{ij})-\min_{c\in\mathcal C} C_g(c)\big].
-\]
-The expectation averages decisions on unseen physical families. When two histories describe the same pair, we average the two predicted costs for each plan before choosing. Lower regret is better. Regret measures how much a mistake costs, including cases where either plan is nearly optimal.
-
-\lab{When does a history matter?}
-For two plans let $d(I)=\E[C_g(A)-C_g(B)\mid I]$ and let $I^-$ omit the reference history. Writing the smaller conditional cost as half the sum minus half the absolute gap gives the reduction in optimal expected regret from including the reference,
-\[
- \tfrac12\left(\E|d(I)|-\E|\E[d(I)\mid I^-]|\right).
-\]
-Strict improvement requires both gap signs with positive probability given the remaining histories on a set of positive mass. Recovering a more accurate forecast need not preserve these signs.
+Form a bipartite graph. A history $h_{ij}$ contains the response of body $i$ in environment $j$ to two known commands. The query contains a new combination of previously observed nodes, a menu of actions and an ordered chain of histories between the nodes. An action-conditioned world model predicts the embedding $z(Y_{ij}^{a})$ of the future sensor trajectory for each action $a$. It receives zero transitions on the queried pair, including calibration or exploratory actions. We fix its parameters before the query.
 
 \begin{center}
-\includegraphics[width=.99\linewidth]{interface.pdf}
+\includegraphics[width=.98\linewidth]{memory-chain.pdf}
 \end{center}
-\captext{\textbf{Figure 1.} Three questions about the same decision. A finite law lets us calculate which features survive (Appendices A--B). An oracle substitution isolates forecast error (Section 2). The transfer study changes a learned predictor and crosses both versions with the two decoders (Sections 3--5).}
+\captext{\textbf{Figure 1.} An observed path joins body B0 to environment E0. Each solid link stores one history with responses to two commands on one pair. The dashed link is unobserved. In the illustrated intervention, the fourth link alone differs between two possible worlds. The hidden response changes with it.}
 
-\lab{What is being tested?}
-Improving the forecast while keeping the old decoder changes regret by $R_{10}-R_{00}$. Refitting can recover $R_{10}-R_{11}$. The net benefit relative to the original system is the recovery minus the cost of the update, $R_{00}-R_{11}$. Large recovery alone says little about that final comparison. We report all three and compare with alternatives that predict cost or trajectories directly.
+\lab{Two tests with different conclusions}
+We first ask whether a compositional memory trained on the shortest chain improves prediction on longer ones. An inaccurate ablation could merely be a weaker predictor. We therefore also ask whether the full model outperforms \emph{every} predictor that lacks one piece of evidence, even one granted the two possible futures without their identity. We can answer this second question for controlled pairs of worlds.
+
+\lab{Scope}
+Both simulators have known compositional structure and we supply the path order. Models learn which features of the sensor histories to store. The matrix algebra is supplied. The experiments do not establish discovery of the graph, persistent online memory or transfer to a physical robot.
 
 \newpage
-\head{2\quad Does an exact forecast hurt at larger widths?}
-\lab{Origin of the question}
-Our initial study tried to preserve features whose action effects recur when one physical history changes. For a finite distribution we can count how many nuisance directions outrank the useful one at the population optimum. The count gives the minimum width guaranteeing its inclusion. The neural fits often miss this optimum (Appendices A--B). In simulated grasping and alternating stance, a direct cost network with the same 128 labeled groups beats the replicated objective (Appendices C--D).
+\head{2\quad Learning a reusable physical memory}
+\lab{Why a path can be enough}
+Suppose an edge has an invertible response matrix $G_{ij}=E_jB_i$. With a shared reference $G_{\ell k}$, the unobserved response is
+\[
+  G_{ij}=G_{\ell j}\,G_{\ell k}^{-1}\,G_{ik}.
+\]
+Substitution cancels $B_\ell$ and $E_k$ in order. Applying the same operation recursively proves the claim on any odd path. Individual factors remain ambiguous. Replacing $B_i$ by $S B_i$ and $E_j$ by $E_jS^{-1}$ leaves all pair responses unchanged. In a sufficiently rich class we can change basis independently in disconnected components, altering a query that joins them. This is a structural assumption on the response, not an identifiability result for neural representations.
 
-We then replaced each prediction by $m_c(I)=\E[z(O_c)\mid I]$ using the simulated outcome and all eight possible future marker patterns. This privileged substitution removes excess squared prediction risk. With the original scalar targets and fixed affine readouts it helps grasping and hurts stance in all five seeds (Appendix E). Fitting a Gaussian radial basis function (RBF) decoder separately on each version still raises mean stance regret from .019108 to .023940. These observations informed the next design.
+\lab{Two mechanical systems}
+A planar unit mass follows $\dot x=v$ and $\dot v=E_j B_i u(t)-(.75+.4\|v\|)v$. The body rotates and scales two actuator axes. The environment is an anisotropic positive-definite response. Two constant basis commands provide histories of positions. Eight pulsed directions provide query actions. The simulator uses a .01 s integration step over .8 s.
 
-\lab{Fresh test}
-For each task we draw 512 training, 128 readout, 192 development and 768 test groups. We fit five architectures on 12 paired initializations each, training 400 updates with the replicated objective. At widths above one we whiten using a regularized Cholesky factor. Each forecast gets its own fitted readout with 96 centers. Development chooses a normalized bandwidth factor of 0.5 or 1.5 and ridge penalty of $10^{-4}$ or $10^{-2}$. Linear and quadratic controls use a penalty of $10^{-3}$.
+A second simulator drives the base of a nonlinear spring. For base position $q$ and extension $e=q-x$, the load obeys
+\[
+ \ddot x=(k_j/m_i)e(1+5e^2)-.32s_i\sqrt{k_j/m_i}\,\dot x .
+\]
+The ratio $k_j/m_i$ composes by products and quotients. The damping multiplier $s_i$ travels with the body. A diagonal chart with entries $k_j/(80m_i)$ and $s_i$ therefore suffices. We record normalized displacement and velocity under two short ramps. Eight ramps lasting one second are queried. The integration step is .0025 s. Both systems supply eight samples of two sensor channels per command. Neither gives the neural methods physical parameters.
+
+\lab{A shared prediction target}
+We fit a two-stage joint-embedding predictive architecture (JEPA). Training families supply trajectories on the hidden pair for supervision. Let $X$ be that pair's standardized training history and $Y_a$ its sensor future centered by the training mean $\mu_a$. The first stage fits a common linear target $W$ and action-specific context maps $P_a$ by minimizing
+\[
+ \E_a\!\left[\E\|X P_a-Y_a W\|^2+.001\|P_a\|_F^2\right],
+ \qquad W^\top(C_{YY}+\epsilon I)W=I_2 .
+\]
+Here $C_{YY}$ is the pooled second moment of centered futures and $\epsilon=10^{-5}\operatorname{tr}C_{YY}$. Eliminating the ridge regressions gives the top two generalized eigenvectors of $\E_a[C_{YX,a}(C_{XX}+.001I)^{-1}C_{XY,a}]$ against the regularized covariance. We retain only the common target map and normalization for the cross-pair stage. All models use the same fitted coordinate system.
+
+\lab{The learned predictor}
+An MLP converts each observed history to four numbers. The matrix model uses them as an angle and a triangular factor with positive diagonal. Given the encoded path, recursively compute $Q=cb^{-1}a$ on successive triples. Predict the centered future embedding from $Q$ and the candidate command. Training also predicts from the encoded true training history $H$ and penalizes $\|Q-\operatorname{stopgrad}(H)\|^2$ with coefficient .25, using mean squared coordinates for each loss. This auxiliary input is absent at test. No physical cost labels enter training.
+
+\lab{Where a longer chain can fail}
+Let $Q_r=T_rQ_{r-1}$ in an exact chart with transfer $T_r=E_rE_{r-1}^{-1}$ after relabeling consecutive environments. For an approximate chart, add and subtract $\widehat T_rQ_{r-1}$ to obtain
+\[
+ \|\widehat Q_r-Q_r\|\le\|\widehat T_r\|\,\|\widehat Q_{r-1}-Q_{r-1}\|
+       +\|\widehat T_r-T_r\|\,\|Q_{r-1}\|.
+\]
+This holds in any submultiplicative norm when coordinates are comparable. The first term amplifies earlier errors and the second introduces local error. Exact cancellation in a physical chart gives no guarantee that a learned chart will remain stable. We therefore score each path length separately. No fitting uses five- or seven-link paths.
+\newpage
+\head{3\quad From three histories to seven}
+\lab{Locked comparison}
+Fit on 1,536 families per domain with three observed links. Use 900 AdamW updates with batches of 64. Three initializations and 384 development families determine the reference per domain before testing. Evaluate all methods using 12 new paired initializations and 1,024 unseen families per domain. Within a family, paths of different lengths use the same target nodes and distinct intermediates. Each model sees only the path being evaluated. The primary metric is the mean squared error (MSE) on the seven-link forecasts, averaging eight actions and two embedding coordinates per family.
 
 \begin{center}\small
-\begin{tabular}{@{}lrrrrr@{}}
+\begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-Task & Width & Learned & Exact & Exact $-$ learned & 98.75\% interval\\
+&\multicolumn{3}{c}{Platform}&\multicolumn{3}{c}{Spring}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Observed links & 3 & 5 & 7 & 3 & 5 & 7\\
 \midrule
-Grasp & 8 & .001288 & .000246 & $-.001042$ & $[-.001463,-.000678]$\\
-Grasp & 32 & .003130 & .001597 & $-.001533$ & $[-.002350,-.000769]$\\
-Stance & 8 & .000008 & .000015 & $+.000007$ & $[-.000010,+.000050]$\\
-Stance & 32 & .000053 & .000280 & $+.000227$ & $[-.000021,+.000694]$\\
+Matrix & .008047 & .012553 & .015388 & .000796 & .000857 & .000996\\
+Additive & .011582 & .016944 & .020028 & .001018 & .001073 & .001222\\
+Learned recursion & .006108 & .009313 & .012148 & .000685 & .000791 & \textbf{.000934}\\
+Trace prediction & .006616 & .010044 & \textbf{.013194} & .001043 & .001216 & .001437\\
+Matrix, no alignment & .016032 & .022784 & .028023 & .000857 & .000963 & .001163\\
+Outer links only & .629430 & .626855 & .640119 & .576949 & .618304 & .587927\\
 \bottomrule
 \end{tabular}
 \end{center}
-\captext{\textbf{Table 1.} The four primary width contrasts, each with a refitted RBF decoder. Each group combines both recordings and both references. We independently resample initialization indices and groups in 10,000 paired draws. Percentile intervals use a four-comparison Bonferroni correction. Entries are individually rounded.}
-
-\lab{Consequence for the hypothesis}
-The original directions recur at width one ($-.023165$ and $+.010424$). In stance both wider intervals include zero. At width 32 the exact forecast fixes 1.29\% of decisions and breaks 0.82\%, saving .000050 and losing .000276 per decision. Deleting the 1\% of groups with the largest absolute effects reverses the mean sign. The temporal and marker-masked controls at width eight also give inconclusive stance effects. The evidence for a harmful oracle substitution is limited to the narrow case.
-
-\lab{Stopping a proposed selector}
-We froze each target and trained the predictor for 200 more steps on the training groups. Latent error fell in all 120 fits. Could two paths of evidence let us choose the better version? On 512 new families per task we bound any selector of the two decisions by the mean of their per-case minimum regret. Compared with the best of either fixed rule and cost averaging, the largest possible gains at widths 8 and 32 are .000445 and .002180 for grasp and .000006 and .000028 for stance. These fall below the respective margins of .004436 and .000859. Even in scalar stance, a 128-label direct model (.000033) beats the perfect selector (.004163). We stop here for these policies.
-
-\lab{Why a second path cannot always help}
-Let $\ell_i$ be the realized regret of version $i$ and $s$ any rule that selects one version from the evidence. Since $\ell_s\ge\min(\ell_0,\ell_1)$ pointwise, any gain relative to a fixed benchmark $B$ satisfies
-\[
-  R_B-\E\ell_s \le R_B-\tfrac12\left(R_0+R_1-\E|\ell_0-\ell_1|\right).
-\]
-Here $R_i=\E\ell_i$. The bound gives the selector the hidden outcomes. Even agreement between the two paths cannot ensure a correct choice. For example, let two equally likely physical worlds share both histories and reverse the optimal plan. Every rule based on these histories alone then errs half the time.
-
-\lab{A different question}
-In the development data the updated predictor often worked poorly with its original decoder. This led to an exploratory transfer study of the decoder, with new mechanics, a separate test protocol and a frozen encoder throughout each update.
-\newpage
-\head{3\quad Updating a predictor before the first action}
-\lab{Independent mechanics}
-Each family contains three bodies and three environments. Two disjoint triplets of prior interactions link the target body to the target environment through distinct references. They describe the same missing pair. Each known pair supplies two short command histories. The agent chooses among four open-loop sequences separately for durations of 0.60 and 1.40 seconds. No test outcome enters either path.
+\captext{\textbf{Table 1.} Latent MSE, lower is better. Bold entries are the development-selected comparisons. The additive method computes $a-b+c$. Learned recursion adds a trained nonlinear residual to this expression. Trace prediction uses that recursion to predict all 16 sensor values, then projects them for scoring. The additive and matrix networks have 11,270 parameters. Learned recursion has 16,522 and trace prediction has 17,432.}
 
 \begin{center}
-\includegraphics[width=.90\linewidth]{dynamics.pdf}
+\includegraphics[width=.98\linewidth]{memory-pairs.pdf}
 \end{center}
-\captext{\textbf{Figure 2.} First development family in each domain, long horizon. The disk turns under an off-center pulse. The spring transmits force from a moving base. Lines join the origin and eight recorded samples. The true peak penalty uses every 5 ms integration step. The curves for the missing pair are unavailable to the planner.}
+\captext{\textbf{Figure 2.} Positive differences favor the matrix memory. Nine of twelve platform fits have positive differences. Large adverse differences in a few fits outweigh the smaller improvements. We retain all initializations.}
 
-\lab{Disk pushing}
-A disk of mass $m$ and radius $r$ receives a prescribed body-frame force $A\sin^2(\pi t/T)$ with offset $br$. We use inertia $mr^2/2$ and clip linear and angular friction impulses separately. The peak is $P=\max_t(\|v_t\|+r|\omega_t|)/1.5$. With $X=x_T/.45$, $Y=y_T/.30$ the primary cost is $(X-X^*)^2+.08Y^2+.55P^2$ for $X^*=.22$ or $1.10$ at the two durations. Lengths are in meters, time in seconds. There is no contact solver for the pushing hand.
+\lab{Primary result}
+The reference minus matrix differences are $-.002193$ on the platform and $-.000062$ on the spring, with adjusted 97.5\% intervals $[-.008825,.002272]$ and $[-.000208,.000086]$. The predefined practical test required a positive lower bound on $0.95L_{\mathrm{reference}}-L_{\mathrm{matrix}}$ for both domains. Neither passes. We use 10,000 paired crossed resamples of family and initialization indices. Intervals condition on one training set and target map per domain.
 
-\lab{Driven spring}
-A half-cosine ramp moves the mount. Extension $e$ produces force $F=ke(1+5e^2)$ and a rail damper opposes the load velocity. The primary cost is $(x_T/.30-1)^2+.14(\max_t|F_t|/16)^2$ with force in newtons. For both simulations the test body has a radius or damping multiplier drawn from $[1.18,1.40]$ instead of $[.78,1.16]$. The reference bodies stay in the training range.
-
-\lab{How the two paths are formed}
-Index the unseen pair by $(0,0)$. For each $j\in\{1,2\}$, path $j$ uses interactions $(0,j),(j,0),(j,j)$. Each pair contributes two commands and eight samples per command. Physical parameters are redrawn by family. Mass belongs to a row, ground friction or stiffness to a column. Ground friction and angular motion interact in the disk problem. The spring force depends on the evolving extension. Neither task uses the initial pilots' additive rule for a missing scalar.
-
-\lab{Training and transfer}
-Sensor models predict an eight-dimensional whitened representation of eight four-channel samples. The predictor receives 192 sensor values from a path and three plan parameters. Training uses predictive squared error for 400 minibatches of 64 from 512 unlabeled families. We freeze the target encoder and normalization, then train only the predictor for 200 more steps on those families. We use the same 128 separate labeled families for both decoders. Each goal and horizon gets its own standardized RBF regression with 96 centers, bandwidth $1.5\sqrt{8}$ and ridge $10^{-4}$. Refitting recomputes scaling, centers and weights. Each version receives the same labels.
-
-\lab{Images as a secondary test}
-A compact adaptation inspired by LeWorldModel [14] uses $24\times24$ grayscale renderings of the disk and an orientation mark. A shared $4\times4$ patch encoder embeds 18 frames per path and the terminal image. Prediction uses an MLP and a projected characteristic-function penalty (32 directions, 17 nodes, weight .09). We train from scratch with a different context, predictor and temporal target. This checks the mechanism on images of the same families. It does not evaluate released weights.
+\lab{What the comparison leaves open}
+A known-law observer can invert the platform's first measured displacement and predict essentially exactly. A spring parameter grid also produces low physical regret. Replacing the second history with another family's measurement raises matrix MSE to 2.233 and 2.520. Such replacements may violate the physics. They motivated a test with coherent interventions.
 
 \newpage
-\head{4\quad What changes when the decoder is refitted?}
-\lab{Held-out test}
-The simulator design used development examples of all goals. After representation training, two goals informed selection on 192 development families. The third, peak-sensitive goal received labeled readout adaptation but its scores were withheld from comparator selection. The protocol fixed 384 new test families per domain and 16 seeds per setting, including six development seeds. We computed and hashed all plan scores before generating test outcomes. Each family contributes the average regret of its two horizons.
+\head{4\quad Moving one piece of evidence}
+\lab{Changing the world without changing six of the histories}
+In a first check with 768 paired families per domain, a change to the second link altered the optimal action in 446 platform and 371 spring pairs. The matrix model chose both plans correctly on 81.9\% and 57.3\% of these switches. Differences in predicting changes relative to the selected controls remained inconclusive. We subsequently specified a distinct intervention with 1,024 additional families per domain and the same frozen fits.
 
-\begin{center}\small
-\begin{tabular}{@{}lrrrrr@{}}
-\toprule
-& \multicolumn{3}{c}{Mean regret} & \multicolumn{2}{c}{Recovery $R_{10}-R_{11}$}\\
-\cmidrule(lr){2-4}\cmidrule(lr){5-6}
-Setting & Initial $R_{00}$ & Old head $R_{10}$ & Refit $R_{11}$ & Estimate & 98.75\% interval\\
-\midrule
-Disk, sensors & .022053 & .056571 & .017310 & .039260 & $[.007290,.086120]$\\
-Spring, sensors & .004354 & .006044 & .004024 & .002020 & $[.000596,.003861]$\\
-\midrule
-Disk, images & .011536 & .064964 & .008022 & .056942 & $[.027972,.100405]$\\
-\bottomrule
-\end{tabular}
-\end{center}
-\captext{\textbf{Table 2.} The predictor in both right-hand deployments is identical. The relative reduction against the old head is $1-R_{11}/R_{10}$. Costs differ by task. The image configuration reuses disk test families and is secondary.}
+Cut the seven-link path at one of its five internal edges. On the prefix side, multiply actuator scales by $s$ and environmental response scales by $1/s$. For the spring, multiply masses and stiffnesses on that side by $s$. Paired worlds use $s=\exp(\pm .30)$. The changes cancel on every edge inside the prefix. Nothing changes inside the suffix. Only the edge at the cut carries the difference. Since the query endpoints always lie on opposite sides, the two required query futures stay fixed across locations. We restrict initial scales so every individual parameter stays within the simulator ranges.
 
 \begin{center}
-\includegraphics[width=\linewidth]{versions.pdf}
+\includegraphics[width=.97\linewidth]{memory-evidence.pdf}
 \end{center}
-\captext{\textbf{Figure 3.} Thin lines join the same initialization across deployments. Thick lines show the mean. The spring panel uses its own scale. Recovery is positive in 11, 15 and 16 of 16 fits, respectively. Removing any one seed leaves a positive mean recovery in each setting.}
+\captext{\textbf{Figure 3.} Each row is a separate pair of worlds. Orange marks the sole differing memory. At right, the first platform family's displacement for candidate 1 is the same at all five locations for each gain. We check equality numerically. A model sees only one chain at a time, without the alternative, location or gain label.}
 
-\lab{Two different comparisons}
-Mean squared error against the frozen target falls in all 48 fits. The average changes are .012665 to .008658 for disk sensors, .025527 to .012272 for spring sensors and .161819 to .126496 for images. The respective relative reductions in regret after decoder refitting are 69.4\%, 33.4\% and 87.7\% \textit{against the updated predictor with its old decoder}. In contrast, the gains over the entire initial system are .004742 and .000330 for sensors. Their 98.75\% intervals $[-.003517,.018525]$ and $[-.000065,.000773]$ both include zero.
-
-\lab{Uncertainty}
-We use 10,000 paired crossed resamples, drawing physical families and training seeds independently. Paths, plans and horizons stay together. The four planned sensor comparisons are recovery and system gain in each domain. Bonferroni-adjusted percentile intervals target 95\% simultaneous coverage for these four. Other intervals use the same quantiles descriptively. Resampling conditions on training, calibration and development data. It does not measure variation from drawing new training populations.
-
-\lab{How often do the two metrics move in opposite directions?}
-For a descriptive check, compare both versions on the same family, seed and horizon. Average the squared error over both paths, four candidates and eight coordinates. With the old decoder, lower latent error coincides with a more costly choice on 11.95\% of all disk sensor decisions, 10.78\% of spring decisions and 22.05\% of image decisions. With the refitted decoder these fractions fall to 5.28\%, 3.56\% and 5.19\%. These are joint frequencies. Each denominator includes ties in decision cost.
-
-\lab{Horizon matters}
-For images at 1.40 s, regret goes from .020678 initially to .119991 after the update and .013102 after refitting. At 0.60 s the corresponding numbers are .002393, .009937 and .002942. The refitted system still trails the initial system at the shorter horizon. Averaging the two can hide this difference.
-\newpage
-\head{5\quad Compatibility and system performance}
-\lab{Crossing the two versions}
-Could the new decoder simply be better on any input? In an additional analysis after the test we applied it to original forecasts as well. If regret were additive in predictor and decoder identities, $R_{ij}=a_i+b_j$, the interaction below would be zero.
+\head{A lower bound for a model missing any link}
+Let $Z_+,Z_-$ be the target embeddings of all candidate futures. In this section $\|.\|^2$ denotes mean squared coordinates. A predictor that ignores the changed edge must return the same forecast $p$ on both worlds. The mean of its two losses is
 \[
-  D=(R_{10}-R_{11})+(R_{01}-R_{00}).
+  \frac12\sum_{b\in\{+,-\}}\|p-Z_b\|^2
+  =\left\|p-\frac{Z_++Z_-}{2}\right\|^2+
+  \underbrace{\frac14\|Z_+-Z_-\|^2}_{B_Z}.
 \]
-Positive $D$ means the two matched pairs incur less total regret than the two crossed pairs. The statistic tests compatibility at the level of decisions. It cannot identify which changes in scaling, feature geometry or fitted weights explain the difference.
+Thus $B_Z$ lower-bounds the loss even if the predictor knows both possible futures. For physical costs $C_b(a)$ and regret relative to the best candidate in each world, the analogous bound is
+\[
+ B_R=\min_a\tfrac12(C_+(a)+C_-(a))-\tfrac12\sum_b\min_a C_b(a).
+\]
+Indeed, a common action distribution cannot beat the least expensive action under the mixture. Both bounds also hold in expectation for randomized predictors that receive identical evidence.
 
-\begin{center}\small
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
-Setting & Reverse swap $R_{01}$ & $R_{01}-R_{00}$ & $D$ & 98.75\% interval for $D$\\
-\midrule
-Disk, sensors & .054895 & .032842 & .072102 & $[.040166,.117594]$\\
-Spring, sensors & .005945 & .001591 & .003611 & $[.001552,.006148]$\\
-Disk, images & .028598 & .017062 & .074004 & $[.041242,.121372]$\\
-\bottomrule
-\end{tabular}
-\end{center}
-\captext{\textbf{Table 3.} Post hoc RBF swaps. A reverse swap pairs the initial predictor with the refitted decoder. The spring reverse contrast alone has an interval spanning zero. Interactions are descriptive and share the data of Table 2.}
-
-\lab{Sensitivity to the decoder family}
-Quadratic decoders also give positive mean interactions in all three settings. With a linear decoder on disk sensor inputs, the reverse swap improves mean regret by .015455 and the interaction interval includes zero. A label-free linear map from updated forecasts to original forecasts on the readout inputs also falls short of a consistent replacement for refitting (Appendix F).
-
-\head{Does the resulting system beat its competitors?}
-For the primary comparison the development criterion chose cost averaging on the disk and the initial model on the spring. The expanded comparison chose direct RBF regression on raw histories in both. We specified a useful margin of 5\% of random development regret. The lower confidence bound must clear the margin against both selections in both sensor domains.
+\lab{Why take the worst position?}
+For each family and fit, average loss over the two signs at each location, then take the maximum $W$ across locations. A model insensitive to even one internal link on that family has $W\ge B$. A positive mean $B-W$ rules out systematic insensitivity on every family. It cannot certify every individual prediction. Moving the location prevents success by tracking only a fixed subset of links.
+\newpage
+\head{5\quad Using a memory and choosing a plan}
+\lab{Four comparisons on new families}
+The secondary experiment was specified on GitHub after the first architecture test and before generating the new families. For each action add the projected training mean back to the predicted embedding. Select the candidate closest to an independently supplied goal trajectory in the same embedding space. Regret is excess mean squared sensor distance from the goal relative to the best candidate. Positions, commands and versions within a family remain together when resampling.
 
 \begin{center}\small
 \begin{tabular}{@{}llrrr@{}}
 \toprule
-Task & Comparator & Gain over comparator & 98.75\% interval & Margin\\
+Domain & Loss & Blind lower bound $B$ & Matrix $W$ & 98.75\% interval for $B-W$\\
 \midrule
-Disk & Cost average & .011862 & $[-.001810,.032693]$ & .040981\\
-Spring & Initial model & .000330 & $[-.000065,.000773]$ & .006753\\
-\midrule
-Disk & Raw regression & .017841 & $[.002680,.031642]$ & .040981\\
-Spring & Raw regression & $-.001835$ & $[-.002830,-.000878]$ & .006753\\
+Platform & Latent MSE & .120673 & .004812 & $[.113306,.118347]$\\
+Spring & Latent MSE & .447834 & .000481 & $[.439590,.455139]$\\
+Platform & Regret & .000019 & .000017 & $[-.000006,.000010]$\\
+Spring & Regret & .007785 & .011868 & $[-.006156,-.002053]$\\
 \bottomrule
 \end{tabular}
 \end{center}
-\captext{\textbf{Table 4.} Gain is comparator regret minus $R_{11}$. The first two comparisons complete the four planned sensor contrasts. The expanded controls add a stricter requirement. None of the four clears the useful margin.}
+\captext{\textbf{Table 2.} Positive gaps favor the full predictor over the bound. Values average the worst position per family and fit. Intervals use 10,000 paired crossed draws and Bonferroni adjustment for these four comparisons. A negative gap does not imply a specific blind policy would outperform the model. The bound grants privileged information.}
 
-\lab{A floor effect in the design}
-The selected comparators themselves incur .029173 and .004354 regret. Since regret is nonnegative, even a perfect rule cannot reach .040981 or .006753 improvement over them on this sample. The threshold was determined on different goals. We keep it unchanged. The direct comparisons with the initial model in Section 4 remain inconclusive independently of this threshold.
+\lab{Prediction passes in both systems}
+All twelve matrix initializations have positive mean embedding gaps in both systems. Additive, freely learned and trace models also beat the bound. The learned recursion's worst-position MSE is .003793 and .000457, respectively. Using only the outer links yields .574804 and .555746. The predictive result is shared across architectures. The physical decision effect is unresolved for the platform and fails the criterion on the spring. The optimal plan changes across versions in only 10.2\% of platform families, compared with 51.0\% for the spring.
 
-\lab{What won on the transferred goal?}
-The lowest observed sensor regrets are .008658 for trajectory prediction with known cost on the disk and .002189 for direct RBF regression on the spring. These are descriptive test leaders. The trajectory model predicts eight samples and must approximate a peak measured at every integration step. All methods use the same test histories. Label access, parameters and optimization budgets differ (Appendix F).
+\begin{center}
+\includegraphics[width=.94\linewidth]{memory-resolution.pdf}
+\end{center}
+\captext{\textbf{Figure 4.} Exploratory sensitivity analysis. For each family and fit, count success only when $W_Z<B_Z$ across all five positions. Horizontal coordinates are the magnitudes $t$ in $s=\exp(\pm t)$ on a log axis. Curves overlap near 100\%. The original test used $t=.30$. All other amplitudes reuse the same underlying families.}
 
-\lab{What if we could always choose the better version?}
-Taking the better of the initial and refitted decisions separately for every family, seed and duration gives .010242 on disk sensors and .003486 on spring sensors. Even this hindsight choice falls behind the respective test leaders. This post hoc bound applies to switching between these two outputs. A planner proposing a third action is outside the bound.
+\lab{How small a change can be resolved?}
+For two possibly different predictions, their mean squared error splits into squared midpoint error plus one quarter of squared contrast error. Consequently, $W_Z<B_Z$ implies a positive inner product between the predicted and true changes at every location. This is a sufficient test. Failure does not imply complete insensitivity. On the platform, the matrix pass rate drops from 92.6\% at .06 to 44.4\% at .03 and 5.4\% at .015. On the spring it stays above 99\% at .015. These exploratory rates use 12 fits on the same 1,024 families per domain. They are distinct from action accuracy.
 
 \newpage
-\head{6\quad What a predictor update changes}
-\lab{A narrower claim}
-Lower squared prediction error and lower decision regret are distinct objectives. In our simulation, retaining the old readout after a predictor update increases mean regret. The old training labels suffice to recover much of the loss. This result persists with a frozen target, so changes to the target encoder are unnecessary for this failure. A new readout cannot restore information absent from all forecasts. The finite-law result in Appendix A gives one sufficient condition for recovering decisions when target information is incomplete.
+\head{6\quad What this establishes about world models}
+\lab{The gap between a predicted future and a useful one}
+The sharpest limit appears in the spring experiment. When provided the \emph{actual} two-dimensional future embeddings, the fixed distance rule still incurs .011757 regret on the relocation families. With predicted embeddings it incurs .011868 in the worst position. Scoring the unprojected trajectory predictor directly gives .00000682. This post hoc comparison implicates the representation and distance used to rank plans. It does not isolate a unique cause or show that a two-dimensional representation must fail.
 
-\lab{Position relative to other work}
-Compositional physical prediction [1], adaptation from local outcomes [2] and retrospective counterfactual prediction [3] address related information patterns. Spectral analyses [6,7], forked futures [8] and inverse dynamics [9,10] motivate the initial study. At full marker retention the feature score in Appendix A includes a conditional action-effect importance term related to [11]. You et al. [12, Appendix E] report worse planning with an oracle predictor under a latent distance. Cheung and He [15] study the predictive value of one-step fidelity. Wasinger et al. [13] compare plan rankings on predicted and encoded futures and intervene on individual modules. Our narrower comparison holds the menu, encoder, families and readout labels fixed while crossing predictor and decoder versions.
+\lab{A second limit, invisible interactions}
+In a separate control we keep every history fixed and change only the missing pair. The platform response is rotated by $\pm1.1$ radians or the spring stiffness is multiplied by $\exp(\pm .85)$. The optimal plan changes in 100\% and 90.6\% of the original test families. The irreducible mixture regrets are .006789 and .038089. No method using only the supplied histories can determine the sign of that hidden intervention. We have an analytical limit for these defined alternatives, not an estimator of uncertainty for a new robot.
 
-Temporal metrics [16] and planning-aware objectives [17] address goal ordering. Drift-JEPA [18] studies accumulated rollout error. Here a single forecast summarizes each candidate sequence. The mismatch can arise without an autoregressive rollout. Our experiments neither establish priority for prediction--planning disagreement nor compare full implementations of these systems.
+\lab{Position relative to prior work}
+Wang et al. [1] already study missing object--environment combinations. LeM\'emoire [2] stores experience from a current world and Scaling to Adapt [3] studies in-context adaptation to changed dynamics. Yi et al. [4] combine physical submodels through an explicit wrench interface. Latent translations [5], group structure learned from transitions [6], action composition [7], matrix completion [8] and synchronization [9] provide precedents for the operations we use. We test which prior interactions carry evidence for an unobserved physical pairing. We move the evidence within a chain while keeping the required forecasts unchanged. We make no priority claim for the algebra or the error decomposition.
 
-\lab{Limitations}
-We use prescribed actions, short horizons, synthetic histories and one extrapolation axis per domain. The test goal requires labels after pretraining. There is no independent replication, hardware evaluation or evidence of general superiority. A decisive extension would independently reproduce the crossed test on a public visual world model and a distinct action distribution with matched computation.
+\lab{Limits and next test}
+The bodies and environments obey exact compositional laws. Histories have fixed commands, clean sensors and known relations. The learned target is linear, and the graph is given. Test fits share one training population. The controlled relocation narrows the factor ranges and can be solved by several simple models. The useful next test is a graded violation of separability with partial observations, where some histories cease to constrain the future. A credible advance would identify which evidence still transfers and predict the resulting uncertainty without seeing the test pair in motion. Hardware and public visual-model comparisons remain open.
+
+\lab{Reproducibility}
+We retrained all 36 pilot and 144 evaluation fits from scratch in a fresh directory on the same machine. All 17 score and diagnostic tables matched byte for byte. A separate computation of latent errors, decisions, paired effects and bootstrap intervals checked the archived forecasts. This verifies the arithmetic and the recorded software environment. Independent replication and review remain open.
 
 \head{References and audit trail}
-{\small\setlength{\parskip}{1.6pt}
+{\small\setlength{\parskip}{2pt}
 [1] H. Wang et al. \href{https://haoliangwang.github.io/assets/papers/Generalizing_physical_prediction_by_composing_forces_and_objects.pdf}{Generalizing physical prediction by composing forces and objects}. CogSci, 2022.\par
-[2] Y. Wang et al. \arx{2606.32026}{AdaJEPA: An Adaptive Latent World Model}. 2026.\par
-[3] R. Balestriero et al. \arx{2611.24778}{Counterfactual World Models: JEPAs That Reason About What If}. 2026.\par
-[4] K. Fan. \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC1063101/}{On a Theorem of Weyl Concerning Eigenvalues of Linear Transformations I}. 1949.\par
-[5] J. Diedrichsen et al. \arx{2007.02789}{Comparing representational geometries using whitened unbiased-distance-matrix similarity}. 2020.\par
-[6] J. Cui et al. \arx{2606.27014}{A Generalization Theory for JEPA-Based World Models}. 2026.\par
-[7] M. Levy et al. \arx{2610.27364}{Predictive Closure: A Set-Level Characterization of JEPA's Feature Selection}. 2026.\par
-[8] Y. Wu et al. \arx{2611.28350}{Two Actions from One State: Fork Futures Teach JEPA World Models to Compare}. 2026.\par
-[9] L. F. Toso et al. \arx{2610.07540}{Preserving Unstable Modes Through Inverse Dynamics in JEPA World Models}. 2026.\par
-[10] J. Li and Z. Song. \arx{2612.07779}{Invariance Is Not Enough: Action-Grounding for Distractor-Robust Planning with JEPA World Models}. 2026.\par
-[11] O. Hines et al. \arx{2204.06030}{Variable importance measures for heterogeneous treatment effects}. 2022.\par
-[12] Z. You et al. \arx{2610.25013}{Latent World Models Should Plan with Distances Along the Latent Manifold}. 2026.\par
-[13] P. Wasinger et al. \arx{2612.07580}{Detection Is Free, Diagnosis Is Not: Externally Validated Failure Characterization for Latent World Models}. 2026.\par
-[14] L. Maes et al. \arx{2603.19312}{LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels}. 2026.\par
-[15] J. Cheung and Z. He. \arx{2610.19375}{One-Step Prediction Fidelity Is a Poor Proxy for Planning Performance in JEPA World Models}. 2026.\par
-[16] R. Yu and F. Ye. \arx{2611.05847}{Time-to-Goal: Learned Temporal Metrics for Long-Horizon Planning with JEPA World Models}. 2026.\par
-[17] J. Bai and J. Xiong. \arx{2607.25337}{Progress-JEPA: Plan-Aware Representation Learning for Latent World Model Predictive Control}. 2026.\par
-[18] M. Yin et al. \arx{2612.22331}{Drift-JEPA: Drift-Aware Joint-Embedding Predictive World Models for Long-Horizon Visual Planning}. 2026.\par
+[2] S. R. Pinon et al. \arx{2611.38780}{LeM\'emoire: Memory-Conditioned JEPA World Models for Planning in Changing Worlds}. 2026.\par
+[3] Y. Yan et al. \arx{2611.38657}{Scaling to Adapt: Amortized In-Context Dynamics Adaptation in Visual World Models}. 2026.\par
+[4] S. Yi et al. \arx{2612.07233}{Compositional Embodied World Models via Implicit Coupling}. 2026.\par
+[5] O. Dats. \href{https://proceedings.mlr.press/v326/dats26a.html}{On the Geometry of Analogical Reasoning in Latent Space}. GRaM, 2026.\par
+[6] H. Keurti et al. \href{https://proceedings.mlr.press/v202/keurti23a.html}{Homomorphism AutoEncoder -- Learning Group Structured Representations from Observed Transitions}. ICML, 2023.\par
+[7] Z. Wang et al. \arx{2605.24578}{World Models as Group Actions}. 2026.\par
+[8] F. J. Kir\'aly et al. \href{https://jmlr.csail.mit.edu/papers/volume16/kiraly15a/kiraly15a.pdf}{The Algebraic Combinatorial Approach for Low-Rank Matrix Completion}. JMLR, 2015.\par
+[9] S. Holmes et al. \arx{2609.38594}{FAST-Sync: Fast Group Synchronization for any Matrix Lie Group}. 2026.\par
 \medskip
 \gh{blob/main/README.md}{Code and data} \enspace / \enspace
-\gh{commit/9535bae918ac4bc1c28be75870a7e57cf3a07169}{Width protocol} \enspace / \enspace
-\gh{commit/75ccdff8dbc4d4a772f49f5af4b79795c4b11631}{Transfer design} \enspace / \enspace
-\gh{commit/4eb35c376fc88993aa2a8187a806c260714be883}{Transfer lock}. \enspace ArXiv links refer to preprints.
+\gh{commit/dd6d1ad431e71371842e625f8c4b218779dc2353}{Initial protocol} \enspace / \enspace
+\gh{commit/b954b0f1869fcba8eafd765d78c97f9c3419252a}{Architecture test} \enspace / \enspace
+\gh{commit/dccec9a4490780679afe985486f1e8182ffed2de}{Relocation test}. \enspace ArXiv links refer to preprints.
 }
-\newpage
-\head{A\quad Replicating an action effect}
-Draw two records $i=1,2$ by independently completing one source history given the retained ones. Create two recordings $v=1,2$ of that pair with identical physical evidence. Copy each nuisance sign across recordings with probability $t$ and redraw it independently otherwise. Fair signs then agree with probability $(1+t)/2$. Markers shared within the pair remain shared. Training obtains a future $O^v_{ic}$ for each of the two plans in each record. Conditional on the records, futures have correct marginals and are independent across recordings. A hidden disturbance shared across recordings can break this assumption.
-
-Let $z(O)$ have $k$ centered outputs with identity covariance under the balanced law. It sees neither the goal nor the plan label. Let $p_c(I)$ predict $z$ and $m_c(I)=\E[z(O_c)\mid I]$. We train both towers using
-\begin{align}
- D_v &= \tfrac12\big[z(O^v_{1A})-z(O^v_{1B})-z(O^v_{2A})+z(O^v_{2B})\big],\\
- \ell &= \tfrac18\sum_{v,i,c}\norm{p_c(I_i^v)-z(O^v_{ic})}^2-\tfrac{\gamma}{2} D_1^\top D_2.
-\end{align}
-Conditional least squares gives $\E\ell=k-P-\gamma S_t+\E\norm{p-m}^2$, where $P=\E\norm{m_c}^2$ and $S_t=\E[D_1^\top D_2]/2$. The population feature score with an optimal predictor is $P+\gamma S_t$. The cross product rewards a change across records to the extent that it recurs. It also rewards a nuisance coupled across recordings. For $\bar D=(D_1+D_2)/2$, the same bonus is $\E\norm{\bar D}^2/2-\E\norm{D_1-D_2}^2/8$. Averaging alone would reward variation across recordings. Related cross-products are used in dissimilarity estimation [5].
-
-\lab{Finite law}
-Let $K_{ij}=B_i E_j$ for independent fair signs. The three source signs are independent and $K_{11}=K_{10}K_{01}K_{00}$. With independent sign errors of reliability product $\rho$, the posterior mean is $\rho H$, where $H$ is the product of observed signs. With $s_A=1,s_B=-1$, motion $Y$ is nonzero with probability $1/2+s_c\delta K_{11}$ and then has an independent fair sign. Cost is $Y^2$. The useful feature $F=2Y^2-1$ has conditional mean $s_c rH$, where $r=2\delta\rho$.
-
-Add a command indicator $U$ and two session indicators $V_1,V_2$ with conditional means $s_c s T,s S_1,s S_2$. Their source markers $T,S_1,S_2$ are independent fair signs, independent of physics. $T$ is always visible. The session markers are stored on distinct edges. Conditional on a record and plan the four future channels are independent. Resample one edge uniformly.
-
-\lab{Proposition 1}
-For a nonconstant product of $F,U,V_1,V_2$, let $b$ be the product of its amplitudes, $a$ indicate odd action parity (the number of $F,U$ factors), $h$ the probability of losing a required marker on deletion, and $d$ the number of nuisance factors. The score eigenvalue is
-\[
- w=b^2(1+\gamma a h t^d).
-\]
-Here $h=1$ for products containing $F$, and otherwise equals the number of session indicators divided by three. All eight products containing the odd channel $\sqrt{2}Y$ have zero score.
-
-\textit{Proof.} Products of one of $1,F,\sqrt{2}Y$ with subsets of the three indicators form an orthonormal basis under the pooled law. The constant is excluded. Conditional means multiply, and distinct surviving products have orthogonal source signs. The plan difference keeps odd parity. Subtraction across records removes the retained conditional mean, leaving a term precisely on the deleted signs. Cross-recording expectation multiplies each independent nuisance sign's contribution by $t$. This diagonalizes the operator on all 23 centered directions. \hfill$\square$
-
-\lab{A decision guarantee for an imperfect target}
-Project $F$ onto any fitted target span under the pooled future law $\mu$. Call the projection $f$ and set $\alpha=\norm f^2$. For a record $I$, define $L(o)=H(\Pr(O=o\mid I,A)-\Pr(O=o\mid I,B))/(2\mu(o))$. Then $\langle L,F\rangle=r$. Summing the squared coefficients of all odd-parity products gives $\norm L^2=\Lambda^2=(r^2+s^2)(1+s^2)^2$. Using exact forecasts and the projection coefficients as readout, the signed cost gap obeys
-\[
-  \langle L,f\rangle\ \ge\ r\alpha-\sqrt{(\Lambda^2-r^2)\alpha(1-\alpha)}.
-\]
-Indeed $f-\alpha F$ is orthogonal to $F$ with squared norm $\alpha(1-\alpha)$. Apply Cauchy--Schwarz to this residual and $L-rF$. Thus $\alpha>1-r^2/\Lambda^2$ guarantees the Bayes action on every record. An opposing residual attains the bound at a chosen record. Below the threshold the guarantee is silent.
-
-\newpage
-\head{B\quad Where the optimum and the learned model diverge}
-A whitened target has an orthonormal coefficient matrix $W$. Its score is $\mathrm{tr}(W^\top G_tW)$ for the diagonal matrix of weights above. Each diagonal entry of $WW^\top$ lies in $[0,1]$ and their sum is $k$. The maximum therefore sums the $k$ largest weights [4]. With $0<r,s<1$, every mixed product containing $F$ has smaller weight than $F$. The smallest width guaranteeing $F$ at every optimum is one plus the number of nuisance products that tie or beat it. A calibrated linear combination can then recover the physical cost gap from the two forecasts.
-
-Set $s=0.9$, $\rho=0.8$, $\delta=5/16$ and $\gamma=13$, so $r=0.5$. The physical score is $3.5$. The strongest two-factor nuisance scores $s^4(1+13t^2/3)\le3.4992$. The triple scores $s^6(1+26t^3/3)$. The physical-minus-triple gap and crossover are
-\[
- g(t)=2.968559-4.605822t^3,\qquad t_*=(2968559/4605822)^{1/3}\simeq0.863799.
-\]
-At width one only the physical direction wins below $t_*$ and only the triple wins above it, up to sign. Both are possible at equality. Two outputs guarantee $F$ everywhere. Prediction alone needs eight. The exact regrets against an informed oracle are $1/16$ when $F$ is recovered and $5/16$ for a pure nuisance span. The former follows from a sign error rate $(1-\rho)/2$ and error cost $2\delta$. Regressing the conditional second moment directly reaches $1/16$.
-
-\begin{center}
-\includegraphics[width=\linewidth]{finite.pdf}
-\end{center}
-\captext{\textbf{Figure B1.} One output. Lines show means, shading spans the minimum and maximum across 12 finite samples or five initializations. The vertical line marks the population tie, where a unique choice is undefined. The table solves the empirical whitened trace problem. The joint MLP sees the exact probability law via integrated losses. Evaluation enumerates all records using a population linear cost readout.}
-
-\lab{Learning test}
-Both towers use two tanh layers of width 48 and 800 full-batch Adam updates. The target takes raw future channels and is whitened by differentiable Cholesky normalization. The predictor receives six observed signs and the plan sign. At $t=0.5$ all five neural runs attained Bayes regret. At $0.85$ all five had regret $0.3125$ despite mean squared deviations below $0.00007$ from their own target conditional means. The empirical table with 8,192 groups had mean regret $0.0898$. A neural target trained with exact optimal conditional predictors still lost at $0.85$. Releasing target weight sharing over the 24 outcomes recovered Bayes regret in three of five runs. These last two interventions were exploratory.
-
-\lab{Why check presentation order?}
-In the ideal scalar problem, gradient ascent on the unit sphere gives $\dot w=2(G_t w-(w^\top G_t w)w)$. Over time $u$ the solution is the normalized vector $\exp(2uG_t)w(0)$. Thus the squared physical-to-triple coefficient ratio, when defined, is multiplied by $\exp(4u g(t))$. The matrices commute, so exchanging two equal-duration phases preserves the final direction. This post hoc observation supplies a useful null model for neural training.
-
-\newpage
-\head{C\quad Training order and mechanical evaluation}
-\lab{Equal exposure}
-After exploratory starts at different retention values, we locked a new comparison on 32 fresh paired seeds. Both schedules began with two 200-step phases, one at $t=0$ and one at $t=1$, in opposite orders. We reset Adam between phases and followed with 800 updates at the common test value. The primary contrast at $t=0.85$ was mean regret of order 10 minus order 01. The estimated difference was $0.0391$ with a paired seed bootstrap 95\% interval $[-0.0234,0.0938]$. The two-sided exact sign-flip test gave $p=0.302$ under sign symmetry. The primary result is inconclusive.
-
-\begin{center}\small
-\begin{tabular}{@{}rrrrrrr@{}}
-\toprule
-Final $t$ & Updates & Order 01 & Order 10 & Difference & 95\% interval & Ties / 32\\
-\midrule
-$0.50$ & 1,200 & .0776 & .0691 & $-.0085$ & $[-.0332,.0132]$ & 29\\
-$\mathbf{0.85}$ & \textbf{1,200} & .1484 & .1875 & .0391 & $[-.0234,.0938]$ & 17\\
-$0.88$ & 1,200 & .1875 & .2891 & .1016 & $[.0625,.1406]$ & 19\\
-$0.85$ & 3,600 & .1406 & .1719 & .0313 & $[-.0234,.0859]$ & 20\\
-\bottomrule
-\end{tabular}
-\end{center}
-\captext{\textbf{Table C1.} An order code lists the early retention settings. Statistics use 20,000 paired resamples of the 32 seeds. The difference at $0.88$ is secondary. Its sign is consistent with the physical direction surviving above the exact cutoff in some neural fits. The continuous flow calculation concerns a different optimizer.}
-
-\head{Two tasks with a shared composition rule}
-Draw independent continuous $x_{10},x_{01},x_{00}$ uniformly on $[-1,1]$. Each group has two independent draws of $x_{00}$ and the same two other histories. The target coordinate is $q=x_{10}+x_{01}-x_{00}$. The learner sees sensor traces instead of these coordinates. Both recordings of a given record share the same physical measurements. The physical response is deterministic given the support. Indicator noise is independent conditional on the record. Only the reference history varies within a pair and $t=0.5$. The numerical cutoff from Appendix B belongs solely to the finite law.
-
-\lab{Grasp and lift}
-A gripper commands 2.2 or 3.8 mm compression and lifts a 0.25 kg load for 0.6 s. Two positive compliances in series yield combined compliance $1+0.27q$ mm/N. A friction-limited impulse and a unilateral floor determine lift. Cost is squared final height ratio error plus 0.09 times squared normalized normal force. The model captures slip and compression in one dimension.
-
-\lab{Alternating stance}
-MuJoCo 3.3.7 integrates a trunk translating horizontally and vertically and pitching about one axis. Stiffness per unit mass is $510\exp(-0.6q)$ in inverse seconds squared. Six prescribed 0.20 s stances use amplitudes 0.39 or 0.65 m/s. Cost is squared displacement ratio error relative to 0.45 m plus 0.04 times mean squared normalized pitch. A custom law supplies leg and ground forces. These are reduced trunk dynamics with prescribed supports. No physical robot was tested.
-
-\lab{Information budget}
-Each plan supplies twelve samples of three channels per edge. A 13,009-parameter predictor sees 216 history entries, three signs and a plan command. A training-only encoder receives a 36-entry future and three nuisance indicators. The two towers have 17,330 parameters together. Train using empirical minibatch standardization, five initializations and 400 Adam steps of 64 groups drawn from 512 groups. Fit the shared affine readout on 128 separate groups, and select comparisons on 128 development groups. At inference each choice precedes any outcome on the query pair. The training bonus uses $\gamma=13$. Only the marker channels are noisy. Every method receives one record per decision.
-
-\lab{Cost supervision}
-The direct baseline has the same predictor size and sees 512 labeled training groups. A second direct baseline sees only the 128 readout groups. Its affine recalibration on these groups has positive slope for all ten fits, preserving the choice. This comparison matches labels. The replicated model also uses future observations from 512 groups. Trajectory regression instead uses 36 outputs and a known cost function.
-
-\newpage
-\head{D\quad The reference helps and the replicated loss misses its target}
-The full-label direct regressor had the lowest eligible development regret in both tasks. We fixed the comparator and sample sizes before opening the test sets. The paired effect is direct regret minus replicated regret. A positive effect favors the replicated objective. Both adjusted intervals lie entirely below zero.
-
-\begin{center}\small
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
- & Groups & Effect & Adjusted 97.5\% interval & Useful margin\\
-\midrule
-Grasp & 416 & $-0.06080$ & $[-0.07568,-0.04801]$ & 0.00973\\
-Alternating stance & 1,024 & $-0.02766$ & $[-0.03380,-0.02284]$ & 0.00187\\
-\bottomrule
-\end{tabular}
-\end{center}
-\captext{\textbf{Table D1.} Mean over groups, then paired initializations. Intervals use 10,000 crossed bootstrap draws and a two-comparison Bonferroni adjustment. The margin is 5\% of random-choice development regret. The stance budget was capped below the nominal 1,124 groups. Five training seeds limit precision. Costs differ by task.}
-
-\begin{center}
-\includegraphics[width=\linewidth]{physical.pdf}
-\end{center}
-\captext{\textbf{Figure D1.} A correct reversal needs correct choices in both records where the optimal plan changes (78 grasp groups and 270 stance groups). The second rate counts decisions that switch despite an unchanged optimum. Markers coincide at zero for several constant rules. A single-pair objective rewards the part of the predicted plan difference explained by the reference in one recording.}
-
-\begin{center}\small
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
-& \multicolumn{2}{c}{Grasp} & \multicolumn{2}{c}{Alternating stance}\\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
-Rule & Regret & Accuracy & Regret & Accuracy\\
-\midrule
-Prediction alone & .059790 & 37.3\% & .028735 & 55.1\%\\
-Single pair & .061723 & 69.1\% & .039680 & 58.9\%\\
-Replicated interaction & .061743 & 67.2\% & .027663 & 64.8\%\\
-Direct cost without reference & .020394 & 69.9\% & .006901 & 79.1\%\\
-Direct cost, 128 labeled groups & .001551 & 95.5\% & .000007 & 99.5\%\\
-Direct cost, 512 labeled groups & .000939 & 96.7\% & .000004 & 99.5\%\\
-Trace prediction and known cost & .000312 & 99.0\% & .000051 & 98.2\%\\
-\bottomrule
-\end{tabular}
-\end{center}
-\captext{\textbf{Table D2.} Test averages across all five seeds. The 128-label control uses only the readout's labeled groups. Trace prediction uses a wider output and known physical cost. Neither receives the latent learner's extra target network. A known-law observer incurred zero regret in both pilots.}
-
-\lab{What went wrong?}
-The replicated model changed plans unnecessarily in 32.3\% and 24.8\% of non-reversal cases, respectively. Changing nuisance recordings alone altered only 1.15\% and 0.39\% of choices. Errors persisted when the nuisance channels were masked. The objective can favor consistent variation that is poorly placed relative to a decision boundary.
-
-
-\newpage
-\head{E\quad When more accurate forecasts increase decision cost}
-\lab{Post hoc intervention}
-We asked where a failed decision originates. The target $z$ can discard physical information. The predictor $p$ can fail to predict what $z$ keeps. The cost readout can also be mismatched to either forecast. We freeze the learned target, predictor and readout. For diagnosis only, replace the forecast by a mixture with the target conditional mean $m$. Let
-\[
-  p_\lambda=(1-\lambda)p+\lambda m,\quad 0\le\lambda\le1,\qquad
-  \E\norm{p_\lambda-m}^2=(1-\lambda)^2\E\norm{p-m}^2.
-\]
-The squared distance to the conditional mean measures excess squared prediction risk. At $\lambda=1$ the forecast is optimal for its latent target under squared loss. The cost head and goal have not changed. Computing $m$ needs the true conditional law. The intervention cannot serve as a deployable competitor.
-
-\lab{Why a smaller loss can hurt}
-Write $d_p,d_m$ for the predicted cost gaps at the endpoints. With an affine readout, opposite signs cause a switch at $\lambda=|d_p|/(|d_p|+|d_m|)$. Its contribution to regret is the absolute true cost gap, added for a newly wrong choice or subtracted for a repair. The latent error falls either way.
-
-\lab{The finite law isolates two failures}
-We replayed all 120 replicated-objective fits and matched the original metrics before substitution. Each width includes eight retention values and five shared initializations. The sufficient projection threshold from Appendix A is $\alpha>0.928009\ldots$ here. The exact cutoff is $1611333/1736333$. All 40 width-eight targets exceeded the threshold. Six of their learned forecasts missed Bayes regret. Exact conditional forecasts corrected all six. At width one, all 29 unsuccessful fits remained unsuccessful. One of the 23 width-two failures was corrected. Failure after substitution concerns the chosen target and linear decoder. Other decoders might exploit additional information.
-
-\begin{center}
-\includegraphics[width=\linewidth]{substitution.pdf}
-\end{center}
-\captext{\textbf{Figure E1.} Post hoc substitution on the mechanical test groups. Thin lines show each of five fits of the replicated objective. Thick lines give their mean. The horizontal axis increases the weight of the conditional mean while holding the readout fixed. Each point compares with that fit at zero. Positive changes indicate worse decisions. Task costs have different definitions.}
-
-\lab{Opposite effects in the two simulations}
-For the simulated physical support we use the deterministic future sensor trace and integrate over all eight future marker outcomes. We evaluate 21 equally spaced weights. Halfway to the conditional mean, excess prediction risk falls by 75\% by construction. Mean regret changes by $-0.00756$ in grasping and $+0.00976$ in stance. At full substitution, grasp regret falls from 0.06174 to 0.05252 and stance regret rises from 0.02766 to 0.03987. Each endpoint direction holds in all five fits.
-
-\lab{Checking the readout}
-In stance, substitution repaired 4.49\% of all choices and broke 12.37\%. Refitting the affine readout on the original 128 labeled groups at $\lambda=1$ reversed its slope in four fits. Mean regret still reached 0.03459, above the learned forecast baseline. This tests one readout class. A perfect latent mean need not preserve the ordering of physical costs. The comparison alone cannot establish that forecast error is beneficial under a new task or goal.
-
-\newpage
-\newpage
-\head{F\quad Supplementary comparisons and reproducibility}
-\lab{Transfer budgets}
-The sensor JEPA has 16,480 parameters during joint training and 12,152 predictor parameters at inference. The visual system has 24,344 learned parameters including its shared encoder. These counts exclude readouts. Direct sensor regression has 11,907 parameters and uses 128 labeled families. The 13,328-parameter trace network uses the same 512 families of outcomes as the sensor JEPA and knows the cost formula. Both controls train for 400 minibatches of 64. Each predictive update adds 200 minibatches. Label counts are matched for the cost readouts and direct models. Training compute is unequal.
-
-\begin{center}\small
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-Peak-sensitive goal & Disk, sensors & Spring, sensors & Disk, images\\
-\midrule
-Initial predictor and decoder & .022053 & .004354 & .011536\\
-Updated predictor, old decoder & .056571 & .006044 & .064964\\
-Updated predictor, refitted decoder & .017310 & .004024 & .008022\\
-Average costs of the first two rules & .029173 & .004895 & .034045\\
-Larger predicted margin & .028198 & .004936 & .042575\\
-Unlabeled linear alignment & .026471 & .005100 & .042075\\
-Constant plan per horizon & .217634 & .025122 & .217634\\
-RBF regression on raw paths & .035152 & .002189 & .133907\\
-Direct neural regression & .075947 & .039825 & ---\\
-Predicted trace, known cost & .008658 & .002755 & ---\\
-\bottomrule
-\end{tabular}
-\end{center}
-\captext{\textbf{Table F1.} Mean regret on the same test families. The margin rule chooses the version with a wider gap between its best two predicted costs. Alignment maps updated forecasts to original forecasts using only readout inputs. Dashes denote controls that require sensor inputs. The constant rule selects a plan on the labeled readout families.}
-
-\lab{Numerics and sensitivity}
-Halving the integration step in scoring leaves the optimal plan unchanged on 99.74\% of disk and 99.09\% of spring peak-goal cases. Keeping the original observations and choices and rescoring at this finer step gives mean recoveries of .039156 and .001947, and .056697 for images. For the post hoc contrast $R_{10}-R_{00}$, the sensor estimates are .034518 and .001690 with descriptive 98.75\% intervals $[.004413,.080093]$ and $[.000311,.003508]$. Mean recovery over the other two goals is positive in all three settings.
-
-\head{Additional findings from the original pilots}
-\lab{Mistakes differ in severity}
-Mean regret factors into the error probability and the expected absolute cost gap conditional on error. In grasping, replacing prediction alone by the replicated objective reduced the error rate from 62.7\% to 32.8\% while increasing the mean gap on mistakes from 0.0953 to 0.1880. This explains how the method can improve accuracy and fail the cost comparison. Direct cost regression with 128 labeled groups reduced both the frequency and the average severity of mistakes.
-
-\lab{The diagnostic also misses its target}
-We ranked ten learned objectives by agreement of their predicted action contrasts across development recordings, averaging over seeds. We compared this ranking with one based on negative latent prediction error. Spearman correlations with held-out accuracy were 0.81 and 0.42 for agreement (grasp, stance), versus $-0.68$ and $-0.19$ for negative prediction error. For negative regret the ordering reversed. The correlations were $-0.51$ and $-0.82$ versus 0.70 and 0.72. This exploratory comparison has many tied outcomes. It fails the prespecified requirement of improving both metrics in both domains.
-
-\lab{Readout and transfer}
-A shared quadratic readout changed replicated regret to 0.0617 and 0.0264. It helped prediction alone considerably more (0.0177 and 0.0084). On three new interpolated plan amplitudes, the replicated model incurred 0.0285 and 0.0292 regret, versus 0.0065 and 0.0097 for the 128-label control. For peak slip speed with 64 labeled groups, frozen trace forecasts gave root mean squared errors of 0.014 and 0.020 m/s, versus 0.123 and 0.116 m/s with the replicated scalar. These are distinct output budgets. In a deliberately ambiguous shift, calibrated replicated forecasts had Brier losses of 0.304 and 0.279 against an attainable 0.25.
 \end{document}

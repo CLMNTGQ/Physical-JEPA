@@ -1,6 +1,6 @@
 # Which errors can a better forecast fix?
 
-[Manuscript](../paper/main.tex) · [Study design](mechanical-protocol.md) · [Finite proof checks](../experiments/certificate.py) · [Simulation intervention](../experiments/substitute.py)
+[Manuscript](../paper/decoder-transfer.tex) · [Study design](mechanical-protocol.md) · [Finite proof checks](../experiments/certificate.py) · [Simulation intervention](../experiments/substitute.py)
 
 This analysis was conceived **after** the primary results. It uses the simulator at evaluation time and is excluded from all policy rankings. Its purpose is to separate the information encoded in the target, the quality of the predictor and the adequacy of the cost decoder.
 

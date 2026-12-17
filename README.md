@@ -1,10 +1,54 @@
 # Physical-JEPA
 
-## Research direction A · Physical memory and transfer
+## Which physical histories can a world model recombine?
 
-**Can a JEPA combine past interactions to predict previously unseen body–environment dynamics before its first action?** The central contribution must concern the world model itself. Small pivots are welcome within this question.
+**Direction A · Physical memory and transfer.** Predict what a familiar body will do in a familiar environment before seeing them interact. Learn from histories on other pairs. Identify what the available evidence cannot determine. The [standing directive](AGENTS.md) keeps the world model central and limits pivots to this question.
 
-[Standing research directive](AGENTS.md) · [Active plan and decisions](research/direction-a.md) · [Original formulation](research/problem.md)
+[Active manuscript](paper/main.tex) · [Plan and decisions](research/direction-a.md) · [Original formulation](research/problem.md) · [Training and test specification](research/composition-lock.md) · [Reproduce the memory study](#reproduce-the-memory-study)
+
+### What the current study establishes
+
+A two-stage, action-conditioned JEPA stores four numbers per observed physical pair. Training chains have three pairs. At evaluation the predictor combines three, five or seven histories without any interaction on the target pair or update to its weights. We supply the path order. Two simulators provide planar thrust with drag and a driven nonlinear spring.
+
+**The matrix architecture did not win the primary test.** On seven links, its mean error was higher than the strongest development-selected neural alternative in each domain. Both adjusted intervals for the difference span zero. We retain this result and all seeds. The [paired scores](results/composition/test_comparisons.csv) and [full tables](results/composition/test_scores.csv) also include trace prediction, additive memory, learned recursion, removed links, corrupted input and a physics-based reference.
+
+**A separate way to test memory.** Move one informative history among five internal positions, keeping the required query futures identical across positions. A model that ignores the changed observation receives identical evidence in both versions. We can bound its best possible error even if it is told the two possible futures. Compare each model's worst position against that floor. See [derivation and design](research/relocation.md) and [all results](results/composition/relocation.csv).
+
+| Task | Error floor for a predictor missing the evidence | Matrix model, worst position | Learned recursion, worst position |
+| --- | ---: | ---: | ---: |
+| Planar platform | 0.120673 | 0.004812 | 0.003793 |
+| Spring | 0.447834 | 0.000481 | 0.000457 |
+
+Numbers refer to latent prediction error, not action accuracy. The four planned contrasts for this follow-up were fixed after the architecture study and before drawing 1,024 new families per domain. The full model beats the prediction floor in both at the specified scale. Several architectures do so. The analogous physical decision test is inconclusive on the platform and fails on the spring. The [change-of-scale analysis](results/composition/resolution.csv) is exploratory and reuses these families.
+
+**Limits.** Both mechanics admit exact composition by construction. The memory receives a known ordering of episodes and a familiar set of commands. The target space is learned once from training sensors and shared. This is a controlled sensor study. We make no claim of a general architectural advantage, real-world validation or an external review score.
+
+## Reproduce the memory study
+
+Use the [shared installation instructions](#run-the-study) and run from the project root. With archived results only, rebuild the four vector figures and the six-page active paper.
+
+```bash
+python experiments/composition/figures.py
+(cd paper && pdflatex -halt-on-error main.tex && pdflatex -halt-on-error main.tex)
+```
+
+A full run regenerates all 180 fitted states and 17 tables. Use an unmodified checkout for comparison. See [training](experiments/composition/model.py), [worlds](experiments/composition/worlds.py), [interventions](experiments/composition/relocation.py) and [verification](experiments/composition/verify.py).
+
+```bash
+JOBS=5 bash experiments/composition/reproduce.sh
+git diff -- results/composition
+```
+
+For the optional frozen replay, extract the companion archive at the project root. This checks 180 model states and two training files, runs scoring in a temporary directory, and compares the output to all 17 tables. A full retraining and this replay passed in the same Linux CPU environment. Results can differ on other software or hardware.
+
+```bash
+python -m zipfile -e Physical-JEPA-Memory-Frozen.zip .
+bash experiments/composition/replay.sh
+```
+
+To build the archive locally after the full run, use `python experiments/composition/bundle.py`. Neither the old archive nor the decoder study is required for the memory experiment.
+
+---
 
 ## Previous study · Predictor and decoder compatibility
 
@@ -12,7 +56,7 @@ This study is retained as a diagnostic and an audit trail. The active research d
 
 ### When better latent forecasts lead to worse first decisions
 
-[Research draft](paper/main.tex) · [Results and checks](research/transfer-results.md) · [Transfer test protocol](research/transfer-lock.md) · [Reproduce the study](#run-the-study) · [Review guide](research/independent-review.md)
+[Research draft](paper/decoder-transfer.tex) · [Results and checks](research/transfer-results.md) · [Transfer test protocol](research/transfer-lock.md) · [Reproduce the study](#run-the-study) · [Review guide](research/independent-review.md)
 
 **Can a robot keep an old cost decoder when it updates its world model?** We test the first plan for a familiar body and environment in a previously unseen combination. The model sees only histories from related pairs. All experiments use simulation.
 
@@ -130,9 +174,14 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -r requirements.txt
+```
+
+The preceding commands install the environment for both manuscripts. To build the earlier decoder study, run the following additional commands.
+
+```bash
 python experiments/report.py
 python experiments/report_v2.py
-(cd paper && pdflatex -halt-on-error main.tex && pdflatex -halt-on-error main.tex)
+(cd paper && pdflatex -halt-on-error decoder-transfer.tex && pdflatex -halt-on-error decoder-transfer.tex)
 ```
 
 The two report commands check the tables and generate six figures. The second runs the deterministic development simulator for Figure 2. Neither trains a model. Keep the original checkout for comparison. The following commands regenerate the CSV files and model caches, including the original study and both extensions.
@@ -193,6 +242,6 @@ python experiments/bridge.py score --forecasts forecasts.npy --domain grasp --sp
 
 The control gives development regret 0.333908 in grasping. Use the same domain and split for inputs and scoring. Alternatives are `walk` and `test`. These partitions and their seeds are already known. Reserve fresh independent data for any new confirmatory claim.
 
-### Review before submission
+### Review of the previous study
 
 The internal target of at least four on every dimension has yet to be verified. The [review guide](research/independent-review.md) separates reproduction, assessment of novelty and evaluation of the six criteria. MicroDuck remains conditional on a reproducible advantage that is measurable with its sensors.
