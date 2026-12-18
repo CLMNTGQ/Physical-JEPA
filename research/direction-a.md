@@ -14,6 +14,23 @@ The first study found that a shared reference can affect a decision. A proposed 
 
 **Next discriminating question.** Can an observable feature of a past interaction reveal which response transfers to a new pair? A possible small change is to vary whether early motion predicts later slip and to break that relation in a matched control. First establish a recoverable signal on fresh families and compare against a simple physical residual and a direct predictor. No training or hardware experiment is implied by the present results.
 
+## Proposed route to submission after P0 and P1
+
+**Planning only, 18 December 2026.** The previous comparisons remain closed. No new fits or confirmation thresholds. The next deliverable is a protocol testing whether the onset of motion in earlier records can reveal which response transfers to an unseen body–surface pair.
+
+### P1b. Between certain and impossible transfer
+
+1. **Write the claim first.** Compare [LeMémoire](https://arxiv.org/abs/2611.38780), [OneWorld](https://arxiv.org/abs/2609.30946), [One Touch, Two Futures](https://arxiv.org/abs/2612.11970) and [A²-JEPA](https://arxiv.org/abs/2612.28528) on observations, actions, supervision and test-time access. Inspect methods and available code. Identify what each one could already explain. Integrate the P0 bound, P1 failure case and earlier learned comparisons into one paper outline.
+2. **Design a physical cue.** Use compliant contact followed by slip as a candidate. Vary how strongly pre-slip deformation predicts local loss of traction. Only ordinary trajectories on other pairs are visible. Keep the graph, 18 commands, timing, matched noise, target futures and goals fixed. Randomize surface roles and actuator orientations. Re-simulate a control with the same marginals where the cue and reliability are independent. Verify that other observations and tags cannot recover the sign in the impossible control. Stop if the controls are physically invalid or leak the answer.
+3. **Distinguish possible futures from their probabilities.** Retain the exact collision and the reliable reference as endpoints. Given two alternatives and posterior probability $p$, the conditional squared-error floor per coordinate is $p(1-p)\|y_+-y_-\|^2/k$. Validate this reference under the new generative law. Keep privileged alternatives, parameters and labels outside the models.
+4. **Try the strongest simple explanation.** On fresh development families compare a graph rule, physical inversion with a residual test, a direct probabilistic trajectory predictor and the previous disagreement model. Require a reproducible cost of removing the cue, calibrated uncertainty on the independent control and evidence that the same observations permit a meaningful gain over simple methods. A gap to a privileged oracle alone is insufficient. If these conditions fail, stop here.
+
+### P2 to P4. One conditional learning test and one paper
+
+- **P2, only if P1b passes.** Test one change to latent memory. Infer from early motion how much each history should influence each action's predictive distribution. Keep one physical hypothesis per draw across actions. Use predictive targets alone. Remove action-dependent weighting and mask the cue in separate ablations. Match information and tuning budgets across competitors.
+- **P3, confirmation.** Lock a joint energy score on frozen latent action contrasts, an absolute comparison to the best development control, paired cue effects and equivalence tolerances on unaffected actions. Predeclare margins, sample sizes, training populations, seeds, intervals and multiplicity correction. Report raw trajectories, calibration by action and regime, and first-choice regret separately. Use fresh families, unseen directions and a second validated law such as a spring with an engagement threshold. Distinguish replication after retraining from transfer of fixed weights. Neither permits query-pair observations.
+- **P4, decision.** A positive comparison supports a paper on the mechanism within its tested scope. Otherwise stop architecture search here. Assess whether a general bound plus reproducible failures across independent models and laws can support a paper on evaluation. Require evidence for that narrower claim too. Keep negative comparisons, reproduce the manuscript from a clean checkout and reassess the six internal criteria. MicroDuck remains conditional on a robust effect measurable by its sensors.
+
 ### Earlier evidence study
 
 [Evidence and limitations](evidence-results.md) · [Test specification](evidence-lock.md) · [What disagreement can reveal](evidence-theory.md)
