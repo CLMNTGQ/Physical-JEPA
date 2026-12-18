@@ -6,7 +6,24 @@
 
 [Active manuscript](paper/main.tex) · [Plan and decisions](research/direction-a.md) · [Original formulation](research/problem.md) · [Training and test specification](research/composition-lock.md) · [Reproduce the memory study](#reproduce-the-memory-study)
 
-### What the current study establishes
+### Latest study · When can physical histories agree and still be wrong?
+
+[Results](research/evidence-results.md) · [Uncertainty calculation](research/evidence-theory.md) · [Pilot](research/evidence-pilot.md) · [Locked protocol](research/evidence-lock.md) · [All 30 comparisons](results/evidence/decisions.csv) · [Reproduction](#reproduce-the-evidence-study)
+
+Two paths predict the same unseen response. The model learns to adjust the spread of its action forecasts using their disagreement. Test paths share one of seven pairs, an overlap pattern held out during training. Each domain uses 1,024 new families with matched goals and sensor noise, eight independent training populations and two initializations.
+
+**The candidate misses all four primary forecast margins and all four decision margins.** Disrupting the disagreement input does worsen the joint forecasts in both domains. The effect is negligible on repeated measurements by the locked criterion. Simple physical and learned alternatives remain competitive. The clearest limitation is conditional calibration.
+
+| Fraction of true contrast coordinates inside the range of 20 draws | Spring | Platform |
+| --- | ---: | ---: |
+| Exact composition, partial overlap | 97.4% | 97.5% |
+| Persistent pair effects, partial overlap | 81.2% | 81.1% |
+| Both regimes pooled, partial overlap | 89.3% | 89.3% |
+| Persistent pair effects, repeated route | 66.6% | 70.0% |
+
+An exchangeable continuous target would fall in this range with probability 19/21. Agreement can conceal a common error. The [next test](research/direction-a.md) asks what information can reveal that error before the robot acts.
+
+### Earlier study · Moving one informative history
 
 A two-stage, action-conditioned JEPA stores four numbers per observed physical pair. Training chains have three pairs. At evaluation the predictor combines three, five or seven histories without any interaction on the target pair or update to its weights. We supply the path order. Two simulators provide planar thrust with drag and a driven nonlinear spring.
 
@@ -23,12 +40,31 @@ Numbers refer to latent prediction error, not action accuracy. The four planned 
 
 **Limits.** Both mechanics admit exact composition by construction. The memory receives a known ordering of episodes and a familiar set of commands. The target space is learned once from training sensors and shared. This is a controlled sensor study. We make no claim of a general architectural advantage, real-world validation or an external review score.
 
+## Reproduce the evidence study
+
+Use the [shared installation instructions](#run-the-study). The repository suffices to regenerate the complete study. Adjust `JOBS` for available CPU and memory. Outputs default to `.physical-jepa-cache/evidence` and `results/evidence`.
+
+```bash
+JOBS=5 bash experiments/evidence/reproduce.sh
+git diff -- results/evidence
+```
+
+To rescore from the optional frozen archive, place it at the project root and run the following. Checksums cover the 320 model states. The script regenerates training inputs and test families in a temporary directory, checks scores and compares all tables. The archive contains no code or test outcomes.
+
+```bash
+python -m zipfile -e Physical-JEPA-Evidence-Frozen.zip .
+JOBS=5 bash experiments/evidence/replay.sh
+```
+
+The distributed archive has SHA-256 `4b7e13f6a61368d2a7891c2db17e242093e1b9df09fa6ca392bc5cc8aacef3f9`.
+
 ## Reproduce the memory study
 
-Use the [shared installation instructions](#run-the-study) and run from the project root. With archived results only, rebuild the four vector figures and the six-page active paper.
+Use the [shared installation instructions](#run-the-study) and run from the project root. With archived results only, rebuild the seven vector figures and the nine-page active paper.
 
 ```bash
 python experiments/composition/figures.py
+python experiments/evidence/figures.py
 (cd paper && pdflatex -halt-on-error main.tex && pdflatex -halt-on-error main.tex)
 ```
 

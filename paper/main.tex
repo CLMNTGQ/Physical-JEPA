@@ -8,7 +8,7 @@
 \hypersetup{pdftitle={Which Physical Histories Can a World Model Recombine?},pdfauthor={Physical-JEPA research project}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\small\bfseries\color{teal} PHYSICAL-JEPA}
-\fancyhead[R]{\sffamily\small\color{ink} Research draft \enspace / \enspace 17 December 2026}
+\fancyhead[R]{\sffamily\small\color{ink} Research draft \enspace / \enspace 18 December 2026}
 \fancyfoot[L]{\small\sffamily\color{ink} Physical memory and transfer \enspace / \enspace Controlled simulations}
 \fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
@@ -25,10 +25,10 @@
 \raggedbottom
 \begin{document}
 {\color{ink}\sffamily\bfseries\fontsize{23}{26}\selectfont Which Physical Histories Can a\\World Model Recombine?\par}
-{\sffamily\large Moving the evidence while keeping the future fixed\par}
+{\sffamily\large When do two histories provide independent evidence?\par}
 \vspace{2pt}
 \lab{Abstract}
-A robot encounters a familiar load and a familiar floor together for the first time. What could demonstrate that a world model uses the specific memory linking these experiences? We study action-conditioned joint-embedding prediction across a graph of physical interactions. Models trained on chains of three observed pairs forecast a missing pair along chains of five or seven. A matrix memory does not beat the strongest development-selected neural comparison on either of two simulated systems. We then construct paired worlds in which one observed history changes. The location of this change can move while the two required futures stay fixed. We derive an error floor for any predictor that ignores the informative history. Several learned models beat that floor even at their worst location. The corresponding physical decision test remains unresolved on a planar platform and fails on a driven spring. The results distinguish measurable use of physical memory from an advantage for a particular architecture or planner.
+A robot encounters a familiar load and a familiar floor together for the first time. Can a world model predict their interaction from other pairs, and tell how uncertain that prediction should be? We study joint-embedding prediction across graphs of physical histories. Moving an informative record while keeping the required futures fixed shows that several models can use the decisive record on paths longer than those seen in training. In a second study we break exact composition and hold memory size fixed. Disrupting the disagreement signal between paths worsens probabilistic forecasts under partial overlap in two simulators. Its effect on repeated measurements is negligible by a prespecified criterion. Average coverage conceals overconfidence in the presence of persistent interactions. Neither study establishes a general architectural advantage or improved first actions.
 
 \head{1\quad The missing physical interaction}
 A loaded robot has walked on a rigid floor. The unloaded robot has walked on the same floor and on foam. Can it predict its first loaded movement on foam? Each experience links a body to an environment. The unloaded robot on rigid ground supplies a reference even though neither its body configuration nor its environment is the one queried.
@@ -40,11 +40,11 @@ Form a bipartite graph. A history $h_{ij}$ contains the response of body $i$ in 
 \end{center}
 \captext{\textbf{Figure 1.} An observed path joins body B0 to environment E0. Each solid link stores one history with responses to two commands on one pair. The dashed link is unobserved. In the illustrated intervention, the fourth link alone differs between two possible worlds. The hidden response changes with it.}
 
-\lab{Two tests with different conclusions}
-We first ask whether a compositional memory trained on the shortest chain improves prediction on longer ones. An inaccurate ablation could merely be a weaker predictor. We therefore also ask whether the full model outperforms \emph{every} predictor that lacks one piece of evidence, even one granted the two possible futures without their identity. We can answer this second question for controlled pairs of worlds.
+\lab{Testing the contribution of a history}
+We first ask whether a compositional memory trained on the shortest chain improves prediction on longer ones. An inaccurate ablation could merely be a weaker predictor. We therefore also ask whether the full model outperforms \emph{every} predictor that lacks one piece of evidence, even one granted the two possible futures without their identity. We then vary whether two routes to a prediction share the same source of physical error.
 
 \lab{Scope}
-Both simulators have known compositional structure and we supply the path order. Models learn which features of the sensor histories to store. The matrix algebra is supplied. The experiments do not establish discovery of the graph, persistent online memory or transfer to a physical robot.
+We supply path order. The first study assumes exact composition, relaxed in Sections 6--8. Models learn which features of the sensor histories to store. The matrix algebra is supplied. The experiments do not establish discovery of the graph, persistent online memory or transfer to a physical robot.
 
 \newpage
 \head{2\quad Learning a reusable physical memory}
@@ -174,24 +174,123 @@ All twelve matrix initializations have positive mean embedding gaps in both syst
 For two possibly different predictions, their mean squared error splits into squared midpoint error plus one quarter of squared contrast error. Consequently, $W_Z<B_Z$ implies a positive inner product between the predicted and true changes at every location. This is a sufficient test. Failure does not imply complete insensitivity. On the platform, the matrix pass rate drops from 92.6\% at .06 to 44.4\% at .03 and 5.4\% at .015. On the spring it stays above 99\% at .015. These exploratory rates use 12 fits on the same 1,024 families per domain. They are distinct from action accuracy.
 
 \newpage
-\head{6\quad What this establishes about world models}
-\lab{The gap between a predicted future and a useful one}
-The sharpest limit appears in the spring experiment. When provided the \emph{actual} two-dimensional future embeddings, the fixed distance rule still incurs .011757 regret on the relocation families. With predicted embeddings it incurs .011868 in the worst position. Scoring the unprojected trajectory predictor directly gives .00000682. This post hoc comparison implicates the representation and distance used to rank plans. It does not isolate a unique cause or show that a two-dimensional representation must fail.
+\head{6\quad When more histories carry the same error}
+Suppose tile is unusually compliant under one specific load. Repeating the trial reduces measurement noise, yet every repetition carries the same physical discrepancy. A second sequence of reference loads and surfaces might be more useful. We now hold the number of records fixed while changing which physical interactions they represent.
 
-\lab{A second limit, invisible interactions}
-In a separate control we keep every history fixed and change only the missing pair. The platform response is rotated by $\pm1.1$ radians or the spring stiffness is multiplied by $\exp(\pm .85)$. The optimal plan changes in 100\% and 90.6\% of the original test families. The irreducible mixture regrets are .006789 and .038089. No method using only the supplied histories can determine the sign of that hidden intervention. We have an analytical limit for these defined alternatives, not an estimator of uncertainty for a new robot.
+\begin{center}
+\includegraphics[width=.98\linewidth]{evidence-paths.pdf}
+\end{center}
+\captext{\textbf{Figure 5.} Two routes, six observations, one unobserved query $(B0,E0)$. A repeated pair has the same physical response and a fresh sensor reading. The last layout is withheld from fitting and model selection. Confirmation uses longer versions of these routes.}
 
-\lab{Position relative to prior work}
-Wang et al. [1] already study missing object--environment combinations. LeM\'emoire [2] stores experience from a current world and Scaling to Adapt [3] studies in-context adaptation to changed dynamics. Yi et al. [4] combine physical submodels through an explicit wrench interface. Latent translations [5], group structure learned from transitions [6], action composition [7], matrix completion [8] and synchronization [9] provide precedents for the operations we use. We test which prior interactions carry evidence for an unobserved physical pairing. We move the evidence within a chain while keeping the required forecasts unchanged. We make no priority claim for the algebra or the error decomposition.
+\lab{A reference calculation}
+Let $X_i=Q+U_i+N_i$ be two route estimates of a response $Q$ and let $Y=Q+T$ be the target. All variables on the right are centered Gaussian with respective variances $v,s^2,n^2,t^2$. The only dependence among them is correlation $\rho$ between the persistent errors $U_1,U_2$. The route difference is independent of the average and the target. Thus, writing $c_\rho=((1+\rho)s^2+n^2)/2$, regression on the average gives
+\[
+ R_\rho=\mathrm{Var}(Y\mid X_1,X_2)=t^2+\frac{v c_\rho}{v+c_\rho},\qquad
+ R_1-R_0=\frac{v^2 s^2}{2(v+c_1)(v+c_0)}.
+\]
+At $s=0$ the two routes are equivalent in this calculation. A positive persistent variance favors distinct routes if $v>0$. The target-only variance remains. This calculation gives no sensor-level bound for nonlinear dynamics.
 
-\lab{Limits and next test}
-The bodies and environments obey exact compositional laws. Histories have fixed commands, clean sensors and known relations. The learned target is linear, and the graph is given. Test fits share one training population. The controlled relocation narrows the factor ranges and can be solved by several simple models. The useful next test is a graded violation of separability with partial observations, where some histories cease to constrain the future. A credible advance would identify which evidence still transfers and predict the resulting uncertainty without seeing the test pair in motion. Hardware and public visual-model comparisons remain open.
+\lab{Breaking exact composition}
+For each pair draw one independent uniform $u$ on $[-\sqrt{3},\sqrt{3}]$ and reuse it across commands and measurements. Add $.125\alpha u$ to log stiffness-to-mass ratio or rotate the planar response on the left by $.17\alpha u$ radians. Independently vary fresh sensor noise between zero and 3.5\% of the training scale. The effect also applies to the held-out query. The physical estimator inverts each measured response, composes each route and averages the estimated query parameters. It knows the dynamics.
 
-\lab{Reproducibility}
-We retrained all 36 pilot and 144 evaluation fits from scratch in a fresh directory on the same machine. All 17 score and diagnostic tables matched byte for byte. A separate computation of latent errors, decisions, paired effects and bootstrap intervals checked the archived forecasts. This verifies the arithmetic and the recorded software environment. Independent replication and review remain open.
+\begin{center}
+\includegraphics[width=.93\linewidth]{evidence-pilot.pdf}
+\end{center}
+\captext{\textbf{Figure 6.} Pilot reduction in squared error of the seven latent action differences by using distinct routes, $\alpha=0,.5,1$. Whiskers show unadjusted paired 95\% intervals over 1,024 families per domain. Horizontal offsets separate the two noise levels.}
+
+\lab{Pilot decision}
+Under full interaction and sensor noise, route diversity reduces error from .4148 to .2668 on the spring and .6002 to .3607 on the platform. Under sensor noise alone the differences are close to zero. A fixed shrinkage toward the training mean already improves direct inversion at full interaction. We therefore ask what a learned memory can recover without the equations.
+
+\newpage
+\head{7\quad Can disagreement predict uncertainty?}
+The networks do not observe whether interactions compose exactly. They receive two paths of sensor histories and a bit identifying each pair common to both. Could disagreement between paths tell them when the shared physical response is hard to predict?
+
+\lab{A diagnostic prediction}
+In the scalar example, replace $U_i$ by $C U_i$ for an unobserved Bernoulli regime $C$ of mean $\pi$, independent of the other variables. Keep target variance fixed for this illustration. Let $D=X_1-X_2$ and let $E$ be the error of the simple average in predicting $Y$. Conditional on $C$, the sum and difference are independent Gaussian variables. The conditional second moments are $2n^2+2C(1-\rho)s^2$ for $D$ and $t^2+n^2/2+C(1+\rho)s^2/2$ for $E$. Hence
+\[
+ \mathrm{Cov}(D^2,E^2)=\pi(1-\pi)(1-\rho^2)s^4.
+\]
+At complete overlap $D$ contains only sensor noise. With distinct paths it provides information about squared error when both regimes occur and $s>0$. A useful test is therefore to disrupt the disagreement input while preserving the number of observations. This supplementary calculation concerns a simple estimator. The nonlinear experiment varies target variance as well.
+
+\lab{A distribution over recombined memories}
+Each history and its match bit produce four-vectors $m_e,b_e,c_e$. Compose the nominal embeddings separately along both paths using the matrix chart in Section 2. Denote the two outputs by $q_1,q_2$, path length by $L$ and fraction of shared pairs by $r$. The model predicts a bounded scalar $g$ and draws a noisy chart input for each observation.
+\[
+ d=\log(1+100\norm{q_1-q_2}^2/L),\quad
+ g=.05+2.95\,\sigma(\mathrm{MLP}(d,r)-.75),\quad
+ \tilde m_e=m_e+\tfrac14g(b_e U_e+c_e V_e).
+\]
+Here $U_e,V_e$ are fresh standard normal latents. Repeated measurements share the first draw. Exact copies share both. Compose the sampled paths and average their responses. A single latent draw supplies predictions for all eight actions. No supervision identifies a coordinate with a physical parameter. The gate was introduced after development data showed that a model without it gave similar spread under both regimes.
+
+\lab{Prediction target and decision}
+Fit a common target encoder on 2,048 disjoint reference families. Stack two-dimensional embedding differences for actions 2 through 8 relative to action 1 as $W$. Given predictive draws $W',W''$, use the energy score [14]
+\[
+ S=\big(\E\norm{W'-W}-\tfrac12\E\norm{W'-W''}\big)/\sqrt{14}.
+\]
+Training uses this loss on futures and contrasts plus a mean stabilizer. Evaluation uses 20 draws and all distinct sample pairs. For planning, a common ridge map fitted on the reference set reconstructs sensor traces from all eight embeddings. Minimize sample-average goal cost. Also retain direct trajectory choices.
+
+\lab{Locked comparison}
+Fit on pairs of length-three paths. Each domain uses eight independent training populations, two initializations and eight neural predictors, totaling 256 confirmation fits. Test two length-seven paths with only their first pair shared, using 1,024 new families per domain and equal sensor noise. Both regimes share the same base families and noise. Controls include direct trajectories, a learned recursion, pooled memory, known equations, uncoupled noise and removal of the scale network. Compare against the strongest stand-alone development control for each regime and domain. We require a 5\% reduction in each comparison.
+
+\lab{Matched intervention}
+We evaluate the very same model a second time with only the gate's inputs taken from the matched opposite regime. Overlap, body, environment, candidate actions, measurement noise and random samples remain fixed. A penalty indicates that the gate uses the part of path disagreement sensitive to interaction effects. This test requires paired simulations.
+
+
+\newpage
+\head{8\quad Partial overlap on new physical families}
+\lab{No primary advantage}
+Table 3 reports every primary comparison. The adaptive predictor misses all four 5\% energy margins. With interactions present its mean scores improve by 1.1\% and 1.7\% over the selected controls. When composition is exact the deterministic physics estimator is much stronger. None of the four physical regret comparisons clears its separate 5\% threshold.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lllr r l@{}}
+\toprule
+Domain & Effect & Control & Adaptive & Control score & Adjusted interval for margin\\
+\midrule
+Spring & Zero & Physics & .0852 & .0107 & $[-.0842,-.0675]$\\
+Spring & Full & Trajectory & .3741 & .3781 & $[-.0229,-.0066]$\\
+Platform & Zero & Physics & .1795 & .0424 & $[-.1650,-.1253]$\\
+Platform & Full & No gate & .4773 & .4856 & $[-.0204,-.0117]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{\textbf{Table 3.} Mean energy score, lower is better. The margin is $.95 S_{\mathrm{ref}}-S_{\mathrm{adaptive}}$. A positive lower bound is required. All intervals in this section use 20,000 paired bootstrap draws over training populations and physical families with Bonferroni adjustment for 30 planned contrasts. Eight training populations limit accuracy in the tails.}
+
+\lab{Disrupting a single computation}
+On the equal mixture of regimes the score penalty from exchanging the gate input is .0429 $[.0350,.0514]$ for the spring and .0211 $[.0166,.0258]$ for the platform. For repeated paths it is .00024 and .00014. Both intervals lie inside the locked equivalence band of $\pm .003$. Both differences in penalties exceed the .005 criterion. The gate uses information beyond the number of records.
+
+\lab{What the comparison isolates}
+Relative to a control using the candidate mean and training residuals scaled by counts, energy falls 10.7\% and 6.3\%. Permuting the particles independently across actions also worsens both scores beyond the 2\% margin. But giving remeasured pairs independent perturbations performs at least as well on average. The gate clears the 2\% improvement threshold over the corresponding model without it only on the spring. A physics estimator that switches its error scale using path disagreement scores .1972 and .2684 on the mixture, lower than the candidate's .2296 and .3284. The intervention supports a specific computation. It does not demonstrate JEPA superiority.
+
+\begin{center}
+\includegraphics[width=.94\linewidth]{evidence-coverage.pdf}
+\end{center}
+\captext{\textbf{Figure 7.} Coordinate coverage of the range of 20 predictive draws. The dashed line marks $19/21$ under exchangeability. Partial-overlap coverage averages 89.3\% in both systems. It splits into 97.4\% versus 81.2\% on the spring and 97.5\% versus 81.1\% on the platform. Aggregate calibration conceals opposite conditional errors.}
+
+\lab{An unseen effect}
+For matched worlds with the same histories and opposite hidden target effects, coverage falls to 80.8\% and 80.5\%. Both fail the tolerance of five percentage points. The missing interaction remains a source of uncertainty even if both paths agree.
+
+\lab{Reading the negative control}
+Two copies of the same experiment should preserve the distribution of a single observation. Feeding one draw to both copies gives the same forecast as evaluating one branch. This is a property of the sampling rule. It does not imply that the network can recognize hidden correlations between different pairs.
+
+\newpage
+\head{9\quad Interpretation and limits}
+\lab{What transfers}
+The model can use a record along a chain and change its uncertainty when two paths disagree. Holding the record count fixed is important. With persistent physical effects the squared contrast error falls by .2670 and .3239 when replacing repeat measurements by distinct paths. Without those effects it falls by only .0155 and .0303. The same interaction is present for deterministic physical inversion. The benefit is partly a property of the evidence available to any predictor.
+
+\lab{Why a decision gain remains open}
+In the first study, even exact spring embeddings incur .011757 regret under the distance rule on the relocation families. The full model incurs .011868 at its worst position. Scoring a direct trajectory predictor gives .00000682 in a post hoc comparison. The second study uses a training-only ridge reconstruction for all models and preserves direct choices. With full effects and partial overlap its spring regret is .00725 against .00685 for a physical reference. On the platform it is .00121 against .00095 for a pooled predictor. The tasks and readouts differ across studies.
+
+\lab{Prior work}
+Missing combinations [1], persistent context [2,3], compositional dynamics [4--9], cycle consistency [10], probabilistic JEPA [11], shared mechanisms [12] and calibration after contact [13] are established precedents. Our controlled question is whether path disagreement across \emph{other} physical pairs informs the distribution of action effects at a pair with zero local transitions. We make no priority claim for the algebra or the scalar calculation.
+
+\lab{Scope and reproducibility}
+The graph, common action semantics and compact target are supplied or fitted in advance. The shared encoder limits evaluation to its retained features. The two engineered mechanical families and the synthetic perturbation law constrain generalization. The earlier study regenerated all 17 tables on one machine. For the new study we archive 320 fitted states and a replay procedure. Separate calculations check the energy score and physical regret for one fit per domain. Independent replication, transfer to visual models and hardware validation remain open. The primary comparisons close this architecture test.
+
+\lab{Next discriminating question}
+What extra evidence can expose a mistake common to two agreeing paths? An experiment must specify the observable that breaks the ambiguity and the cost of obtaining it. The target pair must remain unobserved before action selection.
 
 \head{References and audit trail}
-{\small\setlength{\parskip}{2pt}
+{\fontsize{8.45}{10}\selectfont\setlength{\parskip}{1.7pt}
 [1] H. Wang et al. \href{https://haoliangwang.github.io/assets/papers/Generalizing_physical_prediction_by_composing_forces_and_objects.pdf}{Generalizing physical prediction by composing forces and objects}. CogSci, 2022.\par
 [2] S. R. Pinon et al. \arx{2611.38780}{LeM\'emoire: Memory-Conditioned JEPA World Models for Planning in Changing Worlds}. 2026.\par
 [3] Y. Yan et al. \arx{2611.38657}{Scaling to Adapt: Amortized In-Context Dynamics Adaptation in Visual World Models}. 2026.\par
@@ -201,10 +300,16 @@ We retrained all 36 pilot and 144 evaluation fits from scratch in a fresh direct
 [7] Z. Wang et al. \arx{2605.24578}{World Models as Group Actions}. 2026.\par
 [8] F. J. Kir\'aly et al. \href{https://jmlr.csail.mit.edu/papers/volume16/kiraly15a/kiraly15a.pdf}{The Algebraic Combinatorial Approach for Low-Rank Matrix Completion}. JMLR, 2015.\par
 [9] S. Holmes et al. \arx{2609.38594}{FAST-Sync: Fast Group Synchronization for any Matrix Lie Group}. 2026.\par
+[10] G. Lerman and Y. Shi. \arx{1912.11347}{Robust Group Synchronization via Cycle-Edge Message Passing}. 2019.\par
+[11] Y. Huang. \arx{2601.14354}{VJEPA: Variational Joint Embedding Predictive Architectures as Probabilistic World Models}. 2026.\par
+[12] K. He et al. \arx{2609.30946}{OneWorld: Learning Consistent Physics Across Actions in World Models}. 2026.\par
+[13] B. Sengupta and J. Wang. \arx{2612.11970}{One Touch, Two Futures: Counterfactual Evaluation and Calibration for Contact World Models}. 2026.\par
+[14] T. Gneiting and A. Raftery. \href{https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf}{Strictly Proper Scoring Rules, Prediction, and Estimation}. JASA, 2007.\par
 \medskip
 \gh{blob/main/README.md}{Code and data} \enspace / \enspace
 \gh{commit/dd6d1ad431e71371842e625f8c4b218779dc2353}{Initial protocol} \enspace / \enspace
 \gh{commit/b954b0f1869fcba8eafd765d78c97f9c3419252a}{Architecture test} \enspace / \enspace
-\gh{commit/dccec9a4490780679afe985486f1e8182ffed2de}{Relocation test}. \enspace ArXiv links refer to preprints.
+\gh{commit/dccec9a4490780679afe985486f1e8182ffed2de}{Relocation test} \enspace / \enspace
+\gh{commit/431ef52afda50f950ff587e2f3dfced9e9db3a80}{Overlap test}. \enspace ArXiv links refer to preprints.
 }
 \end{document}
