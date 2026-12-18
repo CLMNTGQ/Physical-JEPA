@@ -14,14 +14,65 @@ We are studying **what a predictive model can recover from earlier physical inte
 
 The new architecture misses all four primary superiority margins. Close that comparison. The controlled intervention identifies a narrower capability. Disagreement can be useful when the histories contain different evidence. Two forecasts can agree because the underlying records share the same source of error.
 
-### The next decision within direction A
+### Next cycle · Which actions does the memory actually constrain?
 
-1. **Derive the limit of shared evidence.** Construct two physically valid families with the same permitted sensor histories, shared references and initial observation, yet different action effects. Distinguish an error shared by the observed paths from a perturbation specific to the missing pair. Name the observation required to tell them apart. If the full input already distinguishes the cases, restrict the bound to the representation actually shown to be ambiguous.
-2. **Change only the evidence.** Under an equal budget of measured records, replace redundant records by an independent route through other body–environment pairs. In simulation check that the replacement resolves the shared error, leaves the target-specific perturbation unresolved, and changes some optimal plans on prespecified goals. Do not spend a target action or reveal the simulator parameters. Stop if the extra evidence cannot change predictions.
-3. **Test a learned memory only if information is present.** Compare against the law-aware disagreement check, direct trajectories and the simpler learned predictor with independent perturbations. Freeze the intervention, new family splits, finite margins and uncertainty analysis before confirmation. Require improvement in predictive distributions and calibration within regimes. Report first-choice costs separately and condition claims of planning gains on them. Never tune on the 17 December families.
-4. **Escalate only after replication.** Use an independent implementation and different physical setting. Pursue a visual world model and then sensor-matched MicroDuck validation only if an effect persists. Before a NeurIPS or ICLR submission, audit question, novelty, rigor, empirical strength, clarity and reproducibility against the 4/5 target. External review remains open.
+**Status on 18 December 2026.** Proposed protocol. No new fits, simulation results or confirmatory thresholds. Work in order and record a decision at each step. The previous comparison stays closed.
 
-For intuition, if two estimates are $X_i=Q+B+N_i$, replacing $(Q,B)$ by $(Q+h,B-h)$ preserves both estimates exactly. A third measurement of the same sum cannot break this symmetry. An independent reference could. This is a reduced example. An observational equivalence proof for the complete physical sensor histories is still needed.
+**Hypothesis.** A frozen action-conditioned JEPA can learn which parts of an unseen response are supported by the histories. Moving an informative measurement to a different physical reference should improve the distribution of affected futures while leaving already resolved directions stable. The most serious competing explanation is that a rule using only graph structure and command directions can do just as well.
+
+The [previous results](evidence-results.md) make a pooled uncertainty score inadequate. With partial overlap, coverage on the platform was 97.54% under exact composition and 81.11% with a persistent interaction. Their pooled average was 89.32%. The new test must expose errors separately by action and by physical regime.
+
+#### P0. Specify a pair of indistinguishable physical worlds
+
+Start on the planar platform. Use the existing response $G_{ij}=E_j B_i$ with invertible matrices, two command directions $e_1,e_2$ and the same drag law. Reserve body 0 on environment 0 for prediction only. Add one explicitly modeled interaction that changes the second actuator gain on a reference surface. This changes the previous perturbation law and requires a separate protocol.
+
+Construct two worlds by varying the second column of $B_0$ with $D_\lambda=\mathrm{diag}(1,\lambda)$ for two distinct positive gains inside the physical range. On the shared pair only, compensate by the inverse factor. The proposed construction is
+
+$$
+G_{01}^{(\lambda)}=E_1 B_0 D_\lambda D_\lambda^{-1},\qquad
+G_{02}^{(\lambda)}=E_2 B_0 D_\lambda,\qquad
+G_{00}^{(\lambda)}=E_0 B_0 D_\lambda.
+$$
+
+The two new axial and lateral diagnostic actions are counterfactual scoring queries only. Retain the eight original oblique actions for transfer and decisions. No query outcome is fed back to the model. All other bodies are unchanged. If pair $(0,2)$ has only axial commands, both worlds should produce identical complete histories and identical axial query responses. Their lateral query responses should differ. The exact cancellation is a constructed limit. Vary it continuously in development and include families without compensation.
+
+**Deliverable before training.** Derive the minimum prediction error for equally likely twins and the corresponding first-choice regret bound. Verify equality for every permitted input, including initial observation, commands, timestamps, relations and matched sensor noise. Verify the difference in raw physical futures as well as frozen embeddings. If only a compressed representation collides, restrict the result accordingly. Stop if the effect is invisible to the evaluation or comes from an input leak.
+
+#### P1. Move one informative measurement at fixed cost
+
+Supply three paths of three observed pairs each. The first two share $(0,1)$, then use reference bodies 1 and 2. The third uses $(0,2)$ and reference body 3. Use both directions on the intermediate and terminal pairs to make their nominal responses identifiable in the clean case. Each of the nine records contains two simulated command responses. Every path ends on environment 0 with a reference body. No record includes $(0,0)$.
+
+| Matched history | What changes | Required observation |
+| --- | --- | --- |
+| Redundant | Both records of the shared pair contain one axial command and one lateral command. The separate pair uses two opposite axial commands. | The ambiguity about lateral transfer remains. |
+| Informative | Exchange the lateral command of one shared record with the second axial command of the separate record. Resimulate the associated responses. | Lateral uncertainty can shrink. Axial predictions should remain stable. |
+| Placebo | Exchange repeat commands without adding a direction on the separate pair. | No comparable gain from ordering, labels or counts. |
+| Target-only perturbation | Change a hidden gain exclusively on the unobserved pair. | Both memories retain irreducible uncertainty. |
+
+Keep the full command multiset, number of readings, initial conditions, sampling rate, noise, query futures and goals fixed within each comparison. Randomize node names, route order, orientation and the affected reference across families where physically valid. Balance command layouts across gain values. Keep the two matched versions and all counterfactual outcomes private to the evaluator at test time.
+
+**Strong control first.** In the clean identifiable case, test whether $G_{30}G_{32}^{-1}G_{02}e_2$ recovers the lateral drive from the third path. Establish what can be recovered from the actual measurements when the clean reference is unknown. A route without shared pairs can have its own bias. Include that failure case explicitly. Compare the law-aware calculation, a rule using command span and graph alone, and a predictor using only the two shared histories. Quantify how often the best plan changes for goals chosen in advance.
+
+**Decision.** Continue only if a paired pilot shows a resolvable effect, a plausible gap for learning under the same information, and no gain on the impossible control. If simple methods exhaust the available information, keep the bound and the diagnostic. Do not start a search over architectures.
+
+#### P2. Test one change to the learned memory
+
+Train a shared latent predictor to represent how uncertainty varies **by candidate action** when a support history is included or masked. Use matched training histories and a proper predictive score on future embeddings. Encode commands explicitly. Reuse a single physical hypothesis across candidate actions. Avoid physical gain labels, cost labels, query-pair observations at inference and oracle identification of which history is reliable.
+
+Compare with the previous global disagreement gate, `ungrouped`, `switch`, a direct probabilistic trajectory predictor and the P1 controls. Give learned controls identical records, equality tags, masks, training families and matched budgets. Remove action dependence from the uncertainty module while keeping the predictor action-conditioned. Include oblique commands and a transfer test with unfamiliar actuator orientations to defeat a simple axis lookup.
+
+#### P3. Freeze and attempt to falsify the claim
+
+- **Primary test.** On the informative layout require a practically meaningful gain in a proper score of the affected futures over the strongest development-selected control. Also test the paired gain from replacing redundant evidence. A poor redundant-history predictor can manufacture a large change, so the absolute performance test is essential.
+- **Calibration.** Require predeclared coverage and interval-width checks by regime and action. Require equivalence on unaffected directions and no unjustified certainty on target-only twins. Check the joint action contrasts and raw trajectories. Evaluate first-plan regret on new goals separately.
+- **Generalization.** Before confirmation specify a second mechanical law. One candidate is a spring with an additional nonlinear response above a displacement threshold. Small motions cannot measure it. Verify this physically and repeat P0 and P1 before treating it as a second test. Preserve the same question about transferable evidence.
+- **Lock.** Publish numerical margins, sample sizes justified by the pilot, seeds, independent training populations, paired inference over fresh families, multiplicity correction and failure rules before confirmation. Keep all previously evaluated families out. A result confined to one law supports only that law.
+
+#### P4. Decide what can be published
+
+[Data informativity](https://arxiv.org/abs/1908.00468), [network-flow matrix estimation](https://arxiv.org/abs/2409.03980) and [action excitation in A²-JEPA](https://arxiv.org/abs/2612.28528) are relevant precedents. [LeMémoire](https://arxiv.org/abs/2611.38780) uses experience in the current world. Check the full methods and code before any priority claim. The potential contribution is a transferable latent memory that learns when an action is supported across physical pairs and when shared error survives. Command diversity or graph connectivity alone is insufficient novelty.
+
+Only a reproducible gain warrants independent replication, a visual world-model comparison and then a sensor-matched MicroDuck study. Audit scientific question, novelty, rigor, empirical strength, clarity and reproducibility separately against the 4/5 target before considering NeurIPS or ICLR. External review remains open.
 
 ## Initial execution plan
 
