@@ -1,6 +1,6 @@
 # Physical memory for unseen combinations
 
-17 December 2026 · [Standing directive](../AGENTS.md) · [Initial question](problem.md) · [Prior work](related-work.md) · [Secondary decoder study](transfer-results.md)
+18 December 2026 · [Standing directive](../AGENTS.md) · [Initial question](problem.md) · [Prior work](related-work.md) · [Secondary decoder study](transfer-results.md)
 
 **What can a JEPA remember from separate physical interactions that lets it predict an action's consequences before it experiences their combination?** A loaded robot has walked on a rigid floor. The empty robot has walked on that floor and on foam. Can it predict its first loaded movement on foam, and when would that be impossible?
 
@@ -8,15 +8,23 @@ The first study found that a shared reference can affect a decision. A proposed 
 
 ## Current decision · 18 December 2026
 
-[Latest evidence and limitations](evidence-results.md) · [Test specification](evidence-lock.md) · [What disagreement can reveal](evidence-theory.md)
+[P0 proof and protocol](action-limits.md) · [P1 results and decision](action-results.md) · [Technical note](../paper/action-limits.tex) · [Reproduce the pilot](../experiments/observability/README.md)
+
+**P0 and P1 completed. P2 is closed on this setting.** Two worlds can produce identical complete histories and axial futures while their lateral and oblique futures differ. Exchanging one lateral command with an axial one resolves the ambiguity if the second reference is reliable. The physical estimator leaves 0.954% of the original lateral MSE floor in raw space and 0.952% in projected space, below the 5% pilot stopping threshold. In the symmetric unknown-reference control, both lateral measurements can recover the set of futures without identifying the realized member. Do not reinterpret that irreducible error as room for learning.
+
+**Next discriminating question.** Can an observable feature of a past interaction reveal which response transfers to a new pair? A possible small change is to vary whether early motion predicts later slip and to break that relation in a matched control. First establish a recoverable signal on fresh families and compare against a simple physical residual and a direct predictor. No training or hardware experiment is implied by the present results.
+
+### Earlier evidence study
+
+[Evidence and limitations](evidence-results.md) · [Test specification](evidence-lock.md) · [What disagreement can reveal](evidence-theory.md)
 
 We are studying **what a predictive model can recover from earlier physical interactions and when it must remain uncertain**. The first decision remains the operational test. A new combination of a known robot configuration and a known environment has never produced a transition for the model. The same memory must support several action forecasts and goals.
 
 The new architecture misses all four primary superiority margins. Close that comparison. The controlled intervention identifies a narrower capability. Disagreement can be useful when the histories contain different evidence. Two forecasts can agree because the underlying records share the same source of error.
 
-### Next cycle · Which actions does the memory actually constrain?
+### P0 and P1 · Which actions does the memory actually constrain?
 
-**Status on 18 December 2026.** Proposed protocol. No new fits, simulation results or confirmatory thresholds. Work in order and record a decision at each step. The previous comparison stays closed.
+**Protocol history.** The [initial plan](https://github.com/CLMNTGQ/Physical-JEPA/blob/213a1445bcfce6b4934bcd9804dbb5ddc7162ee6/research/direction-a.md) and [prospective construction](https://github.com/CLMNTGQ/Physical-JEPA/blob/41aea5c71063cc52fc1a0d44374220dc5eb98dc5/research/action-limits.md) preceded the [completed pilot](action-results.md). The learned hypothesis below remains untested. The later stages are conditional.
 
 **Hypothesis.** A frozen action-conditioned JEPA can learn which parts of an unseen response are supported by the histories. Moving an informative measurement to a different physical reference should improve the distribution of affected futures while leaving already resolved directions stable. The most serious competing explanation is that a rule using only graph structure and command directions can do just as well.
 
@@ -55,7 +63,7 @@ Keep the full command multiset, number of readings, initial conditions, sampling
 
 **Decision.** Continue only if a paired pilot shows a resolvable effect, a plausible gap for learning under the same information, and no gain on the impossible control. If simple methods exhaust the available information, keep the bound and the diagnostic. Do not start a search over architectures.
 
-#### P2. Test one change to the learned memory
+#### P2. Test one change to the learned memory (on hold)
 
 Train a shared latent predictor to represent how uncertainty varies **by candidate action** when a support history is included or masked. Use matched training histories and a proper predictive score on future embeddings. Encode commands explicitly. Reuse a single physical hypothesis across candidate actions. Avoid physical gain labels, cost labels, query-pair observations at inference and oracle identification of which history is reliable.
 
@@ -88,6 +96,8 @@ Only a reproducible gain warrants independent replication, a visual world-model 
 The initial task is the shortest path through the memory graph. Longer paths ask whether the model learned a reusable operation. They preserve the original question. A model that merely memorizes a particular three-history template should be challenged by the new lengths. A model can also perform well on longer paths because a simple physical estimator solves the problem. That control matters equally.
 
 ## Record of decisions
+
+- 18 December. [Action-specific limits](action-results.md). Keep the full-input counterexamples, the matched command pilot and the separate-reference failure. The simple control passes the stopping rule. Do not proceed to P2 on this setting. All prior comparisons remain closed.
 
 - 17 December. Return the main research line to memory and transfer. Retain the decoder report, all historical protocols and score tables. Do not optimize the decoder further as a substitute for testing the memory. The immediate experiment changes the number of related episodes available at inference while keeping first action, entire-family splits and no local adaptation.
 

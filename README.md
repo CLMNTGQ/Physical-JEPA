@@ -6,7 +6,15 @@
 
 [Active manuscript](paper/main.tex) · [Plan and decisions](research/direction-a.md) · [Original formulation](research/problem.md) · [Training and test specification](research/composition-lock.md) · [Reproduce the memory study](#reproduce-the-memory-study)
 
-### Latest study · When can physical histories agree and still be wrong?
+### Latest diagnostic · Which actions can a physical memory resolve?
+
+[Proof and prospective pilot](research/action-limits.md) · [Results and decision](research/action-results.md) · [Short paper](paper/action-limits.tex) · [Reproduce P0 and P1](experiments/observability/README.md) · [All tables](results/observability)
+
+Two physical worlds give the same sensor histories and the same axial response, yet require different best actions in 219 of 1,024 families. At a fixed budget of 18 commands, moving one lateral command to a reliable second surface reduces noisy lateral MSE by 99.06% for an estimator given the physical law. If either reference could be biased, the two observed responses can reveal an unordered pair of possible futures while leaving their identity unresolved.
+
+**P0 and P1 completed.** The law-aware control leaves less than 1% of the original lateral ambiguity as mean squared error in the reliable case. This meets the 5% stopping criterion in raw and frozen projected coordinates. No new JEPA was trained. Keep the diagnostic and stop architecture development on this setting. The next open question is which observable physical cues can predict reliability before the first action.
+
+### Previous study · When can physical histories agree and still be wrong?
 
 [Results](research/evidence-results.md) · [Uncertainty calculation](research/evidence-theory.md) · [Pilot](research/evidence-pilot.md) · [Locked protocol](research/evidence-lock.md) · [All 30 comparisons](results/evidence/decisions.csv) · [Reproduction](#reproduce-the-evidence-study)
 

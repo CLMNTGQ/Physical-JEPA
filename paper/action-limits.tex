@@ -1,0 +1,139 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=14pt,headsep=11pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,microtype,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{153447}
+\definecolor{teal}{HTML}{006F68}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Which Actions Can a Physical Memory Resolve?},pdfauthor={Physical-JEPA research project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal} PHYSICAL-JEPA}
+\fancyhead[R]{\sffamily\small\color{ink} P0 and P1 \enspace / \enspace 18 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink} Physical memory and transfer \enspace / \enspace Action-conditioned prediction}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{5.3pt}\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\renewcommand{\arraystretch}{1.13}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\head}[1]{\par\medskip{\large\sffamily\bfseries\color{ink}#1\par}\vspace{-2pt}}
+\newcommand{\lab}[1]{\par{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\captext}[1]{{\small #1\par}}
+\newcommand{\arx}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\gh}[2]{\href{https://github.com/CLMNTGQ/Physical-JEPA/#1}{#2}}
+\raggedbottom
+
+\begin{document}
+{\color{ink}\sffamily\bfseries\fontsize{23}{26}\selectfont Which Actions Can a Physical\\Memory Resolve?\par}
+{\sffamily\large A two-world limit and a matched simulation on a planar platform\par}
+\vspace{2pt}
+\lab{Result}
+A robot's past movements can determine its forward response on an unfamiliar pairing while leaving its sideways response ambiguous. We construct two physical worlds in which the full input is identical. With a reliable second surface, moving one lateral command to that surface resolves the ambiguity. If either surface can be biased and the records do not reveal which, even measuring both lateral responses can leave the entire ambiguity intact.
+
+\head{1\quad One action can reveal what another hides}
+Let $B_i$ describe a body and $E_j$ a surface. An action $u$ drives the unit-mass platform through $G_{ij}u$, modulated by a known positive envelope. Drag is $(0.75+0.4\norm{v})v$. The nominal map is $A_{ij}=E_j B_i$ with invertible factors. The predictor receives trajectories on other pairs and must forecast body 0 on surface 0 before any movement on that pair.
+
+Take two equally likely signs $s\in\{-1,+1\}$, $a=0.22$ and $D(t)=\mathrm{diag}(1,e^t)$. A local interaction cancels a fraction $c$ of the second actuator's log gain on the shared reference. Only body 0 changes.
+\[
+ G_{01}=A_{01}D((1-c)sa),\qquad G_{02}=A_{02}D(sa),\qquad
+ G_{00}=A_{00}D(sa).
+\]
+At $c=1$, the shared pair responds identically in both worlds. If the second surface receives only $\pm e_1$, its recorded responses also coincide. Coupling sensor noise by slot preserves equality of the complete input. Yet the target drive changes by $2\sinh(a)\,u_2 A_{00}e_2$. The histories therefore leave an ambiguity for every action with $u_2\ne0$.
+
+The gap in drive survives the observation map. From rest, position remains collinear with the drive. The speed update has derivative $1-\Delta t(0.75+0.8v)>0$ for $0\le v\le5$ and $\Delta t=0.01$. This interval is invariant under the bounded forcing here. Induction gives strictly increasing displacement with drive magnitude. Projection into a learned space requires a separate check.
+
+\begin{center}
+\includegraphics[width=.98\linewidth]{action-traces.pdf}
+\end{center}
+\vspace{-5pt}
+\captext{\textbf{Figure 1.} Lateral responses in the first simulated family at full compensation without sensor noise. The first panel shows the overlap. The middle panel is available after exchanging commands. The target on the right is reserved for evaluation. Support drives are constant and query drives are pulsed.}
+
+\head{2\quad Minimum error at identical inputs}
+For $k$ fixed coordinates of the future, including any fixed embedding, let $m=(y_++y_-)/2$. Conditional on a family, any point forecast $f$ given the same input satisfies
+\[
+  \frac{\norm{f-y_+}^2+\norm{f-y_-}^2}{2k}
+  =\frac{\norm{f-m}^2}{k}+\frac{\norm{y_+-y_-}^2}{4k}.
+\]
+The last term is unavoidable. An observer given both alternatives can attain it by reporting $m$. A predictor given only the records can have additional error. The argument applies to a learned memory even if its encoder is lossless.
+\newpage
+{\color{ink}\sffamily\bfseries\fontsize{20}{23}\selectfont Moving one command at fixed cost\par}
+\head{3\quad What reaches the predictor}
+We simulated 1,024 families with both signs. Three routes each contain three pair records. Two routes start at $(0,1)$, cross via bodies 1 and 2, then end on surface 0. Route C starts at $(0,2)$ and crosses via body 3. Every record contains two commands from rest. Middle and terminal pairs receive both basis directions. The table shows the first record on each route. Either repeated route can give up its command.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+History & First shared & Second shared & Separate C\\
+\midrule
+Redundant & $e_1,e_2$ & $e_1,e_2$ & $e_1,-e_1$\\
+Informative & $e_1,e_2$ & $e_1,-e_1$ & $e_1,e_2$\\
+Placebo & $e_1,e_2$ & $-e_1,e_2$ & $e_1,e_1$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+We matched all 18 commands as a multiset, resets, sample times, noise, targets and goals. In the noisy arm, each sensor coordinate has independent Gaussian noise with $\sigma=0.003038$ (3.5\% of the frozen reference scale). Each trace contains eight 2D positions at 0.1\,s intervals. We randomized local names, route order, reference assignment and physical orientations. The predictor knows the mechanics. It estimates the drive from positions, recovers the middle and terminal maps and uses $G_{30}G_{32}^{-1}G_{02}e_2$ whenever C contains a lateral observation. This equals $G_{00}e_2$ if C transfers. Otherwise the route may be misleading.
+
+\head{4\quad Recovering a lateral response}
+At full compensation, every redundant and placebo input was identical across signs. The lateral target and all eight oblique targets differed in both raw and frozen projected coordinates for all 1,024 families. The axial target was identical. With the informative layout and no noise, the physical control reached a lateral mean squared error (MSE) of $1.07\times10^{-22}$.
+
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Noisy histories & Lateral MSE & Latent MSE & Axial MSE & Regret\\
+& $\times10^6$ & $\times10^3$ & $\times10^6$ & $\times10^6$\\
+\midrule
+Redundant & 414.74 & 77.97 & 1.369 & 97.79\\
+Informative & \textbf{3.89} & \textbf{0.73} & 1.369 & \textbf{1.31}\\
+Placebo & 414.74 & 77.97 & 1.367 & 97.61\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\captext{All rows use the same physical predictor at $c=1$. The lateral projection is frozen from the preceding study. The paired raw lateral reduction is $410.84\times10^{-6}$ with a descriptive 95\% interval of $[395.97,425.72]\times10^{-6}$. The axial prediction is unchanged by construction in the informative comparison.}
+
+\begin{center}
+\includegraphics[width=.94\linewidth]{action-sweep.pdf}
+\end{center}
+\vspace{-7pt}
+\captext{\textbf{Figure 2.} Left, the direct physical estimator. Right, an observer given both noiseless alternatives. With independent Gaussian noise of standard deviation $\sigma$, its sign error is $\Phi(-\norm{h_+-h_-}/(2\sigma))$. Even this observer errs 33.67\% of the time at 99\% compensation in redundant histories. The right panel zooms in near complete cancellation.}
+\newpage
+{\color{ink}\sffamily\bfseries\fontsize{20}{23}\selectfont Which reference is reliable?\par}
+\head{5\quad Two observed responses, two possible targets}
+Suppose exactly one of the two first pairs is biased. Draw a balanced sign $r=\pm1$ independent of $s$. Keep the observed log gains $(-ra,ra)$ fixed and let the unobserved one be $sa$. If $s=r$, C transfers. If $s=-r$, the shared reference transfers. Swapping the explanation leaves \emph{all} support responses invariant, including both lateral measurements. With equally likely worlds no rule can identify the reliable reference from these records alone.
+
+In the noiseless informative case, the two routes recover the \emph{unordered pair} of futures. Their mean attains the MSE bound. This distinction matters for a world model. It can know which two trajectories remain possible while failing to identify the one that will happen.
+
+\begin{center}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Noisy informative history & Prefer C & Shared only & Mean of forecasts\\
+\midrule
+No compensation & 3.89 & 3.78 & 1.96\\
+Shared compensation, $c=1$ & 3.89 & 416.28 & 104.91\\
+Shared compensation, $c$ uniform & 3.89 & 149.78 & 38.31\\
+C compensated & 416.45 & 3.78 & 105.07\\
+Unknown reliable reference & 819.64 & 818.85 & 410.36\\
+Target-only change & 416.45 & 416.28 & 414.59\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\captext{Raw lateral MSE $\times10^6$. The collision floor is 408.40 on this scale. Both references have lateral measurements in every row. A graph rule that checks for two distinct lateral sources gives the same answer throughout. The last two rows contain no sign information.}
+
+\head{6\quad Does ambiguity affect a first choice?}
+Select among the eight original oblique actions using a separately sampled goal. Write $C_s(j)$ for the squared trajectory cost. With an identical input, the minimum expected regret given the alternatives is
+\[
+  \min_j \tfrac12\big(C_+(j)+C_-(j)\big)
+  -\tfrac12\big(\min_j C_+(j)+\min_j C_-(j)\big).
+\]
+The best action changes in 219 of 1,024 families (21.39\%). Mean minimum regret is $90.54\times10^{-6}$. As a secondary check, a scalar integrator and an inversion of final positions recovered the two possible futures in the noiseless unknown-reference case. Averaging the two costs selected the minimizing action in all families. Scoring only the midpoint trajectory omits the action-dependent variance.
+
+\head{7\quad Decision for direction A}
+The residual noisy lateral error of the explicit estimator is 0.954\% of the raw collision floor and 0.952\% of its latent counterpart when C is reliable at $c=1$. Both fall below the 5\% pilot threshold. Halving the integration step gives 0.986\% and 0.978\%, with 216 changed optima. Close this setting for architecture development. The open question is which observable feature of past interactions predicts reference reliability across new physical families.
+
+\lab{A discriminating follow-up}
+Hold the command graph fixed and vary whether early motion contains a measurable clue about a later slip. Pair this condition with a control where the clue and the slip are independent. Compare a physical residual test and a direct trajectory model first. Only a reproducible, recoverable gap would justify training a new latent memory.
+
+\lab{Scope and reproduction}
+One synthetic platform, seed 618230, known mechanics, matched signs and one sensor noise level beyond noiseless data. Intervals use family means. This pilot establishes no learned JEPA advantage or hardware result. The \gh{blob/41aea5c71063cc52fc1a0d44374220dc5eb98dc5/research/action-limits.md}{prospective protocol}, \gh{tree/98db2fb9e89d45cc8692a7cc9b8f968f8f0b3ff9/experiments/observability}{code and verification} and \gh{tree/98db2fb9e89d45cc8692a7cc9b8f968f8f0b3ff9/results/observability}{complete tables} are available in the repository.
+\end{document}
