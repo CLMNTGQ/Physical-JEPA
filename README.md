@@ -6,7 +6,15 @@
 
 [Active manuscript](paper/main.tex) · [Plan and decisions](research/direction-a.md) · [Original formulation](research/problem.md) · [Training and test specification](research/composition-lock.md) · [Reproduce the memory study](#reproduce-the-memory-study)
 
-### Latest diagnostic · Which actions can a physical memory resolve?
+### Latest diagnostic · When does past contact stop predicting transfer?
+
+[Study and decision](research/contact-results.md) · [Prospective protocol](research/contact-protocol.md) · [Short paper](paper/contact.tex) · [Simulation, fitting and audit](experiments/contact/README.md) · [All tables](results/contact)
+
+A body shows two different contact responses. Which one transfers to an unseen surface? We keep the history distribution and both possible futures fixed and vary how often the earlier contact predicts the transferable response. With a 75% association, fitting one coefficient on a mechanical residual reduces raw prediction MSE by 24.68% compared with equal weights. The same frozen estimator increases MSE by 24.81% when that link disappears. This change cannot be detected from unlabelled histories in the constructed populations.
+
+**P1b completed.** The previous JEPA reacts to the association, but trails the physical control on raw and latent forecasts. The mechanical control leaves about 1.05% of the original ambiguity scale above the conditional floor, below the 5% stopping criterion. We close this setting before P2. The next open issue is whether the effect persists when the transfer relation arises from a separate physical mechanism.
+
+### Earlier diagnostic · Which actions can a physical memory resolve?
 
 [Proof and prospective pilot](research/action-limits.md) · [Results and decision](research/action-results.md) · [Short paper](paper/action-limits.tex) · [Reproduce P0 and P1](experiments/observability/README.md) · [All tables](results/observability)
 

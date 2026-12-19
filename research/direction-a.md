@@ -1,22 +1,28 @@
 # Physical memory for unseen combinations
 
-18 December 2026 · [Standing directive](../AGENTS.md) · [Initial question](problem.md) · [Prior work](related-work.md) · [Secondary decoder study](transfer-results.md)
+19 December 2026 · [Standing directive](../AGENTS.md) · [Initial question](problem.md) · [Prior work](related-work.md) · [Secondary decoder study](transfer-results.md)
 
 **What can a JEPA remember from separate physical interactions that lets it predict an action's consequences before it experiences their combination?** A loaded robot has walked on a rigid floor. The empty robot has walked on that floor and on foam. Can it predict its first loaded movement on foam, and when would that be impossible?
 
 The first study found that a shared reference can affect a decision. A proposed scalar loss failed against direct prediction. Wider controls limited the forecast substitution finding. A subsequent study identified a predictor–decoder compatibility issue. Keep that study as an auxiliary diagnostic. It did not establish the central capability. The scientific question stays fixed, and the current change is to the memory and the evaluation.
 
-## Current decision · 18 December 2026
+## Current decision · 19 December 2026
+
+**P1b complete. P2 remains closed on this setting.** The [contact study](contact-results.md) separates knowing the two possible futures from learning their probabilities. At the intermediate association the previous JEPA is sensitive to the cue but trails even equal weighting of the two physical estimates. The strongest mechanical calculation meets the [pre-simulation stopping rule](contact-protocol.md). Training a new architecture here would have little room to improve mean prediction. The [technical note](../paper/contact.tex) also bounds the risk of a change in transfer that leaves the observation law fixed.
+
+**Next test within direction A.** Assess whether a paper on evidence and calibration can generalize beyond this imposed association. Require a second mechanical law in which the same underlying physical state causes both the past cue and later engagement, without sampling a match label. Start by deriving its limits and checking the simplest physical rule. Keep the target pair entirely unseen. This question is open. P2 and MicroDuck remain conditional on a reproducible gain.
+
+## Earlier decision · 18 December 2026
 
 [P0 proof and protocol](action-limits.md) · [P1 results and decision](action-results.md) · [Technical note](../paper/action-limits.tex) · [Reproduce the pilot](../experiments/observability/README.md)
 
 **P0 and P1 completed. P2 is closed on this setting.** Two worlds can produce identical complete histories and axial futures while their lateral and oblique futures differ. Exchanging one lateral command with an axial one resolves the ambiguity if the second reference is reliable. The physical estimator leaves 0.954% of the original lateral MSE floor in raw space and 0.952% in projected space, below the 5% pilot stopping threshold. In the symmetric unknown-reference control, both lateral measurements can recover the set of futures without identifying the realized member. Do not reinterpret that irreducible error as room for learning.
 
-**Next discriminating question.** Can an observable feature of a past interaction reveal which response transfers to a new pair? A possible small change is to vary whether early motion predicts later slip and to break that relation in a matched control. First establish a recoverable signal on fresh families and compare against a simple physical residual and a direct predictor. No training or hardware experiment is implied by the present results.
+**Question taken into P1b.** Can an observable feature of a past interaction reveal which response transfers to a new pair? A possible small change is to vary whether early motion predicts later slip and to break that relation in a matched control. First establish a recoverable signal on fresh families and compare against a simple physical residual and a direct predictor. No training or hardware experiment is implied by the present results.
 
 ## Proposed route to submission after P0 and P1
 
-**Planning only, 18 December 2026.** The previous comparisons remain closed. No new fits or confirmation thresholds. The next deliverable is a protocol testing whether the onset of motion in earlier records can reveal which response transfers to an unseen body–surface pair.
+**Original proposal, 18 December 2026.** P1b was executed under a [separate protocol](contact-protocol.md). The [observed results](contact-results.md) trigger the stop before P2. The original decision path is preserved below.
 
 ### P1b. Between certain and impossible transfer
 
@@ -113,6 +119,8 @@ Only a reproducible gain warrants independent replication, a visual world-model 
 The initial task is the shortest path through the memory graph. Longer paths ask whether the model learned a reusable operation. They preserve the original question. A model that merely memorizes a particular three-history template should be challenged by the new lengths. A model can also perform well on longer paths because a simple physical estimator solves the problem. That control matters equally.
 
 ## Record of decisions
+
+- 19 December. [P1b](contact-results.md) completed. The stable cue passes the pilot while a strong physical calculation leaves insufficient room for P2. Matching the prior-history marginal while changing its relation to the target reveals a calibration failure. Require independent evidence before broadening that result.
 
 - 18 December. [Action-specific limits](action-results.md). Keep the full-input counterexamples, the matched command pilot and the separate-reference failure. The simple control passes the stopping rule. Do not proceed to P2 on this setting. All prior comparisons remain closed.
 

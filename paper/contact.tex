@@ -1,0 +1,136 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=14pt,headsep=11pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,microtype,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{153447}
+\definecolor{teal}{HTML}{006F68}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={When Does Past Contact Predict an Unseen Interaction?},pdfauthor={Physical-JEPA research project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal} PHYSICAL-JEPA}
+\fancyhead[R]{\sffamily\small\color{ink} P1b development study \enspace / \enspace 19 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink} Physical memory and transfer \enspace / \enspace Action-conditioned prediction}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{5.3pt}\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\renewcommand{\arraystretch}{1.13}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\head}[1]{\par\medskip{\large\sffamily\bfseries\color{ink}#1\par}\vspace{-2pt}}
+\newcommand{\lab}[1]{\par{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\captext}[1]{{\small #1\par}}
+\newcommand{\arx}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\gh}[2]{\href{https://github.com/CLMNTGQ/Physical-JEPA/#1}{#2}}
+\raggedbottom
+
+\begin{document}
+{\color{ink}\sffamily\bfseries\fontsize{22}{25}\selectfont When Does Past Contact Predict\\an Unseen Interaction?\par}
+{\sffamily\large A controlled change in the reliability of physical memory\par}
+\vspace{2pt}
+\lab{Finding}
+A memory can contain the evidence needed to distinguish two contact responses while revealing nothing about a change in which response transfers. We hold the distribution of observable histories fixed and vary their association with a new body--surface pair. A mechanical estimator with one coefficient fitted to training futures reduces trajectory error by 24.68\% relative to equal weights when the association holds. When the association disappears, the same estimator increases error by 24.81\%. The previous JEPA responds to the evidence but trails the physical estimator. This pilot closes the test before a new architecture is trained.
+
+\head{1\quad From possible futures to their probabilities}
+A robot has carried a load and crossed a floor, but has never crossed that floor with that load. No target measurement, calibration, probe or local weight update is available. The input is a graph of trajectories recorded on other body--surface pairs. For each of eight candidate actions the predictor forecasts a time series or its frozen embedding.
+
+In \gh{blob/main/research/action-limits.md}{P0 and P1}, two worlds gave identical histories but different lateral futures. Moving one lateral measurement to another reference recovered the missing response when that reference was reliable. When either reference could be biased, the two routes recovered the unordered pair of possible futures in the noiseless case. Here we ask how to assign probabilities to that pair.
+
+\head{2\quad A contact cue at a fixed measurement budget}
+Each family contains three paths of three observed pairs, with two commands per record. Two paths start at reference A and the third at C. The two lateral observations of the queried body, one per reference, follow a prescribed tangential loading profile. With unit travel rate from rest, drive $G_{0j}e_2$ and yield travel $\tau_j$, the applied vector during loading is
+\[
+  f_j(t)=G_{0j}e_2\min(t/\tau_j,1),\qquad \{\tau_A,\tau_C\}=\{0.16,0.36\}.
+\]
+\begin{center}
+\includegraphics[width=.98\linewidth]{contact-loading.pdf}
+\end{center}
+\vspace{-5pt}
+\captext{\textbf{Figure 1.} The plateau on A stays fixed while its loading duration changes. Right, the resulting noiseless position norms in the first family. The predictor receives eight two-dimensional position readings per command. The nominal noise standard deviation per coordinate is 0.003038. The left panel is a simulator quantity.}
+
+We integrate unit-mass motion with drag $(0.75+0.4\norm{v})v$. Each reference has a surface matrix $E_j$ and shares a body matrix $B_0$. With a fair sign $r$, the two maps at the plateau are
+\[
+  G_{0A}=E_A B_0\,\mathrm{diag}(1,e^{-0.22r}),\qquad G_{0C}=E_C B_0\,\mathrm{diag}(1,e^{0.22r}).
+\] The target uses one of these second-actuator gains with its own surface matrix and the existing pulsed query envelope. This experiment imposes a force cap and an association between contacts. It does not derive transfer from a friction law.
+\newpage
+{\color{ink}\sffamily\bfseries\fontsize{20}{23}\selectfont A shift invisible in the histories\par}
+
+\head{3\quad Change only the relation between memory and target}
+Let $H$ identify the reference reaching its plateau first, and $R$ the reference whose gain transfers. Both are marginally uniform over $\{A,C\}$. Define $q=P(R=H)$. For a fixed underlying family the evaluator simulates both onset orders and both possible transfers. We give each matching cell probability $q/2$ and each opposite cell $(1-q)/2$. For any $q$, the histories $X$ have exactly the same marginal distribution, as do the targets $Y$. The joint distribution changes.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Population & $q$ & $P(R=C\mid H=A)$ & $P(R=C\mid H=C)$\\
+\midrule
+Independent control & .50 & .50 & .50\\
+Intermediate, primary & .75 & .25 & .75\\
+Deterministic transfer & 1.00 & .00 & 1.00\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+We pair the noise by slot, initial state, identities, graph, all 18 commands, menus and goals. Each target is matched across onset orders. Only the two lateral traces change with $H$. Thus a model trained at .75 cannot detect a change to .50 from an unlabelled sample of these histories, however large the sample.
+
+\head{4\quad What even a privileged observer cannot predict}
+Grant the family, both noise-free support tensors $h_A,h_C$, both possible target trajectories $y_A,y_C$ and the transfer law. With independent Gaussian noise of standard deviation $\sigma$, equal priors and $k$ forecast coordinates,
+\[
+ w=P(H=C\mid X)=\operatorname{sigmoid}\left(\frac{\norm{X-h_A}^2-\norm{X-h_C}^2}{2\sigma^2}\right),
+ \qquad p_q=P(R=C\mid X)=1-q+(2q-1)w .
+\]
+The conditional mean is $m_q=y_A+p_q(y_C-y_A)$. Write $D=\norm{y_C-y_A}^2/(4k)$ for the squared-error floor at independence. The conditional risk floor is $4p_q(1-p_q)D$. Averaging over noise and onset order gives
+\[
+  \E[4p_q(1-p_q)D]=4q(1-q)D+(2q-1)^2D\,\E[4w(1-w)].
+\]
+At $q=.75$ this is at least $.75D$ even for a perfectly measured onset. The mean floor in these simulations is $.75D$ to the reported precision. The actual learner must also infer the underlying trajectories.
+
+\head{5\quad The cost of relying on an outdated association}
+For any observation set with a common marginal across two populations, let $m_0,m_1$ be the corresponding conditional means and $\mathcal R_i$ their population MSE risks as functions of a forecast. Orthogonality of conditional residuals gives
+\[
+ \mathcal R_0(m_1)-\mathcal R_0(m_0)
+ =\E\norm{m_1-m_0}^2/k
+ =\mathcal R_1(m_0)-\mathcal R_1(m_1).
+\]
+The entire optimal gain in one population becomes an equal penalty in the other if the predictor stays fixed. This is a population identity for conditional means. Fitted estimators need not satisfy it exactly.
+
+\lab{Additional corollary}
+Any predictor blind to the population has worst-case excess MSE at least $\E\norm{m_1-m_0}^2/(4k)$. Averaging the two squared distances to the conditional means yields this term plus the squared distance to their midpoint. The midpoint attains the bound when both functions are known. This post-pilot deduction applies to the specified two populations.
+
+\lab{Interpretation}
+For $q=.50$ versus $.75$ and a perfectly identified onset and pair of alternatives, the worst-case excess is at least $.0625D$ for a single predictor that does not know the population. For a learner with fewer observations, the bound uses its own conditional means. The numerical constant cannot simply be transferred to that learner.
+\newpage
+{\color{ink}\sffamily\bfseries\fontsize{20}{23}\selectfont What the predictors recovered\par}
+\head{6\quad A shared test of five predictors}
+For each of three training seeds we generate 2,048 families and reuse the target draw across the three values of $q$. We refit the previous disagreement JEPA, its raw trajectory variant and an unstructured trajectory network separately at each $q$ (27 fits). All use 900 updates and 32 predictive draws at evaluation. The JEPA uses the prior frozen readout. The mechanical control knows both candidate yield times and the equation of motion. It fits onset order from trajectory residuals and learns one coefficient of trust from training futures. Equal weights use exactly the same estimated responses. All predictors are frozen before the 1,024 new development families.
+
+\begin{center}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Train and evaluate at .75 & Raw MSE & Latent MSE & Energy & Regret & C mass\\
+& $\times10^6$ & $\times10^3$ & score & $\times10^6$ & when C first\\
+\midrule
+Equal weights & 203.40 & 38.14 & .1180 & 82.37 & .500\\
+Physical residual & \textbf{153.20} & \textbf{28.72} & \textbf{.0953} & \textbf{61.20} & .749\\
+Previous JEPA & 285.66 & 54.17 & .1790 & 151.26 & .572\\
+Raw trajectory variant & 223.88 & 41.90 & .1537 & 100.19 & .609\\
+Direct network & 318.97 & 59.54 & .1914 & 156.63 & .569\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\captext{Lower is better for the first four scores. The last column is the mean probability mass assigned to draws closer to the C target than to A in raw space when C yields first. Its reference frequency is .75. Only the evaluator sees both targets. Energy scores use projected action differences.}
+
+\begin{center}
+\includegraphics[width=.98\linewidth]{contact-shift.pdf}
+\end{center}
+\vspace{-5pt}
+\captext{\textbf{Figure 2.} Change the transfer probability $q$ at evaluation with each predictor fixed at its .75 fit. Left, the mechanical estimator now trusts an uninformative cue. Refitting it under independence restores near-neutral weights, with RMS deviation .0138 from .50.}
+
+\head{7\quad Decision and limits}
+The residual estimator's excess above the oracle at .75 is 1.046\% of the collision scale in both spaces. Both descriptive 95\% upper limits are below 1.11\%, under the prospective 5\% threshold. Halving the integration step leaves raw excess at 1.21\%. No new P2 architecture is warranted on this benchmark.
+
+In a secondary paired contrast, the previous JEPA's raw MSE rises 9.74\% when the association is removed without refitting. This is evidence of sensitivity to the relation, with poor absolute accuracy. The loading times are well separated and the mechanical control knows the law. The intervals condition on the three fits and use physical families as units. This pilot uses one synthetic family of laws. It establishes neither a general JEPA advantage nor a measured robot effect.
+
+\lab{Audit}
+\gh{blob/c5a6aa05b7331a3c0701fab788e548fedeabe9b1/research/contact-protocol.md}{Protocol and prior work}\enspace / \enspace
+\gh{tree/01bf34742863465737914fc24063106a4e56c826/experiments/contact}{Code and verification}\enspace / \enspace
+\gh{tree/01bf34742863465737914fc24063106a4e56c826/results/contact}{All scores and paired intervals}
+\end{document}
