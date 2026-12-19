@@ -6,13 +6,21 @@
 
 [Active manuscript](paper/main.tex) · [Plan and decisions](research/direction-a.md) · [Original formulation](research/problem.md) · [Training and test specification](research/composition-lock.md) · [Reproduce the memory study](#reproduce-the-memory-study)
 
-### Latest diagnostic · When does past contact stop predicting transfer?
+### Latest diagnostic · Which commands reveal an unseen interaction?
+
+[Study and decision](research/preload-results.md) · [Proofs](research/preload-theory.md) · [Prospective protocol](research/preload-lock.md) · [Short paper](paper/preload.tex) · [Reproduce the study](experiments/preload/README.md) · [All tables](results/preload)
+
+The same 18 commands produce the same number of contacts in each matched family. Swapping two of those commands completes an informative path between the body and support of interest. For the strongest query, the number of unambiguous clean futures goes from zero to all 1,024 families. At the smallest force, every future was already determined. With noisy measurements, mean trajectory MSE falls by 97.55% for the physical posterior, 35.96% for the disagreement JEPA and 87.54% for a larger direct network.
+
+**P1c and P1d completed.** The new law uses continuous preload and spring settings. The analysis gives attainable bounds on each action and a local statistical limit near first contact. The evidence supports further work on evaluating physical memory. The learned predictor trails a simple physical route when that route is informative. Keep P2 closed and reserve fresh families for independent confirmation.
+
+### Earlier diagnostic · When does past contact stop predicting transfer?
 
 [Study and decision](research/contact-results.md) · [Prospective protocol](research/contact-protocol.md) · [Short paper](paper/contact.tex) · [Simulation, fitting and audit](experiments/contact/README.md) · [All tables](results/contact)
 
 A body shows two different contact responses. Which one transfers to an unseen surface? We keep the history distribution and both possible futures fixed and vary how often the earlier contact predicts the transferable response. With a 75% association, fitting one coefficient on a mechanical residual reduces raw prediction MSE by 24.68% compared with equal weights. The same frozen estimator increases MSE by 24.81% when that link disappears. This change cannot be detected from unlabelled histories in the constructed populations.
 
-**P1b completed.** The previous JEPA reacts to the association, but trails the physical control on raw and latent forecasts. The mechanical control leaves about 1.05% of the original ambiguity scale above the conditional floor, below the 5% stopping criterion. We close this setting before P2. The next open issue is whether the effect persists when the transfer relation arises from a separate physical mechanism.
+**P1b completed.** The previous JEPA reacts to the association, but trails the physical control on raw and latent forecasts. The mechanical control leaves about 1.05% of the original ambiguity scale above the conditional floor, below the 5% stopping criterion. We close this setting before P2. This motivated the continuous preload study above.
 
 ### Earlier diagnostic · Which actions can a physical memory resolve?
 

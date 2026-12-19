@@ -1,0 +1,174 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=14pt,headsep=11pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,microtype,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{153447}
+\definecolor{teal}{HTML}{006F68}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Which Actions Can a Physical Memory Resolve?},pdfauthor={Physical-JEPA research project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal} PHYSICAL-JEPA}
+\fancyhead[R]{\sffamily\small\color{ink} P1c and P1d \enspace / \enspace 19 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink} Physical memory and transfer \enspace / \enspace Action-conditioned prediction}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{5.3pt}\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\renewcommand{\arraystretch}{1.13}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\head}[1]{\par\medskip{\large\sffamily\bfseries\color{ink}#1\par}\vspace{-2pt}}
+\newcommand{\lab}[1]{\par{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\captext}[1]{{\small #1\par}}
+\newcommand{\arx}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\gh}[2]{\href{https://github.com/CLMNTGQ/Physical-JEPA/#1}{#2}}
+\raggedbottom
+
+
+\begin{document}
+{\color{ink}\sffamily\bfseries\fontsize{23}{26}\selectfont Which Actions Can a Physical\\Memory Resolve?\par}
+{\sffamily\color{teal}\large A matched intervention on an unseen body--support pair\par}
+
+\textbf{A world model has seen a body move on other supports and has seen the intended support under other bodies. What can it know before their first interaction?} In a two-spring simulator, we exchange two historical commands without changing the number of contacts. For a strong target command, the number of uniquely determined clean futures changes from zero to all 1,024 families. The smallest command was already determined in every family. With noisy histories, a mechanical posterior reduces trajectory error by 97.55\% and a joint-embedding predictor by 35.96\%. We derive exact bounds for a class of histories and show why a barely detectable contact can still leave substantial uncertainty.
+
+\head{1\quad A physical variable shared across interactions}
+Body $i$ preloads a primary spring with force $P_i$. A second spring engages at displacement $d_j$ on support $j$. For four bodies and four supports draw $P_i\sim U[1,3]$ and $T_j=k d_j\sim U[4,6]$ N independently. Starting at the loaded equilibrium, the sensor reads only the additional displacement. With $k=100$ N/m, damping $35$ Ns/m and added stiffness $3k$, the response to a force step $u$ obeys
+\[
+  \tau\dot z+z+3(z-g_{ij})_+=u,\qquad
+  z=k(x-P_i/k),\quad g_{ij}=T_j-P_i,\quad \tau=0.35\ \mathrm{s},\quad z(0)=0.
+\]
+We sample 16 times at $1/16$ s intervals up to one second. A record below the stop gives only a lower bound on $g_{ij}$. A clean measurement strictly after engagement reveals its value. No transfer probability or reliability label is drawn. The simulator is scalar and overdamped.
+
+\begin{center}
+\includegraphics[width=.97\linewidth]{preload-paths.pdf}
+\end{center}
+\captext{\textbf{Figure 1.} Each edge is a previously tested pair with two resets. A common 0.55 N step is followed by L (0.8 N), M (3.15 N) or H (6.2 N). H always engages and L never does. The middle commands on A and B exchange places. Both histories have the same number of contacts in every family. The target $P_0,T_0$ has no observation.}
+
+\lab{Why placement matters}
+In the strong history, path A gives $g_{00}=g_{01}-g_{11}+g_{10}$. In the weak history, the extra H on B leaves an unmeasured gap on each path. The observation graph and total force budget are unchanged. An intermediate layout sets middle commands to $(\mathrm{M,H,L})$ and a placebo to $(\mathrm{L,M,H})$ in A, B, C order. The latter keeps the large command on an incomplete route.
+
+\lab{Study design}
+Every family is evaluated in all four layouts with the same local names, path shuffle, noise by slot, goals and target trajectories. Eight candidate steps range from 0.85 to 6.2 N. We distinguish what clean histories determine from what a frozen predictor estimates with noisy sensors. The \gh{blob/e4ef8363a759ae3764faab9a2d7dc2afa6c2d1e7/research/preload-lock.md}{development protocol} preceded simulation. These families are reserved for development.
+
+\lab{What would refute the claim?}
+A contact count would be sufficient if only the amount of past excitation mattered. We require matched counts, unchanged small actions, a mixture of resolved and ambiguous families at the intermediate setting, and at least a 10\% mechanical MSE reduction with positive lower paired limit. The placebo must yield less than half that gain. These checks test the information available to a predictor. A new learning method would need a separate comparison against physical and learned alternatives.
+
+\newpage
+\head{2\quad Exact limits for a missing physical pair}
+
+\lab{A finite graph of measurements}
+Assume bounded body and support settings. Each historical sample is a known continuous nondecreasing function of a single difference $g_{ij}=T_j-P_i$. Invert a clean reading or a closed error band. Its preimage is an interval, possibly empty. Intersect the intervals on each observed pair to obtain $[a_{ij},b_{ij}]$. No other constraints beyond these observations and the vertex boxes are assumed.
+
+\lab{Proposition 1 \enspace Attainable bounds}
+Give $P_i\to T_j$ length $b_{ij}$ and $T_j\to P_i$ length $-a_{ij}$. Add a zero datum with outgoing arcs of length equal to each vertex's upper box limit and incoming arcs of length equal to minus its lower limit. Exclude empty intervals and negative cycles. With shortest path distance $d$, the sharp interval for the missing gap is
+\[
+ \boxed{\quad [L,U]=[-d(T_0,P_0),\,d(P_0,T_0)] . \quad}
+\]
+\emph{Proof.} Each arc bounds the increase in potential. Summing along a path gives its bound. Conversely $\theta_v=d(r,v)-d(r,\mathrm{datum})$ satisfies every arc by the triangle inequality. Taking $r=T_0$ or $P_0$ attains the two extremes. Convex interpolation realizes every intermediate gap. A negative cycle would contradict the original inequalities. This step uses classical difference constraints.
+
+\lab{Which actions are identified?}
+For the spring law let $B_t(u)=u(1-e^{-t/\tau})$. Before engagement the response equals $B_t(u)$. Once engaged it increases strictly with $g$ (page 3). The sampled future of action $u$ ending at $t_f$ is determined exactly when
+\[
+   L=U\qquad\text{or}\qquad B_{t_f}(u)\le L .
+\]
+In the second case the free motion is common to every feasible world. Otherwise the two extreme settings already disagree at the final time. A connected path of engaged pairs fixes the missing difference. Conversely, when every inactive inequality and box has slack, a small shift of a disconnected component preserves all observations. At boundaries the interval calculation remains valid.
+
+\lab{Proposition 2 \enspace Sharp worst-case error}
+Concatenate $D$ clean future coordinates across any selection of actions and times in $Y(g)$. If each coordinate is monotone in $g$, the best worst-case MSE among unrestricted point forecasts at this fixed history is
+\[
+   \inf_p\ \sup_{L\le g\le U}\frac{\norm{Y(g)-p}^2}{D}
+   =\frac{\norm{Y(U)-Y(L)}^2}{4D}.
+\]
+\emph{Proof.} Average the losses at both attainable endpoints. This gives the right-hand side plus the squared distance to their midpoint divided by $D$. Conversely every intermediate coordinate lies between its endpoint values, so the midpoint attains the bound. It need not be a physically realizable trajectory. A nonlinear embedding retains the two-point lower bound in its own coordinates but may lose midpoint sharpness.
+
+\lab{Interpretation for world models}
+Two compatible worlds produce the same history and therefore the same deterministic memory. A learned model can use a prior to favor one of them. The worst-case guarantee above and a prior-averaged error answer different questions. For example, averaging the clean weak-history bound gives 8.420 mm$^2$, even though a noisy posterior under the specified prior achieves a lower mean error. The mean risk under a training population has a separate decomposition.
+
+Let $m(H)=\E[Y\mid H]$ and $Z=E(H)$ for a fixed deterministic memory. Write $q=\E[Y\mid Z]$. Orthogonality of conditional residuals gives
+\[
+  \E\norm{Y-f(Z)}^2=\underbrace{\E\norm{Y-m(H)}^2}_{\text{uncertainty given the history}}
+  +\underbrace{\E\norm{m(H)-q}^2}_{\text{information lost in memory}}
+  +\underbrace{\E\norm{q-f(Z)}^2}_{\text{prediction given memory}}.
+\]
+Comparison to a well-specified physical posterior can estimate the combined last two terms. Attributing the gap specifically to the encoder requires a separate estimate of the optimal readout of that code.
+
+\lab{Noisy measurement sets}
+For $m$ readings, invert bands with half-width $\sigma\Phi^{-1}(1-\alpha/(2m))$ for Gaussian marginal errors of known scale. The union bound gives simultaneous coverage of all true future coordinates of at least $1-\alpha$ for each fixed world. This is coverage over repeated sensor noise. With $m=288$ and $\alpha=.05$, the exploratory construction includes the true gap in 986 weak and 987 strong families, counting every empty set as a miss.
+
+\newpage
+\head{3\quad The cost of barely reaching the second spring}
+
+A future can be identifiable with perfect sensors and still be difficult to estimate. The middle of A under the intermediate layout gives an example. Let the secondary stiffness be $\kappa k$ and $r=1+\kappa$. For $g<u$ the first contact time is $t_*=-\tau\log(1-g/u)$. At $t>t_*$ the exact response and its derivative are
+\[
+ z(t,g)=g+\frac{u-g}{r}\left(1-e^{-r(t-t_*)/\tau}\right),\qquad
+ \partial_g z(t,g)=\frac{\kappa}{r}\left(1-e^{-r(t-t_*)/\tau}\right).
+\]
+The derivative vanishes at first contact. Write $h=B_{t_f}(u)$ and lower the gap to $h-\delta$. Integrating the derivative for small $\delta>0$ gives
+\[
+ F(\delta)=B_{t_f}(u)-z(t_f,h-\delta)
+           =\frac{\kappa}{2(u-h)}\delta^2+O(\delta^3).
+\]
+For a fixed finite grid only the last sample changes near this boundary.
+
+\lab{A physical pair of alternatives}
+Set all $P_i=2$ and $T_j=5$ except $T_1=2+h$ for $u=3.15$ N and $t_f=1$ s. Lower $P_0,T_1,T_2,P_2$ together by $\delta$. Previously engaged gaps outside A's middle stay fixed and the other changed gaps stay below contact in their histories. Only the middle measurement can distinguish the worlds. Yet $g_{00}=3+\delta$, so the 6.2 N query changes to first order.
+
+\lab{Proposition 3 \enspace A local rate}
+For $n$ independent repetitions of the same noisy design on this one-sided subfamily, the smallest worst-case prediction MSE over a sufficiently small fixed neighborhood of zero scales as $n^{-1/2}$. The corresponding physical separation is $n^{-1/4}$.
+
+\emph{Lower bound.} Gaussian noise of variance $\sigma^2$ per sample gives equal-prior testing error $\Phi(-\sqrt n\,\norm{\Delta H}/(2\sigma))$ for two clean histories separated by $\Delta H$. This stays positive for $\delta=c n^{-1/4}$ since $\norm{\Delta H}=\Theta(\delta^2)$. Choosing the nearest true future to any estimate incurs at least $\norm{\Delta Y}^2/(4D)$ squared error per coordinate on a wrong choice. The query separation is of order $\delta$, giving the lower rate.
+
+\emph{Upper bound.} On $[0,\epsilon]$, $F'(s)\ge c_0s$ for some $c_0>0$, so $|F(a)-F(b)|\ge c_0|a-b|^2/2$. Average the final noisy deficits, clip to the attainable range and invert $F$. The expected squared error in $\delta$ is at most $2\sigma/(c_0\sqrt n)$. The future is Lipschitz, proving the upper rate on this subfamily.
+
+\medskip
+\begin{minipage}[c]{.50\linewidth}
+\includegraphics[width=\linewidth]{preload-onset.pdf}
+\end{minipage}\hfill
+\begin{minipage}[c]{.462\linewidth}
+\captext{\textbf{Figure 2.} The vertical axis gives the multiplier on repetitions needed to preserve testing error when separation halves. The analytic ratios approach 16 at first contact and 4 after regular engagement. A strictly inactive interval may remain indistinguishable forever. These limits assume a fixed force, sampling grid and noise process. They are calculated from the model.}
+\end{minipage}
+
+\head{A different limit under a change of population}
+A constructed stress test starts at $P_i=2,\ T_j=5$. A symmetric shim $s$ changes $P_3$ by $s$ and $(P_0,T_1,T_2,P_2)$ together by $b s$, where $b=\pm1$ is fixed per population. With $|s|\le .7$ N the weak history is identical for both orientations at each $s$. Route C reveals information about $s$, while the unseen gap is $3-bs$. Reversing $b$ preserves the marginal law of futures but reverses the association. Unlabelled histories cannot distinguish the two populations.
+
+The weak histories match in all 1,024 paired rows. A rule using only the final C reading and assuming positive linkage scores 0.145 mm$^2$ in that orientation and 7.189 after reversal. Strong histories distinguish all pairs. These deliberately coupled settings are separate from the independent primary experiment.
+
+\newpage
+\head{4\quad What the predictors use}
+
+\begin{center}
+\includegraphics[width=.993\linewidth]{preload-outcomes.pdf}
+\end{center}
+\captext{\textbf{Figure 3.} Left, clean trajectories common to every feasible world. Counts at 6.2 N are out of 1,024 families. Right, average squared error across the eight actions and 16 times with 0.8 mm Gaussian noise on historical readings. The vertical scale is logarithmic. Each predictor sees the same histories.}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+&\multicolumn{4}{c}{Trajectory MSE (mm$^2$)}&\multicolumn{2}{c}{Strong, 6.2 N endpoint}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-7}
+Predictor & Weak & Interm. & Strong & Placebo & Coverage & Width (mm)\\
+\midrule
+Population prior &7.271&7.271&7.271&7.271&89.9\%&20.62\\
+One physical path &8.489&3.678&0.044&8.077&\multicolumn{2}{c}{Point forecast}\\
+Physical posterior &1.714&0.870&0.042&1.700&87.0\%&1.36\\
+Disagreement JEPA &2.460&1.887&1.575&2.532&86.4\%&8.79\\
+Raw trajectory variant &2.437&1.960&1.575&2.524&87.1\%&8.97\\
+Pooled network &2.395&1.630&0.298&2.470&77.8\%&3.27\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{\textbf{Table 1.} Central 90\% predictive intervals. The posterior knows the mechanics, noise and prior. Increasing grid resolution from 48 to 96 changes mean MSE by less than 0.047\% and strong coverage to 89.2\%. The three neural controls use three training populations each. Parameter counts are 7,503, 8,140 and 140,000 in table order.}
+
+\lab{What was trained}
+The JEPA averages three route codes and uses their disagreement to scale uncertainty. A frozen two-coordinate target per action and ridge decoder use separate reference families. The raw variant predicts positions without the adaptive gate. The larger control pools learned path features. We refit each comparator on three independent sets of 4,096 families. Predictions use 32 joint draws and zero observations on the target pair.
+
+\lab{Paired comparison}
+The physical posterior gains 1.672 mm$^2$ [1.520, 1.825], versus 0.015 [$-0.056$, 0.085] for the placebo. The JEPA gains 0.885 [0.714, 1.055]. These are descriptive 95\% limits over families conditional on the fits. With the intermediate commands held fixed, interval width from disconnected to connected families falls from 7.90 to 2.66 mm for the posterior. JEPA width moves from 8.84 to 9.26 mm. The split also changes physical settings. In an exploratory check, the refined physical mean passed through the JEPA projection and decoder still scores 0.043 mm$^2$ in the strong arm.
+
+\lab{Decision}
+Pursue an evaluation of which action futures can be recovered. The JEPA leaves information unused and the direct network has low coverage. No learned advantage has been established. A blind replication should vary the mechanics, compare at matched coverage and test engagement under identical commands.
+
+\lab{Context and verification}
+\captext{The work builds on \href{https://cse.unl.edu/~choueiry/Documents/DechterMeiri-AIJ.pdf}{difference constraints} and \arx{2409.03980}{entry-specific matrix estimation}. Related work studies \arx{2607.27017}{physical parameter recovery}, \arx{2607.22430}{controlled model identification} and \arx{2612.11970}{counterfactual contact evidence}. Our scope is a missing physical pair with censored measurements. The \gh{blob/main/research/preload-theory.md}{proofs}, \gh{blob/main/research/preload-results.md}{population reversal, calibration and audits} and \gh{tree/a11603154b2a530ff2a533f52e9dd516ee0301ed/experiments/preload}{replay code} document the assumptions and limits.}
+\end{document}

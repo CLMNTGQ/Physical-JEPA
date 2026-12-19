@@ -8,9 +8,17 @@ The first study found that a shared reference can affect a decision. A proposed 
 
 ## Current decision · 19 December 2026
 
+**P1c and P1d complete. Pursue a theory and evaluation paper. Hold P2 and MicroDuck.** The [continuous preload study](preload-results.md) separates physically ambiguous histories from histories a model fails to exploit. Exchanging a high command and a low one while holding each family's contact count fixed resolves the strongest clean query in every family. The weakest query is always determined. The disagreement JEPA reacts to the change, yet a single physical path and a larger direct network are substantially more accurate on the informative layout. The [proofs](preload-theory.md) apply to monotone relative measurements on a graph and give a separate one-sided rate at the first contact boundary.
+
+**Central claim to test.** A useful physical memory should reduce uncertainty for the particular actions constrained by new evidence, including when identical commands engage different mechanisms. The [technical note](../paper/preload.tex) distinguishes that aim from a claim of learned superiority. Link the earlier two-world example, P1b conditional shift and P1c command intervention. Do not extrapolate the graph theorem to all three simulators.
+
+**Next decision.** Design one prospective blind replication on new families. Vary stiffness, damping and actuator response, consider sensor offsets and withhold the physical settings from learners. Check whether the wider set of plausible worlds still permits a useful intervention before training. Freeze the controls, external learned comparator, criteria for trajectory error and interval contraction at matched coverage, and the untouched evaluation split. Keep an identical-command comparison to test whether models read the actual contact. If the intervention disappears, report the scope restriction. Reopen a method paper only when an independently tested mechanism outperforms simpler controls without sacrificing uncertainty quality.
+
+## Preceding decision · 19 December 2026
+
 **P1b complete. P2 remains closed on this setting.** The [contact study](contact-results.md) separates knowing the two possible futures from learning their probabilities. At the intermediate association the previous JEPA is sensitive to the cue but trails even equal weighting of the two physical estimates. The strongest mechanical calculation meets the [pre-simulation stopping rule](contact-protocol.md). Training a new architecture here would have little room to improve mean prediction. The [technical note](../paper/contact.tex) also bounds the risk of a change in transfer that leaves the observation law fixed.
 
-**Next test within direction A.** Assess whether a paper on evidence and calibration can generalize beyond this imposed association. Require a second mechanical law in which the same underlying physical state causes both the past cue and later engagement, without sampling a match label. Start by deriving its limits and checking the simplest physical rule. Keep the target pair entirely unseen. This question is open. P2 and MicroDuck remain conditional on a reproducible gain.
+**Question taken into P1c.** Assess whether a paper on evidence and calibration can generalize beyond this imposed association. Require a second mechanical law in which the same underlying physical state causes both the past cue and later engagement, without sampling a match label. Start by deriving its limits and checking the simplest physical rule. Keep the target pair entirely unseen. The [prospective protocol](preload-lock.md) implements this test.
 
 ## Earlier decision · 18 December 2026
 
