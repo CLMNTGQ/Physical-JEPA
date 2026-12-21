@@ -5,11 +5,11 @@
 \definecolor{ink}{HTML}{153447}
 \definecolor{teal}{HTML}{006F68}
 \usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
-\hypersetup{pdftitle={Which Physical Histories Can a World Model Recombine?},pdfauthor={Physical-JEPA research project}}
+\hypersetup{pdftitle={Can a World Model Predict the Effect of a Floor Change?},pdfauthor={Physical-JEPA research project}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\small\bfseries\color{teal} PHYSICAL-JEPA}
 \fancyhead[R]{\sffamily\small\color{ink} Research draft \enspace / \enspace 21 December 2026}
-\fancyfoot[L]{\small\sffamily\color{ink} Physical memory and transfer \enspace / \enspace Controlled simulations}
+\fancyfoot[L]{\small\sffamily\color{ink} MicroDuck in MuJoCo \enspace / \enspace Development study}
 \fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \setlength{\parskip}{5.3pt}\setlength{\parindent}{0pt}
@@ -22,320 +22,263 @@
 \newcommand{\captext}[1]{{\small #1\par}}
 \newcommand{\arx}[2]{\href{https://arxiv.org/abs/#1}{#2}}
 \newcommand{\gh}[2]{\href{https://github.com/CLMNTGQ/Physical-JEPA/#1}{#2}}
-\input{reliability-values.tex}
+\newcommand{\tbl}[2]{\gh{blob/main/results/microduck/#1.csv}{#2}}
+\newcommand{\sectiontitle}[2]{{\sffamily\bfseries\color{ink}\fontsize{19}{22}\selectfont #1\quad #2\par}\vspace{3pt}}
 \raggedbottom
 \begin{document}
-{\color{ink}\sffamily\bfseries\fontsize{23}{26}\selectfont Which Physical Histories Can a\\World Model Recombine?\par}
-{\sffamily\large Which interactions reduce uncertainty about an unseen pair?\par}
+{\color{ink}\sffamily\bfseries\fontsize{23}{26}\selectfont Can a World Model Predict the Effect\\of a Floor Change?\par}
+{\sffamily\large Physical memory for a loaded MicroDuck in MuJoCo\par}
 \vspace{2pt}
 \lab{Abstract}
-A robot encounters a familiar load and a familiar floor together for the first time. Can a world model predict their interaction from other pairs, and tell how uncertain that prediction should be? We study joint-embedding prediction across graphs of physical histories. Moving an informative record while keeping the required futures fixed shows that several models can use the decisive record on paths longer than those seen in training. In a second study we break exact composition and hold memory size fixed. Disrupting the disagreement signal between paths worsens probabilistic forecasts under partial overlap in two simulators. Its effect on repeated measurements is negligible by a prespecified criterion. Average coverage conceals overconfidence in the presence of persistent interactions. In a separate contact pilot, a linear probe can distinguish histories that determine a high-force response from ones that leave it ambiguous. Letting measurements determine the path weights fails to improve forecasts over a command-based weighting control. We find no general architectural advantage or improvement in first actions.
+A robot has crossed a seam without a payload. Can it predict the same crossing while loaded, using only prior walks on other load--floor combinations? We evaluate this question with 31,360 simulated trajectories of a 15-actuator biped. In 128 held-out development families, reallocating the same commands across histories exposes a floor change that was previously invisible. A joint-embedding predictor improves average planar trajectory error from 5.42 to 5.21\,mm over the mean for each command. But when one command always reaches the second tile, the measured root mean square change in forward travel is 5.24\,mm and the model predicts only 1.26\,mm. Its sensor-dependent path weights miss both prespecified comparisons. These results separate recognizing contact, predicting ordinary motion and forecasting the effect of an intervention.
 
-\head{1\quad The missing physical interaction}
-A loaded robot has walked on a rigid floor. The unloaded robot has walked on the same floor and on foam. Can it predict its first loaded movement on foam? Each experience links a body to an environment. The unloaded robot on rigid ground supplies a reference even though neither its body configuration nor its environment is the one queried.
-
-Form a bipartite graph. A history $h_{ij}$ contains the response of body $i$ in environment $j$ to two known commands. The query contains a new combination of previously observed nodes, a menu of actions and an ordered chain of histories between the nodes. An action-conditioned world model predicts the embedding $z(Y_{ij}^{a})$ of the future sensor trajectory for each action $a$. It receives zero transitions on the queried pair, including calibration or exploratory actions. We fix its parameters before the query.
+\head{1\quad A missing combination of familiar conditions}
+Consider three walks. A loaded biped crosses a reference surface. The empty biped repeats the crossing and then walks on a different surface. We ask for the response of the loaded biped on that second surface. The fourth walk is reserved for scoring. We freeze the weights before the query and provide no samples of that combination, even for calibration.
 
 \begin{center}
-\includegraphics[width=.98\linewidth]{memory-chain.pdf}
+\includegraphics[width=\linewidth]{figures/histories.jpg}
 \end{center}
-\captext{\textbf{Figure 1.} An observed path joins body B0 to environment E0. Each solid link stores one history with responses to two commands on one pair. The dashed link is unobserved. In the illustrated intervention, the fourth link alone differs between two possible worlds. The hidden response changes with it.}
+\captext{\textbf{Figure 1.} One reference path in family 320, the first development family. Each image replays the final simulated pose for command 2. R is a reference tile. B has a longer contact time constant and lower sliding friction. The primary learner sees inertial and joint observations from the first three walks. The visible color is a reader aid. The image control sees uniform material appearance.}
 
-\lab{Testing the contribution of a history}
-We first ask whether a compositional memory trained on the shortest chain improves prediction on longer ones. An inaccurate ablation could merely be a weaker predictor. We therefore also ask whether the full model outperforms \emph{every} predictor that lacks one piece of evidence, even one granted the two possible futures without their identity. We then vary whether two routes to a prediction share the same source of physical error. Finally we hold the commands fixed and ask whether the model gives greater weight to an informative contact.
+\head{The prediction that matters}
+A gait controller can give each command a recognizable trajectory across many surfaces. A forecaster can exploit this regularity while overlooking the difference between two surfaces. We therefore ask two questions. How well does the model forecast the whole movement? How well does it reproduce the \emph{change} in movement when only the far tile changes?
+
+For a command $a$, let $Y_a^A$ and $Y_a^B$ be the two measured futures launched from the same state. The signed difference in forward travel at time $t$ is $\Delta_a(t)=x_a^A(t)-x_a^B(t)$. A model sees only one world's history per call. We pair the outputs after inference to measure $\widehat\Delta_a(t)$ and its error. This avoids giving either input an implicit comparison label.
 
 \lab{Scope}
-We supply path order. The first study assumes exact composition, relaxed in Sections 6--8. Models learn which features of the sensor histories to store. The matrix algebra is supplied. The experiments do not establish discovery of the graph, persistent online memory or transfer to a physical robot.
+We evaluate one simulated robot, controller and action menu. These are development results. They establish neither physical robot performance nor an advantage for a particular world-model architecture.
 
 \newpage
-\head{2\quad Learning a reusable physical memory}
-\lab{Why a path can be enough}
-Suppose an edge has an invertible response matrix $G_{ij}=E_jB_i$. With a shared reference $G_{\ell k}$, the unobserved response is
-\[
-  G_{ij}=G_{\ell j}\,G_{\ell k}^{-1}\,G_{ik}.
-\]
-Substitution cancels $B_\ell$ and $E_k$ in order. Applying the same operation recursively proves the claim on any odd path. Individual factors remain ambiguous. Replacing $B_i$ by $S B_i$ and $E_j$ by $E_jS^{-1}$ leaves all pair responses unchanged. In a sufficiently rich class we can change basis independently in disconnected components, altering a query that joins them. This is a structural assumption on the response, not an identifiability result for neural representations.
+\sectiontitle{2}{From a controller command to a measured step}
+We use Pollen Robotics' ground-contact MicroDuck model, its v10 velocity policy and the Rhoban BAM M6 actuator model in MuJoCo 3.10.0. The policy controls 14 of 15 simulated actuators. Each 20\,ms policy cycle contains four physics steps. Command lag varies from three to six physics steps. We register a foot contact at every physics step and report the first cycle containing one.
 
-\lab{Two mechanical systems}
-A planar unit mass follows $\dot x=v$ and $\dot v=E_j B_i u(t)-(.75+.4\|v\|)v$. The body rotates and scales two actuator axes. The environment is an anisotropic positive-definite response. Two constant basis commands provide histories of positions. Eight pulsed directions provide query actions. The simulator uses a .01 s integration step over .8 s.
+\begin{center}
+\includegraphics[width=.98\linewidth]{figures/microduck.jpg}
+\end{center}
+\captext{\textbf{Figure 2.} Paired rollouts of the held-out combination in family 320. Forward travel is measured in the initial body frame. The first contact occurs in the 0.64--0.66\,s window. At 0.8\,s the robot is slightly farther forward on B. By 1.6\,s the ordering has reversed. The pictures replay saved joint and base poses. They show simulator outcomes, independent of the forecast.}
 
-A second simulator drives the base of a nonlinear spring. For base position $q$ and extension $e=q-x$, the load obeys
-\[
- \ddot x=(k_j/m_i)e(1+5e^2)-.32s_i\sqrt{k_j/m_i}\,\dot x .
-\]
-The ratio $k_j/m_i$ composes by products and quotients. The damping multiplier $s_i$ travels with the body. A diagonal chart with entries $k_j/(80m_i)$ and $s_i$ therefore suffices. We record normalized displacement and velocity under two short ramps. Eight ramps lasting one second are queried. The integration step is .0025 s. Both systems supply eight samples of two sensor channels per command. Neither gives the neural methods physical parameters.
+\head{A controlled change at the seam}
+We add an internal spherical ballast of 15--120\,g to a nominal 820.658\,g robot and update the trunk inertia. Each episode starts 88--207\,mm before a seam between two level boxes. We vary supply voltage from 6.9 to 7.8\,V, initial joint errors, reference loads, surfaces and motor delays. Each historical edge has an independent reset. Within one edge, we copy the settled simulator state, actuator history, controller memory, command queue and random state before branching.
 
-\lab{A shared prediction target}
-We fit a two-stage joint-embedding predictive architecture (JEPA). Training families supply trajectories on the hidden pair for supervision. Let $X$ be that pair's standardized training history and $Y_a$ its sensor future centered by the training mean $\mu_a$. The first stage fits a common linear target $W$ and action-specific context maps $P_a$ by minimizing
-\[
- \E_a\!\left[\E\|X P_a-Y_a W\|^2+.001\|P_a\|_F^2\right],
- \qquad W^\top(C_{YY}+\epsilon I)W=I_2 .
-\]
-Here $C_{YY}$ is the pooled second moment of centered futures and $\epsilon=10^{-5}\operatorname{tr}C_{YY}$. Eliminating the ridge regressions gives the top two generalized eigenvectors of $\E_a[C_{YX,a}(C_{XX}+.001I)^{-1}C_{XY,a}]$ against the regularized covariance. We retain only the common target map and normalization for the cross-pair stage. All models use the same fitted coordinate system.
+The launch box and far tile A use a contact time constant of 20\,ms and sliding friction coefficient 1.00. Tile B uses 65\,ms and 0.55. The far side changes both parameters together. Neither parameter is individually identified. The task holds out a particular two-box scene with its payload. The loaded robot already encounters the launch material. Each reference far surface has settings distinct from both query alternatives.
 
-\lab{The learned predictor}
-An MLP converts each observed history to four numbers. The matrix model uses them as an angle and a triangular factor with positive diagonal. Given the encoded path, recursively compute $Q=cb^{-1}a$ on successive triples. Predict the centered future embedding from $Q$ and the candidate command. Training also predicts from the encoded true training history $H$ and penalizes $\|Q-\operatorname{stopgrad}(H)\|^2$ with coefficient .25, using mean squared coordinates for each loss. This auxiliary input is absent at test. No physical cost labels enter training.
+\lab{Sampling}
+We retain every run, including commands with almost no forward movement. After each of eight 0.2\,s intervals, we log pose, six inertial readings and fourteen joint offsets. Derived kinematics can lag the saved post-integration pose by one 5\,ms step. A sampled trajectory never substitutes for the full-rate contact detector.
 
-\lab{Where a longer chain can fail}
-Let $Q_r=T_rQ_{r-1}$ in an exact chart with transfer $T_r=E_rE_{r-1}^{-1}$ after relabeling consecutive environments. For an approximate chart, add and subtract $\widehat T_rQ_{r-1}$ to obtain
-\[
- \|\widehat Q_r-Q_r\|\le\|\widehat T_r\|\,\|\widehat Q_{r-1}-Q_{r-1}\|
-       +\|\widehat T_r-T_r\|\,\|Q_{r-1}\|.
-\]
-This holds in any submultiplicative norm when coordinates are comparable. The first term amplifies earlier errors and the second introduces local error. Exact cancellation in a physical chart gives no guarantee that a learned chart will remain stable. We therefore score each path length separately. No fitting uses five- or seven-link paths.
 \newpage
-\head{3\quad From three histories to seven}
-\lab{Locked comparison}
-Fit on 1,536 families per domain with three observed links. Use 900 AdamW updates with batches of 64. Three initializations and 384 development families determine the reference per domain before testing. Evaluate all methods using 12 new paired initializations and 1,024 unseen families per domain. Within a family, paths of different lengths use the same target nodes and distinct intermediates. Each model sees only the path being evaluated. The primary metric is the mean squared error (MSE) on the seven-link forecasts, averaging eight actions and two embedding coordinates per family.
+\sectiontitle{3}{What the memory sees and predicts}
+A family has four payloads $b_0,\dots,b_3$ and four two-box scenes $s_0,\dots,s_3$. The query uses $(b_0,s_0)$. For each $i=1,2,3$ the primary input contains two commands on each of three observed edges
+\[
+ P_i=\big[(b_0,s_i),\ (b_i,s_i),\ (b_i,s_0)\big].
+\]
+The three paths supply 18 records. Only their order, commands and 20 proprioceptive channels enter the predictor. We withhold position, floor settings, contact flags, load and query outcomes. During training on other families the target also contains six simulation pose channels. The base pose is privileged supervision.
 
-\begin{center}\small
+\head{Two stages of representation learning}
+For each command and time, subtract the mean training response and scale each of the 26 channels by its pooled training residual standard deviation. Denote each flattened $8\times26$ response by $r_a$. Fit a shared principal component basis on training futures. With its leading 16 directions $V$ and variances $\Lambda$, the target and its reconstruction are
+\[
+ z_a=\Lambda^{-1/2} V^\top r_a,\qquad
+ \widehat r_a=V\Lambda^{1/2}\widehat z_a .
+\]
+This is a two-stage joint-embedding experiment with a fixed linear target encoder. It does not evaluate end-to-end video pretraining. A small network embeds each pair of observed trajectories. A shared recurrent unit reads the ordered edges into a 32-dimensional path memory $h_i$. Given a query command $a$ and observed command list $c_i$, the model computes
+\[
+ \ell_{ia}=g(h_i,c_i,a),\quad
+ \alpha_{ia}=\frac{e^{\ell_{ia}}}{\sum_j e^{\ell_{ja}}},\quad
+ m_a=\left[\sum_i \alpha_{ia} h_i,\ \log\sum_i e^{\ell_{ia}}\right].
+\]
+A shared head maps $(m_a,a)$ to a mean and four factor columns. One Gaussian vector $\epsilon\in\mathbb R^4$ drives the draw $\widehat z_a=\mu_a+U_a\epsilon$ for all actions jointly. The weights and the log sum are learned features. Their probabilistic calibration requires testing.
+
+\head{Comparisons with the same observations}
+\lab{Command gate}
+Set the memory input to $g$ to zero while retaining all measurements in $h_i$. This isolates whether measurements should determine the weights. A separate ablation removes only the query from the gate.
+
+\lab{Direct and disagreement controls}
+Pool the same path encodings uniformly and predict raw trajectories, with a larger output layer. The disagreement control keeps the latent head and uses the mean across coordinates of the between-path standard deviation. Its exchange control rotates this scalar by one family. A conditional neural process pools role-tagged edge features, fits a marginal Gaussian objective and uses the same factor sampling convention. Its cross-action covariance is weakly constrained by that loss.
+
+\lab{Simple alternatives}
+We use the training mean by action, nearest-history retrieval and ridge regression on flattened histories. These yield point forecasts. Their energy scores include a disadvantage from assigning no dispersion. We also compare errors of the means directly.
+
+\head{Development split}
+The 448 families supply 70 trajectories each, including 16 query branches. Families 0--255 train, 256--319 calibrate, and 320--447 evaluate. We retain both worlds of each family in one split. Six networks each receive five initializations, 420 updates and no checkpoint selection. The controls share batches and training budgets. Model sizes and training losses differ.
+
+\newpage
+\sectiontitle{4}{The primary forecast test}
+For standardized raw futures, let $D(r)=(r_1-r_0,\dots,r_7-r_0)$ and $d=7\cdot8\cdot26$. We compare the joint distribution of the seven action contrasts. For two independent forecast draws $R,R'$ conditioned on the same histories, the energy score [1] is
+\[
+ {\cal E}=\E\frac{\norm{D(R)-D(r)}_2}{\sqrt d}
+       -\frac12\E\frac{\norm{D(R)-D(R')}_2}{\sqrt d}.
+\]
+Lower values are better. We estimate the two terms with 64 draws and 32 disjoint draw pairs, using common random numbers across fits. The primary models optimize this form of loss in their native output space plus half the mean squared error of the predicted mean. Evaluation always uses raw standardized coordinates.
+
+\head{Sensor-based weighting misses the prespecified margin}
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Model & Energy & Raw MSE & Planar RMSE & End $x$ MAE & Regret\\
+& & & mm & mm & mm\\
+\midrule
+Mean by command &1.01924&0.95189&5.417&5.156&0.350\\
+Nearest history &1.31545&1.56157&6.966&6.958&1.400\\
+Ridge regression &1.04361&0.97589&5.571&5.581&0.598\\
+Conditional neural process &0.84135&0.91433&5.335&5.160&0.350\\
+Direct prediction &0.74728&0.89118&5.265&5.324&0.350\\
+Disagreement &0.74998&0.88494&5.241&5.382&0.362\\
+Gate without query &0.74914&0.88351&5.235&5.374&0.374\\
+Command gate &0.74402&0.87632&5.204&5.352&0.376\\
+\textbf{Sensor gate} &\textbf{0.74402}&0.87610&5.207&5.348&0.374\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{\textbf{Table 1.} Development averages on three distinct paths. Planar RMSE averages squared error across the two horizontal coordinates, times, commands and paired worlds before taking the square root within each fit. End $x$ MAE averages absolute terminal forward errors. Regret concerns five goals in Section 7. Point predictors supply no uncertainty. \tbl{mean}{All layouts} \enspace / \enspace \tbl{scores}{Individual fits}.}
+
+\head{Paired uncertainty}
+The design required a gain of at least 5\% over both the command gate and direct prediction, positive lower 95\% limits, wins in at least four of five paired fits for each, and a trajectory improvement over the mean. For each family, we first average the two tile settings. We then independently resample fit indices and whole families 10,000 times and take percentiles of the mean control score minus the sensor score.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Control & Absolute gain & Descriptive 95\% interval & Relative gain & Wins\\
+\midrule
+Command gate & $-0.000007$ & $[-0.00129,\ 0.00171]$ & $-0.0009\%$ & 1/5\\
+Direct prediction & $0.003251$ & $[-0.00094,\ 0.00712]$ & $0.4351\%$ & 4/5\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{\textbf{Table 2.} Both comparisons miss the primary criterion. The intervals condition on a single training population. Five initializations offer limited resolution. \tbl{paired}{All paired comparisons}.}
+
+The sensor gate improves planar RMSE over the action mean by 0.210\,mm per coordinate, yet its terminal forward MAE is larger. Simply reporting a lower average prediction loss would obscure that distinction. None of the auxiliary comparisons below overrides this decision.
+
+\newpage
+\sectiontitle{5}{What a contact reveals}
+With identical starting states and no contact with the second tile, the simulator produces identical histories for A and B. Now consider only the third edge of each path. Moving command 2 from the middle edge onto the last edge of every path makes contact possible. The total command histogram remains unchanged. Each ordered pair below gives the two independent branches taken on one edge.
+
+\begin{center}
+\begin{tabular}{@{}lcccrr@{}}
+\toprule
+Layout & First & Middle & Last & Identical twins & Gap RMSE\\
+\midrule
+Weak & $(5,2)$ & $(0,2)$ & $(5,0)$ & 128/128 & 5.242\,mm\\
+Placement control & $(0,2)$ & $(5,2)$ & $(5,0)$ & 128/128 & 5.242\,mm\\
+Informative & $(5,2)$ & $(0,5)$ & $(2,0)$ & 0/128 & 5.444\,mm\\
+Primary$^{*}$ & $(5,2)$ & $(5,2)$ & $(5,2)$ & 0/128 & 5.434\,mm\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{\textbf{Table 3.} Identity means exact equality of the entire proprioceptive input. Gap RMSE measures the error of the signed forward difference at 1.6\,s for query 2. $^{*}$The primary layout uses a different command histogram. \tbl{limits}{Identity checks} \enspace / \enspace \tbl{tile_effect}{Effect estimates}.}
+
+For identical histories and equal odds, any common output $u$ incurs average squared error
+\[
+ \tfrac12\big[(u-x^A)^2+(u-x^B)^2\big]
+ =\left(u-\tfrac{x^A+x^B}{2}\right)^2+\tfrac14(x^A-x^B)^2.
+\]
+The weak layout gives a lower bound of 6.870\,mm$^2$ for the terminal forward coordinate of command 2, averaged over these pairs. The bound is zero on commands 0 and 5, which never reach the far tile. Distinct inputs remove this particular collision. They give no guarantee of accurate prediction.
+
+\begin{center}
+\includegraphics[width=.98\linewidth]{figures/contact.pdf}
+\end{center}
+\captext{\textbf{Figure 3.} Left, number of families with any foot contact on the query tile. Right, root mean square of the signed travel difference for command 2. The orange curve averages predicted magnitudes over five fits. The remaining distance between the curves is different from the error on the signed effects. \tbl{time_course}{Time series}.}
+
+The sensor gate predicts a 1.255\,mm RMS effect against the measured 5.242\,mm. Its signed effect error is 5.434\,mm. Predicting zero gives 5.242\,mm and a ridge model trained on the same primary histories gives 4.635\,mm. The intervention can be read from these records more effectively than our learned weighting exploits it. Command 2 is a diagnostic chosen for contact, separate from the primary all-command test.
+
+\newpage
+\sectiontitle{6}{Does memory reveal its own reliability?}
+\head{Reading contact under identical commands}
+In a secondary layout the last record pairs commands 5 and 1. All families receive identical commands. On path A the reference robot reaches the second tile in 107 of 128 families. A linear readout trained solely on training families uses this event as a simulator-supplied label. The forecaster never receives the label. We evaluate each twin as a separate observation for the AUC and retain families for uncertainty accounting.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Source & AUC & AUC after averaging twins\\
+\midrule
+Full proprioceptive input &0.730&0.733\\
+Frozen sensor-gated memory &0.739&0.740\\
+Frozen command-gated memory &0.745&0.748\\
+Negative forward spread, sensor gate &0.518&0.506\\
+Weight assigned to path A, sensor gate &0.438&0.436\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{\textbf{Table 4.} The learned readout detects some contact information. The last two rows use fixed directions, respectively narrower forecasts and larger weights for contact. The event is contact on the \emph{historical} path. It need not predict risk on the loaded pair. \tbl{readouts}{Readouts}.}
+
+\head{Uncertainty under noise and different exposure}
+For the terminal $x$ of command 2, divide absolute error by predicted standard deviation with a 0.25\,mm minimum. On 64 calibration families, use the larger ratio across the two worlds and take the 59th order statistic. Recompute it for each layout and fit. The resulting nominal 90\% intervals target simultaneous coverage of the two branches in one new family.
+
+On the weak and informative layouts, mean interval widths are 44.01 and 43.39\,mm. Paired coverage is 95.6\% and 94.2\%, while absolute errors are 7.49 and 7.62\,mm. Narrower intervals after separate calibration do not imply better prediction. In the fixed intermediate layout the rank correlation of predicted spread with family squared error is 0.082. It is 0.080 with independent sensor noise and 0.080 with common offsets. Both perturbations have scale 0.1 in standardized sensor units and use eight paired repeats. They perturb recorded readings after the walk.
+
+\head{Redundant paths, longer paths and missing records}
+Two copies of the same path give raw MSE 0.8902. A new measurement of that path gives 0.8865, a path pair sharing its last edge gives 0.8866 and two edge-disjoint paths give 0.8804. The number of records stays fixed. Exchanging the sensor gate's weights and log sum across paired worlds changes primary energy from 0.74402 to 0.74399. There is little sensitivity to which twin supplied these weights.
+
+On single paths of three, five and seven edges the same recurrent model yields raw MSE 0.8962, 0.8989 and 0.9030. Moving the final record between seven storage slots and restoring the supplied path order exactly reproduces the input by construction. Masking that record yields 0.9007. Storage relocation checks indexing. The length test alone cannot establish physical composition, since different links also change which interactions were observed.
+
+\lab{Changing the link between past and future}
+Keep histories fixed and switch the far material after the historical walks with probability $1-p$. Weight the two separately simulated losses by $p$ and $1-p$. Mean sensor-gated raw MSE is 0.8761 at $p=1$, 0.8806 at $p=0.5$ and 0.8851 at $p=0$. This is an imposed shift in the surface between sessions. It gives no evidence that one can infer the switch probability from unlabeled histories.
+
+\newpage
+\sectiontitle{7}{When could a probe change the first action?}
+The forecaster makes one choice among eight commands. Let $C_{wag}$ be the Euclidean terminal distance in millimetres from the future of command $a$ in world $w$ to goal $g$. Our five goals in the initial body frame are $(0,0)$, $(100,0)$, $(180,-70)$, $(180,70)$ and $(250,0)$\,mm. We measure regret by subtracting the minimum realized cost for that world and goal. The sensor gate incurs 0.374\,mm on average at 1.6\,s. The action mean incurs 0.350\,mm.
+
+\head{A narrow measure of the value of knowing the tile}
+Consider a privileged evaluator given both outcome matrices and equal odds, with the realized tile hidden. The benefit of revealing just its identity, for one family and goal, is
+\[
+ V_g=\min_a\frac{C_{Aag}+C_{Bag}}{2}
+   -\frac{\min_a C_{Aag}+\min_a C_{Bag}}{2}\ \geq 0 .
+\]
+This diagnostic was added after the forecast analysis. It is an upper bound on the gross value of a signal about this binary identity under the same information and an unchanged starting state. A real step may also reveal pose, load or controller state and change the robot's position. We do not measure those gains or costs here.
+
+\begin{center}
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-&\multicolumn{3}{c}{Platform}&\multicolumn{3}{c}{Spring}\\
-\cmidrule(lr){2-4}\cmidrule(lr){5-7}
-Observed links & 3 & 5 & 7 & 3 & 5 & 7\\
+Goal $(x,y)$ in mm & $(0,0)$ & $(100,0)$ & $(180,-70)$ & $(180,70)$ & $(250,0)$ & All\\
 \midrule
-Matrix & .008047 & .012553 & .015388 & .000796 & .000857 & .000996\\
-Additive & .011582 & .016944 & .020028 & .001018 & .001073 & .001222\\
-Learned recursion & .006108 & .009313 & .012148 & .000685 & .000791 & \textbf{.000934}\\
-Trace prediction & .006616 & .010044 & \textbf{.013194} & .001043 & .001216 & .001437\\
-Matrix, no alignment & .016032 & .022784 & .028023 & .000857 & .000963 & .001163\\
-Outer links only & .629430 & .626855 & .640119 & .576949 & .618304 & .587927\\
+Changed best command & 0 & 9 & 1 & 5 & 7 & 20\\
+Mean $V_g$ in mm & 0 & 0.041 & 0.011 & 0.045 & 0.048 & 0.029\\
 \bottomrule
 \end{tabular}
 \end{center}
-\captext{\textbf{Table 1.} Latent MSE, lower is better. Bold entries are the development-selected comparisons. The additive method computes $a-b+c$. Learned recursion adds a trained nonlinear residual to this expression. Trace prediction uses that recursion to predict all 16 sensor values, then projects them for scoring. The additive and matrix networks have 11,270 parameters. Learned recursion has 16,522 and trace prediction has 17,432.}
+\captext{\textbf{Table 5.} The final count is the union across goals. The final value averages the five goals and 128 families. A family bootstrap gives a descriptive 95\% interval of 0.013--0.048\,mm. \tbl{information}{Summary} \enspace / \enspace \tbl{information_families}{Family decisions}.}
+
+\head{Forecast substitution, width and visual transfer}
+A separate linear diagnostic fits latent predictors on 64 and 256 training families using common train-only projections of width 1, 8, 16 or 32. We retain or refit the cost decoder on the same 64 calibration families. Both horizons use the observed 1.6\,s histories. Each target projection uses the corresponding 0.8 or 1.6\,s future prefix. For the visual comparison we supply one fixed-camera grayscale $48\times36$ render at the end of command 2 on each of path A's three edges. The corresponding sensor control uses the same three instants.
 
 \begin{center}
-\includegraphics[width=.98\linewidth]{memory-pairs.pdf}
-\end{center}
-\captext{\textbf{Figure 2.} Positive differences favor the matrix memory. Nine of twelve platform fits have positive differences. Large adverse differences in a few fits outweigh the smaller improvements. We retain all initializations.}
-
-\lab{Primary result}
-The reference minus matrix differences are $-.002193$ on the platform and $-.000062$ on the spring, with adjusted 97.5\% intervals $[-.008825,.002272]$ and $[-.000208,.000086]$. The predefined practical test required a positive lower bound on $0.95L_{\mathrm{reference}}-L_{\mathrm{matrix}}$ for both domains. Neither passes. We use 10,000 paired crossed resamples of family and initialization indices. Intervals condition on one training set and target map per domain.
-
-\lab{What the comparison leaves open}
-A known-law observer can invert the platform's first measured displacement and predict essentially exactly. A spring parameter grid also produces low physical regret. Replacing the second history with another family's measurement raises matrix MSE to 2.233 and 2.520. Such replacements may violate the physics. They motivated a test with coherent interventions.
-
-\newpage
-\head{4\quad Moving one piece of evidence}
-\lab{Changing the world without changing six of the histories}
-In a first check with 768 paired families per domain, a change to the second link altered the optimal action in 446 platform and 371 spring pairs. The matrix model chose both plans correctly on 81.9\% and 57.3\% of these switches. Differences in predicting changes relative to the selected controls remained inconclusive. We subsequently specified a distinct intervention with 1,024 additional families per domain and the same frozen fits.
-
-Cut the seven-link path at one of its five internal edges. On the prefix side, multiply actuator scales by $s$ and environmental response scales by $1/s$. For the spring, multiply masses and stiffnesses on that side by $s$. Paired worlds use $s=\exp(\pm .30)$. The changes cancel on every edge inside the prefix. Nothing changes inside the suffix. Only the edge at the cut carries the difference. Since the query endpoints always lie on opposite sides, the two required query futures stay fixed across locations. We restrict initial scales so every individual parameter stays within the simulator ranges.
-
-\begin{center}
-\includegraphics[width=.97\linewidth]{memory-evidence.pdf}
-\end{center}
-\captext{\textbf{Figure 3.} Each row is a separate pair of worlds. Orange marks the sole differing memory. At right, the first platform family's displacement for candidate 1 is the same at all five locations for each gain. We check equality numerically. A model sees only one chain at a time, without the alternative, location or gain label.}
-
-\head{A lower bound for a model missing any link}
-Let $Z_+,Z_-$ be the target embeddings of all candidate futures. In this section $\|.\|^2$ denotes mean squared coordinates. A predictor that ignores the changed edge must return the same forecast $p$ on both worlds. The mean of its two losses is
-\[
-  \frac12\sum_{b\in\{+,-\}}\|p-Z_b\|^2
-  =\left\|p-\frac{Z_++Z_-}{2}\right\|^2+
-  \underbrace{\frac14\|Z_+-Z_-\|^2}_{B_Z}.
-\]
-Thus $B_Z$ lower-bounds the loss even if the predictor knows both possible futures. For physical costs $C_b(a)$ and regret relative to the best candidate in each world, the analogous bound is
-\[
- B_R=\min_a\tfrac12(C_+(a)+C_-(a))-\tfrac12\sum_b\min_a C_b(a).
-\]
-Indeed, a common action distribution cannot beat the least expensive action under the mixture. Both bounds also hold in expectation for randomized predictors that receive identical evidence.
-
-\lab{Why take the worst position?}
-For each family and fit, average loss over the two signs at each location, then take the maximum $W$ across locations. A model insensitive to even one internal link on that family has $W\ge B$. A positive mean $B-W$ rules out systematic insensitivity on every family. It cannot certify every individual prediction. Moving the location prevents success by tracking only a fixed subset of links.
-\newpage
-\head{5\quad Using a memory and choosing a plan}
-\lab{Four comparisons on new families}
-The secondary experiment was specified on GitHub after the first architecture test and before generating the new families. For each action add the projected training mean back to the predicted embedding. Select the candidate closest to an independently supplied goal trajectory in the same embedding space. Regret is excess mean squared sensor distance from the goal relative to the best candidate. Positions, commands and versions within a family remain together when resampling.
-
-\begin{center}\small
-\begin{tabular}{@{}llrrr@{}}
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
-Domain & Loss & Blind lower bound $B$ & Matrix $W$ & 98.75\% interval for $B-W$\\
+Inputs at width 16, 1.6\,s & Initial & Updated & Refit & True embedding\\
 \midrule
-Platform & Latent MSE & .120673 & .004812 & $[.113306,.118347]$\\
-Spring & Latent MSE & .447834 & .000481 & $[.439590,.455139]$\\
-Platform & Regret & .000019 & .000017 & $[-.000006,.000010]$\\
-Spring & Regret & .007785 & .011868 & $[-.006156,-.002053]$\\
+Three sensor paths &0.870&1.202&1.000&2.130\\
+Path A, final sensors &0.603&0.610&0.489&3.035\\
+Path A, rendered frames &0.684&0.838&0.927&2.149\\
 \bottomrule
 \end{tabular}
 \end{center}
-\captext{\textbf{Table 2.} Positive gaps favor the full predictor over the bound. Values average the worst position per family and fit. Intervals use 10,000 paired crossed draws and Bonferroni adjustment for these four comparisons. A negative gap does not imply a specific blind policy would outperform the model. The bound grants privileged information.}
+\captext{\textbf{Table 6.} Mean regret in mm. The final column substitutes privileged realized embeddings into a decoder fitted on predictions. The input distribution changes. It is an intentionally mismatched diagnostic. \tbl{transfer}{All 24 combinations} \enspace / \enspace \tbl{decisions}{Direct costs and two-command controls}.}
 
-\lab{Prediction passes in both systems}
-All twelve matrix initializations have positive mean embedding gaps in both systems. Additive, freely learned and trace models also beat the bound. The learned recursion's worst-position MSE is .003793 and .000457, respectively. Using only the outer links yields .574804 and .555746. The predictive result is shared across architectures. The physical decision effect is unresolved for the platform and fails the criterion on the spring. The optimal plan changes across versions in only 10.2\% of platform families, compared with 51.0\% for the spring.
-
-\begin{center}
-\includegraphics[width=.94\linewidth]{memory-resolution.pdf}
-\end{center}
-\captext{\textbf{Figure 4.} Exploratory sensitivity analysis. For each family and fit, count success only when $W_Z<B_Z$ across all five positions. Horizontal coordinates are the magnitudes $t$ in $s=\exp(\pm t)$ on a log axis. Curves overlap near 100\%. The original test used $t=.30$. All other amplitudes reuse the same underlying families.}
-
-\lab{How small a change can be resolved?}
-For two possibly different predictions, their mean squared error splits into squared midpoint error plus one quarter of squared contrast error. Consequently, $W_Z<B_Z$ implies a positive inner product between the predicted and true changes at every location. This is a sufficient test. Failure does not imply complete insensitivity. On the platform, the matrix pass rate drops from 92.6\% at .06 to 44.4\% at .03 and 5.4\% at .015. On the spring it stays above 99\% at .015. These exploratory rates use 12 fits on the same 1,024 families per domain. They are distinct from action accuracy.
+The predictor update reduces latent MSE in 15 of 24 configurations. Regret can move in either direction. A sample size increase, projection width, goal geometry and decoder conditioning all matter here. The cost results do not rescue the failed forecast criterion.
 
 \newpage
-\head{6\quad When more histories carry the same error}
-Suppose tile is unusually compliant under one specific load. Repeating the trial reduces measurement noise, yet every repetition carries the same physical discrepancy. A second sequence of reference loads and surfaces might be more useful. We now hold the number of records fixed while changing which physical interactions they represent.
+\sectiontitle{8}{Interpretation and reproducibility}
+\head{Recognition, forecasting and intervention}
+The same evidence supports different claims. A learner can recognize whether an earlier walk reached the far tile. It can reduce average error by learning typical movements. It can still underestimate the signed change caused by the floor. The third test is especially important when the action has a large predictable component and a small material-dependent component.
 
-\begin{center}
-\includegraphics[width=.98\linewidth]{evidence-paths.pdf}
-\end{center}
-\captext{\textbf{Figure 5.} Two routes, six observations, one unobserved query $(B0,E0)$. A repeated pair has the same physical response and a fresh sensor reading. The last layout is withheld from fitting and model selection. Confirmation uses longer versions of these routes.}
+The paired change and the ridge comparison identify a specific failure to investigate. The data contain a transferable signal for command 2. A low-dimensional target trained on unconditional variance may give too little weight to that signal. A control that predicts it better on the same histories also rules out attributing the entire error to missing information. This experiment does not isolate a cause among target compression, path weighting and optimization.
 
-\lab{A reference calculation}
-Let $X_i=Q+U_i+N_i$ be two route estimates of a response $Q$ and let $Y=Q+T$ be the target. All variables on the right are centered Gaussian with respective variances $v,s^2,n^2,t^2$. The only dependence among them is correlation $\rho$ between the persistent errors $U_1,U_2$. The route difference is independent of the average and the target. Thus, writing $c_\rho=((1+\rho)s^2+n^2)/2$, regression on the average gives
-\[
- R_\rho=\mathrm{Var}(Y\mid X_1,X_2)=t^2+\frac{v c_\rho}{v+c_\rho},\qquad
- R_1-R_0=\frac{v^2 s^2}{2(v+c_1)(v+c_0)}.
-\]
-At $s=0$ the two routes are equivalent in this calculation. A positive persistent variance favors distinct routes if $v>0$. The target-only variance remains. This calculation gives no sensor-level bound for nonlinear dynamics.
+\head{Two questions that can share one simulator}
+Physical-JEPA asks what a frozen predictor knows before any experience on a held-out pair. Probe-or-Step asks when paying for a new observation can improve a decision. A shared implementation of the robot, controller, branch state and contact logger would make their physical settings comparable. Their evaluation contracts must remain separate. Allowing a probe into the first test would change the question.
 
-\lab{Breaking exact composition}
-For each pair draw one independent uniform $u$ on $[-\sqrt{3},\sqrt{3}]$ and reuse it across commands and measurements. Add $.125\alpha u$ to log stiffness-to-mass ratio or rotate the planar response on the left by $.17\alpha u$ radians. Independently vary fresh sensor noise between zero and 3.5\% of the training scale. The effect also applies to the held-out query. The physical estimator inverts each measured response, composes each route and averages the estimated query parameters. It knows the dynamics.
+A next study could lock the predictor on new families, then compare an immediate action, a matched delay and a paid physical probe from the same launch. Account for the new state, elapsed time and safety cost. First choose a decision where the hidden surface can change an outcome by a meaningful amount. The small mean value in Table 5 gives little leverage for a demonstration on the current goals. No result here establishes the benefit of an exploratory step.
 
-\begin{center}
-\includegraphics[width=.93\linewidth]{evidence-pilot.pdf}
-\end{center}
-\captext{\textbf{Figure 6.} Pilot reduction in squared error of the seven latent action differences by using distinct routes, $\alpha=0,.5,1$. Whiskers show unadjusted paired 95\% intervals over 1,024 families per domain. Horizontal offsets separate the two noise levels.}
+\head{Limits of the migration}
+These simulations use one biped, one walking policy and two coupled changes in contact settings. The seam geometry and common starting tile are fixed. The same 128 development families support all diagnostics. Sensor noise is injected offline. The grayscale images come from an external camera. We have no hardware evidence, unseen confirmation set or estimate of real-world robustness.
 
-\lab{Pilot decision}
-Under full interaction and sensor noise, route diversity reduces error from .4148 to .2668 on the spring and .6002 to .3607 on the platform. Under sensor noise alone the differences are close to zero. A fixed shrinkage toward the training mean already improves direct inversion at full interaction. We therefore ask what a learned memory can recover without the equations.
+Earlier experiments in this project included grasping, prescribed stance, sliding objects, spring laws and analytical identifiability arguments. We carry their empirical questions into a common walking task. Their original mechanics, numerical margins and theorems remain in the \gh{tree/e18ee348d34ad48054bff642b893f182b8f24f06}{historical revision}. A simulated foot contacting a tile cannot reproduce a gripper or prove a law about springs.
 
-\newpage
-\head{7\quad Can disagreement predict uncertainty?}
-The networks do not observe whether interactions compose exactly. They receive two paths of sensor histories and a bit identifying each pair common to both. Could disagreement between paths tell them when the shared physical response is hard to predict?
+\head{Audit trail and sources}
+{\small
+The \gh{commit/e45eb9625860bb5a719166362e72329df795638a}{development design} predates the new bank. An initial run exposed a reference with the same far-tile settings as A. We discarded it before fitting, changed the reference to $(0.018,0.85)$ and added distinctness checks. Four full-family replays reproduced the same array hashes. The \gh{tree/5f49d71317a85b6c58c004a89d6c01a6d4c8b25c/experiments/microduck}{pinned code}, \tbl{families}{family hashes} and \gh{tree/main/results/microduck}{all tables} provide the reproduction record.
 
-\lab{A diagnostic prediction}
-In the scalar example, replace $U_i$ by $C U_i$ for an unobserved Bernoulli regime $C$ of mean $\pi$, independent of the other variables. Keep target variance fixed for this illustration. Let $D=X_1-X_2$ and let $E$ be the error of the simple average in predicting $Y$. Conditional on $C$, the sum and difference are independent Gaussian variables. The conditional second moments are $2n^2+2C(1-\rho)s^2$ for $D$ and $t^2+n^2/2+C(1+\rho)s^2/2$ for $E$. Hence
-\[
- \mathrm{Cov}(D^2,E^2)=\pi(1-\pi)(1-\rho^2)s^4.
-\]
-At complete overlap $D$ contains only sensor noise. With distinct paths it provides information about squared error when both regimes occur and $s>0$. A useful test is therefore to disrupt the disagreement input while preserving the number of observations. This supplementary calculation concerns a simple estimator. The nonlinear experiment varies target variance as well.
+[1] T. Gneiting and A. Raftery. \href{https://doi.org/10.1198/016214506000001437}{Strictly Proper Scoring Rules, Prediction, and Estimation}. JASA, 2007. \enspace
+[2] \href{https://github.com/google-deepmind/mujoco}{MuJoCo}. \enspace
+[3] \href{https://github.com/Rhoban/bam/tree/7aa9bb8c2d6d926fb60972e3de121893a3d7d6ec}{Rhoban BAM}. \enspace
+[4] \href{https://huggingface.co/pollen-robotics/microduck-policies/tree/v10}{Pollen Robotics velstand v10}.
 
-\lab{A distribution over recombined memories}
-Each history and its match bit produce four-vectors $m_e,b_e,c_e$. Compose the nominal embeddings separately along both paths using the matrix chart in Section 2. Denote the two outputs by $q_1,q_2$, path length by $L$ and fraction of shared pairs by $r$. The model predicts a bounded scalar $g$ and draws a noisy chart input for each observation.
-\[
- d=\log(1+100\norm{q_1-q_2}^2/L),\quad
- g=.05+2.95\,\sigma(\mathrm{MLP}(d,r)-.75),\quad
- \tilde m_e=m_e+\tfrac14g(b_e U_e+c_e V_e).
-\]
-Here $U_e,V_e$ are fresh standard normal latents. Repeated measurements share the first draw. Exact copies share both. Compose the sampled paths and average their responses. A single latent draw supplies predictions for all eight actions. No supervision identifies a coordinate with a physical parameter. The gate was introduced after development data showed that a model without it gave similar spread under both regimes.
-
-\lab{Prediction target and decision}
-Fit a common target encoder on 2,048 disjoint reference families. Stack two-dimensional embedding differences for actions 2 through 8 relative to action 1 as $W$. Given predictive draws $W',W''$, use the energy score [14]
-\[
- S=\big(\E\norm{W'-W}-\tfrac12\E\norm{W'-W''}\big)/\sqrt{14}.
-\]
-Training uses this loss on futures and contrasts plus a mean stabilizer. Evaluation uses 20 draws and all distinct sample pairs. For planning, a common ridge map fitted on the reference set reconstructs sensor traces from all eight embeddings. Minimize sample-average goal cost. Also retain direct trajectory choices.
-
-\lab{Locked comparison}
-Fit on pairs of length-three paths. Each domain uses eight independent training populations, two initializations and eight neural predictors, totaling 256 confirmation fits. Test two length-seven paths with only their first pair shared, using 1,024 new families per domain and equal sensor noise. Both regimes share the same base families and noise. Controls include direct trajectories, a learned recursion, pooled memory, known equations, uncoupled noise and removal of the scale network. Compare against the strongest stand-alone development control for each regime and domain. We require a 5\% reduction in each comparison.
-
-\lab{Matched intervention}
-We evaluate the very same model a second time with only the gate's inputs taken from the matched opposite regime. Overlap, body, environment, candidate actions, measurement noise and random samples remain fixed. A penalty indicates that the gate uses the part of path disagreement sensitive to interaction effects. This test requires paired simulations.
-
-
-\newpage
-\head{8\quad Partial overlap on new physical families}
-\lab{No primary advantage}
-Table 3 reports every primary comparison. The adaptive predictor misses all four 5\% energy margins. With interactions present its mean scores improve by 1.1\% and 1.7\% over the selected controls. When composition is exact the deterministic physics estimator is much stronger. None of the four physical regret comparisons clears its separate 5\% threshold.
-
-\begin{center}
-\small
-\begin{tabular}{@{}lllr r l@{}}
-\toprule
-Domain & Effect & Control & Adaptive & Control score & Adjusted interval for margin\\
-\midrule
-Spring & Zero & Physics & .0852 & .0107 & $[-.0842,-.0675]$\\
-Spring & Full & Trajectory & .3741 & .3781 & $[-.0229,-.0066]$\\
-Platform & Zero & Physics & .1795 & .0424 & $[-.1650,-.1253]$\\
-Platform & Full & No gate & .4773 & .4856 & $[-.0204,-.0117]$\\
-\bottomrule
-\end{tabular}
-\end{center}
-\captext{\textbf{Table 3.} Mean energy score, lower is better. The margin is $.95 S_{\mathrm{ref}}-S_{\mathrm{adaptive}}$. A positive lower bound is required. All intervals in this section use 20,000 paired bootstrap draws over training populations and physical families with Bonferroni adjustment for 30 planned contrasts. Eight training populations limit accuracy in the tails.}
-
-\lab{Disrupting a single computation}
-On the equal mixture of regimes the score penalty from exchanging the gate input is .0429 $[.0350,.0514]$ for the spring and .0211 $[.0166,.0258]$ for the platform. For repeated paths it is .00024 and .00014. Both intervals lie inside the locked equivalence band of $\pm .003$. Both differences in penalties exceed the .005 criterion. The gate uses information beyond the number of records.
-
-\lab{What the comparison isolates}
-Relative to a control using the candidate mean and training residuals scaled by counts, energy falls 10.7\% and 6.3\%. Permuting the particles independently across actions also worsens both scores beyond the 2\% margin. But giving remeasured pairs independent perturbations performs at least as well on average. The gate clears the 2\% improvement threshold over the corresponding model without it only on the spring. A physics estimator that switches its error scale using path disagreement scores .1972 and .2684 on the mixture, lower than the candidate's .2296 and .3284. The intervention supports a specific computation. It does not demonstrate JEPA superiority.
-
-\begin{center}
-\includegraphics[width=.94\linewidth]{evidence-coverage.pdf}
-\end{center}
-\captext{\textbf{Figure 7.} Coordinate coverage of the range of 20 predictive draws. The dashed line marks $19/21$ under exchangeability. Partial-overlap coverage averages 89.3\% in both systems. It splits into 97.4\% versus 81.2\% on the spring and 97.5\% versus 81.1\% on the platform. Aggregate calibration conceals opposite conditional errors.}
-
-\lab{An unseen effect}
-For matched worlds with the same histories and opposite hidden target effects, coverage falls to 80.8\% and 80.5\%. Both fail the tolerance of five percentage points. The missing interaction remains a source of uncertainty even if both paths agree.
-
-\lab{Reading the negative control}
-Two copies of the same experiment should preserve the distribution of a single observation. Feeding one draw to both copies gives the same forecast as evaluating one branch. This is a property of the sampling rule. It does not imply that the network can recognize hidden correlations between different pairs.
-
-\newpage
-\head{9\quad Can a memory tell which contact matters?}
-\lab{An identical-command test in simulation}
-A load compresses a spring. A second spring engages only after the load moves far enough. A weak command can leave that threshold unknown. A stronger command on the right pair can reveal it. We ask whether a memory uses the resulting measurement when predicting the first movement of an unseen pair. We vary stiffness, damping and actuator gain across families. We remove an unknown constant sensor offset by centering each record.
-
-Body $i$ applies preload $P_i$. The second spring on support $j$ engages at force threshold $T_j$ in the primary spring. With stiffness $k$, damping $c$ and gain $a$, displacement $x$ from equilibrium in units of 10 mm obeys $\tau\dot x+x+3(x-g_{ij})_+=bu$, where $g_{ij}=100(T_j-P_i)/k$, $\tau=c/k$ and $b=100a/k$. A small step identifies $\tau$ and $b$ from noiseless samples. Active contacts identify gaps, while inactive ones constrain them from below. Two linear programs bound the missing gap, allowing all compatible scales $100/k$. The strongest future is resolved if these bounds imply the same response. Noise still limits estimation.
-
-\lab{Intervention and control}
-In each of \relFamilies{} development families, reflect the preload and stop setting of the two internal nodes on one of three paths about their respective midpoints. The 18 commands, target futures, sensor noise and remaining paths are unchanged. The history given to the model is noisy. Each model sees one history at a time. Neither model receives contact labels.
-
-For query $u$, a network assigns each edge a positive value $v_e(u)$. We combine learned path codes with weights proportional to $(\sum_{e\in p}v_e(u))^{-1}$. These values are learned by future prediction. The control supplies only commands to the weight computation. Both models retain the traces in their path codes, have the same size and predict eight actions jointly. We use \relFits{} training populations of 4,096 families each, 32 draws and the energy score of Section 7.
-
-\begin{center}
-\includegraphics[width=.993\linewidth]{reliability.pdf}
-\end{center}
-\captext{\textbf{Figure 8.} A. Positive values favor sensor-dependent weights. B. Exploratory discrimination of whether the 6.2 N response is determined by the clean history. We fit separate linear probes to frozen features using labels from other simulations. Forecast SD uses the negative analytic terminal standard deviation directly. Chance AUC is 0.5.}
-
-\lab{The weighting test fails}
-The full model wins \relWins{} of \relFits{} fits. Energy averages \relFullEnergy{} against \relControlEnergy{} for the control. The gain is $\relGain$ with a descriptive 95\% crossed bootstrap interval $[\relLower,\relUpper]$, missing the planned 5\% improvement. Its trajectory MSE is \relFullRaw{} mm$^2$, down \relPrior\% from the disagreement model, versus \relControlRaw{} for the command gate, \relPoolRaw{} for direct prediction and \relPhysicsRaw{} for a fit of the known physical law. Exchanging only the weights and total precision between twins raises mean energy to \relSwapEnergy{}. Disrupting this computation can hurt even when a separately trained control performs equally well.
-
-\lab{Information in memory and reported uncertainty}
-In \relChanged{} pairs only one history resolves the query. A common scale calibrated on separate families gives 90\% intervals of mean width \relWide{} and \relTight{} mm on the ambiguous and resolved sides. Coverage is \relCoverA\% and \relCoverR\%. The \relNarrow\% contraction misses the 10\% criterion. At 6.2 N the corresponding trajectory errors average \relHighA{} and \relHighR{} mm$^2$.
-
-A linear probe on the pooled state reaches AUC \relState{} versus \relControlState{} in the command control. The model's own spread gives \relSpread{}. Structural identification and noisy prediction error are different targets. This exploratory gap motivates testing their relationship on new families. \gh{blob/main/research/reliability-results.md}{Design, controls and full results}.
-
-\newpage
-\head{10\quad Interpretation and limits}
-\lab{What transfers}
-The model can use a record along a chain and change its uncertainty when two paths disagree. Holding the record count fixed is important. With persistent physical effects the squared contrast error falls by .2670 and .3239 when replacing repeat measurements by distinct paths. Without those effects it falls by only .0155 and .0303. The same interaction is present for deterministic physical inversion. The benefit is partly a property of the evidence available to any predictor.
-
-\lab{Why a decision gain remains open}
-In the first study, even exact spring embeddings incur .011757 regret under the distance rule on the relocation families. The full model incurs .011868 at its worst position. Scoring a direct trajectory predictor gives .00000682 in a post hoc comparison. The second study uses a training-only ridge reconstruction for all models and preserves direct choices. With full effects and partial overlap its spring regret is .00725 against .00685 for a physical reference. On the platform it is .00121 against .00095 for a pooled predictor. The tasks and readouts differ across studies.
-
-\lab{Prior work}
-Missing combinations [1], persistent context [2,3], compositional dynamics [4--9], cycle consistency [10], probabilistic JEPA [11], shared mechanisms [12] and calibration after contact [13] are established precedents. Our controlled question is whether path disagreement across \emph{other} physical pairs informs the distribution of action effects at a pair with zero local transitions. We make no priority claim for the algebra or the scalar calculation.
-
-\lab{Scope and reproducibility}
-The graph, common action semantics and compact target are supplied or fitted in advance. The shared encoder limits evaluation to its retained features. The simulated mechanisms and perturbation laws constrain generalization. The earlier study regenerated all 17 tables on one machine. For the new study we archive 320 fitted states and a replay procedure. Separate calculations check the energy score and physical regret for one fit per domain. Independent replication, transfer to visual models and hardware validation remain open. The contact pilot in Section 9 is separate from the primary tests.
-
-\lab{Follow-up pilots}
-\gh{blob/main/research/action-results.md}{Identical histories} can precede different responses. A \gh{blob/main/research/contact-results.md}{contact cue} can lose its value under an invisible change in transfer. In a \gh{blob/main/research/preload-results.md}{two-spring pilot}, exchanging commands at fixed contact count resolves some actions. The fixed-command comparison in Section 9 adds unknown mechanics and directly tests sensor-dependent weights.
-
-\head{References and audit trail}
-{\fontsize{8.45}{10}\selectfont\setlength{\parskip}{1.7pt}
-[1] H. Wang et al. \href{https://haoliangwang.github.io/assets/papers/Generalizing_physical_prediction_by_composing_forces_and_objects.pdf}{Generalizing physical prediction by composing forces and objects}. CogSci, 2022.\par
-[2] S. R. Pinon et al. \arx{2611.38780}{LeM\'emoire: Memory-Conditioned JEPA World Models for Planning in Changing Worlds}. 2026.\par
-[3] Y. Yan et al. \arx{2611.38657}{Scaling to Adapt: Amortized In-Context Dynamics Adaptation in Visual World Models}. 2026.\par
-[4] S. Yi et al. \arx{2612.07233}{Compositional Embodied World Models via Implicit Coupling}. 2026.\par
-[5] O. Dats. \href{https://proceedings.mlr.press/v326/dats26a.html}{On the Geometry of Analogical Reasoning in Latent Space}. GRaM, 2026.\par
-[6] H. Keurti et al. \href{https://proceedings.mlr.press/v202/keurti23a.html}{Homomorphism AutoEncoder -- Learning Group Structured Representations from Observed Transitions}. ICML, 2023.\par
-[7] Z. Wang et al. \arx{2605.24578}{World Models as Group Actions}. 2026.\par
-[8] F. J. Kir\'aly et al. \href{https://jmlr.csail.mit.edu/papers/volume16/kiraly15a/kiraly15a.pdf}{The Algebraic Combinatorial Approach for Low-Rank Matrix Completion}. JMLR, 2015.\par
-[9] S. Holmes et al. \arx{2609.38594}{FAST-Sync: Fast Group Synchronization for any Matrix Lie Group}. 2026.\par
-[10] G. Lerman and Y. Shi. \arx{1912.11347}{Robust Group Synchronization via Cycle-Edge Message Passing}. 2019.\par
-[11] Y. Huang. \arx{2601.14354}{VJEPA: Variational Joint Embedding Predictive Architectures as Probabilistic World Models}. 2026.\par
-[12] K. He et al. \arx{2609.30946}{OneWorld: Learning Consistent Physics Across Actions in World Models}. 2026.\par
-[13] B. Sengupta and J. Wang. \arx{2612.11970}{One Touch, Two Futures: Counterfactual Evaluation and Calibration for Contact World Models}. 2026.\par
-[14] T. Gneiting and A. Raftery. \href{https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf}{Strictly Proper Scoring Rules, Prediction, and Estimation}. JASA, 2007.\par
-\medskip
-\gh{blob/main/README.md}{Code and data} \enspace / \enspace
-\gh{commit/dd6d1ad431e71371842e625f8c4b218779dc2353}{Initial protocol} \enspace / \enspace
-\gh{commit/b954b0f1869fcba8eafd765d78c97f9c3419252a}{Architecture test} \enspace / \enspace
-\gh{commit/dccec9a4490780679afe985486f1e8182ffed2de}{Relocation test} \enspace / \enspace
-\gh{commit/431ef52afda50f950ff587e2f3dfced9e9db3a80}{Overlap test}. \enspace ArXiv links refer to preprints.
-}
+Figures 1--2 use unmodified meshes \copyright\ \href{https://github.com/pollen-robotics/microduck_rl/tree/5cb94acc14fdaeca0e0e2b20e076b18761db0aaf}{Pollen Robotics}. We added the two-tile scene, colors, camera and annotations. MicroDuck renderings are licensed under \href{https://creativecommons.org/licenses/by-nc-sa/4.0/}{CC BY-NC-SA 4.0}.}
 \end{document}

@@ -6,7 +6,13 @@
 
 The first study found that a shared reference can affect a decision. A proposed scalar loss failed against direct prediction. Wider controls limited the forecast substitution finding. A subsequent study identified a predictor–decoder compatibility issue. Keep that study as an auxiliary diagnostic. It did not establish the central capability. The scientific question stays fixed, and the current change is to the memory and the evaluation.
 
-## Current decision · 21 December 2026
+## Current decision · MicroDuck in MuJoCo · 21 December 2026
+
+At the user's request, all active empirical work now uses the articulated MicroDuck in MuJoCo. The prerequisite on a hardware trial remains in effect. Historical holds below describe earlier decisions. [Design](microduck-design.md) · [Evidence and migration map](microduck-results.md) · [Manuscript](../paper/main.pdf) · [Reproduction](../experiments/microduck/README.md)
+
+**Keep the simulator and reject the primary sensor-weighting claim.** The sensor-weighted predictor improves on the mean walk, yet misses both prespecified control margins. Under a paired tile change, a simple ridge model predicts the signed difference better. Next isolate how much tile information is lost by the target projection. Keep zero target-pair histories at inference and reserve new families for confirmation.
+
+## Previous decision · 21 December 2026
 
 **Close the fixed-command weighting pilot at development.** The [prospective design](reliability-design.md) tested whether a path should receive a different weight when its sensor traces reveal contact. The [results](reliability-results.md) show that the full predictor improves on the older JEPA, while blinding only its weighting branch to measurements performs slightly better. The new mechanism fails its 5% forecast and 10% contraction criteria. Keep the negative result and reserve independent confirmation families. P2 and MicroDuck stay closed.
 
