@@ -14,7 +14,9 @@ We trained an [action-conditioned JEPA](research/jepa-architecture.md) to predic
 
 **Original primary test.** The earlier [sensor-weighted PCA forecaster](experiments/microduck/train.py) gained **0.44%** over direct prediction and essentially zero over command-only weighting. It missed the prespecified **5%** criterion against both controls. On command 2 it predicted a 1.26 mm RMS effect against 5.24 mm measured, with 5.43 mm error. [Original results](research/microduck-results.md) · [Projection audit](research/projection-audit.md)
 
-**[Study 02 · Probe-or-Step](https://github.com/CLMNTGQ/probe-or-step/blob/main/paper/main.pdf)** asks whether paying for a new observation can improve a decision on the same simulated starts. The studies share physics and outcomes. The decision policy does not use a JEPA forecast.
+**[Study 02 · Probe-or-Step](https://github.com/CLMNTGQ/probe-or-step)** asks whether paying for a new observation improves a decision on the same simulated starts. Its policy does not use a JEPA forecast. [Read the paper (PDF)](https://github.com/CLMNTGQ/probe-or-step/blob/main/paper/main.pdf)
+
+**[Démiurge](https://github.com/CLMNTGQ/Demiurge)** is the shared MuJoCo simulator for the next experiments. Its [plate with mechanical memory](https://github.com/CLMNTGQ/Demiurge/blob/main/docs/MicroDuck-Specification.pdf) has been tested in isolation. The results above use the original two-tile setup.
 
 [Paper source](paper/main.tex) · [Original replay](experiments/microduck/README.md) · [Next steps](nextstep.md)
 
