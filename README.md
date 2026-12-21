@@ -1,5 +1,11 @@
 # Physical-JEPA
 
+**Physical memory and action · Study 01 of 02**
+
+[Next steps](nextstep.md) · [Architecture decisions](ADR/README.md) · [AI decisions](AIDR/README.md) · [Paper layout](paper/README.md) · [Study 02 · Probe-or-Step](https://github.com/CLMNTGQ/probe-or-step/blob/main/paper/main.pdf)
+
+This study predicts the first interaction on an unseen pair. The companion study asks when a fresh reading repays its cost. The numbers specify the reading order. Both studies remain independent simulations.
+
 ## Can a world model predict the effect of a floor change?
 
 A loaded MicroDuck crosses a familiar floor for the first time with this payload. Can its earlier walks on other load–floor combinations predict what happens next? We ask the model for eight action-conditioned futures before it sees any transition on the target pair.

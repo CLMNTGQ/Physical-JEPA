@@ -1,0 +1,48 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{series}[2026/12/21 v1.0 Physical memory and action]
+% Keep this file identical in the two paper directories. Each compiles offline.
+\RequirePackage[margin=24mm,top=23mm,bottom=22mm,headheight=20pt,headsep=11pt]{geometry}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern,amsmath,amssymb,booktabs,graphicx,microtype,fancyhdr,xcolor}
+\RequirePackage{titlesec}
+\RequirePackage{caption}
+\definecolor{ink}{HTML}{153447}
+\definecolor{teal}{HTML}{006F68}
+\definecolor{amber}{HTML}{9A4819}
+\definecolor{quiet}{HTML}{435D6A}
+\definecolor{mist}{HTML}{EFF5F4}
+\RequirePackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\newcommand{\PhysicalPaper}{https://github.com/CLMNTGQ/Physical-JEPA/blob/main/paper/main.pdf}
+\newcommand{\ProbePaper}{https://github.com/CLMNTGQ/probe-or-step/blob/main/paper/main.pdf}
+\newcommand{\SeriesSetup}[5]{%
+  \def\SeriesNo{#1}\def\SeriesShort{#2}\def\SeriesTopic{#3}\def\SeriesDate{#4}%
+  \hypersetup{pdftitle={#5},pdfauthor={#2 research project},pdfsubject={Physical memory and action in simulation. Study #1}}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink} PHYSICAL MEMORY \& ACTION}
+\fancyhead[R]{\sffamily\small\color{teal}\bfseries \SeriesNo\enspace/\enspace\MakeUppercase{\SeriesShort}}
+\fancyfoot[L]{\sffamily\small\color{quiet}Simulation\enspace/\enspace\SeriesTopic}
+\fancyfoot[R]{\sffamily\small\color{quiet}\SeriesDate\qquad\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal}\leaders\hrule height \headrulewidth\hfill}}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\renewcommand{\arraystretch}{1.12}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{15}{17.5}\selectfont}{\textcolor{teal}{\thesection}}{.72em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{\thesubsection}{.7em}{}
+\titleformat{\paragraph}[runin]{\sffamily\bfseries\color{teal}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{9pt plus 2pt minus 1pt}{3pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\titlespacing*{\paragraph}{0pt}{4pt}{.65em}
+\captionsetup{font=small,labelfont={bf,sf,color=ink},labelsep=period,justification=raggedright,singlelinecheck=false}
+\newcommand{\PaperTitle}[2]{%
+  {\sffamily\bfseries\fontsize{23}{26}\selectfont\color{ink}#1\par}
+  {\sffamily\large\color{quiet}#2\par}\vspace{2pt}}
+\newcommand{\Companion}[3]{%
+  \par\begingroup\setlength{\fboxsep}{7pt}%
+  \noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+  \small\sffamily\color{ink}\href{#1}{\bfseries #2}\enspace #3}}\par\endgroup}
+\newcommand{\lab}[1]{\par{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\captext}[1]{{\small #1\par}}
+\newenvironment{StudyAbstract}{\lab{Abstract}\ignorespaces}{\par}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
