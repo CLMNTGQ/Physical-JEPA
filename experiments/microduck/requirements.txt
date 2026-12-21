@@ -1,0 +1,10 @@
+# Python 3.12. Install PyTorch CPU separately as documented.
+numpy==2.3.5
+scipy==1.17.0
+mujoco==3.10.0
+onnxruntime==1.23.2
+colorama==0.4.6
+Pillow==13.0.0
+matplotlib==3.10.8
+PyOpenGL==4.0.0
+glfw==2.11.1
