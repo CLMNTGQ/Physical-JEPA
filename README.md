@@ -4,11 +4,11 @@
 
 **Direction A · Physical memory and transfer.** Predict what a familiar body will do in a familiar environment before seeing them interact. Learn from histories on other pairs. Identify what the available evidence cannot determine. The [standing directive](AGENTS.md) keeps the world model central and limits pivots to this question.
 
-[Active manuscript](paper/main.tex) · [Plan and decisions](research/direction-a.md) · [Original formulation](research/problem.md) · [Training and test specification](research/composition-lock.md) · [Reproduce the memory study](#reproduce-the-memory-study)
+[Active manuscript (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex) · [Plan and decisions](research/direction-a.md) · [Original formulation](research/problem.md) · [Training and test specification](research/composition-lock.md) · [Reproduce the memory study](#reproduce-the-memory-study)
 
 ### Latest diagnostic · Which commands reveal an unseen interaction?
 
-[Study and decision](research/preload-results.md) · [Proofs](research/preload-theory.md) · [Prospective protocol](research/preload-lock.md) · [Short paper](paper/preload.tex) · [Reproduce the study](experiments/preload/README.md) · [All tables](results/preload)
+[Study and decision](research/preload-results.md) · [Proofs](research/preload-theory.md) · [Prospective protocol](research/preload-lock.md) · [Preload paper (PDF)](paper/preload.pdf) · [LaTeX](paper/preload.tex) · [Reproduce the study](experiments/preload/README.md) · [All tables](results/preload)
 
 The same 18 commands produce the same number of contacts in each matched family. Swapping two of those commands completes an informative path between the body and support of interest. For the strongest query, the number of unambiguous clean futures goes from zero to all 1,024 families. At the smallest force, every future was already determined. With noisy measurements, mean trajectory MSE falls by 97.55% for the physical posterior, 35.96% for the disagreement JEPA and 87.54% for a larger direct network.
 

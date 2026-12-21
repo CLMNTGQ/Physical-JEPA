@@ -16,3 +16,7 @@ Physical-JEPA-Memory-Frozen.zip
 
 Physical-JEPA-Evidence-Frozen/
 Physical-JEPA-Evidence-Frozen.zip
+!paper/main.pdf
+!paper/preload.pdf
+paper/*.fdb_latexmk
+paper/*.fls
