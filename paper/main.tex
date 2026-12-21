@@ -8,7 +8,7 @@
 \hypersetup{pdftitle={Which Physical Histories Can a World Model Recombine?},pdfauthor={Physical-JEPA research project}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\small\bfseries\color{teal} PHYSICAL-JEPA}
-\fancyhead[R]{\sffamily\small\color{ink} Research draft \enspace / \enspace 19 December 2026}
+\fancyhead[R]{\sffamily\small\color{ink} Research draft \enspace / \enspace 21 December 2026}
 \fancyfoot[L]{\small\sffamily\color{ink} Physical memory and transfer \enspace / \enspace Controlled simulations}
 \fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
@@ -22,13 +22,14 @@
 \newcommand{\captext}[1]{{\small #1\par}}
 \newcommand{\arx}[2]{\href{https://arxiv.org/abs/#1}{#2}}
 \newcommand{\gh}[2]{\href{https://github.com/CLMNTGQ/Physical-JEPA/#1}{#2}}
+\input{reliability-values.tex}
 \raggedbottom
 \begin{document}
 {\color{ink}\sffamily\bfseries\fontsize{23}{26}\selectfont Which Physical Histories Can a\\World Model Recombine?\par}
-{\sffamily\large When do two histories provide independent evidence?\par}
+{\sffamily\large Which interactions reduce uncertainty about an unseen pair?\par}
 \vspace{2pt}
 \lab{Abstract}
-A robot encounters a familiar load and a familiar floor together for the first time. Can a world model predict their interaction from other pairs, and tell how uncertain that prediction should be? We study joint-embedding prediction across graphs of physical histories. Moving an informative record while keeping the required futures fixed shows that several models can use the decisive record on paths longer than those seen in training. In a second study we break exact composition and hold memory size fixed. Disrupting the disagreement signal between paths worsens probabilistic forecasts under partial overlap in two simulators. Its effect on repeated measurements is negligible by a prespecified criterion. Average coverage conceals overconfidence in the presence of persistent interactions. Neither study establishes a general architectural advantage or improved first actions.
+A robot encounters a familiar load and a familiar floor together for the first time. Can a world model predict their interaction from other pairs, and tell how uncertain that prediction should be? We study joint-embedding prediction across graphs of physical histories. Moving an informative record while keeping the required futures fixed shows that several models can use the decisive record on paths longer than those seen in training. In a second study we break exact composition and hold memory size fixed. Disrupting the disagreement signal between paths worsens probabilistic forecasts under partial overlap in two simulators. Its effect on repeated measurements is negligible by a prespecified criterion. Average coverage conceals overconfidence in the presence of persistent interactions. In a separate contact pilot, a linear probe can distinguish histories that determine a high-force response from ones that leave it ambiguous. Letting measurements determine the path weights fails to improve forecasts over a command-based weighting control. We find no general architectural advantage or improvement in first actions.
 
 \head{1\quad The missing physical interaction}
 A loaded robot has walked on a rigid floor. The unloaded robot has walked on the same floor and on foam. Can it predict its first loaded movement on foam? Each experience links a body to an environment. The unloaded robot on rigid ground supplies a reference even though neither its body configuration nor its environment is the one queried.
@@ -41,7 +42,7 @@ Form a bipartite graph. A history $h_{ij}$ contains the response of body $i$ in 
 \captext{\textbf{Figure 1.} An observed path joins body B0 to environment E0. Each solid link stores one history with responses to two commands on one pair. The dashed link is unobserved. In the illustrated intervention, the fourth link alone differs between two possible worlds. The hidden response changes with it.}
 
 \lab{Testing the contribution of a history}
-We first ask whether a compositional memory trained on the shortest chain improves prediction on longer ones. An inaccurate ablation could merely be a weaker predictor. We therefore also ask whether the full model outperforms \emph{every} predictor that lacks one piece of evidence, even one granted the two possible futures without their identity. We then vary whether two routes to a prediction share the same source of physical error.
+We first ask whether a compositional memory trained on the shortest chain improves prediction on longer ones. An inaccurate ablation could merely be a weaker predictor. We therefore also ask whether the full model outperforms \emph{every} predictor that lacks one piece of evidence, even one granted the two possible futures without their identity. We then vary whether two routes to a prediction share the same source of physical error. Finally we hold the commands fixed and ask whether the model gives greater weight to an informative contact.
 
 \lab{Scope}
 We supply path order. The first study assumes exact composition, relaxed in Sections 6--8. Models learn which features of the sensor histories to store. The matrix algebra is supplied. The experiments do not establish discovery of the graph, persistent online memory or transfer to a physical robot.
@@ -273,7 +274,32 @@ For matched worlds with the same histories and opposite hidden target effects, c
 Two copies of the same experiment should preserve the distribution of a single observation. Feeding one draw to both copies gives the same forecast as evaluating one branch. This is a property of the sampling rule. It does not imply that the network can recognize hidden correlations between different pairs.
 
 \newpage
-\head{9\quad Interpretation and limits}
+\head{9\quad Can a memory tell which contact matters?}
+\lab{An identical-command test in simulation}
+A load compresses a spring. A second spring engages only after the load moves far enough. A weak command can leave that threshold unknown. A stronger command on the right pair can reveal it. We ask whether a memory uses the resulting measurement when predicting the first movement of an unseen pair. We vary stiffness, damping and actuator gain across families. We remove an unknown constant sensor offset by centering each record.
+
+Body $i$ applies preload $P_i$. The second spring on support $j$ engages at force threshold $T_j$ in the primary spring. With stiffness $k$, damping $c$ and gain $a$, displacement $x$ from equilibrium in units of 10 mm obeys $\tau\dot x+x+3(x-g_{ij})_+=bu$, where $g_{ij}=100(T_j-P_i)/k$, $\tau=c/k$ and $b=100a/k$. A small step identifies $\tau$ and $b$ from noiseless samples. Active contacts identify gaps, while inactive ones constrain them from below. Two linear programs bound the missing gap, allowing all compatible scales $100/k$. The strongest future is resolved if these bounds imply the same response. Noise still limits estimation.
+
+\lab{Intervention and control}
+In each of \relFamilies{} development families, reflect the preload and stop setting of the two internal nodes on one of three paths about their respective midpoints. The 18 commands, target futures, sensor noise and remaining paths are unchanged. The history given to the model is noisy. Each model sees one history at a time. Neither model receives contact labels.
+
+For query $u$, a network assigns each edge a positive value $v_e(u)$. We combine learned path codes with weights proportional to $(\sum_{e\in p}v_e(u))^{-1}$. These values are learned by future prediction. The control supplies only commands to the weight computation. Both models retain the traces in their path codes, have the same size and predict eight actions jointly. We use \relFits{} training populations of 4,096 families each, 32 draws and the energy score of Section 7.
+
+\begin{center}
+\includegraphics[width=.993\linewidth]{reliability.pdf}
+\end{center}
+\captext{\textbf{Figure 8.} A. Positive values favor sensor-dependent weights. B. Exploratory discrimination of whether the 6.2 N response is determined by the clean history. We fit separate linear probes to frozen features using labels from other simulations. Forecast SD uses the negative analytic terminal standard deviation directly. Chance AUC is 0.5.}
+
+\lab{The weighting test fails}
+The full model wins \relWins{} of \relFits{} fits. Energy averages \relFullEnergy{} against \relControlEnergy{} for the control. The gain is $\relGain$ with a descriptive 95\% crossed bootstrap interval $[\relLower,\relUpper]$, missing the planned 5\% improvement. Its trajectory MSE is \relFullRaw{} mm$^2$, down \relPrior\% from the disagreement model, versus \relControlRaw{} for the command gate, \relPoolRaw{} for direct prediction and \relPhysicsRaw{} for a fit of the known physical law. Exchanging only the weights and total precision between twins raises mean energy to \relSwapEnergy{}. Disrupting this computation can hurt even when a separately trained control performs equally well.
+
+\lab{Information in memory and reported uncertainty}
+In \relChanged{} pairs only one history resolves the query. A common scale calibrated on separate families gives 90\% intervals of mean width \relWide{} and \relTight{} mm on the ambiguous and resolved sides. Coverage is \relCoverA\% and \relCoverR\%. The \relNarrow\% contraction misses the 10\% criterion. At 6.2 N the corresponding trajectory errors average \relHighA{} and \relHighR{} mm$^2$.
+
+A linear probe on the pooled state reaches AUC \relState{} versus \relControlState{} in the command control. The model's own spread gives \relSpread{}. Structural identification and noisy prediction error are different targets. This exploratory gap motivates testing their relationship on new families. \gh{blob/main/research/reliability-results.md}{Design, controls and full results}.
+
+\newpage
+\head{10\quad Interpretation and limits}
 \lab{What transfers}
 The model can use a record along a chain and change its uncertainty when two paths disagree. Holding the record count fixed is important. With persistent physical effects the squared contrast error falls by .2670 and .3239 when replacing repeat measurements by distinct paths. Without those effects it falls by only .0155 and .0303. The same interaction is present for deterministic physical inversion. The benefit is partly a property of the evidence available to any predictor.
 
@@ -284,10 +310,10 @@ In the first study, even exact spring embeddings incur .011757 regret under the 
 Missing combinations [1], persistent context [2,3], compositional dynamics [4--9], cycle consistency [10], probabilistic JEPA [11], shared mechanisms [12] and calibration after contact [13] are established precedents. Our controlled question is whether path disagreement across \emph{other} physical pairs informs the distribution of action effects at a pair with zero local transitions. We make no priority claim for the algebra or the scalar calculation.
 
 \lab{Scope and reproducibility}
-The graph, common action semantics and compact target are supplied or fitted in advance. The shared encoder limits evaluation to its retained features. The two engineered mechanical families and the synthetic perturbation law constrain generalization. The earlier study regenerated all 17 tables on one machine. For the new study we archive 320 fitted states and a replay procedure. Separate calculations check the energy score and physical regret for one fit per domain. Independent replication, transfer to visual models and hardware validation remain open. The primary comparisons close this architecture test.
+The graph, common action semantics and compact target are supplied or fitted in advance. The shared encoder limits evaluation to its retained features. The simulated mechanisms and perturbation laws constrain generalization. The earlier study regenerated all 17 tables on one machine. For the new study we archive 320 fitted states and a replay procedure. Separate calculations check the energy score and physical regret for one fit per domain. Independent replication, transfer to visual models and hardware validation remain open. The contact pilot in Section 9 is separate from the primary tests.
 
 \lab{Follow-up pilots}
-\gh{blob/main/research/action-results.md}{Identical histories} can precede different responses. A \gh{blob/main/research/contact-results.md}{contact cue} can lose its value under an invisible change in transfer. In a \gh{blob/main/research/preload-results.md}{two-spring pilot}, exchanging commands at fixed contact count resolves some actions. The JEPA trails the physical control. These pilots are outside the locked tests.
+\gh{blob/main/research/action-results.md}{Identical histories} can precede different responses. A \gh{blob/main/research/contact-results.md}{contact cue} can lose its value under an invisible change in transfer. In a \gh{blob/main/research/preload-results.md}{two-spring pilot}, exchanging commands at fixed contact count resolves some actions. The fixed-command comparison in Section 9 adds unknown mechanics and directly tests sensor-dependent weights.
 
 \head{References and audit trail}
 {\fontsize{8.45}{10}\selectfont\setlength{\parskip}{1.7pt}

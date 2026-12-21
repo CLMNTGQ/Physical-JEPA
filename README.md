@@ -6,7 +6,15 @@
 
 [Active manuscript (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex) · [Plan and decisions](research/direction-a.md) · [Original formulation](research/problem.md) · [Training and test specification](research/composition-lock.md) · [Reproduce the memory study](#reproduce-the-memory-study)
 
-### Latest diagnostic · Which commands reveal an unseen interaction?
+### Fixed commands · Can a world model recognize an informative contact?
+
+[Study and decision](research/reliability-results.md) · [Design before simulation](research/reliability-design.md) · [Code and replay](experiments/reliability/README.md) · [Results](results/reliability) · [Paper, section 9](paper/main.pdf)
+
+Two histories predict the same unseen movement. They contain identical commands. Changing the internal settings of one path makes the strongest future identifiable in only one history for 946 of 1,024 development pairs. Stiffness, damping and actuator response vary across families. The predictor receives noisy sensor traces on other pairs.
+
+**The sensor-dependent weights miss the development criteria.** Trajectory MSE falls by 25.8% relative to the earlier disagreement model. A control that uses commands alone to assign weights, while keeping sensor traces in memory, does slightly better. The sensor gate wins one of five paired fits on the energy score. Its intervals narrow by 5.87%, short of the 10% criterion. A separate linear probe detects useful information in both frozen memories. The next question is how well the reported uncertainty predicts actual error in noisy histories. No test set was opened.
+
+### Earlier diagnostic · Which commands reveal an unseen interaction?
 
 [Study and decision](research/preload-results.md) · [Proofs](research/preload-theory.md) · [Prospective protocol](research/preload-lock.md) · [Preload paper (PDF)](paper/preload.pdf) · [LaTeX](paper/preload.tex) · [Reproduce the study](experiments/preload/README.md) · [All tables](results/preload)
 
@@ -84,11 +92,12 @@ The distributed archive has SHA-256 `4b7e13f6a61368d2a7891c2db17e242093e1b9df09f
 
 ## Reproduce the memory study
 
-Use the [shared installation instructions](#run-the-study) and run from the project root. With archived results only, rebuild the seven vector figures and the nine-page active paper.
+Use the [shared installation instructions](#run-the-study) and run from the project root. With archived results only, rebuild the eight vector figures, the results macros and the ten-page active paper.
 
 ```bash
 python experiments/composition/figures.py
 python experiments/evidence/figures.py
+python experiments/reliability/figures.py
 (cd paper && pdflatex -halt-on-error main.tex && pdflatex -halt-on-error main.tex)
 ```
 

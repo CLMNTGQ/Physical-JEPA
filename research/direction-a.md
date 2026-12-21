@@ -1,12 +1,20 @@
 # Physical memory for unseen combinations
 
-19 December 2026 · [Standing directive](../AGENTS.md) · [Initial question](problem.md) · [Prior work](related-work.md) · [Secondary decoder study](transfer-results.md)
+21 December 2026 · [Standing directive](../AGENTS.md) · [Initial question](problem.md) · [Prior work](related-work.md) · [Secondary decoder study](transfer-results.md)
 
 **What can a JEPA remember from separate physical interactions that lets it predict an action's consequences before it experiences their combination?** A loaded robot has walked on a rigid floor. The empty robot has walked on that floor and on foam. Can it predict its first loaded movement on foam, and when would that be impossible?
 
 The first study found that a shared reference can affect a decision. A proposed scalar loss failed against direct prediction. Wider controls limited the forecast substitution finding. A subsequent study identified a predictor–decoder compatibility issue. Keep that study as an auxiliary diagnostic. It did not establish the central capability. The scientific question stays fixed, and the current change is to the memory and the evaluation.
 
-## Current decision · 19 December 2026
+## Current decision · 21 December 2026
+
+**Close the fixed-command weighting pilot at development.** The [prospective design](reliability-design.md) tested whether a path should receive a different weight when its sensor traces reveal contact. The [results](reliability-results.md) show that the full predictor improves on the older JEPA, while blinding only its weighting branch to measurements performs slightly better. The new mechanism fails its 5% forecast and 10% contraction criteria. Keep the negative result and reserve independent confirmation families. P2 and MicroDuck stay closed.
+
+**What the memory retains.** In an exploratory analysis, a supervised linear readout distinguishes clean identification from ambiguity in the pooled representation. Its single-history AUC is 0.890 for the full model and 0.886 for the command gate. The full model's exact terminal spread reaches 0.628 on this diagnostic. Structural identification and risk under sensor noise are different. The result gives no basis for treating the gap itself as a model defect.
+
+**Next decision.** Separate contact from the depth of engagement on new development families. Compare predicted spread to realized squared prediction error with repeated sensor noise. Use a mechanical uncertainty estimate as a control. If a clean identification label poorly predicts noisy risk, revise the evaluation criterion before changing the architecture. A learned uncertainty objective remains conditional on evidence of a predictable residual.
+
+## Preceding decision · 19 December 2026
 
 **P1c and P1d complete. Pursue a theory and evaluation paper. Hold P2 and MicroDuck.** The [continuous preload study](preload-results.md) separates physically ambiguous histories from histories a model fails to exploit. Exchanging a high command and a low one while holding each family's contact count fixed resolves the strongest clean query in every family. The weakest query is always determined. The disagreement JEPA reacts to the change, yet a single physical path and a larger direct network are substantially more accurate on the informative layout. The [proofs](preload-theory.md) apply to monotone relative measurements on a graph and give a separate one-sided rate at the first contact boundary.
 
