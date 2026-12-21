@@ -1,0 +1,30 @@
+# Physical-JEPA · The trained sensor model
+
+21 December 2026 · [Development plan](../sweep/DESIGN.md) · [Code](../sweep/sensor_jepa.py) · [Weights](../sweep/weights) · [Inference](../sweep/infer.py) · [Replay](../sweep/README.md)
+
+**Claim tested.** Given records from other combinations, does predicting learned embeddings preserve the signed forward response to a change of floor? A direct endpoint regressor can explain any apparent advantage if it extracts the same information. The paired JEPA lost that comparison and the aggregate zero-change comparison.
+
+## Which implementation is a JEPA?
+
+| Implementation | Training target | Evidence here |
+| --- | --- | --- |
+| [Original sensor gate](../experiments/microduck/train.py) | Fixed PCA coordinates and a supervised forecast | Historical 30 fits and unchanged energy test. Its negative result belongs to this architecture. |
+| [Recurrent JEPA core](../experiments/microduck/jepa.py) | EMA encoder of sensor samples, action and horizon queries | Separate prospective [2A design](2a-jepa-protocol.md) and [smoke tests](../experiments/microduck/test_jepa.py). No results below use this GRU. |
+| [SensorJEPA](../sweep/sensor_jepa.py) | Learned 32-coordinate embedding of a whole 1.6 s sensor sequence, updated by EMA | Trained here from scratch with paired and unpaired latent objectives. The full 2A proposal would need new splits, explicit margins and ordinary-trajectory safeguards. This development experiment does not enact that proposal. |
+
+## Computational contract
+
+1. Each world supplies three ordered paths. Each path holds three interactions. Each interaction has two walks, commands 5 then 2, sampled every 0.2 s for eight times. A sample is angular velocity, acceleration and 14 relative joint positions. Training-only channel normalization gives [batch, 3, 3, 2, 8, 20]. Pose, load labels, contact flags and query-pair histories are absent. A fixed sequence of the eight 3D commands in [simulator.py](../experiments/microduck/simulator.py) determines output order.
+2. A shared MLP maps a flattened 160-vector through 96 SiLU units to 32 coordinates with LayerNorm. Append the two command vectors to each pair of codes. The ordered 210-dimensional path passes through 96 hidden units to 64 features. Average paths. Append a candidate command and apply a 67 → 96 → 32 predictor. The horizon is fixed. There are 54,720 trainable parameters.
+3. Only on the 256 original training families, a copy of the sequence encoder turns the query's future **proprioception** into a target. It receives no gradient. After each optimizer step its parameters move 1% toward the online encoder. A batch draws 24 training families with replacement and includes both worlds. Each prediction is made without its sibling.
+4. The loss is latent MSE plus the paired coefficient times MSE of the A−B latent differences plus 0.1 times the average positive part of 0.5 minus online token standard deviation. Variance uses all source tokens in a batch and adds 0.0001 before the square root. The paired coefficient is 1 or 0. A frozen random teacher uses coefficient 0 and no EMA. The direct XY control uses standardized terminal coordinates instead of a teacher, the same online variance term and a two-coordinate head (51,810 trainable parameters). No pose gradient enters either JEPA.
+5. The original, unchanged seeds are 62181–62185. AdamW uses weight decay 0.005, step size 0.002 for 336 updates then 0.0006 for 84, and gradient norm clipping at 1. The first update checks the actual EMA rule. No checkpoints were selected. The [loss log](../sweep/results/loss.csv) records three terms before each logged update and teacher displacement after it. Code-level settings are implementation choices. Only the items in the [design](../sweep/DESIGN.md) were committed before collection.
+6. Freeze the networks. Regress standardized terminal XY on true training teacher codes separately per command using centered linear ridge with width scaling and penalty 0.05. Apply these readers to predicted embeddings. Score forward differences only after independent forecasts are saved. The saved NPZs include all parameters, training normalizers, fixed commands and affine readers. [Tests](../sweep/test_sensor.py) check gradient isolation, EMA arithmetic, the fixed teacher, command order and batch independence. [Inference replay](../sweep/infer.py) also zeros teacher weights and perturbs the other histories. All five exported models reproduced the stored grid predictions exactly in the recorded CPU environment.
+
+## What broke?
+
+On the **original 128 development families**, the paired model's per-coordinate teacher standard deviation, averaged over commands and dimensions, ranges from 0.502 to 0.569. The participation ratio of the within-command centered training covariance ranges from 3.60 to 5.82 out of 32. The representation varies, but its effective dimension is small. This rules out a constant target only. The mean original signed-effect error using the true future through the teacher and training reader is 3.465 mm versus 3.899 mm through the actual predictor. The privileged diagnostic never supplies a decision. A direct endpoint network obtains 3.414 mm. Separate readout and forecast errors do not add linearly.
+
+On the **new 36-setting grid**, the effect for command 2 is 5.236 mm RMS and the paired model predicts 0.632 mm RMS. Its error of 5.169 mm on that command cannot substitute for the full-menu 4.150 mm result. It also predicts nonzero RMS changes of 0.038 and 0.263 mm on commands 0 and 5, where both tiles produce identical endpoints. On A/A all models give exactly zero. The [per-action audit](../sweep/results/actions.csv) is descriptive.
+
+The paired term lowers the overall error from 4.162 to 4.150 mm. The small point difference does not establish a mechanism. Neither architecture beats ridge in a setting with a positive simultaneous lower bound across the eight commands. Keep the negative benchmark, including the direct comparator. Do not select a command, tolerance or initialization to rescue it.

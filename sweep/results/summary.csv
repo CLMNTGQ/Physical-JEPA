@@ -1,0 +1,15 @@
+actions,model,rmse_mm,wins_zero,wins_ridge,supported_zero,supported_ridge,xy_rmse_mm
+all,zero,4.133258319,0,16,0,0,
+all,ridge,3.979195248,17,0,0,0,9.252340983
+all,sensor,3.974853048,24,19,5,0,8.735738749
+all,jepa,4.161617007,1,14,0,0,10.09247641
+all,paired_jepa,4.150341318,5,15,0,0,9.993632428
+all,fixed_teacher,4.205430297,1,14,0,0,13.23521447
+all,direct_xy,3.744077143,23,22,7,1,8.953828948
+command2,zero,5.235678306,0,17,0,2,
+command2,ridge,5.772884107,16,0,0,0,10.49837775
+command2,sensor,5.120439585,17,16,2,2,10.41319761
+command2,jepa,5.255301803,7,17,0,1,12.82061205
+command2,paired_jepa,5.169144533,20,17,3,2,13.04345904
+command2,fixed_teacher,5.27160611,2,15,0,2,19.23623995
+command2,direct_xy,4.809557343,17,19,5,2,10.54931975

@@ -1,0 +1,13 @@
+# Evidence and scope · 21 December 2026
+
+Checked titles, authors, identifiers and abstract-level scope against the primary records. These references motivate the design. Neither of the two recent records validates a result on MicroDuck.
+
+| Record | What it supports | Boundary |
+| --- | --- | --- |
+| H. Duan et al., [WorldOracle: Benchmarking Action-Conditioned World Models against Real-World Executions](https://arxiv.org/abs/2610.18826), arXiv preprint, first posted 13 October 2026, v5 dated 15 November | Comparing action-conditioned models with paired real executions in manipulation | The two studies here have simulated targets. We assess an intervention and a net decision gain. No claim of first paired benchmark or real execution. |
+| K. Fujii and S. Murata, [Real-World Robot Control by Deep Active Inference With a Temporally Hierarchical World Model](https://arxiv.org/abs/2512.01924), 1 December 2025, [IEEE RA-L DOI](https://doi.org/10.1109/LRA.2025.3636032) | Hierarchical active inference and transitions between goal-directed and exploratory robot behavior. The arXiv record reports RA-L acceptance. | Different control objective, hardware and tasks. No MicroDuck transfer evidence. |
+| M. Assran et al., [Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture](https://arxiv.org/abs/2301.08243), 2023 | Predicting learned target embeddings from context | Study 01 uses action-conditioned proprioceptive sequences. The older supervised PCA baseline has a fixed target basis. |
+| E. D. Klenske and P. Hennig, [Dual Control for Approximate Bayesian Reinforcement Learning](https://jmlr.org/papers/v17/15-162.html), JMLR 2016 | An action can change the state and what future decisions know. | We evaluate two specified policies and an unrestricted fixed-command control. |
+| M. Y. Aoyama et al., [Poke and Strike: Learning Task-Informed Exploration Policies](https://proceedings.mlr.press/v305/aoyama25a.html), CoRL 2025 | Task-sensitive exploration and deciding when to stop exploring | Study 02 audits pre-action gain predictions against paired outcomes and identical-motion masking. |
+| N. Sobanbabu et al., [Sampling-Based System Identification with Active Exploration for Legged Robot Sim2Real Learning](https://arxiv.org/abs/2505.14266), 2025 | SPI-Active and informative motion for system identification | Parameter identification and calibrated net utility are distinct evaluation targets. |
+| [MuJoCo solver parameters](https://mujoco.readthedocs.io/en/stable/modeling.html#solver-parameters) | Positive solref coordinates are a time constant and damping ratio | Their effects on effective stiffness and damping are coupled. The scan does not identify a real floor in N/m. |
