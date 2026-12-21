@@ -22,7 +22,8 @@ This register covers model choices, observations, learning objectives, metrics a
 | [AIDR-0014](0014-calibrate-forward-intervals-and-audit-risk-separately.md) | Calibrate forward intervals and audit risk separately | Accepted |
 | [AIDR-0015](0015-report-the-signed-material-intervention-alongside-ordinary-walking.md) | Report the signed material intervention alongside ordinary walking | Accepted |
 | [AIDR-0016](0016-bound-the-value-of-revealing-only-the-tile.md) | Bound the value of revealing only the tile | Accepted |
-| [AIDR-0017](0017-locate-attenuation-before-changing-the-predictor.md) | Locate attenuation before changing the predictor | Proposed |
+| [AIDR-0017](0017-locate-attenuation-before-changing-the-predictor.md) | Locate attenuation before changing the predictor | Accepted |
+| [AIDR-0018](0018-keep-projected-ridge-as-a-control-for-the-target.md) | Keep projected ridge as a control for the target | Accepted |
 
 ## Add a decision
 

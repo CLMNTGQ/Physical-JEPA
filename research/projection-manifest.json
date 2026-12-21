@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-21",
+  "scope": "Development only. Inspected starts, no confirmation or hardware.",
+  "repository": "CLMNTGQ/Physical-JEPA",
+  "baseline": "b619937d29628b22bc3191c9aa1f96b56e5aa3c8",
+  "design": "2a2b18ca45d496153be5f0ce57cb5297c3d013e1",
+  "stack": {
+    "platform": "Linux x86_64 CPU",
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8",
+    "Pillow": "13.0.0",
+    "mujoco": "3.10.0",
+    "onnxruntime": "1.23.2",
+    "OMP_NUM_THREADS": 1,
+    "MKL_NUM_THREADS": 1,
+    "OPENBLAS_NUM_THREADS": 1,
+    "torch": "2.8.0+cpu"
+  },
+  "simulator": {
+    "robot": "Pollen Robotics MicroDuck",
+    "microduck_rl": "5cb94acc14fdaeca0e0e2b20e076b18761db0aaf",
+    "actuators": "Rhoban BAM M6",
+    "bam": "7aa9bb8c2d6d926fb60972e3de121893a3d7d6ec",
+    "policy": "velstand v10 CPU",
+    "sha256": {
+      "upstream/microduck_rl.tar.gz": "328f43d26fb426e97a81d6445f0582adb652260d1f0c0503830be99706f83a0b",
+      "upstream/bam.tar.gz": "46fb7ecf4b4fe254f24b6bd6cc886b698739a2ac35f07192c0dbd22355185bf6",
+      "upstream/velstand.onnx": "ce894d30b3343036d499bfac1102bdaa58d59a21c1b58401ecb70fb6a2f63e0a",
+      "microduck_rl/src/mjlab_microduck/robot/microduck/scene.xml": "f5ce9fe474aa02c1b02de5934cad6b93f038db9299772332fe6143e93f3c373a",
+      "microduck_rl/src/mjlab_microduck/robot/microduck/robot_groundcontact.xml": "0eaf0346855cb0e4c344b84e761444e8f205efe557a5585c5e4070f9fffb7d87",
+      "microduck_rl/scripts/infer_policy.py": "ad6becb51cfadc96870e121d7dc439ec2767052f44c2a83aabb8f8a086a77011"
+    },
+    "dt_s": 0.005,
+    "control_period_s": 0.02,
+    "command_delay_physics_ticks": [
+      3,
+      6
+    ],
+    "pose_sampling": "last evaluated kinematics, up to 5 ms behind the qpos after integration"
+  },
+  "differences": {
+    "1A": "Loaded trunk 0.015 to 0.120 kg of ballast, 6.9 to 7.8 V. Two adjacent boxes. Far tile A and B have contact times 20 and 65 ms and sliding friction 1 and 0.55. Eight fixed 1.6 s twists. Predict forward travel without a target history.",
+    "1B": "Unmodified trunk, 7.4 V, single firm floor at 20 ms. Response multiplies yaw commands after two approach segments. Ordered corrections and a hold. Binary goal success minus movement fee. Pushing remains a separate analytic control."
+  },
+  "exposures": {
+    "1A": "62130000 + 100 * family + edge, families 0..447, edges 0..14. Exclude abandoned initial material setup as well. Fitting seeds 62181..62185.",
+    "1B": "2026122400..2026122463. Pushing uses [20261212,3,0,stream], streams 260..263. All earlier exclusions in probe-or-step/revision/SEEDS.md still apply.",
+    "shared": "Smoke resets 2026122300..03 previously exposed. No overlap between current walking reset generators. Shared controller and simulation stack do not establish independence."
+  },
+  "stage": "1A",
+  "archive_sha256": {
+    "Physical-JEPA-MicroDuck-Frozen.zip": "33852fdd65d619f69c7f3db96a122b0e738fd88c9aa56da6a5ebf2dd3e3fbc7b",
+    "rescore-frozen/microduck/SHA256SUMS": "56b1d570b3a26ae091097b5c5e58a31dd320514438da42b1d3e69a77397cfd42"
+  },
+  "unit": "one reset family paired across commands and both tiles",
+  "partitions": {
+    "train": [
+      0,
+      255
+    ],
+    "calibration": [
+      256,
+      319
+    ],
+    "development": [
+      320,
+      447
+    ]
+  },
+  "history": "18 source records, eight 0.2 s samples of gyro, acceleration and 14 joint offsets. No target trajectory at inference. 26 supervised target channels per sample include pose.",
+  "target": "A minus B in initial heading frame, forward mm. Original training PCA, 16 coordinates. Privileged width controls 1, 8, 32, 208.",
+  "commands": [
+    "ROOT=.physical-jepa-cache/microduck bash experiments/microduck/reproduce.sh score",
+    "python experiments/microduck/projection_audit.py --root .physical-jepa-cache/microduck",
+    "python experiments/microduck/projection_check.py"
+  ],
+  "baseline_replay_byte_identical_sha256": {
+    "results/microduck/mean.csv": "ecf859bea4d2d08c72e2b6abfbaa98c32c63a84b778e187609fc4c6cef3ed4a9",
+    "results/microduck/exposure.csv": "2d1cc640be5b5225a45faff9238846e02e982ea6e17346dee1cd6427510bc265",
+    "results/microduck/tile_effect.csv": "cb433cb51cbfbb798b61f9c02193b48be54da78774d6f5474faafd975b55d00f",
+    "results/microduck/families.csv": "a16f2049e42fbdd9e7c00b0cf9b5982806e38e9c7023cfae3260414c379b5770",
+    "results/microduck/limits.csv": "74f03aaf3eb4e760611bde59661a060982f6e18ae4760edbdda8d05bbc7228f6",
+    "results/microduck/scores.csv": "25c884ac82cbab4280cab6dfbd79752295d1ba8aca6e942360dd70a6bff74bc5",
+    "results/microduck/information.csv": "395cad2ee04d06ad73f9f6a2041b8f6bb14d14488ae5baead6e558a1de09ec82",
+    "results/microduck/information_families.csv": "cf18dcc7431d9d6e0a196202c51764e79c95431f21f8f74e35c59fbf35995222",
+    "results/microduck/intervals.csv": "7623f8e911767d6bc07d80b4345b5969fe04297c82a38800d924100030415f96",
+    "results/microduck/relocation.csv": "77f03070257a4e6a56d7cb1d9504f37db14fc5c85b855390a49bdad96bd365e6",
+    "results/microduck/risk.csv": "0cbdde25efcb8146b4f93a89384faedff5b92f6033780546ed5613265d3cef5e",
+    "results/microduck/shift.csv": "3a98475fda5bfe84ad7b72ed997fd5c30e79e73d8a02f2236e39e4fe52ee7583",
+    "results/microduck/transfer.csv": "0d8772ccdcb7cb6ec1d0b0b2bbf0334034956d7baf6222cb2b6b5e23988de25b",
+    "results/microduck/readouts.csv": "552431bd938958154ce56ea359c92eba68e5e87f35af3f85f80507f5ff475f25",
+    "results/microduck/paired.csv": "352bb6e5575212a1e96a945b23030925c2c0041864cb008b8ae1d159640d27c6",
+    "results/microduck/decisions.csv": "ae1d0e6a3f3355cf768607cd3293f82c12822e425b76ee2c89edc7e4d862fe19",
+    "results/microduck/actions.csv": "22a0d5f13413da96642af9e80256fd3dccf7e53b4a7357dd54ee75235f9b8e47",
+    "results/microduck/time_course.csv": "060ff0456e912b527bc1516979c7b2ab0b3e6f3ad15de942ca355edeab3fa905",
+    "paper/figures/contact.pdf": "f6d296b2e9f5cf07567c84e7baad23331fe68168be6334fa026911ba0d5bdf4a"
+  },
+  "code_sha256": {
+    "experiments/microduck/bank.py": "781fab1bf390d159310943d7bb6c55fd3d6340d2f1f260c584df522b3c11131e",
+    "experiments/microduck/check.py": "d629cab4a273e64aebcb0b42bfc29c188ccde200d3fbeee50460a634bafeee96",
+    "experiments/microduck/diagnostics.py": "33fdcb516b9af1826a8ff160a407c89f0d71c1b5f8bf8b803e38073a8370080f",
+    "experiments/microduck/evaluate.py": "ab1a01b9269cf9fc2722525cf09be52495c905a84c19248fb237667051c98afc",
+    "experiments/microduck/figures.py": "c7f97c402a84f936020793a41fe4ba4fb3508fd150d02a86efbf3d8852977829",
+    "experiments/microduck/memory.py": "1113cbe7f1c2e127fb8d6cad80c8b6626dad99c988a0948b8f0aa07831bfb322",
+    "experiments/microduck/plot.py": "faefc925339bc2dd78fadf8e09263a2423d5b839a01af9f34e4ade700c90f4af",
+    "experiments/microduck/projection_audit.py": "78156eec9fb9cf1cdbc2c9e0911d611b71da385521531965976ae0baa4e66e47",
+    "experiments/microduck/projection_check.py": "cb7c5e6a75f17e85bbf4d900ec8659096ac4e339764364dd2a3fe2a4d0922f6b",
+    "experiments/microduck/render.py": "a7c179034e253eaee69dbd1edb5726039e8bf84b9441ec9d7fd86f6a0aec5773",
+    "experiments/microduck/simulator.py": "046f45ac001df18297c7e311eca29f90e16ab0e9b961ff3c4e151f45d6a39338",
+    "experiments/microduck/train.py": "21bcf2c8800a2ae16ba44bad209495c40525e46463a0d0a630a6da592843e76f",
+    "experiments/microduck/transfer.py": "1f09fe2aff3f381f2fc9e7638bcd462489e8bb9bbdbf2606de4c385af022e0c1",
+    "experiments/microduck/value.py": "1847c6f8332edc67045c75d49b66b2018d49111716e95d1cb56d5d33003a86fe",
+    "experiments/microduck/reproduce.sh": "8cc04c8a0066aca3fb7fe61da8315ba606a493eaccd8bb6efb0d68fa029bba4a",
+    "experiments/microduck/fetch.sh": "c8d0db00a04b64f9a198fdecb6516d91cc351be228c2f29ff6a2b19e2b023509"
+  },
+  "outputs_sha256": {
+    "results/microduck/projection.png": "03e2e56a29d15006ea0bef33e601f9a00611341c30c532c7e24661c88be51f6c",
+    "results/microduck/projection_audit.csv": "acc06475dc47d5eb2e04f6f6f1fcf225cfb52ec228c5c89b1fe1449b78be3fbe",
+    "results/microduck/projection_controls.csv": "a0b135feedea45a47af5e0acbcf41cd443b31e2ba1b5a5b6d652257ee3f8a892",
+    "results/microduck/projection_errors.csv": "7e9001c02abb256007fc7284b9bea4658d450511d1779ff596a6913009906efe",
+    "results/microduck/projection_fits.csv": "c1a49dc4e6df1cd9cb9e2b08dc485bcada21713be52e33e3316f4f34059c51a8",
+    "results/microduck/projection_predictions.csv.gz": "269f0c387ed4161d79bee0a9d16869f6536e585fcb37d8ca4e1e76732ff9f59f",
+    "results/microduck/projection_terminal.csv": "7a7da6696be2bd12891603c4c848856da5beb640a594f9961ecfc6c1ba3b4978",
+    "results/microduck/projection_widths.csv": "b41f15715c8aabed0193b0b995f4de35aa5e577065f6de264cc6228df4611d54"
+  }
+}

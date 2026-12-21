@@ -56,3 +56,20 @@ The launch box has the same contact settings as target A. The far box on each *r
 * [Pollen Robotics MicroDuck](https://github.com/pollen-robotics/microduck_rl/tree/5cb94acc14fdaeca0e0e2b20e076b18761db0aaf) supplies robot geometry, inertials, joint model and inference code. [velstand v10](https://huggingface.co/pollen-robotics/microduck-policies/tree/v10) runs in ONNX Runtime. [Rhoban BAM](https://github.com/Rhoban/bam/tree/7aa9bb8c2d6d926fb60972e3de121893a3d7d6ec) supplies the actuator simulation. These external files stay outside this repository.
 * MicroDuck meshes © Pollen Robotics, unmodified. Rendered MicroDuck images in this project and the associated visual observations are shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The scene, tile colors, camera and annotations are project additions. Gray visual observations keep the material appearance constant.
 * The baseline physical settings follow [Probe-or-Step at the inspected revision](https://github.com/CLMNTGQ/probe-or-step/tree/4a4796e710e795c8fb3599c0a7a5bb3cfc6e6acb/experiments/microduck). The two evaluations use separate seeds and contracts.
+
+## Projection audit
+
+The [development report](../../research/projection-audit.md) uses the frozen bank and fits after the original score replay. Run from the repository root with the documented CPU environment. The first command only needs NumPy, Matplotlib and the checked-in prediction and projection rows. It verifies all 64 command-time summaries and rebuilds the figure. The remaining commands check the full archive, regenerate the seven tables and compare all eight outputs.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+python experiments/microduck/projection_check.py
+root=.physical-jepa-cache/microduck
+(cd "$root" && sha256sum --quiet -c SHA256SUMS)
+tmp=$(mktemp -d)
+python experiments/microduck/projection_audit.py --root "$root" --out "$tmp"
+python experiments/microduck/projection_check.py "$tmp"
+for file in "$tmp"/projection*; do cmp "$file" "results/microduck/$(basename "$file")" || exit 1; done
+```
+
+[Manifest](../../research/projection-manifest.json) records the source revisions, settings, exposed resets, and digests for both the original replay and this audit. Preserve the compressed file as gzip. Widths other than 16 have no fitted predictions. The procedure reconstructs the original closed-form ridge from training histories. It performs no parameter search or neural optimization.

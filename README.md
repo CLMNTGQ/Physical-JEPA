@@ -28,7 +28,7 @@ All active empirical studies now use the same articulated MicroDuck in MuJoCo 3.
 | Error predicting that signed change | 5.43 mm for the memory, 4.63 mm for ridge, 5.24 mm for zero change |
 | Value of learning only the tile identity with both outcomes known | 0.029 mm of mean goal distance avoided across five goals. A change of best command occurs for at least one goal in 20 of 128 families. |
 
-**The main comparison fails.** Ordinary walking trajectories are easier to forecast than the difference caused by the new floor. The next test should ask whether the target representation discards that difference.
+**The main comparison fails.** Ordinary walking trajectories are easier to forecast than the difference caused by the new floor. The [1A audit](research/projection-audit.md) separates the effect of target projection from the error of forecasting that target. The two stages both attenuate the terminal response. Across the eight commands a linear forecast passed through the same basis still has a smaller error than the learned model. [Signed rows](results/microduck/projection_audit.csv) · [Manifest](research/projection-manifest.json)
 
 ![Three observed MicroDuck walks and one held-out walk](paper/figures/histories.jpg)
 

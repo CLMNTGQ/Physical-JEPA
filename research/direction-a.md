@@ -10,7 +10,7 @@ The first study found that a shared reference can affect a decision. A proposed 
 
 At the user's request, all active empirical work now uses the articulated MicroDuck in MuJoCo. The prerequisite on a hardware trial remains in effect. Historical holds below describe earlier decisions. [Design](microduck-design.md) · [Evidence and migration map](microduck-results.md) · [Manuscript](../paper/main.pdf) · [Reproduction](../experiments/microduck/README.md)
 
-**Keep the simulator and reject the primary sensor-weighting claim.** The sensor-weighted predictor improves on the mean walk, yet misses both prespecified control margins. Under a paired tile change, a simple ridge model predicts the signed difference better. Next isolate how much tile information is lost by the target projection. Keep zero target-pair histories at inference and reserve new families for confirmation.
+**Keep the simulator and reject the primary sensor-weighting claim.** The sensor-weighted predictor improves on the mean walk, yet misses both prespecified control margins. Under a paired tile change, a simple ridge model predicts the signed difference better. The [1A audit](projection-audit.md) finds partial loss in the projection and further loss in the learned forecast. For 2A compare one response-preserving training basis at fixed width and capacity, with projected ridge as a control. Reject the change if it improves privileged reconstruction alone. Keep zero target-pair histories at inference and reserve new families for confirmation.
 
 ## Previous decision · 21 December 2026
 
