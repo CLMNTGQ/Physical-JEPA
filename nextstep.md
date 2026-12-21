@@ -64,9 +64,11 @@ Deliver `revision/correction_window.md` and per-start masks. Report how often th
 
 ## Next experiments for review
 
-### 2A · Test one representation hypothesis
+### 2A · Implement and test a genuine action-conditioned JEPA
 
-Write a prospective development note before collecting new families. The projection attenuates the effect. Compare the current basis with one learned to retain paired response differences on training families only. Keep the predictor and width fixed. Include the same architecture without the new term. Give the direct and linear controls the same admissible training evidence. Neither sister-world traces nor hidden surface identity may enter inference.
+**Mandatory protocol:** [2A · Genuine Physical-JEPA](research/2a-jepa-protocol.md). The existing fixed-PCA predictor is a historical baseline, not a JEPA: it has no EMA target encoder and no latent JEPA objective. Do not report it as one.
+
+Implement the target encoder, EMA update, action-conditioned latent predictor and stop-gradient latent prediction objective specified in the 2A protocol. First pass the architecture and leakage tests; only then run development training. The learned target representation may include a response-preserving training term, with an otherwise identical JEPA ablation. Keep target-pair outcomes out of inference. Compare with the fixed-PCA baseline, direct predictor and ridge under matched evidence and budgets.
 
 Keep a new family split, common actions, effort per fit and at least five paired initializations. A proposed primary diagnostic is RMSE on signed terminal effects over a fixed set of commands. Report all-action energy, raw trajectory RMSE, interval coverage and per-command failures alongside it. Determine the minimum useful improvement and tolerable trajectory loss on development before collecting an independent check. Compare against both the existing model and the strongest simple predictor chosen on development. Resample whole families and paired fits. Stop if the lower gain bound misses the agreed margin or an ordinary-trajectory safeguard fails. The earlier failed 5% energy criterion stays in the record.
 
