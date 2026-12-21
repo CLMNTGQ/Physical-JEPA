@@ -1,16 +1,20 @@
 # From predicting a step to deciding whether to probe
 
-**21 December 2026 · Joint development plan · Proposed**
+**21 December 2026 · Joint development plan · 0, 1A and 1B complete**
 
-Study 01, [Physical-JEPA](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/paper/main.pdf), estimates what a loaded MicroDuck would do before seeing this load and floor together. Study 02, [Probe-or-Step](https://github.com/CLMNTGQ/probe-or-step/blob/main/paper/main.pdf), asks whether buying a reading or changing the first movement improves the decision after costs. Read in that order. Run the two feasibility checks in parallel. Connect the models only if both checks pass.
+Study 01, [Physical-JEPA](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/paper/main.pdf), estimates what a loaded MicroDuck would do before seeing this load and floor together. Study 02, [Probe-or-Step](https://github.com/CLMNTGQ/probe-or-step/blob/main/paper/main.pdf), asks whether buying a reading or changing the first movement improves the decision after costs. Read in that order. The two feasibility studies have run independently. Keep the forecast interface on hold until both tasks justify it.
 
 [Local architecture decisions](ADR/README.md) · [Local AI decisions](AIDR/README.md) · [Companion plan](https://github.com/CLMNTGQ/probe-or-step/blob/main/nextstep.md)
 
 ## Start here
 
-**Physical-JEPA owns 1A and 2A.** First compare reconstruction from the true future with reconstruction from its predicted embedding. This needs the existing bank and transforms only. Send no query measurement to the model.
+[1A · signed effect audit](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/research/projection-audit.md) · [1B · correction windows](https://github.com/CLMNTGQ/probe-or-step/blob/main/revision/correction_window.md)
 
-The following tasks are proposals. No new test population has been opened or assigned. The two projects currently have separate controllers, observations and outcome definitions. No transfer or performance improvement is implied by the common paper design.
+**1A.** The 16-component projection reduces the terminal response on all six responsive actions. Even after projection a linear predictor achieves 3.178 mm across the eight commands versus 3.608 mm for the learned forecast. For 2A review one change to the training basis at fixed capacity, with signed error, zero-response controls and ordinary trajectories checked together.
+
+**1B.** Extending the last command by 100 ms creates disjoint corrections on only two of 32 walking starts. With waiting available, the paired planner switches to a probe on one start on the coarse grid and two on the fine grid. The four-neighbor rule gains zero at that duration and its overall net score falls on both grids. Retain the original deadline as a control. Prioritize a fixed-motion reading purchase under A1 in 2B. Keep movement selection on hold.
+
+No new test population has been opened or assigned. The two projects use the same robot assets and policy, with different scenes, observations, command schedules and outcome definitions. The remaining steps are proposals.
 
 | Prior evidence | Implication for the next run |
 | --- | --- |
@@ -22,14 +26,16 @@ The following tasks are proposals. No new test population has been opened or ass
 
 | Work | Owner | Starts after | Output to review | Decision |
 | --- | --- | --- | --- | --- |
-| 0. Verify the baselines | Both | Existing archives | Reproduction report and exclusion list | Resolve discrepancies before comparing models |
-| 1A. Identify where the effect disappears | Physical-JEPA | 0 | Projection and readout audit | Pick one cause to test |
-| 1B. Establish that information can change a decision | Probe-or-Step | 0 | Feasible action sets and value by deadline | Stop movement work if there is no useful choice |
+| 0. Complete | Both | Existing archives | [1A manifest](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/research/projection-manifest.json) · [1B manifest](https://github.com/CLMNTGQ/probe-or-step/blob/main/revision/correction_manifest.json) | Replayed 18 tables and a figure for 1A and five reference files for 1B |
+| 1A. Complete | Physical-JEPA | 0 | [1A · signed effect audit](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/research/projection-audit.md) | Test one target change with projected ridge as a control |
+| 1B. Complete | Probe-or-Step | 0 | [1B · correction windows](https://github.com/CLMNTGQ/probe-or-step/blob/main/revision/correction_window.md) | Two rare opportunities, no public gain at the longer duration. Keep A1 |
 | 2A. Test a targeted predictor | Physical-JEPA | 1A | Paired forecast report and frozen baseline | Promote only a replicable predictive gain |
 | 2B. Isolate the value of the reading | Probe-or-Step | 1B | Matched access and cost curves | Distinguish correction from motion selection |
 | 3. Exchange forecasts | Both | 2A and 2B | Versioned interface and replay tests | Reject leakage, unit errors and unsupported actions |
 | 4. Test selective probing | Probe-or-Step | 3 | Decision comparisons with both policies frozen | Separate forecast gains from actual utility |
 | 5. Decide on confirmation | Both | 4 or an independently viable study | One scoped claim, power calculation and protocol for review | Keep development and confirmation separate |
+
+## Protocols for the completed steps
 
 ### 0 · Reproduce before extending
 
@@ -56,9 +62,11 @@ Retain the original deadline, command grids, target, sensor quality and price as
 
 Deliver `revision/correction_window.md` and per-start masks. Report how often the best movement changes when the planner gains permission to use a future packet, including the perfect-reading ceiling. If no such choice exists or even perfect sensing cannot cover the fee, close this movement design. A fixed-motion purchase study can still stand alone.
 
+## Next experiments for review
+
 ### 2A · Test one representation hypothesis
 
-Write a prospective development note before collecting new families. If the projection attenuates the effect, compare the current basis with one learned to retain paired response differences on training families only. Otherwise hold the basis constant and test one change to the memory or predictor. Include the same architecture without the new term. Give the direct and linear controls the same admissible training evidence. Neither sister-world traces nor hidden surface identity may enter inference.
+Write a prospective development note before collecting new families. The projection attenuates the effect. Compare the current basis with one learned to retain paired response differences on training families only. Keep the predictor and width fixed. Include the same architecture without the new term. Give the direct and linear controls the same admissible training evidence. Neither sister-world traces nor hidden surface identity may enter inference.
 
 Keep a new family split, common actions, effort per fit and at least five paired initializations. A proposed primary diagnostic is RMSE on signed terminal effects over a fixed set of commands. Report all-action energy, raw trajectory RMSE, interval coverage and per-command failures alongside it. Determine the minimum useful improvement and tolerable trajectory loss on development before collecting an independent check. Compare against both the existing model and the strongest simple predictor chosen on development. Resample whole families and paired fits. Stop if the lower gain bound misses the agreed margin or an ordinary-trajectory safeguard fails. The earlier failed 5% energy criterion stays in the record.
 
