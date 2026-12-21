@@ -24,6 +24,7 @@ This register covers model choices, observations, learning objectives, metrics a
 | [AIDR-0016](0016-bound-the-value-of-revealing-only-the-tile.md) | Bound the value of revealing only the tile | Accepted |
 | [AIDR-0017](0017-locate-attenuation-before-changing-the-predictor.md) | Locate attenuation before changing the predictor | Accepted |
 | [AIDR-0018](0018-keep-projected-ridge-as-a-control-for-the-target.md) | Keep projected ridge as a control for the target | Accepted |
+| [AIDR-0019](0019-evaluate-a-learned-ema-target-on-paired-futures.md) | Evaluate a learned EMA target on paired futures | Accepted |
 
 ## Add a decision
 

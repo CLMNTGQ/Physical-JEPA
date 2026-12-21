@@ -21,6 +21,7 @@ This register covers system boundaries, simulation, storage and reproducibility.
 | [ADR-0013](0013-use-one-layout-for-the-two-companion-papers.md) | Use one layout for the two companion papers | Accepted |
 | [ADR-0014](0014-exchange-frozen-forecasts-through-an-explicit-interface.md) | Exchange frozen forecasts through an explicit interface | Proposed |
 | [ADR-0015](0015-separate-forecast-generation-from-projection-scoring.md) | Separate forecast generation from projection scoring | Accepted |
+| [ADR-0016](0016-share-mujoco-outcomes-without-a-runtime-dependency.md) | Share MuJoCo outcomes without a runtime dependency | Accepted |
 
 ## Add a decision
 

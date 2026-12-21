@@ -1,6 +1,6 @@
 # MicroDuck in MuJoCo
 
-This is the active empirical pipeline for Physical-JEPA. It starts with the walking controller and ends with the held-out development tables. There is no spring, planar dynamics fallback or hand-authored gait. Use [the design](../../research/microduck-design.md), [results](../../research/microduck-results.md) and [manuscript](../../paper/main.pdf) with this revision.
+This directory provides the original simulation and fixed-PCA benchmark. The [trained sensor JEPA and shared floor sweep](../../sweep/README.md) use its training families and simulator. The [recurrent core](jepa.py) has separate smoke tests. It starts with the walking controller and ends with the held-out development tables. There is no spring, planar dynamics fallback or hand-authored gait. Use [the design](../../research/microduck-design.md), [results](../../research/microduck-results.md) and [manuscript](../../paper/main.pdf) with this revision.
 
 ## Run on CPU
 

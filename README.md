@@ -1,20 +1,22 @@
 # Physical-JEPA
 
-**[Read the paper (PDF)](paper/main.pdf)** · *Can a World Model Predict the Effect of a Floor Change?*
+**[Read the paper (PDF)](paper/main.pdf) · Study 01 · Can a World Model Predict the Effect of a Floor Change?**
 
-MicroDuck has crossed two surfaces empty and one of them with a payload. Can a world model predict its **first loaded crossing of the other surface**?
+Can a robot predict its first loaded crossing of a new floor from walks on other load–floor pairs, **without observing the target pair**?
 
-Our joint-embedding predictive architecture (JEPA) uses inertial and joint measurements from earlier walks in MuJoCo to forecast 1.6 seconds of motion for each of eight commands.
+We trained an [action-conditioned JEPA](research/jepa-architecture.md) to predict future inertial and joint embeddings for eight commands. A moving-average target encoder provides the training signal. A separate linear reader converts predicted embeddings to terminal position.
 
-**Paper result.** The model underestimated the effect of the floor. For one command, it predicted a **1.26 mm** change in forward travel versus **5.24 mm** in simulation (root mean square across 128 held-out development families). Weighting past walks by sensor readings missed the 5% improvement target against both baselines.
+**Result in MuJoCo.** Across 36 load and floor settings, the paired JEPA’s error on the signed change in forward travel is **4.15 mm**, against 4.13 for zero change, 3.98 for ridge and 3.74 for direct endpoint prediction. None of its five point wins over zero survives the simultaneous comparison. All evidence is from development simulation.
+
+[Run the trained JEPA](sweep/README.md) · [Weights](sweep/weights) · [Effect map](paper/figures/effect.pdf) · [All scores](sweep/results/summary.csv)
 
 ![MicroDuck in MuJoCo. Three observed walks show the robot loaded on floor R, empty on R and empty on B. The loaded walk on B is held out for scoring.](paper/figures/histories.jpg)
 
-**Follow-up.** The [projection study](research/projection-audit.md) shows where the signal weakens. Compressing the trajectory reduces the estimated effect of the floor, and the predictor reduces it further.
+**Original primary test.** The earlier [sensor-weighted PCA forecaster](experiments/microduck/train.py) gained **0.44%** over direct prediction and essentially zero over command-only weighting. It missed the prespecified **5%** criterion against both controls. On command 2 it predicted a 1.26 mm RMS effect against 5.24 mm measured, with 5.43 mm error. [Original results](research/microduck-results.md) · [Projection audit](research/projection-audit.md)
 
-**Companion paper · Study 2.** [Probe-or-Step](https://github.com/CLMNTGQ/probe-or-step/blob/main/paper/main.pdf) asks when a robot should trade progress toward its goal for a better observation.
+**[Study 02 · Probe-or-Step](https://github.com/CLMNTGQ/probe-or-step/blob/main/paper/main.pdf)** asks whether paying for a new observation can improve a decision on the same simulated starts. The studies share physics and outcomes. The decision policy does not use a JEPA forecast.
 
-[Reproduce the study](experiments/microduck/README.md) · [Results](research/microduck-results.md) · [Paper source](paper/main.tex) · [Next steps](nextstep.md)
+[Paper source](paper/main.tex) · [Original replay](experiments/microduck/README.md) · [Next steps](nextstep.md)
 
 <details>
 <summary>Research notes and credits</summary>

@@ -7,13 +7,12 @@
 \newcommand{\gh}[2]{\href{https://github.com/CLMNTGQ/Physical-JEPA/#1}{#2}}
 \newcommand{\tbl}[2]{\gh{blob/main/results/microduck/#1.csv}{#2}}
 \begin{document}
-\PaperTitle{Can a World Model Predict the Effect\\of a Floor Change?}{Physical memory for a loaded MicroDuck in MuJoCo}
+\PaperTitle{Can a World Model Predict the Effect\\of a Floor Change?}{Physical-JEPA and a controlled floor-effect benchmark in MuJoCo}
 \Companion{\ProbePaper}{Study 02\enspace / \enspace Probe-or-Step}{When would a robot pay for a fresh measurement? Here we first measure what it can predict from other load--floor combinations alone.}
 \begin{StudyAbstract}
-A robot has crossed a seam without a payload. Can it predict the same crossing while loaded, using only prior walks on other load--floor combinations? We evaluate this question with 31,360 simulated trajectories of a 15-actuator biped. In 128 held-out development families, reallocating the same commands across histories exposes a floor change that was previously invisible. A joint-embedding predictor improves average planar trajectory error from 5.42 to 5.21\,mm over the mean for each command. But when one command always reaches the second tile, the measured root mean square change in forward travel is 5.24\,mm and the model predicts only 1.26\,mm. Its sensor-dependent path weights miss both prespecified comparisons. These results separate recognizing contact, predicting ordinary motion and forecasting the effect of an intervention.
-
+Can a loaded robot predict its first crossing of a new floor from walks on other load--floor pairs? In MuJoCo, the historical sensor-weighted predictor improves the primary energy score by 0.44\% over direct prediction, short of the required 5\%, and misses the command-only comparison. We then train an action-conditioned joint-embedding predictive architecture (JEPA) to forecast future proprioception. Across 36 load and floor settings, the paired JEPA has 4.150\,mm error on signed forward change, versus 4.133\,mm for zero change and 3.744\,mm for a direct endpoint network. The simulated floor has a measurable effect. The learned representation does not reliably predict it better than simple controls.
 \end{StudyAbstract}
-\captext{\textbf{Reading note.} The two studies share a robot model and walking policy. The forecast here uses no target-pair transitions. Study 02 evaluates separate controllers and tasks.}
+\captext{\textbf{Reading note.} Sections 2--7 preserve the original development test. Sections 8--10 evaluate the new JEPA and the shared simulation grid. No untouched confirmation set or hardware trial was used.}
 
 \section{A missing combination of familiar conditions}
 Consider three walks. A loaded biped crosses a reference surface. The empty biped repeats the crossing and then walks on a different surface. We ask for the response of the loaded biped on that second surface. The fourth walk is reserved for scoring. We freeze the weights before the query and provide no samples of that combination, even for calibration.
@@ -49,20 +48,20 @@ The launch box and far tile A use a contact time constant of 20\,ms and sliding 
 We retain every run, including commands with almost no forward movement. After each of eight 0.2\,s intervals, we log pose, six inertial readings and fourteen joint offsets. Derived kinematics can lag the saved post-integration pose by one 5\,ms step. A sampled trajectory never substitutes for the full-rate contact detector.
 
 \newpage
-\section{What the memory sees and predicts}
+\section{Historical baseline with a fixed target basis}
 A family has four payloads $b_0,\dots,b_3$ and four two-box scenes $s_0,\dots,s_3$. The query uses $(b_0,s_0)$. For each $i=1,2,3$ the primary input contains two commands on each of three observed edges
 \[
  P_i=\big[(b_0,s_i),\ (b_i,s_i),\ (b_i,s_0)\big].
 \]
 The three paths supply 18 records. Only their order, commands and 20 proprioceptive channels enter the predictor. We withhold position, floor settings, contact flags, load and query outcomes. During training on other families the target also contains six simulation pose channels. The base pose is privileged supervision.
 
-\subsection*{Two stages of representation learning}
+\subsection*{The supervised PCA forecast}
 For each command and time, subtract the mean training response and scale each of the 26 channels by its pooled training residual standard deviation. Denote each flattened $8\times26$ response by $r_a$. Fit a shared principal component basis on training futures. With its leading 16 directions $V$ and variances $\Lambda$, the target and its reconstruction are
 \[
  z_a=\Lambda^{-1/2} V^\top r_a,\qquad
  \widehat r_a=V\Lambda^{1/2}\widehat z_a .
 \]
-This is a two-stage joint-embedding experiment with a fixed linear target encoder. It does not evaluate end-to-end video pretraining. A small network embeds each pair of observed trajectories. A shared recurrent unit reads the ordered edges into a 32-dimensional path memory $h_i$. Given a query command $a$ and observed command list $c_i$, the model computes
+This supervised predictor has a fixed PCA target. The JEPA with a learned target is evaluated separately in Section 8. A small network embeds each pair of observed trajectories. A shared recurrent unit reads the ordered edges into a 32-dimensional path memory $h_i$. Given a query command $a$ and observed command list $c_i$, the model computes
 \[
  \ell_{ia}=g(h_i,c_i,a),\quad
  \alpha_{ia}=\frac{e^{\ell_{ia}}}{\sum_j e^{\ell_{ja}}},\quad
@@ -238,6 +237,85 @@ Path A, rendered frames &0.684&0.838&0.927&2.149\\
 The predictor update reduces latent MSE in 15 of 24 configurations. Regret can move in either direction. A sample size increase, projection width, goal geometry and decoder conditioning all matter here. The cost results do not rescue the failed forecast criterion.
 
 \newpage
+\section{A learned target for Physical-JEPA}
+\lab{Development question}
+Does predicting a learned embedding of the future preserve the signed floor response? The original forecaster in Section 3 used a fixed target basis. The \gh{blob/main/research/projection-audit.md}{1A audit} projected the true future through that basis. For command 2 its 5.242\,mm RMS change shrinks to 3.738\,mm in 16 dimensions and to 1.255\,mm after forecasting. Over all eight commands, signed-effect RMSE is 3.608\,mm for the old sensor gate and 3.086\,mm for ridge. A comparison on one diagnostic command cannot decide the full-menu question.
+
+\subsection*{Predict future proprioception in a learned space}
+Use one world per prediction. At a fixed 1.6\,s horizon the context consists of three paths, three ordered edges per path and two trajectories per edge. Each trajectory $h$ has eight samples with 20 channels. A shared encoder $E_\theta$ maps 160 normalized values to a 32-vector. Concatenate each pair of vectors and its two 3D commands, retain edge order and average the three encoded paths. With candidate command $a$, the predictor and training target are
+\[
+ c_\theta(H)=\tfrac13\sum_{i=1}^{3} f_\theta\big((E_\theta(h_{ij1}),E_\theta(h_{ij2}),u_{ij1},u_{ij2})_{j=1}^3\big),
+ \qquad
+ \widehat z_a=q_\phi(c_\theta(H),a),\qquad z_a=\mathrm{sg}\,E_\xi(y_a).
+\]
+Here $y_a$ is a \emph{training} future sensor sequence. The stop-gradient operator $\mathrm{sg}$ prevents optimization through the target. An exponential moving average (EMA) updates only the matching sequence encoder, $\xi\leftarrow0.99\xi+0.01\theta_E$, after each optimizer step. Position, material identity, contact flags, sibling observations and query histories never enter the inference graph. The architecture adapts the learned target principle of \href{https://arxiv.org/abs/2301.08243}{Assran et al. (2023)} to proprioception.
+
+\lab{Training intervention}
+Let $e_a^w=\widehat z_a^w-z_a^w$ for world $w$. Average over actions, coordinates and training families. The two predicted worlds meet only in the second loss term,
+\[
+ L=\mathrm{mean}\big[(e_a^w)^2\big]
+  +\lambda\,\mathrm{mean}\big[(e_a^A-e_a^B)^2\big]
+  +0.1\,\mathrm{mean}_j\left[0.5-\sqrt{\mathrm{Var}(E_\theta(h)_j)+10^{-4}}\right]_+ .
+\]
+The paired JEPA uses $\lambda=1$ and the ordinary JEPA uses zero. Additional controls freeze a random teacher or directly predict standardized terminal XY with the same context architecture. The latter uses pose supervision and a two-coordinate output. After representation learning we freeze both encoders and fit a linear ridge reader per action from true training codes to terminal XY. The JEPA never receives a pose gradient. Its deployable output uses predicted codes.
+
+\lab{Budget and checks}
+Use the original 256 training families, 24 paired families per batch, 420 AdamW steps, five matched seeds and no checkpoint selection. The two JEPAs each have 54,720 trainable parameters. We verified stopped gradients, EMA drift, independent world calls and command order. Replaying all five exported paired models reproduced every stored endpoint in the recorded CPU environment. The separate recurrent prototype did not produce these results.
+
+\Companion{https://github.com/CLMNTGQ/Physical-JEPA/blob/main/research/jepa-architecture.md}{Implementation and weights}{The sensor JEPA has a fixed horizon. The older supervised PCA experiment retains its original primary test.}
+
+\newpage
+\section{How large is the floor signal?}
+\lab{A shared development experiment}
+We committed the \gh{commit/42fd9a2210afa16ed8e9875682e2a9c83582ae22}{grid and analysis} before integrating the new outcomes. All families had already been used for development. Study 02 fits its lookup on 256--271. Both studies score on 320--351 with two reset draws per family. Distance to the seam and voltage are shared within a family. Only the far tile changes within a paired reset. Reintegrating the affected source edges preserves the 18-history input contract.
+
+\lab{Controlled variation}
+Cross payloads of 15, 67.5 and 120\,g with twelve far-tile settings. The reference A has $(\tau,\zeta,\mu)=(20\,\mathrm{ms},1,1)$. Include A itself, friction only ($\mu=0.55$), time constant only ($\tau=65$\,ms) and nine combinations at $\mu=0.55$. Positive \href{https://mujoco.readthedocs.io/en/stable/modeling.html\#solver-parameters}{MuJoCo contact parameters} vary effective stiffness and damping jointly. They do not measure a hardware spring constant.
+
+\begin{center}
+\includegraphics[width=\linewidth]{figures/effect.pdf}
+\end{center}
+\captext{\textsf{\textbf{Figure 4.}} The first three columns are controls. Later labels give $\tau$ in ms over damping ratio $\zeta$. The original material setting is 65 over 1. Panel B averages squared errors over actions, resets, families and fits. Teal cells favor the paired JEPA over zero. Stars indicate that it also beats ridge at the point estimate. No teal cell has a positive simultaneous lower bound against zero.}
+
+\subsection*{Reset variation and the oracle}
+For signed effect $d_r=x^A_r-x^B_r$ in repeat $r$, estimate reset variation by $\mathrm{RMS}(d_1-d_2)/\sqrt{2}$. The 288 independent exact-reset checks reproduced the stored outcomes. With identical materials both effect and tile value vanish. Across settings, raw forward reset variation ranges from 6.25 to 8.79\,mm, while paired-effect variation ranges from 0 to 4.61\,mm. At the original material contrast and 67.5\,g we measure 3.61\,mm RMS change against 1.95\,mm paired variation. A small decision value does not imply a uniformly unobservable effect.
+
+Across the grid the largest five-goal mean distance value of tile identity is 0.281\,mm. For terminal success at radii of 10, 25, 50 and 100\,mm, with minimum alignment 0.5, the maximum mean gain is 0.469 percentage points. This oracle fixes the reset and eight commands. It cannot upper-bound the mechanical benefit of changing the maneuver or the value of other observations.
+
+\newpage
+\section{A measurable response without a JEPA advantage}
+\lab{Endpoint comparison}
+For each fit, take the square root of the mean squared error on $x^A-x^B$ over all 36 settings, 32 evaluation families, two repeats and eight commands. Then average the fit RMSEs. A point win uses mean squared error averaged over fits within a setting. Null settings count as ties.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Predictor & Effect & XY & Beats zero & Beats ridge & Clears zero\\
+\midrule
+Zero change &4.133&---&0&16&0\\
+Ridge on histories &3.979&9.252&17&0&0\\
+Historical sensor gate &3.975&8.736&24&19&5\\
+Frozen random teacher &4.205&13.235&1&14&0\\
+JEPA &4.162&10.092&1&14&0\\
+\textbf{Paired JEPA} &\textbf{4.150}&9.994&5&15&0\\
+Direct XY &3.744&8.954&23&22&7\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{\textsf{\textbf{Table 7.}} Signed forward effect and per-coordinate terminal XY RMSE in mm. Zero change predicts only a difference. Counts have denominator 36. The last column requires a positive simultaneous lower bound on squared-error reduction versus zero change. Direct XY clears ridge in one setting. \gh{blob/main/sweep/results/models.csv}{All settings} and \gh{blob/main/sweep/results/fits.csv}{all fits}.}
+
+\lab{Uncertainty}
+We use 5,000 common resamples of the 32 families, retaining all their observations. For each model and contrast, subtract the 95th percentile of the maximum centered deviation over 36 settings. These exploratory one-sided bounds are conditional on training data and fits. They give no joint guarantee over model choices or action subsets.
+
+\subsection*{Where the mechanism falls short}
+On the new grid command 2 has a 5.236\,mm RMS change. The paired JEPA predicts 0.632\,mm, with a signed-effect error of 5.169\,mm. It also predicts 0.038 and 0.263\,mm RMS changes for commands 0 and 5, where the measured response is zero. Increasing the material effect produces no monotone transition to a reliable win.
+
+The paired teacher varies across training examples. Its mean within-command coordinate standard deviation ranges from 0.502 to 0.569 over seeds. The covariance participation ratio $(\sum_i \lambda_i)^2/\sum_i\lambda_i^2$ ranges from 3.60 to 5.82 out of 32. Encoding the \emph{true} future on the original 128 development families and applying the training reader gives 3.465\,mm effect error. Using predicted embeddings gives 3.899\,mm. This privileged diagnostic separates two sources of error without attributing either one solely to collapse.
+
+\lab{Link to the decision}
+For each physical setting, \href{\ProbePaper}{Study 02} retains four radii and four fees. A candidate needs a win over zero, positive net probe gain, positive excess feedback benefit and a win after cost over the best fixed command chosen on fitting data. No cell qualifies out of 576, including at zero fee. The decision experiment does not use a JEPA forecast. This joint failure motivates a benchmark of predictive and decision sensitivity.
+
+\newpage
 \section{Interpretation and reproducibility}
 \subsection*{Recognition, forecasting and intervention}
 The same evidence supports different claims. A learner can recognize whether an earlier walk reached the far tile. It can reduce average error by learning typical movements. It can still underestimate the signed change caused by the floor. The third test is especially important when the action has a large predictable component and a small material-dependent component.
@@ -245,12 +323,12 @@ The same evidence supports different claims. A learner can recognize whether an 
 The paired change and the ridge comparison identify a specific failure to investigate. The data contain a transferable signal for command 2. A low-dimensional target trained on unconditional variance may give too little weight to that signal. A control that predicts it better on the same histories also rules out attributing the entire error to missing information. This experiment does not isolate a cause among target compression, path weighting and optimization.
 
 \subsection*{Two questions that can share one simulator}
-Physical-JEPA asks what a frozen predictor knows before any experience on a held-out pair. \href{\ProbePaper}{Probe-or-Step} asks when paying for a new observation can improve a decision. A shared implementation of the robot, controller, branch state and contact logger would make their physical settings comparable. Their evaluation contracts must remain separate. Allowing a probe into the first test would change the question.
+Physical-JEPA asks what a frozen predictor knows before any experience on a held-out pair. \href{\ProbePaper}{Probe-or-Step} asks when paying for a new observation can improve a decision. The new experiments share the robot, controller, starts, branch logger and a versioned action interface. Their evaluation contracts must remain separate. Allowing a probe into the first test would change the question.
 
-A next study could lock the predictor on new families, then compare an immediate action, a matched delay and a paid physical probe from the same launch. Account for the new state, elapsed time and safety cost. First choose a decision where the hidden surface can change an outcome by a meaningful amount. The small mean value in Table 5 gives little leverage for a demonstration on the current goals. No result here establishes the benefit of an exploratory step.
+In Study 02 the same physical starts support two alternative prefixes. Average gain against a specified forward prefix can reflect movement alone. Every comparison against the stronger fitted fixed-command alternative is negative. The \gh{blob/main/sweep/results/joint.csv}{joint grid} cannot justify using the forecaster to select a paid action.
 
 \subsection*{Limits of the migration}
-These simulations use one biped, one walking policy and two coupled changes in contact settings. The seam geometry and common starting tile are fixed. The same 128 development families support all diagnostics. Sensor noise is injected offline. The grayscale images come from an external camera. We have no hardware evidence, unseen confirmation set or estimate of real-world robustness.
+These simulations use one biped, one walking policy and a finite grid of coupled contact parameters. The seam geometry and common starting tile are fixed. The shared sweep reuses a subset of the original development families. Sensor noise is injected offline. The grayscale images come from an external camera. We have no hardware evidence, unseen confirmation set or estimate of real-world robustness.
 
 Earlier experiments in this project included grasping, prescribed stance, sliding objects, spring laws and analytical identifiability arguments. We carry their empirical questions into a common walking task. Their original mechanics, numerical margins and theorems remain in the \gh{tree/e18ee348d34ad48054bff642b893f182b8f24f06}{historical revision}. A simulated foot contacting a tile cannot reproduce a gripper or prove a law about springs.
 
@@ -262,6 +340,8 @@ The \gh{commit/e45eb9625860bb5a719166362e72329df795638a}{development design} pre
 [2] \href{https://github.com/google-deepmind/mujoco}{MuJoCo}. \enspace
 [3] \href{https://github.com/Rhoban/bam/tree/7aa9bb8c2d6d926fb60972e3de121893a3d7d6ec}{Rhoban BAM}. \enspace
 [4] \href{https://huggingface.co/pollen-robotics/microduck-policies/tree/v10}{Pollen Robotics velstand v10}.
+
+[5] H. Duan et al., \href{https://arxiv.org/abs/2610.18826}{WorldOracle} (preprint, 2026), evaluates against real manipulation executions. Our paired evaluation is simulation-only. \gh{blob/main/sweep/REFERENCES.md}{Scope of references}.
 
 Figures 1--2 use unmodified meshes \copyright\ \href{https://github.com/pollen-robotics/microduck_rl/tree/5cb94acc14fdaeca0e0e2b20e076b18761db0aaf}{Pollen Robotics}. We added the two-tile scene, colors, camera and annotations. MicroDuck renderings are licensed under \href{https://creativecommons.org/licenses/by-nc-sa/4.0/}{CC BY-NC-SA 4.0}.}
 \end{document}
