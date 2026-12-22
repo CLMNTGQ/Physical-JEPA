@@ -26,6 +26,7 @@ This register covers model choices, observations, learning objectives, metrics a
 | [AIDR-0018](0018-keep-projected-ridge-as-a-control-for-the-target.md) | Keep projected ridge as a control for the target | Accepted |
 | [AIDR-0019](0019-evaluate-a-learned-ema-target-on-paired-futures.md) | Evaluate a learned EMA target on paired futures | Accepted |
 | [AIDR-0020](0020-audit-the-frozen-sensor-target.md) | Audit the frozen sensor target | Accepted |
+| [AIDR-0021](0021-test-repeatable-latent-corrections.md) | Test repeatable latent corrections | Accepted for development |
 
 ## Add a decision
 

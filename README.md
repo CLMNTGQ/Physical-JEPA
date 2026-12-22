@@ -6,6 +6,16 @@ Can a robot predict its first loaded crossing of a new floor from walks on other
 
 We trained an [action-conditioned JEPA](research/jepa-architecture.md) to predict future inertial and joint embeddings for eight commands. A moving-average target encoder provides the training signal. A separate linear reader converts predicted embeddings to terminal position.
 
+## What changed · 23 December 2026
+
+**Verified progress.** A small correction predicts the part of the JEPA's error that repeats across starts. With the neural weights frozen, latent floor-effect RMSE falls from **0.26896 to 0.25020**. Forward-effect error falls from **4.150 to 4.004 mm**. Inference still sees only other load–floor combinations.
+
+**Failure and limitation.** A same-rank variance filter scores **3.990 mm** and a direct supervised fit with the same input kernel scores **3.512 mm**. Better latent prediction alone would pick the wrong method for forward travel. These results reuse 32 development families. There is no independent confirmation.
+
+[Method, all controls and limitations](research/response.md) · [Does the floor change which action works?](research/action-contrasts.md) · [True-future diagnostics](research/readout.md) · [Replay](sweep/verify_response.sh) · [Plan](nextstep.md)
+
+## Original benchmark
+
 **Result in MuJoCo.** Across 36 load and floor settings, the paired JEPA’s error on the signed change in forward travel is **4.15 mm**, against 4.13 for zero change, 3.98 for ridge and 3.74 for direct endpoint prediction. None of its five point wins over zero survives the simultaneous comparison. All evidence is from development simulation.
 
 [Run the trained JEPA](sweep/README.md) · [Weights](sweep/weights) · [Effect map](paper/figures/effect.pdf) · [All scores](sweep/results/summary.csv)

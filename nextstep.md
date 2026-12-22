@@ -1,10 +1,33 @@
 # From predicting a floor change to deciding whether to probe
 
-**22 December 2026 · Development audits completed · Confirmation inactive**
+**23 December 2026 · Development only · Confirmation inactive**
 
 [Study 01 · Physical-JEPA](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/paper/main.pdf) tests the ability to predict a new combination of payload and floor without observing it. [Study 02 · Probe-or-Step](https://github.com/CLMNTGQ/probe-or-step/blob/main/paper/main.pdf) tests whether the expected benefit of an exploratory maneuver justifies its price. Read in that order. Both use the same simulation grid. Each runs independently.
 
 [Local design](sweep/DESIGN.md) · [Local replay and evidence](sweep/README.md) · [All 576 comparisons](sweep/results/joint.csv) · [ADR](ADR/README.md) · [AIDR](AIDR/README.md)
+
+## Decision · Learn what a contact changes about the next action
+
+A robot can recognize the floor and still choose the wrong correction. Our proposed test is to forecast how a contact changes the difference between two possible continuations. A model must distinguish a displacement common to all actions from a change that favors one action. We will also test whether its evidence survives a new launch and a change of integration step. This is an exploratory direction. No projection, metric or action subset replaces either study's original criteria.
+
+| Project | Verified progress | Failure or limit |
+| --- | --- | --- |
+| [Démiurge](https://github.com/CLMNTGQ/Demiurge/blob/main/ACTION-DRIFT.md) | All 96 branches replayed in both orders. | The change between surfaces in the XY action difference has 7.336 mm RMS signal and 6.903 mm step sensitivity. One launch only. |
+| [Physical-JEPA](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/research/response.md) | The repeatable residual lowers latent RMSE by 6.98% over the frozen JEPA on the signed floor effect. | At 4.004 mm, it trails a variance filter at 3.990 and direct regression with the same kernel at 3.512. No claim of physical superiority. |
+| [Probe-or-Step](https://github.com/CLMNTGQ/probe-or-step/blob/main/revision/reveal.md) | Two well-chosen corrections can recover 320 of 329 extra successes after the arc when all outcomes are known. | The oracle's best five-goal mean gain is 2.8125 points. Nine rows need more than two corrections. Privileged partitions do not establish an observable signal. |
+
+## Next experiments and decisions
+
+Dates below are proposed review dates in Paris. No unattended jobs are scheduled. Work can proceed on separate diagnostics. A shared forecast experiment requires a validated simulator and an independently supported use for new information.
+
+1. **24 December · Démiurge, reviewed by Probe-or-Step.** Reuse the six one-second states. Compare each action difference at the first new loaded support and at a common elapsed time. Apply the existing force rule, retain the original clock and count missing events or wrong-foot matches as failures. Deliver a paired timing and drift table. If the forward sign and magnitude check fails to improve, retire event timing as the simple explanation. Require an identified repair, the original independently settled 5 mm screen and replication on other development launches before releasing labels.
+2. **26 December · Physical-JEPA, reviewed by Démiurge.** Specify the sensor coordinates and timing of a future observation after a common prefix and two suffixes. First check whether the archived sensor stream contains that observation. Current traces cover uninterrupted commands only. Build an estimator on eligible source families or record the data gap. Compare a repeatable latent correction to equal-rank variance, unfiltered correction, a direct sensor forecast, a simple physical predictor and zero change. Stop if it only wins inside its own embedding or degrades the original XY check. No target-pair walks at inference. Keep every seed and command.
+3. **28 December · Probe-or-Step, reviewed by Physical-JEPA.** On the historical fork table, predict the choice between two corrections using only the allowed packet. Fit the pair and encoder on other families, including the no-message comparator. Score all goals and prices, masked and shuffled packets, ranking errors and changes in net success. Report how often the preferred correction is stable across starts. Keep 60 + 20 historical ticks separate from the proposed 50 + 70 ticks. Stop a paid-probe claim unless the estimated gain over the best free option covers price and beats a fitted uninterrupted command.
+4. **29 December · Director's review.** Reconcile the three outcomes using the same units and branch definitions. No transfer from the current eight constant forecasts to the 14 unrepresented command switches. If the numerical gate remains closed, keep simulator diagnosis and archive studies separate. If the signal is transferable but the decision value stays negligible, keep a prediction study only. No independent families are reserved.
+
+## What led to this decision
+
+[Matched-step replays](https://github.com/CLMNTGQ/Demiurge/blob/main/FORK-DRIFT.md) · [Linear reading of a second launch](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/research/readout.md) · [Shared shift and action gaps](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/research/action-contrasts.md) · [Tolerance sensitivity](https://github.com/CLMNTGQ/probe-or-step/blob/main/revision/radius_robustness.md)
 
 ## Completed work
 
@@ -29,7 +52,7 @@ The six shared banks, four common modules and five shared evidence tables match 
 | Is forecast error just attenuation? | Across all 32 historical evaluation families, the JEPA misses even with answer-informed gains per command (3.983 mm vs 3.744 for unadjusted direct XY). The reader given the actual future reaches 4.036 mm. | Investigate target information and readout quality before increasing predictor capacity. |
 | Can knowing the floor repay a fee? | At fixed historical arc and start, 88 of 46,080 dependent comparisons have nonempty disjoint success sets. Maximum mean value across 144 goal-averaged cells is 1.5625 points. | Preserve the negative result. Do not select goals after inspecting the grid. |
 
-## Next independent tests
+## Tests proposed on 22 December · historical plan
 
 1. **Démiurge.** Localise lateral drift on rigid ground using snapshots before contact and at tick 50. The [matched-launch study](https://github.com/CLMNTGQ/Demiurge/blob/main/REFINEMENT.md) reduced drift on the original step pair but showed nonmonotone sensitivity. Keep the end-to-end rule.
 2. **Physical-JEPA.** Compare matched readers on raw future sensors and frozen target codes on separate development families. Score repeatable signed effects across launches and ordinary trajectory error. Keep actual futures strictly inside the evaluator.

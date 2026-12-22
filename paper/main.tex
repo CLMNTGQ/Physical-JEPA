@@ -1,7 +1,7 @@
 % Run pdflatex twice from paper/.
 \documentclass[10pt,a4paper]{article}
 \usepackage{series}
-\SeriesSetup{01}{Physical-JEPA}{Prediction before the first target interaction}{21 December 2026}{Can a World Model Predict the Effect of a Floor Change?}
+\SeriesSetup{01}{Physical-JEPA}{Prediction before the first target interaction}{23 December 2026}{Can a World Model Predict the Effect of a Floor Change?}
 \newcommand{\E}{\mathbb E}
 \newcommand{\norm}[1]{\lVert #1\rVert}
 \newcommand{\gh}[2]{\href{https://github.com/CLMNTGQ/Physical-JEPA/#1}{#2}}
@@ -10,9 +10,9 @@
 \PaperTitle{Can a World Model Predict the Effect\\of a Floor Change?}{Physical-JEPA and a controlled floor-effect benchmark in MuJoCo}
 \Companion{\ProbePaper}{Study 02\enspace / \enspace Probe-or-Step}{When would a robot pay for a fresh measurement? Here we first measure what it can predict from other load--floor combinations alone.}
 \begin{StudyAbstract}
-Can a loaded robot predict its first crossing of a new floor from walks on other load--floor pairs? In MuJoCo, the historical sensor-weighted predictor improves the primary energy score by 0.44\% over direct prediction, short of the required 5\%, and misses the command-only comparison. We then train an action-conditioned joint-embedding predictive architecture (JEPA) to forecast future proprioception. Across 36 load and floor settings, the paired JEPA has 4.150\,mm error on signed forward change, versus 4.133\,mm for zero change and 3.744\,mm for a direct endpoint network. The simulated floor has a measurable effect. The learned representation does not reliably predict it better than simple controls.
+Can a loaded robot forecast its first crossing of a new floor from other load--floor pairs? In MuJoCo, an action-conditioned joint-embedding predictive architecture (JEPA) misses the signed change in forward travel by 4.150\,mm, versus 4.133\,mm for zero change. We correct its future embeddings using the errors that recur across independent starts. With the network frozen, latent floor-effect RMSE falls by 6.98\% and forward error reaches 4.004\,mm. A variance filter of equal rank reaches 3.990\,mm and direct regression with the same source kernel reaches 3.512\,mm. The model that predicts its own representation most accurately can still lose on a physical change.
 \end{StudyAbstract}
-\captext{\textbf{Reading note.} Sections 2--7 preserve the original development test. Sections 8--10 evaluate the new JEPA and the shared simulation grid. No untouched confirmation set or hardware trial was used.}
+\captext{\textbf{Failures and limitations.} The original sensor-weighting gain of 0.44\% missed the 5\% criterion. Sections 11--12 reuse 32 development families. There is no independent confirmation or hardware result.}
 
 \section{A missing combination of familiar conditions}
 Consider three walks. A loaded biped crosses a reference surface. The empty biped repeats the crossing and then walks on a different surface. We ask for the response of the loaded biped on that second surface. The fourth walk is reserved for scoring. We freeze the weights before the query and provide no samples of that combination, even for calibration.
@@ -316,6 +316,89 @@ The paired teacher varies across training examples. Its mean within-command coor
 For each physical setting, \href{\ProbePaper}{Study 02} retains four radii and four fees. A candidate needs a win over zero, positive net probe gain, positive excess feedback benefit and a win after cost over the best fixed command chosen on fitting data. No cell qualifies out of 576, including at zero fee. The decision experiment does not use a JEPA forecast. This joint failure motivates a benchmark of predictive and decision sensitivity.
 
 \newpage
+\section{Can we predict which action changes more?}
+\lab{Verified progress}
+A forecast can move all eight predicted endpoints by about the right amount and still miss how their relative positions change. Let $d_a=x_{A,a}-x_{B,a}$ be the signed response for action $a$ and $e_a=\hat d_a-d_a$. The mean squared error splits exactly into an error on the common shift and an error on the 28 unordered action differences,
+\[
+  \frac{1}{8}\sum_a e_a^2 =
+  \bar e^2 + \frac{7}{16}\frac{1}{28}\sum_{a<b}(e_a-e_b)^2 .
+\]
+This follows from $\sum_{a<b}(e_a-e_b)^2=8\sum_a(e_a-\bar e)^2$. Against zero change, the direct XY network saves 3.0655\,mm$^2$ in total, of which 2.9589\,mm$^2$ (96.52\%) is common to the actions. The paired JEPA gains 0.229\,mm$^2$ in that component but loses 0.372\,mm$^2$ in the weighted remainder. Its forecast of the action differences has 5.260\,mm RMSE, versus 5.179\,mm for predicting zero.
+
+\subsection*{Does the target preserve a repeatable response?}
+In a \gh{blob/main/research/readout.md}{privileged diagnostic}, a linear reader receives the actual future sensors of one launch and estimates the floor effect on another. It scores 3.583\,mm on raw traces, 4.284\,mm on a 32-dimensional random projection, 4.678\,mm on the frozen EMA teacher and 4.133\,mm for a constant. For ordinary XY, all three sensor readers lose to the mean across launches. The reader fits exclude evaluation families and both evaluated combinations. These measurements would be unavailable before acting.
+
+\lab{What fails before decoding}
+We evaluated the original predictor against its own EMA targets on the two launches. Average predicted RMS amplitude for the change in action gaps is only 5.40\% of the teacher amplitude. Some target variation may be unpredictable. The cross product of the two measured forward gap changes averages 15.356\,mm$^2$ against 26.825\,mm$^2$ total mean square. Interpreting this product as repeatable power requires conditionally independent launches with equal conditional means.
+
+\subsection*{What would distinguish recombination from addition?}
+The source paths have a varying loaded edge $U(m)$, a shared reference $R$ and a floor edge $V(k)$. An additive predictor $f_a(U,R)+g_a(R,V)$ gives the same floor response for every payload at fixed $R$. In particular, if $G_{ab}=d_a-d_b$, this predictor must give
+\[
+  G_{ab}(120\,\mathrm{g})-G_{ab}(15\,\mathrm{g})=0 .
+\]
+The measured interaction has 5.165\,mm RMS. No original model beats its zero baseline with a positive pooled lower bound. Combining both factors in the predictor is testable even when the average endpoint error looks small.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Forecast & Floor effect & Common shift & Action gap & Load interaction\\
+\midrule
+Zero change & 4.133 & 2.313 & 5.179 & 5.165\\
+Ridge & 3.979 & 1.505 & 5.569 & 5.165\\
+Paired JEPA & 4.150 & 2.262 & 5.260 & 5.227\\
+Direct XY & 3.744 & 1.546 & 5.156 & 5.169\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{\textsf{\textbf{Table 8.}} Mean per-fit RMSE in mm. Each column has a different target. The last column changes both floor and payload. The first three use all three loads. The same 32 families enter all four.}
+
+\Companion{https://github.com/CLMNTGQ/Physical-JEPA/blob/main/research/action-contrasts.md}{Failure and limitation}{Every forecast here is for one command throughout. It covers two unchanged continuations out of Study 02's sixteen sequences. All fourteen command switches remain unpredicted.}
+
+\newpage
+\section{Forecasting the part that repeats across starts}
+\lab{Development experiment}
+Keep the five paired JEPAs frozen. Concatenate eight forecasts into $p(h)\in\mathbb R^{256}$. On fitting data, subtract $p$ from each launch's EMA target and center the residual across floors for each family and load. Let $E_1,E_2$ hold these rows. Estimate the directions in which the error occurs on both launches,
+\[
+ C=\frac{E_1^\top E_2+E_2^\top E_1}{2n},\qquad
+ \widehat z(h)=p(h)+k(h,H)(K+0.05I)^{-1}
+                  \frac{E_1+E_2}{2}\,P_8(C).
+\]
+Here $P_8$ projects onto eight leading positive eigenvectors. A variance control uses the mean within-launch second moment. With standardized command-2 records from the floor and body edges, the kernel is the floor inner product times one plus the body inner product. The additive control drops the product term. The correction uses sensor targets. Its physical evaluation uses the original supervised reader.
+
+Exchange families 320--335 and 336--351, withholding the entire query load in each fit. Each correction uses $16\times2\times12=384$ training conditions. Only the fitting data are centered over floors. The first call uses one candidate's source histories. These exclusions apply to the correction. The original weights predate this split.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Forecast & Latent effect & Forward (mm) & Gap (mm) & XY (mm)\\
+\midrule
+Original paired JEPA & 0.26896 & 4.150 & 5.260 & 9.994\\
+Full correction & 0.26265 & 4.101 & 5.283 & 9.951\\
+Variance, rank 8 & 0.25348 & 3.990 & 5.087 & 9.937\\
+\textbf{Repeatable, rank 8} & \textbf{0.25020} & 4.004 & 5.135 & 9.961\\
+Floor term only & 0.25178 & 3.983 & 5.070 & 9.947\\
+Cyclic shift of training floors & 0.29685 & 4.225 & 5.451 & 10.313\\
+Direct XY network & --- & 3.744 & 5.156 & 8.954\\
+Direct differences, same kernel & --- & 3.512 & 4.787 & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{\textsf{\textbf{Table 9.}} Mean per-fit RMSE. Gap measures $d_a-d_b$ across all pairs. The last row uses endpoint labels to learn differences only. The \gh{blob/main/research/response-design.md}{design} retains all seeds and the original physical tests.}
+
+\lab{Verified progress}
+The repeatable correction improves latent prediction over the original, full and variance alternatives on both family blocks. Against variance, the latent MSE difference is $-0.00165$ with a descriptive 95\% interval of $[-0.00261,-0.00086]$. The forward difference is $+0.120$\,mm$^2$ $[-0.028,+0.287]$. We resampled 32 families 5,000 times conditional on the fitted models. Intervals are pointwise.
+
+\lab{Failures and limitations}
+The physical comparison fails. In a post hoc decomposition, the correction reduces total latent MSE by 2.57\% against variance but increases the component along the frozen forward reader by 2.72\%. Only that component can change this linear readout. An alternative reader could rank the models differently. Direct supervision remains stronger in mm. Reused families limit this result to development.
+
+\subsection*{Scope of the proposed mechanism}
+\href{https://arxiv.org/abs/1801.08881}{Parra, Haufe and Dmochowski (2019)} identify directions that recur across measurements through a covariance ratio. Here we use an unnormalized cross moment of prediction errors. \href{https://arxiv.org/abs/2612.28528}{Li et al.\ (2026)} explore action excitation and inference in JEPA. \href{https://arxiv.org/abs/2611.24778}{Balestriero, LeCun and Varaku (2026)} combine a factual outcome with predicted action differences. In our setting the factual target outcome is unavailable. The open question is which changes in a future response can be recovered from other combinations alone.
+
+\Companion{https://github.com/CLMNTGQ/Physical-JEPA/blob/main/research/response.md}{Reproduce the comparison}{The independent implementation checks all 152 scores. The report gives the algebra, controls, related work and limits of the claim.}
+
+\newpage
 \section{Interpretation and reproducibility}
 \subsection*{Recognition, forecasting and intervention}
 The same evidence supports different claims. A learner can recognize whether an earlier walk reached the far tile. It can reduce average error by learning typical movements. It can still underestimate the signed change caused by the floor. The third test is especially important when the action has a large predictable component and a small material-dependent component.
@@ -325,9 +408,9 @@ The paired change and the ridge comparison identify a specific failure to invest
 \subsection*{Two questions that can share one simulator}
 Physical-JEPA asks what a frozen predictor knows before any experience on a held-out pair. \href{\ProbePaper}{Probe-or-Step} asks when paying for a new observation can improve a decision. The new experiments share the robot, controller, starts, branch logger and a versioned action interface. Their evaluation contracts must remain separate. Allowing a probe into the first test would change the question.
 
-In Study 02 the same physical starts support two alternative prefixes. Average gain against a specified forward prefix can reflect movement alone. Every comparison against the stronger fitted fixed-command alternative is negative. The \gh{blob/main/sweep/results/joint.csv}{joint grid} cannot justify using the forecaster to select a paid action.
+In Study 02 the same physical starts support two alternative prefixes. Average gain against a specified forward prefix can reflect movement alone. Every goal-averaged comparison against the fitted fixed command is negative. The \gh{blob/main/sweep/results/joint.csv}{joint grid} cannot justify using the forecaster to select a paid action.
 
-\subsection*{Limits of the migration}
+\subsection*{Limitations and transfer}
 These simulations use one biped, one walking policy and a finite grid of coupled contact parameters. The seam geometry and common starting tile are fixed. The shared sweep reuses a subset of the original development families. Sensor noise is injected offline. The grayscale images come from an external camera. We have no hardware evidence, unseen confirmation set or estimate of real-world robustness.
 
 Earlier experiments in this project included grasping, prescribed stance, sliding objects, spring laws and analytical identifiability arguments. We carry their empirical questions into a common walking task. Their original mechanics, numerical margins and theorems remain in the \gh{tree/e18ee348d34ad48054bff642b893f182b8f24f06}{historical revision}. A simulated foot contacting a tile cannot reproduce a gripper or prove a law about springs.

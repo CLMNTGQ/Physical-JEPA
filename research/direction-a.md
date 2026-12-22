@@ -6,7 +6,13 @@
 
 The first study found that a shared reference can affect a decision. A proposed scalar loss failed against direct prediction. Wider controls limited the forecast substitution finding. A subsequent study identified a predictor–decoder compatibility issue. Keep that study as an auxiliary diagnostic. It did not establish the central capability. The scientific question stays fixed, and the current change is to the memory and the evaluation.
 
-## Current decision · MicroDuck in MuJoCo · 21 December 2026
+## Current decision · 23 December 2026
+
+**A measurable latent gain with a failed physical comparison.** [The repeatable residual](response.md) improves the forecast of the learned future over a variance filter, yet the same variance filter has lower point error in forward travel. The [action decomposition](action-contrasts.md) separates a common floor shift from a change in relative action response. The [earlier diagnostic](readout.md) confirms that raw futures and teacher codes differ in what a linear reader can recover. These are development results on the historical tiles.
+
+Keep the trained JEPA as the hypothesis under test. The next step is to evaluate predicted changes to subsequent observations after a switch, with one source library at a time. Preserve independent physical coordinates, simpler controls and numerical acceptance. See the [joint decision and dates](../nextstep.md). No neural scale-up, planner transfer or confirmation.
+
+## Previous decision · MicroDuck in MuJoCo · 21 December 2026
 
 **2A is now constrained to a genuine JEPA.** The current fixed-PCA predictor is only a historical baseline: it has no EMA target encoder or JEPA latent-prediction objective. The prospective [2A protocol](2a-jepa-protocol.md) specifies the context encoder, EMA target encoder, action-conditioned predictor, anti-collapse checks, leakage contract and falsifiable evaluation. The separate [trained sensor JEPA](jepa-architecture.md) now implements a fixed-horizon version on exposed development data. Its paired loss does not deliver a reliable gain. The [full grid](../sweep/results/models.csv) preserves all controls and settings. The prospective recurrent protocol remains unexecuted.
 
