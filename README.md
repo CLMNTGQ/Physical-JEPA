@@ -16,7 +16,9 @@ We trained an [action-conditioned JEPA](research/jepa-architecture.md) to predic
 
 **[Study 02 · Probe-or-Step](https://github.com/CLMNTGQ/probe-or-step)** asks whether paying for a new observation improves a decision on the same simulated starts. Its policy does not use a JEPA forecast. [Read the paper (PDF)](https://github.com/CLMNTGQ/probe-or-step/blob/main/paper/main.pdf)
 
-**[Démiurge](https://github.com/CLMNTGQ/Demiurge)** is the shared MuJoCo simulator for the next experiments. Its [plate with mechanical memory](https://github.com/CLMNTGQ/Demiurge/blob/main/docs/MicroDuck-Specification.pdf) has been tested in isolation. The results above use the original two-tile setup.
+**[22 December · Development audit](research/paired-replay.md)** — All 18,432 replays matched the archived endpoints, minimum alignment and first-contact tick. Even using the actual future, the target encoder and its reader give **4.036 mm** signed-effect error. Optimistically rescaling the ordinary JEPA by command gives 3.983 mm. Both remain above 3.744 mm for direct XY.
+
+**[Démiurge](https://github.com/CLMNTGQ/Demiurge)** has completed its [first articulated crossing](https://github.com/CLMNTGQ/Demiurge/blob/main/CROSSING.md). The simulator reproduces fixed-step runs but fails its 5 mm terminal drift criterion. All study scores here still use the original two-tile setup. No new plate trajectories enter these models.
 
 [Paper source](paper/main.tex) · [Original replay](experiments/microduck/README.md) · [Next steps](nextstep.md)
 

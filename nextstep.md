@@ -1,6 +1,6 @@
 # From predicting a floor change to deciding whether to probe
 
-**21 December 2026 · Development benchmark completed · Confirmation inactive**
+**22 December 2026 · Development audits completed · Confirmation inactive**
 
 [Study 01 · Physical-JEPA](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/paper/main.pdf) tests the ability to predict a new combination of payload and floor without observing it. [Study 02 · Probe-or-Step](https://github.com/CLMNTGQ/probe-or-step/blob/main/paper/main.pdf) tests whether the expected benefit of an exploratory maneuver justifies its price. Read in that order. Both use the same simulation grid. Each runs independently.
 
@@ -17,14 +17,23 @@
 | 2A development | [Learned sensor JEPA](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/research/jepa-architecture.md) | The trained paired JEPA does not reliably beat zero change. Retain the direct endpoint control. The broader [2A protocol](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/research/2a-jepa-protocol.md) remains a proposal. |
 | Decision diagnostic | [Net gain and regret](https://github.com/CLMNTGQ/probe-or-step/blob/main/sweep/results/summary.csv) | Even without a price, the arc loses to a fitted fixed command in every goal-averaged setting. No joint cell qualifies. |
 
-## Next work within one research week
+## Review of the first coordinated cycle
 
-No new outcomes are needed for these proposed independent checks. The time allocations are estimates for one researcher.
+[Original estimates and tasks](https://github.com/CLMNTGQ/Physical-JEPA/blob/cfdd6133a045cd4141b0e3ca77e0fb614377aaa9/nextstep.md) · [Crossing evidence](https://github.com/CLMNTGQ/Demiurge/blob/main/CROSSING.md) · [Forecast diagnosis](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/research/paired-replay.md) · [Decision diagnosis](https://github.com/CLMNTGQ/probe-or-step/blob/main/revision/decision_boundary.md)
 
-1. **Independent reproduction, 2 h.** Use clean checkouts and the recorded Python environment. Run `bash sweep/verify.sh` in each and `bash sweep/verify.sh --network` in Physical-JEPA. Compare the six common banks and shared CSVs byte for byte. Record platform, dependency versions and any differences before interpreting them.
-2. **Forecast diagnosis, 3 h.** On the exposed archive only, separate representation error from prediction error for each of the eight commands and five paired initializations. Compare teacher-readout error to the direct endpoint model with the same held-out pairs. Keep the two nonresponsive commands. If the true-future readout itself cannot preserve the effect, redesign the representation before adding a planner. Treat this as a descriptive diagnosis.
-3. **Decision diagnosis, 2 h.** Independently recalculate which sign changes are attributable to motion versus packet access using all four prices. Require a stronger comparator, positive excess information benefit and examples near both sides of the threshold before proposing another experimental bank. No goal or radius can become a new primary from these results.
-4. **Record the decision, 1 h.** Review the error breakdown and the fixed-command comparison together. Retain the negative benchmark unless a new physical mechanism and a defensible decision are specified in advance. Log future changes in the local registers.
+The six shared banks, four common modules and five shared evidence tables match byte for byte. On Linux x86-64, Python 3.12.16 and NumPy 2.3.5, the two archives reproduced independently. The frozen JEPA replay used PyTorch 2.8.0 CPU. All families in the existing sweep were exposed previously.
+
+| Question | Evidence | Decision |
+| --- | --- | --- |
+| Can the new plate serve as ground truth? | A single launch produced two loaded supports on all nine main crossings. With 2.5 vs 1.25 ms physics steps, terminal drift ranged from 12.99 to 24.29 mm. The tolerance was 5 mm. | Keep these traces for simulator diagnosis only. |
+| Is forecast error just attenuation? | Across all 32 historical evaluation families, the JEPA misses even with answer-informed gains per command (3.983 mm vs 3.744 for unadjusted direct XY). The reader given the actual future reaches 4.036 mm. | Investigate target information and readout quality before increasing predictor capacity. |
+| Can knowing the floor repay a fee? | At fixed historical arc and start, 88 of 46,080 dependent comparisons have nonempty disjoint success sets. Maximum mean value across 144 goal-averaged cells is 1.5625 points. | Preserve the negative result. Do not select goals after inspecting the grid. |
+
+## Next independent tests
+
+1. **Démiurge.** Localise lateral drift on rigid ground using snapshots before contact and at tick 50. The [matched-launch study](https://github.com/CLMNTGQ/Demiurge/blob/main/REFINEMENT.md) reduced drift on the original step pair but showed nonmonotone sensitivity. Keep the end-to-end rule.
+2. **Physical-JEPA.** Compare matched readers on raw future sensors and frozen target codes on separate development families. Score repeatable signed effects across launches and ordinary trajectory error. Keep actual futures strictly inside the evaluator.
+3. **Probe-or-Step.** The direct, pivot and wait prefixes contact the plate in the first second on one launch. Once the simulator passes, enumerate reachable corrections at the same start across both plates before fitting a rule. Require measurable packet value over the best free option, calibration around zero and improvement over a fitted uninterrupted command.
 
 ## What stays on hold
 
