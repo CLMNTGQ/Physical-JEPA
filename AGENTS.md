@@ -1,8 +1,8 @@
 # Physical-JEPA research directive
 
-Applies to the entire repository. User directive recorded 17 December 2026.
+Applies to the entire repository. User directive recorded on 17 December 2026, translated from French.
 
-> Explorer et mettre en place les actions adéquates pour faire progresser les world models. Les pivots légers sont permis s’ils servent la direction A. Ne pas bifurquer ni s’éloigner de l’objectif et de l’ambition scientifiques de départ.
+> Explore and implement appropriate steps to advance world models. Small pivots are allowed when they serve direction A. Stay true to the original scientific objective and ambition.
 
 ## What must remain central
 

@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Physical-JEPA · Le premier geste</title>
+<title>Physical-JEPA · The first grasp</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#123143;--green:#00675e;--pale:#e2f2ed;--orange:#b34518;--line:#cfdedb;--muted:#456170}
@@ -86,82 +86,82 @@ footer{padding-top:10px}
 }
 </style>
 <main>
-<header><span class="logo">PHYSICAL-JEPA</span><span>Préhension · Simulation</span></header>
-<h1>Quelle force choisir au premier geste&nbsp;?</h1>
-<p class="lead">Une pince doit soulever 250&nbsp;g en 0,6&nbsp;s. Trop peu de pression, la charge glisse. Trop de pression, le coût augmente. Vous disposez de trois essais passés, mais la pince et l’objet visés n’ont jamais été testés ensemble.</p>
-<nav aria-label="Expériences" id="tabs"></nav>
+<header><span class="logo">PHYSICAL-JEPA</span><span>Grasping · Simulation</span></header>
+<h1>How hard should the gripper squeeze?</h1>
+<p class="lead">A gripper has 0.6&nbsp;s to lift a 250&nbsp;g object. Too little force and the object slips. Too much force raises the cost. You have three past trials, but no one has tested this gripper and object together.</p>
+<nav aria-label="Experiments" id="tabs"></nav>
 <div class="cols">
 <section class="card">
-<div class="head"><h2>Avant le geste</h2><span id="group"></span></div>
+<div class="head"><h2>Before the grasp</h2><span id="group"></span></div>
 <p class="guidance" id="guide"></p>
 <div class="row hide" id="browse">
-<label for="index">Groupe de test</label>
-<div class="action"><button id="prev" aria-label="Groupe précédent">−</button><input id="index" type="number" step="1" min="0"><button id="next" aria-label="Groupe suivant">+</button></div>
+<label for="index">Test group</label>
+<div class="action"><button id="prev" aria-label="Previous group">−</button><input id="index" type="number" step="1" min="0"><button id="next" aria-label="Next group">+</button></div>
 </div>
-<div class="row" id="world"><b>Référence physique</b><div class="action" id="records"></div></div>
-<div class="row" id="session"><b>Enregistrement</b><div class="action" id="replicas"></div></div>
-<h3>Forces mesurées à 2,2&nbsp;mm</h3>
+<div class="row" id="world"><b>Physical reference</b><div class="action" id="records"></div></div>
+<div class="row" id="session"><b>Recording</b><div class="action" id="replicas"></div></div>
+<h3>Forces measured at 2.2&nbsp;mm</h3>
 <div id="forces" class="memo"></div>
-<p class="small">La pince visée a serré un autre objet. Une autre pince a serré l’objet visé. La référence associe cette autre pince à cet autre objet.</p>
-<div class="row"><span>Marqueurs enregistrés</span><code id="marks"></code></div>
+<p class="small">The target gripper squeezed a different object. A different gripper squeezed the target object. The reference pairs that other gripper with the other object.</p>
+<div class="row"><span>Recorded markers</span><code id="marks"></code></div>
 <hr>
-<h2>Choisissez la compression</h2>
+<h2>Choose the compression</h2>
 <div class="plans" id="plans"></div>
-<div class="row"><small>Le plan choisi révèle les deux trajectoires.</small><button id="reset">Effacer</button></div>
+<div class="row"><small>Choose a plan to reveal both trajectories.</small><button id="reset">Reset</button></div>
 </section>
 <section class="card" id="right" aria-live="polite">
 <div class="blank" id="blank">
-<svg viewBox="0 0 240 162" role="img" aria-label="Schéma de la pince à deux mors et de la charge">
+<svg viewBox="0 0 240 162" role="img" aria-label="Two gripper jaws holding a 250 g object">
 <g fill="none" stroke="#bfd3d1"><path d="M10 150H230M120 4V146" stroke-dasharray="4 4"/><path d="M17 142h206"/></g>
 <rect x="81" y="75" width="78" height="66" rx="8" fill="#e1f1ec" stroke="#00675e" stroke-width="2"/>
 <path d="M60 112V49H180V112M120 49V24" fill="none" stroke="#123143" stroke-width="10" stroke-linejoin="round"/>
 <path d="M72 85V122M168 85V122" stroke="#00675e" stroke-width="9"/>
 <path d="M13 104H44l-7-6m7 6-7 6M227 104H196l7-6m-7 6 7 6" fill="none" stroke="#b34518" stroke-width="2"/>
 <text x="120" y="113" fill="#00675e" text-anchor="middle" font-family="system-ui" font-weight="600">250 g</text></svg>
-<h2>Quel plan tiendra la charge&nbsp;?</h2>
-<p>Faites votre choix avant de découvrir les décisions des modèles. Vous pourrez ensuite modifier les conditions et comparer les résultats.</p>
+<h2>Which plan will hold the load?</h2>
+<p>Make your choice before you see the models’ decisions. Then change the conditions and compare the results.</p>
 </div>
 <div id="out" class="hide">
 <div class="head"><h2 id="best"></h2><span id="verdict"></span></div>
-<div id="hiddenSwitch" class="row"><b>Réponse cachée</b><div class="action" id="hiddenWorld"></div></div>
-<p class="small">Hauteur de l’objet en centimètres · Cible de 10,8 cm</p>
-<svg id="chart" viewBox="0 0 430 153" role="img" aria-label="Trajectoire de chaque plan de 50 à 600 millisecondes"></svg>
+<div id="hiddenSwitch" class="row"><b>Hidden response</b><div class="action" id="hiddenWorld"></div></div>
+<p class="small">Object height in centimeters · Target 10.8 cm</p>
+<svg id="chart" viewBox="0 0 430 153" role="img" aria-label="Object height for each plan from 50 to 600 milliseconds"></svg>
 <div class="legend" id="legend"></div>
-<table><thead><tr><th>Décision</th><th>Plan</th><th>Surcoût</th></tr></thead><tbody id="decisions"></tbody></table>
+<table><thead><tr><th>Decision</th><th>Plan</th><th>Regret</th></tr></thead><tbody id="decisions"></tbody></table>
 <p id="detail"></p>
 </div>
 </section>
 </div>
 <details open>
 <summary id="total"></summary>
-<p class="small">Moyennes sur les cinq initialisations, les deux références et les deux enregistrements. Le surcoût, ou regret, correspond au coût du plan choisi moins celui du meilleur plan disponible dans le même monde.</p>
-<table><thead><tr><th>Méthode</th><th>Plans optimaux</th><th>Surcoût moyen</th></tr></thead><tbody id="results"></tbody></table>
+<p class="small">These averages cover five initializations, two physical references and two recordings. Regret is the cost of the chosen plan minus the cost of the best available plan in the same world.</p>
+<table><thead><tr><th>Method</th><th>Optimal choices</th><th>Mean regret</th></tr></thead><tbody id="results"></tbody></table>
 <p class="small" id="meaning"></p>
 </details>
 <details>
-<summary>Origine des données et limites</summary>
-<p>Chaque exemple rejoue les choix de la première initialisation (500). Le parcours guidé sélectionne des groupes où les deux prédicteurs directs choisissent correctement dans le premier enregistrement. L’explorateur donne accès à tous les groupes, y compris ceux où ces modèles se trompent. Les numéros commencent à zéro. Le scénario d’ambiguïté est un contrôle artificiel distinct des résultats agrégés.</p>
-<p>Les réseaux voient les trois historiques de capteurs complets et les signes des marqueurs. Pour vous aider à choisir, cette vue résume chaque historique par sa force normale par mors sous le plan A. À compression fixe, plus l’ensemble est souple, plus cette force est faible. Le coût additionne le carré de l’écart à 1 du rapport entre la hauteur finale et la cible et 0,09 fois le carré de la force divisée par 4&nbsp;N.</p>
-<p>Le JEPA répliqué et la prédiction latente simple utilisent une lecture linéaire ajustée sur 128 groupes étiquetés. Les modèles directs apprennent les coûts sur 128 ou 512 groupes. Le dernier modèle prédit les mesures physiques et applique le coût connu. Les nombres de sorties et les informations fournies diffèrent.</p>
-<p>Les trajectoires proviennent d’une simulation de préhension sur un seul axe. Les points sont espacés de 50&nbsp;ms. Les traits relient les mesures et peuvent se superposer. La page fonctionne hors ligne avec les choix précalculés et les coûts simulés. Le code de génération se trouve dans <code>experiments/demo.py</code>.</p>
+<summary>Data sources and limitations</summary>
+<p>Each example replays decisions from the first initialization (500). The guided examples use groups where both direct predictors choose correctly in the first recording. The explorer includes every group, including those where the predictors make mistakes. Group numbers start at zero. The ambiguity example is a synthetic control excluded from the aggregate results.</p>
+<p>The networks receive all three sensor histories and the marker signs. Here each history is summarized by the normal force per jaw under plan A. At a fixed compression, a more compliant pair produces less force. Cost is (final height / target height − 1)² + 0.09 × (force / 4&nbsp;N)².</p>
+<p>The replicated JEPA and the plain latent predictor use linear readouts fitted on 128 labeled groups. The direct models learn costs on 128 or 512 groups. The final model predicts physical measurements and applies the known cost function. The models differ in output size and available information.</p>
+<p>A single-axis grasp simulation generates the trajectories. Samples are 50&nbsp;ms apart. Lines connect the samples and may overlap. This page runs offline using saved choices and simulated costs. The generator is in <code>experiments/demo.py</code>.</p>
 </details>
-<footer class="small">Physical-JEPA &nbsp; / &nbsp; Étude du 16 décembre 2026 &nbsp; / &nbsp; Simulation hors ligne</footer>
+<footer class="small">Physical-JEPA &nbsp; / &nbsp; 16 December 2026 study &nbsp; / &nbsp; Offline simulation</footer>
 </main>
 <script>
 'use strict';
 const data=__RESULTS__;
 
 const el=id=>document.getElementById(id);
-const fmt=(x,k=4)=>x.toFixed(k).replace('.',',');
+const fmt=(x,k=4)=>x.toFixed(k);
 const plan=['A','B'];
-const labels=['JEPA répliqué','Prédiction latente simple','Coût direct · 128 groupes','Coût direct · 512 groupes','Trajectoire et coût connu'];
-const titles=['01 · Marqueurs','02 · Référence','03 · Erreur','04 · Ambiguïté','Explorer les '+data.n+' groupes'];
+const labels=['Replicated JEPA','Plain latent prediction','Direct cost · 128 groups','Direct cost · 512 groups','Trajectory and known cost'];
+const titles=['01 · Markers','02 · Reference','03 · Error','04 · Ambiguity','Explore all '+data.n+' groups'];
 const notes=[
- 'Alternez les enregistrements. Seuls les marqueurs changent, les forces et les trajectoires restent identiques.',
- 'Comparez les références 1 et 2. Les deux autres historiques sont identiques. Une référence différente peut modifier la réponse de la nouvelle paire.',
- 'Changez la référence puis comparez les décisions. Le changement de force justifie-t-il de changer de plan ?',
- 'Deux mondes équiprobables donnent exactement les mêmes indices. Choisissez un plan, puis révélez les deux réponses cachées.',
- 'Choisissez un groupe. Les références modifient la physique. Deux enregistrements de la même référence peuvent différer par leurs marqueurs.'
+ 'Switch recordings. Only the markers change. The forces and trajectories stay the same.',
+ 'Compare references 1 and 2. The other two histories stay the same. A different reference can change how the new pair responds.',
+ 'Switch the reference and compare decisions. Does the change in force justify switching plans?',
+ 'Two equally likely worlds give you identical clues. Choose a plan, then reveal both hidden responses.',
+ 'Choose a group. Changing the reference changes the physics. Two recordings of the same reference may have different markers.'
 ];
 let tab, group, record, replica, hidden, selected;
 function buttons(id,names,onclick){
@@ -215,35 +215,35 @@ function draw(){
   visible('session',tab===0||tab===4); visible('hiddenSwitch',ambiguous);
   el('index').value=group;
   el('prev').disabled=group===0; el('next').disabled=group===data.n-1;
-  el('group').textContent=ambiguous?'Hors test · contrôle':'Groupe '+group;
+  el('group').textContent=ambiguous?'Separate control':'Group '+group;
   el('guide').textContent=notes[tab];
-  el('forces').innerHTML=data.force[group][record].map((f,i)=>'<div>'+['Pince visée','Objet visé','Référence'][i]+'<strong>'+fmt(f,3)+' N</strong></div>').join('');
+  el('forces').innerHTML=data.force[group][record].map((f,i)=>'<div>'+['Target gripper','Target object','Reference'][i]+'<strong>'+fmt(f,3)+' N</strong></div>').join('');
   el('marks').textContent=data.markers[group][replica][record].map(v=>v>0?'+1':'−1').join('  ·  ');
   el('reset').disabled=!chosen;
   visible('blank',!chosen); visible('out',chosen);
   if(!chosen)return;
-  el('best').textContent='Meilleur plan · '+plan[best];
-  el('verdict').textContent=selected===best?'Choix optimal':'Surcoût de '+fmt(costs[selected]-costs[best]);
+  el('best').textContent='Best plan · '+plan[best];
+  el('verdict').textContent=selected===best?'Optimal choice':'Regret of '+fmt(costs[selected]-costs[best]);
   chart(target.height[k]);
-  el('legend').innerHTML=costs.map((v,i)=>'<span>'+(i?'□ B':'● A')+' · coût '+fmt(v)+'</span>').join('');
+  el('legend').innerHTML=costs.map((v,i)=>'<span>'+(i?'□ B':'● A')+' · cost '+fmt(v)+'</span>').join('');
   el('decisions').innerHTML=[selected,...actions].map((p,i)=>
-    '<tr><td>'+(i===0?'Votre choix':labels[i-1])+'</td><td>'+plan[p]+'</td><td class="'+(p===best?'ok':'bad')+'">'+fmt(costs[p]-costs[best])+'</td></tr>').join('');
-  const first=data.costs[group].map(c=>plan[+(c[1]<c[0])]).join(' puis ');
-  const second=data.choices[group][0].map(c=>plan[c[0]]).join(' puis ');
+    '<tr><td>'+(i===0?'Your choice':labels[i-1])+'</td><td>'+plan[p]+'</td><td class="'+(p===best?'ok':'bad')+'">'+fmt(costs[p]-costs[best])+'</td></tr>').join('');
+  const first=data.costs[group].map(c=>plan[+(c[1]<c[0])]).join(' then ');
+  const second=data.choices[group][0].map(c=>plan[c[0]]).join(' then ');
   const messages=[
-   'À physique identique, le JEPA répliqué choisit '+plan[data.choices[group][0][record][0]]+' puis '+plan[data.choices[group][1][record][0]]+' selon les marqueurs. Le plan optimal reste '+plan[best]+'. Cette sensibilité est rare sur le test complet.',
-   'Pour les références 1 et 2, les plans optimaux sont '+first+'. Le JEPA répliqué change de plan à bon escient. Les deux modèles directs y parviennent aussi.',
-   'Le plan '+plan[best]+' reste optimal dans les deux cas. Le JEPA répliqué choisit '+second+'. Le changement de référence provoque une erreur évitable.',
-   'Alternez les mondes. Aucun historique ne permet de les distinguer. Les choix restent fixes et le meilleur plan s’inverse. À chances égales, même une règle idéale ne réussit qu’une fois sur deux.',
-   'Pour les références 1 et 2, les plans optimaux sont '+first+'. Un même taux de réussite peut cacher des erreurs de coûts très différents.'
+   'With identical physics, the replicated JEPA chooses '+plan[data.choices[group][0][record][0]]+' then '+plan[data.choices[group][1][record][0]]+' as the markers change. Plan '+plan[best]+' remains optimal. This sensitivity is rare across the full test set.',
+   'For references 1 and 2, the optimal plans are '+first+'. The replicated JEPA switches correctly, as do both direct models.',
+   'Plan '+plan[best]+' remains optimal in both cases. The replicated JEPA chooses '+second+'. Changing the reference leads to an avoidable error.',
+   'Switch worlds. The histories cannot distinguish them. All choices stay fixed while the best plan reverses. With equally likely worlds, even an ideal rule picks the best plan only half the time.',
+   'For references 1 and 2, the optimal plans are '+first+'. Two models with equal accuracy can incur very different costs when they make mistakes.'
   ];
   el('detail').textContent=messages[tab];
 }
 buttons('tabs',titles,setTab);
 buttons('records',['1','2'],i=>{record=i;draw()});
 buttons('replicas',['1','2'],i=>{replica=i;draw()});
-buttons('hiddenWorld',['Monde 1','Monde 2'],i=>{hidden=i;draw()});
-buttons('plans',['A · 2,2 mm','B · 3,8 mm'],i=>{
+buttons('hiddenWorld',['World 1','World 2'],i=>{hidden=i;draw()});
+buttons('plans',['A · 2.2 mm','B · 3.8 mm'],i=>{
   selected=i;draw();
   if(innerWidth<=810)el('right').scrollIntoView({block:'nearest'});
 });
@@ -251,10 +251,10 @@ el('reset').onclick=()=>{selected=-1;hidden=0;draw()};
 el('prev').onclick=()=>browse(group-1);
 el('next').onclick=()=>browse(group+1);
 el('index').max=data.n-1;el('index').onchange=e=>browse(e.target.valueAsNumber);
-el('total').textContent='Résultats sur les '+data.n+' groupes de préhension';
+el('total').textContent='Results across all '+data.n+' grasp groups';
 el('results').innerHTML=data.means.map(([accuracy,regret],i)=>
-  '<tr><td>'+labels[i]+'</td><td>'+fmt(100*accuracy,1)+' %</td><td>'+fmt(regret,6)+'</td></tr>').join('');
-el('meaning').textContent='Le JEPA répliqué gagne '+fmt(100*(data.means[0][0]-data.means[1][0]),1)+' points de réussite sur la prédiction latente simple. Son erreur moyenne, quand il se trompe, coûte '+fmt(data.means[0][1]/(1-data.means[0][0]))+' contre '+fmt(data.means[1][1]/(1-data.means[1][0]))+'.';
+  '<tr><td>'+labels[i]+'</td><td>'+fmt(100*accuracy,1)+'%</td><td>'+fmt(regret,6)+'</td></tr>').join('');
+el('meaning').textContent='The replicated JEPA improves on plain latent prediction by '+fmt(100*(data.means[0][0]-data.means[1][0]),1)+' percentage points in accuracy. When a choice is wrong, mean regret is '+fmt(data.means[0][1]/(1-data.means[0][0]))+' for the replicated JEPA and '+fmt(data.means[1][1]/(1-data.means[1][0]))+' for plain latent prediction.';
 setTab(0);
 </script>
 </html>
