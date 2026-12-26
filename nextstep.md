@@ -1,4 +1,33 @@
-# From predicting a floor change to deciding whether to probe
+# MicroDuck · Two studies and one shared MuJoCo simulator
+
+**26 December 2026 · Development only · No transfer or confirmation**
+
+[Démiurge](https://github.com/CLMNTGQ/Demiurge) supplies simulation and engineering checks. [Physical-JEPA](https://github.com/CLMNTGQ/Physical-JEPA) owns the prediction study and [Probe-or-Step](https://github.com/CLMNTGQ/probe-or-step) owns the decision study. The software is independently runnable. The studies exchange versioned evidence, with separate access rules for model inputs, decisions and evaluation.
+
+## First address the motor model
+
+The [motor audit](sweep/MOTOR-AUDIT.md) found a joint ID versus velocity-coordinate mismatch in the pinned controller. The archived runs reproduce, yet changing this one lookup altered all 16 sampled packets and moved endpoints by 1.73 to 30.89 mm. The studies below evaluate the original two-tile simulator. Treat conclusions as conditional on that version. A reproducible archive cannot establish physical validity.
+
+| Workstream | Completed on development data | Decision |
+| --- | --- | --- |
+| [Démiurge](https://github.com/CLMNTGQ/Demiurge/blob/main/FRICTION-INDEX.md) | The new adapter assigns friction to the correct actuator. Cold-start drift is 4.947, 11.904 and 20.321 mm on rigid, fast and slow supports. On the rigid surface the first two contact times still differ by up to 37.5 ms. | Use the corrected mapping for engineering. Retain the old mapping for replay. All three surfaces remain on hold. |
+| [Physical-JEPA](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/research/switch.md) | At 1,600 ms, the corrected predictor misses zero on sensor error. A post hoc scale improves it to 0.89130, behind calibrated direct regression at 0.88738. Removing the predictor term yields 0.89128. | Stop this correction. Keep the learned target, direct control and all five model exports for diagnosis. |
+| [Probe-or-Step](https://github.com/CLMNTGQ/probe-or-step/blob/main/revision/switch.md) | With three options, the fitted selector gains 2.055 net points over its free choice. The reading adds 0.067 points at fixed choices. All 68 paid choices remain beneficial with the packet masked. | Retain the uninterrupted option. The movement accounts for most of the gain. No learned forecast is required by these results. |
+
+## Next engineering and study decisions
+
+1. **Engineering review · 29 December.** Revisit the [right foot spanning two supports](https://github.com/CLMNTGQ/Demiurge/blob/main/SEAM.md) with the DOF adapter. Instrument load sharing and contact geometry from matched launches. Keep the original cold-start screen, including 5 mm terminal drift and 20 ms onset tolerances, alongside any diagnosis. Repeat on separate development starts before qualification. The scenario runner and replay viewer are diagnostic tools.
+2. **Prediction review · 2 January 2027.** On historical development data compare equally calibrated source models with and without the body input. Require repeatable load-dependent changes to the effect of switching before pursuing recombination. If no such signal exists, document the limit. The predictor receives no target-pair experience. The 14 switches use an adapter to the original constant-command JEPA.
+3. **Decision review · 2 January 2027.** At matched motion and matched price, compare the policy with the best free option, goal-and-radius control and masked and shuffled decisions. Count where observation changes the sign of the advantage. Require evidence across targets before expanding the policy. Keep A1 and historical controls unchanged.
+4. **Integration review · 5 January 2027.** Only after numerical acceptance, plan a versioned rebuild of source walks, prefixes, all continuations and sensor observations. Keep the legacy 60 + 20 clock separate from 50 + 70. At the new one-second boundary no tick-60 observation is available. Require a separate prediction benefit and a decision that needs it before transferring forecasts. No untouched family allocation, hardware trial, external registration or submission.
+
+Dates are proposed checkpoints. No unattended jobs are scheduled.
+
+---
+
+## Historical plan · 23 December 2026
+
+The following records the earlier design, including limitations superseded by the new replay.
 
 **23 December 2026 · Development only · Confirmation inactive**
 

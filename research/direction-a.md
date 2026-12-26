@@ -6,7 +6,13 @@
 
 The first study found that a shared reference can affect a decision. A proposed scalar loss failed against direct prediction. Wider controls limited the forecast substitution finding. A subsequent study identified a predictor–decoder compatibility issue. Keep that study as an auxiliary diagnostic. It did not establish the central capability. The scientific question stays fixed, and the current change is to the memory and the evaluation.
 
-## Current decision · 23 December 2026
+## Current decision · 26 December 2026
+
+**Stop the tested switch correction.** The [historical switch study](switch.md) fills the observation gap for 14 command changes. The repeatable correction misses the zero-effect sensor control at 1,600 ms and increases ordinary XY error. A correction fitted without the JEPA predictor term obtains similar results. The gain on a secondary position contrast does not establish a contribution from that predictor.
+
+Keep the five trained JEPA exports frozen. A [nested calibration check](switch-scale.md) improves the correction over zero but favors direct regression on both family blocks. The next proposed comparison isolates whether the direct forecast needs the body–floor interaction, using matched calibration and a test of the difference across loads. Keep the 60 + 20 archive separate from any 50 + 70 policy. [AIDR-0022](../AIDR/0022-test-observations-after-a-switch.md) · [Joint plan](../nextstep.md)
+
+## Previous decision · 23 December 2026
 
 **A measurable latent gain with a failed physical comparison.** [The repeatable residual](response.md) improves the forecast of the learned future over a variance filter, yet the same variance filter has lower point error in forward travel. The [action decomposition](action-contrasts.md) separates a common floor shift from a change in relative action response. The [earlier diagnostic](readout.md) confirms that raw futures and teacher codes differ in what a linear reader can recover. These are development results on the historical tiles.
 

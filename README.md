@@ -6,7 +6,19 @@ Can a robot predict its first loaded crossing of a new floor from walks on other
 
 We trained an [action-conditioned JEPA](research/jepa-architecture.md) to predict future inertial and joint embeddings for eight commands. A moving-average target encoder provides the training signal. A separate linear reader converts predicted embeddings to terminal position.
 
-## What changed · 23 December 2026
+**Simulation limitation.** The [motor audit](sweep/MOTOR-AUDIT.md) found a friction indexing error in the original dynamics. All 16 sampled trajectories changed under the corrected lookup. The scores below describe the historical version only.
+
+## Command switches · 26 December 2026
+
+**All 14 historical switches now have verified sensor observations.** We tested whether a correction to five frozen JEPA models predicts how a change of floor affects a turn. At 1,600 ms, the corrected sensor error is **0.90381** against **0.90132** for zero floor effect, in training standard deviations. The model improves the XY switch effect over zero (3.369 vs 3.503 mm), but ordinary XY error rises from 12.923 to 12.971 mm against the frozen approximation.
+
+**Post hoc calibration.** Shrinking each forecast toward the fitting mean improves the corrected model to **0.89130**. [Calibrated direct regression](research/switch-scale.md) reaches **0.88738** and wins on both family blocks. Removing the JEPA predictor term while keeping the target encoder yields **0.89128**.
+
+**Decision.** Stop this correction. The 32 families are development data. The adapter assumes a 1,200 ms prefix and a 400 ms continuation. No policy received its forecasts. The linked paper covers the earlier benchmark.
+
+[Results and limitations](research/switch.md) · [Design](research/switch-design.md) · [Scores](sweep/switch/summary.csv) · [Replay](sweep/verify_switch.sh)
+
+## Constant commands · 23 December 2026
 
 **Verified progress.** A small correction predicts the part of the JEPA's error that repeats across starts. With the neural weights frozen, latent floor-effect RMSE falls from **0.26896 to 0.25020**. Forward-effect error falls from **4.150 to 4.004 mm**. Inference still sees only other load–floor combinations.
 

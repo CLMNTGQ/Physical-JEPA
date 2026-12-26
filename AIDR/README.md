@@ -27,6 +27,7 @@ This register covers model choices, observations, learning objectives, metrics a
 | [AIDR-0019](0019-evaluate-a-learned-ema-target-on-paired-futures.md) | Evaluate a learned EMA target on paired futures | Accepted |
 | [AIDR-0020](0020-audit-the-frozen-sensor-target.md) | Audit the frozen sensor target | Accepted |
 | [AIDR-0021](0021-test-repeatable-latent-corrections.md) | Test repeatable latent corrections | Accepted for development |
+| [AIDR-0022](0022-test-observations-after-a-switch.md) | Test observations after a switch | Accepted for development |
 
 ## Add a decision
 
