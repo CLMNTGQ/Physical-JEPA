@@ -4,6 +4,44 @@
 
 [Démiurge](https://github.com/CLMNTGQ/Demiurge) supplies simulation and engineering checks. [Physical-JEPA](https://github.com/CLMNTGQ/Physical-JEPA) owns the prediction study and [Probe-or-Step](https://github.com/CLMNTGQ/probe-or-step) owns the decision study. The software is independently runnable. The studies exchange versioned evidence, with separate access rules for model inputs, decisions and evaluation.
 
+## Proposed research cycle · reviews from 29 December 2026 to 12 January 2027
+
+**For review.** These are proposed decisions and dates. The corrected pilot remains on hold. The next question is whether a change of floor reliably changes the relative outcome of two commands, and whether the robot can anticipate that difference. A shared shift in all endpoints can help a position reader while leaving the ranking of corrections unchanged.
+
+### 29 December · three independent preparations
+
+| Owner | Deliverable and recipient | First check |
+| --- | --- | --- |
+| Démiurge | A replay specification and contact log for both study evaluators. Record mapping, force schedule, clocks, hashes, reset lineage and integration step. | On private copies of the 460–465 and 465–470 ms intervals, decompose right-sole impulse into normal and tangential components in a common frame. Keep the motor update fixed. Check left-foot load redistribution and compare with unmodified replay. |
+| Physical-JEPA | A manifest audit and synthetic positive and negative controls for the prediction evaluator. | Reconcile actual factor identities and resets with the [source contract](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/ADR/0018-isolate-source-inputs-and-audit-exposure.md). Perturb held observations and demand identical inputs. Include a shared shift with no change in relative command response. |
+| Probe-or-Step | A paired scorer for the decision evaluator, first on synthetic successes and failures. | At both steps, reconstruct the eight successful-or-failed corrections for each fixed context. Cover identical, disjoint, empty and resolution-dependent success sets. Check the [packet cutoff](https://github.com/CLMNTGQ/probe-or-step/blob/main/ADR/0016-isolate-the-packet-at-the-correction-boundary.md) against the simulator clock. |
+
+Use millimetres, milliseconds and percentage points in comparison tables. Record controller and data versions separately. Keep every failure and all exposed starts. Freeze the proposed comparisons, family counts, uncertainty calculations and useful margins before collecting affected outcomes. Until the simulator qualifies, use synthetic controls or historical diagnostics only in the studies.
+
+### 2 January · engineering decision
+
+**Can the local contact discrepancy explain the endpoint failures?** Compare each proposed physical repair with the unchanged reference on all three engineering starts and three surfaces. A smaller 5 ms velocity error alone is insufficient. Reproduce fixed-step replays, settle independently at 2.5 and 1.25 ms, and retain the [original checks](https://github.com/CLMNTGQ/Demiurge/blob/main/REFRESH-DESIGN.md) on support order, onset, peak compression, alignment and terminal XY. Any failed cell keeps the candidate on hold. A full pass still requires the separate branch checks and independent development starts before a change of default.
+
+After a full pass, repeat the branch audit on the three starts at both resolutions, keeping all prefixes, continuations, goals and radii. Report endpoint differences and success-set disagreements together. The [six changed labels within tolerance](https://github.com/CLMNTGQ/Demiurge/blob/main/REFRESH.md) come from one exposed start under original force timing. They are distinct from the nine cold-start comparisons. No controller choice depends on either study's score.
+
+### 5 January · independent scientific reviews, conditional on engineering
+
+**Physical-JEPA.** Keep the signed fast-minus-slow forward effect at 2,400 ms as the primary physical comparison. For the load interaction Γ, subtract the light effect from the heavy effect. Require the [family-resampled lower limit](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/research/interaction-design.md) on cross-launch agreement minus step sensitivity to exceed zero before auditing source observability. This check needs its own matched two-load bank. A single-payload scenario cannot answer it.
+
+For each command, also subtract the mean floor effect across the eight commands at the same load and launch. This secondary diagnostic removes a common displacement. Compare a reader of actual future sensors on the same and an independent launch with a matched projection and, when compatible, a frozen EMA target. Keep future sensors with the evaluator. If only same-launch reading succeeds, investigate start-specific variability. If the cross-launch raw signal survives but the target loses it, prioritize a target ablation. If the target retains it but source-only forecasts fail, test source ambiguity and the predictor separately. The [historical exports](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/AIDR/0023-check-load-interactions-before-training.md) cannot certify a new split or a new clock.
+
+**Probe-or-Step.** For a fixed launch and equal prior, a perfect floor label adds 50 points exactly when both floors admit a successful correction and the sets are disjoint. This diagnostic concerns the identity channel alone. It leaves open information about the launch. Check all contexts before fitting any new policy. Report how often the conclusion changes with resolution.
+
+For each frozen policy, bound success at each paired case by the minimum and maximum across the two steps. The conservative lower gain is the mean of the paid lower outcome minus the free upper outcome, less the fee once. Reverse the extrema for the upper gain. These are sensitivity bounds over the recorded alternatives, separate from sampling uncertainty. If even the upper gain fails, stop that comparison. If the sign is unresolved, return the disagreements to engineering. Require stable success sets before interpreting a purchase.
+
+Only then test the 1,000 ms packet, masking and shuffled corrections at fixed motion, preserving gait feedback and the uninterrupted option. Report net gain, regret and calibration by family block and goal. Require a gain robust to both controls and repeated across goals. Preserve the [archive result and prices](https://github.com/CLMNTGQ/probe-or-step/blob/main/AIDR/0026-test-intervals-at-fixed-motion.md). The [A1 draft](https://github.com/CLMNTGQ/probe-or-step/blob/main/revision/A1.md) separately compares prior-dependent and price-only purchase on identical motion.
+
+### 12 January · decide separately
+
+- **Prediction.** If the physical signal repeats and legal histories distinguish the relevant worlds, consider a small JEPA comparison. On training pairs only, compare ordinary EMA prediction with an auxiliary loss that matches differences between two predicted command embeddings to the corresponding differences in an independent launch of the same body and floor. Keep the ordinary future loss to guard against collapse. Shuffle the command pairing as a negative control. Include zero effect, a simple physical predictor and calibrated direct regression. Match data, reader capacity where applicable and compute budget. Require a signed-effect gain with ordinary trajectory accuracy protected. No target-pair experience at inference. Leave training on hold without a justified margin and sample size.
+- **Decision.** Continue the information claim only where a fixed-motion disclosure changes a useful choice after cost. If the arc still wins without the packet, report the value of the movement separately from any incremental gain from reading. Preserve unresolved cases and negative results.
+- **Integration.** Each study can advance independently. Consider forecast exchange only after both pass and the exact action sequences and horizons agree. Constant-command predictions cannot stand in for switched commands. No confirmation families, hardware run or paper submission are opened by this proposal.
+
 ## Decision after the engineering and archive checks
 
 The 29 December and 2 January work packages were reviewed early on 27 December. The conditional pilot planned for 5 January stays on hold. The scripts and checks below ran on development data. No new neural model was trained, no confirmation data opened and no deployment or forecast exchange enabled.
