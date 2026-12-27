@@ -17,3 +17,11 @@ The scientific ambition is a rigorous, original contribution suitable for NeurIP
 3. Small pivots to the memory, loss, sensor process, action menu, physics or evaluation are authorized when they test the same question. Record the evidence, what changes, what stays fixed and the stopping rule. Keep negative outcomes visible. Do not change the central question to follow a favorable auxiliary result. A new research direction requires the user's explicit decision.
 4. Verify the closest literature before claiming novelty. Compare with simple physical and learned alternatives given the same evidence. Separate development from untouched test families, disclose privileged information and report all planned comparisons. Never invent results.
 5. After a meaningful step, record what the model can now do, what remains unproven, and the next discriminating test. If the result is negative, revisit the mechanism or bound its scope. Preserve the initial question. MicroDuck remains conditional on a reproducible simulation effect and adequate sensors.
+
+## Standing research directive · 27 December 2026
+
+Aim for a defensible world-model contribution at NeurIPS or ICLR level, relevant to AMI Labs. JEPA superiority remains unproven. Identify which physical property a representation predicts better than the strongest simpler method, under what conditions and why. Preserve failures and distinguish numerical instability, missing information and model error. Prefer decisive controls to additional training. If a simple method suffices, keep it and report the scope of the finding.
+
+Follow the [active next steps](nextstep.md). Démiurge supplies MuJoCo engineering only. Keep the two scientific claims independent. Require both to pass and the action sequences to match before evaluating transfer.
+
+For Physical-JEPA, predict the signed floor effect before any target-pair experience. Test whether the model also captures the reproducible interaction of payload, support and command. A common shift or smaller latent error alone cannot establish this mechanism. Keep training on hold pending qualification, observability and a justified comparison design.
