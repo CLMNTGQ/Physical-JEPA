@@ -1,13 +1,13 @@
 % Run pdflatex twice from paper/.
 \documentclass[10pt,a4paper]{article}
 \usepackage{series}
-\SeriesSetup{01}{Physical-JEPA}{Prediction before the first target interaction}{23 December 2026}{Can a World Model Predict the Effect of a Floor Change?}
+\SeriesSetup{01}{Physical-JEPA}{Prediction before the first target interaction}{23 December 2026}{Can World Models Recombine Physical Experience?}
 \newcommand{\E}{\mathbb E}
 \newcommand{\norm}[1]{\lVert #1\rVert}
 \newcommand{\gh}[2]{\href{https://github.com/CLMNTGQ/Physical-JEPA/#1}{#2}}
 \newcommand{\tbl}[2]{\gh{blob/main/results/microduck/#1.csv}{#2}}
 \begin{document}
-\PaperTitle{Can a World Model Predict the Effect\\of a Floor Change?}{Physical-JEPA and a controlled floor-effect benchmark in MuJoCo}
+\PaperTitle{Can World Models\\Recombine Physical Experience?}{Action-Conditioned Prediction of Unseen Physical Interactions with JEPA}
 \Companion{\ProbePaper}{Study 02\enspace / \enspace Probe-or-Step}{When would a robot pay for a fresh measurement? Here we first measure what it can predict from other load--floor combinations alone.}
 \begin{StudyAbstract}
 Can a loaded robot forecast its first crossing of a new floor from other load--floor pairs? In MuJoCo, an action-conditioned joint-embedding predictive architecture (JEPA) misses the signed change in forward travel by 4.150\,mm, versus 4.133\,mm for zero change. We correct its future embeddings using the errors that recur across independent starts. With the network frozen, latent floor-effect RMSE falls by 6.98\% and forward error reaches 4.004\,mm. A variance filter of equal rank reaches 3.990\,mm and direct regression with the same source kernel reaches 3.512\,mm. The model that predicts its own representation most accurately can still lose on a physical change.

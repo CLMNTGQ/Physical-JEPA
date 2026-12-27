@@ -2,7 +2,7 @@
 
 Physical-JEPA is a world model for MicroDuck, a biped simulated in MuJoCo. It encodes joint angles and inertial measurements to predict the effects of eight walking commands.
 
-**Study 01** · [Can a World Model Predict the Effect of a Floor Change? (PDF)](paper/main.pdf)
+**Study 01** · [Can World Models Recombine Physical Experience? (PDF)](paper/main.pdf)
 
 ## Research question
 
