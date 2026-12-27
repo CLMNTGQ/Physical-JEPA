@@ -8,6 +8,10 @@ The first study found that a shared reference can affect a decision. A proposed 
 
 ## Current decision · 27 December 2026
 
+The [historical interaction audit](interaction.md) finds that a reader on the actual sensor future beats zero only on the matching launch. The EMA target and reader fail even with privileged access. Predicted effects shrink toward zero. Keep the five exports frozen. Require a qualified simulator and evidence of a stable cross-launch response before changing the target. [AIDR-0023](../AIDR/0023-check-load-interactions-before-training.md)
+
+## Previous decision · 27 December 2026
+
 The [matched payload experiment](body.md) found a repeatable component of the observed load difference in the historical simulation. The direct rule with body information slightly improves both point estimates over the floor-only rule. Both uncertainty intervals still include zero, and the JEPA correction misses its criteria. Stop the correction. Preserve the comparison with the same fitted rule across loads. Require the physical contrast to survive the simulator convergence check before investing in a new memory mechanism.
 
 ## Previous decision · 26 December 2026

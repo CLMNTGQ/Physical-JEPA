@@ -4,6 +4,29 @@
 
 [Démiurge](https://github.com/CLMNTGQ/Demiurge) supplies simulation and engineering checks. [Physical-JEPA](https://github.com/CLMNTGQ/Physical-JEPA) owns the prediction study and [Probe-or-Step](https://github.com/CLMNTGQ/probe-or-step) owns the decision study. The software is independently runnable. The studies exchange versioned evidence, with separate access rules for model inputs, decisions and evaluation.
 
+## Decision after the engineering and archive checks
+
+The 29 December and 2 January work packages were reviewed early on 27 December. The conditional pilot planned for 5 January stays on hold. The scripts and checks below ran on development data. No new neural model was trained, no confirmation data opened and no deployment or forecast exchange enabled.
+
+| Owner | Completed check | Result and action |
+| --- | --- | --- |
+| [Démiurge](https://github.com/CLMNTGQ/Demiurge/blob/main/REFRESH.md) | Compare two force sampling schedules across three starts and three surfaces. Audit fixed-material histories and success sets. | Refresh raises the number of complete passes from 2/9 to 5/9. Four endpoints still fail. Six of 300 binary labels change even among branches within 5 mm. Keep the packs with the evaluator. |
+| [Physical-JEPA](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/research/interaction.md) | Restrict source access. Evaluate a load-by-floor interaction using five frozen exports, the target reader, matched controls and a launch exchange. | At 1,600 ms the predicted interaction has 3.902 mm RMSE against 3.843 for zero. The actual future reader reaches 2.975 only with the same launch and 4.846 after swapping launches. Stop this predictor claim. |
+| [Probe-or-Step](https://github.com/CLMNTGQ/probe-or-step/blob/main/revision/price_intervals.md) | Compute the entire 0 to 10 point price range, controlling for motion, masked readings, shuffled decisions and free alternatives. | Of 720 queries, two have pooled intervals. The selector declines both. None repeats in both blocks at a common price. Freeze the menu and price grid. |
+
+The two studies use previously exposed families 320 to 351 under the historical motor mapping. The simulator used the corrected mapping and separate engineering starts. The 60 + 20 historical decision clock and 50 + 70 crossing clock cannot be pooled. The clock and access tests on future study interfaces use synthetic controls.
+
+### What would change the decision?
+
+1. **Engineering.** The [5 ms replay](https://github.com/CLMNTGQ/Demiurge/blob/main/INTERVAL.md) implicates approach contact before the target engages. Separate normal and tangential effects in private branches. Test any repair with independent settling and the original onset, order, compression, alignment and endpoint limits. Check downstream label stability separately. Keep every failure visible.
+2. **Prediction.** After a simulator pass, run the [pre-pilot checks](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/sweep/pilot_contract.py) on a versioned development manifest. Demand a repeatable signed interaction above step sensitivity. Audit 50 Hz source observability and what the target reader retains across launches. Fix useful margins and ordinary-trajectory tolerances before any training experiment. Never expose a target-pair transition.
+3. **Decision.** First require stable successful correction sets at both resolutions. At fixed motion, compare revealing the 50 × 20 packet at 1,000 ms with masking and shuffling it. Keep the free uninterrupted command and charge once. A profitable information claim requires repeated gains across multiple targets. Keep the separate A1 primary unchanged.
+4. **Transfer.** Revisit only if the predictor beats simpler matched models and the decision independently requires information. Require the exact command sequences and horizons at the interface. Success on either question alone can stand independently.
+
+---
+
+## Previous cycle evidence · 26 and 27 December
+
 ## First address the motor model
 
 The [motor audit](sweep/MOTOR-AUDIT.md) found a joint ID versus velocity-coordinate mismatch in the pinned controller. The archived runs reproduce, yet changing this one lookup altered all 16 sampled packets and moved endpoints by 1.73 to 30.89 mm. The studies below evaluate the original two-tile simulator. Treat conclusions as conditional on that version. A reproducible archive cannot establish physical validity.
@@ -19,15 +42,6 @@ The [motor audit](sweep/MOTOR-AUDIT.md) found a joint ID versus velocity-coordin
 - [Démiurge](https://github.com/CLMNTGQ/Demiurge/blob/main/APPROACH.md) reproduced the contact comparison from shared states at 400 and 460 ms. At 460 ms all six pairs agree on whether early right support occurs. Three endpoints still exceed 5 mm of drift, including both slow-plate starts.
 - [Physical-JEPA](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/research/body.md) compared one fitted rule across payloads. The simulated effect repeats between launches. The paired intervals for the added body history include zero. The corrected JEPA fails the predictor-specific criterion.
 - [Probe-or-Step](https://github.com/CLMNTGQ/probe-or-step/blob/main/revision/break_even.md) compared masked and shuffled corrections at fixed motion and price. At five points none of the 720 pooled queries cross the profitability threshold. At ten points one unselected query crosses it. No change repeats in both blocks at any tested price.
-
-## Next engineering and study decisions
-
-1. **Engineering review · 29 December.** Instrument per-foot impulses and pelvis velocity after 460 ms on the slow plate. Compare the first divergence with the next controller update. Repeat across separate development starts. Keep the independent 5 mm endpoint and 20 ms onset checks, as well as support order and replay.
-2. **Prediction review · 2 January 2027.** Retain the floor-only rule and fixed-rule load contrast. Before any new memory experiment require the measured contrast to survive integration-step changes on a qualified simulator.
-3. **Decision review · 2 January 2027.** Freeze this menu. Keep the uninterrupted option. Require a reproducible decision that changes because of the reading at matched motion and cost before enlarging the policy. Keep A1 intact.
-4. **Integration review · 5 January 2027.** Only after numerical acceptance, plan a versioned rebuild of source walks, prefixes, all continuations and sensor observations. Keep the legacy 60 + 20 clock separate from 50 + 70. At the new one-second boundary no tick-60 observation is available. Require a separate prediction benefit and a decision that needs it before transferring forecasts. No untouched family allocation, hardware trial, external registration or submission.
-
-Dates are proposed checkpoints. No unattended jobs are scheduled.
 
 ---
 

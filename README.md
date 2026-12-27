@@ -8,6 +8,10 @@ We trained an [action-conditioned JEPA](research/jepa-architecture.md) to predic
 
 **Simulation limitation.** The [motor audit](sweep/MOTOR-AUDIT.md) found a friction indexing error in the original dynamics. All 16 sampled trajectories changed under the corrected lookup. The scores below describe the historical version only.
 
+## Which evidence survives a new launch? · 27 December 2026
+
+The [load interaction check](research/interaction.md) compares the same four historical combinations with one reader per command. The reader on actual future sensors achieves 2.975 mm error on the same launch and 4.846 mm on the other launch. Zero interaction scores 3.843 mm. The true-future JEPA target reader scores 5.235 mm and the source-only forecast 3.902 mm. The [corrected crossing contract](sweep/pilot_contract.py) has passed synthetic controls only. New training stays on hold.
+
 ## Predicting the effect of payload · 27 December 2026
 
 **The simulated load effect repeats across launches.** The [fixed-rule comparison](research/body.md) asks whether source histories predict that effect. At 1,600 ms, the load-difference error is 1.18553 with floor history alone, 1.18308 with body and floor histories and 1.18408 with the corrected JEPA. Uncertainty includes zero gain from adding the body history. The learned predictor has no established advantage. Keep the historical bank separate until the [simulator checks](https://github.com/CLMNTGQ/Demiurge/blob/main/APPROACH.md) pass.
