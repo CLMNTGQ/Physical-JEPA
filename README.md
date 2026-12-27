@@ -8,6 +8,10 @@ We trained an [action-conditioned JEPA](research/jepa-architecture.md) to predic
 
 **Simulation limitation.** The [motor audit](sweep/MOTOR-AUDIT.md) found a friction indexing error in the original dynamics. All 16 sampled trajectories changed under the corrected lookup. The scores below describe the historical version only.
 
+## Predicting the effect of payload · 27 December 2026
+
+**The simulated load effect repeats across launches.** The [fixed-rule comparison](research/body.md) asks whether source histories predict that effect. At 1,600 ms, the load-difference error is 1.18553 with floor history alone, 1.18308 with body and floor histories and 1.18408 with the corrected JEPA. Uncertainty includes zero gain from adding the body history. The learned predictor has no established advantage. Keep the historical bank separate until the [simulator checks](https://github.com/CLMNTGQ/Demiurge/blob/main/APPROACH.md) pass.
+
 ## Command switches · 26 December 2026
 
 **All 14 historical switches now have verified sensor observations.** We tested whether a correction to five frozen JEPA models predicts how a change of floor affects a turn. At 1,600 ms, the corrected sensor error is **0.90381** against **0.90132** for zero floor effect, in training standard deviations. The model improves the XY switch effect over zero (3.369 vs 3.503 mm), but ordinary XY error rises from 12.923 to 12.971 mm against the frozen approximation.

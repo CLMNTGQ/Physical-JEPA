@@ -20,7 +20,7 @@ case "${1:-}" in
 esac
 cd "$(dirname "$0")"
 bash verify.sh --network
-python -m unittest -v test_switch_forecast
+python -m unittest -v test_switch_forecast test_body
 if [[ "$1" == "--assets" ]]; then
     mkdir "$prefix"
     python - "$assets" "$prefix" <<'PY'
@@ -41,4 +41,7 @@ diff -r switch "$tmp/score"
 python switch_scale.py --prefix "$prefix" --suffix "$suffix" --out "$tmp/scaled"
 diff -r switch_scale "$tmp/scaled"
 python check_switch_scale.py "$tmp/scaled"
+python body.py --prefix "$prefix" --suffix "$suffix" --out "$tmp/body"
+diff -r body "$tmp/body"
+echo "Body and floor comparisons reproduced."
 echo "All 32 families passed sensor integrity checks. Original and calibrated tables reproduced."

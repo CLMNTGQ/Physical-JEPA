@@ -6,7 +6,11 @@
 
 The first study found that a shared reference can affect a decision. A proposed scalar loss failed against direct prediction. Wider controls limited the forecast substitution finding. A subsequent study identified a predictor–decoder compatibility issue. Keep that study as an auxiliary diagnostic. It did not establish the central capability. The scientific question stays fixed, and the current change is to the memory and the evaluation.
 
-## Current decision · 26 December 2026
+## Current decision · 27 December 2026
+
+The [matched payload experiment](body.md) found a repeatable component of the observed load difference in the historical simulation. The direct rule with body information slightly improves both point estimates over the floor-only rule. Both uncertainty intervals still include zero, and the JEPA correction misses its criteria. Stop the correction. Preserve the comparison with the same fitted rule across loads. Require the physical contrast to survive the simulator convergence check before investing in a new memory mechanism.
+
+## Previous decision · 26 December 2026
 
 **Stop the tested switch correction.** The [historical switch study](switch.md) fills the observation gap for 14 command changes. The repeatable correction misses the zero-effect sensor control at 1,600 ms and increases ordinary XY error. A correction fitted without the JEPA predictor term obtains similar results. The gain on a secondary position contrast does not establish a contribution from that predictor.
 
