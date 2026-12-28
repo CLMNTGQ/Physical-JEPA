@@ -31,6 +31,7 @@ This register covers model choices, observations, learning objectives, metrics a
 | [AIDR-0023](0023-check-load-interactions-before-training.md) | Check load interactions with frozen targets and a shared reader | Diagnostic accepted, training on hold |
 | [AIDR-0024](0024-test-centred-interaction-alignment.md) | Align centred interactions across launches | Proposed, training on hold |
 | [AIDR-0025](0025-require-action-transfer-controls.md) | Separate load recognition and transfer to a different movement | Development controls accepted, training on hold |
+| [AIDR-0026](0026-isolate-physical-action-response.md) | Isolate the predictor contribution to the physical action response | Development controls accepted, training on hold |
 
 ## Add a decision
 

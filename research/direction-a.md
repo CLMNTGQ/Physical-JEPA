@@ -8,6 +8,10 @@ The first study found that a shared reference can affect a decision. A proposed 
 
 ## Current decision · 28 December 2026
 
+The [amplitude test](amplitude.md) rules out global reweighting of the two frozen contributions as a sufficient repair. Even allowing the actual teacher code from the scored launch leaves 4.036 mm of effect error against 3.744 mm for direct XY. The secondary action gaps leave some room under hindsight scaling. No usable improvement follows. Keep [AIDR-0026](../AIDR/0026-isolate-physical-action-response.md).
+
+The [frozen command intervention](command-routing.md) separates the action supplied to the predictor from the action selecting its reader. Averaging the predictor's response across commands leaves 0.689 mm of predicted gap variation against 0.695 mm intact. The correct command helps slightly in the teacher's coordinates. Its gain in physical gap accuracy reverses between the two family blocks. Keep both interventions and direct XY in the next qualified comparison. No learned advantage has been established.
+
 The [forecast under a different command](body-forecast.md) tests the consequence of that signal before the second movement. Both the single-posture and ten-sample projections pass 2/4 comparisons at 200 ms and 0/4 at 400 ms. Keep these simple comparators. No learned advantage or change to the signed floor effect follows.
 
 The [rigid-floor sensor check](body-sensors.md) detects reference load across exposed starts. At 200 ms a single posture beats the full joint history in this comparison. With mismatched commands the posture rule falls to one-third accuracy in both directions. An unloaded offset recovers some performance but misses the interpolation test. Keep the posture baseline and require a physical prediction beyond this simple signal. The sensor result cannot certify walking or establish learned recombination.
