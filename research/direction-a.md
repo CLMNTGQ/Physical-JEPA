@@ -8,6 +8,10 @@ The first study found that a shared reference can affect a decision. A proposed 
 
 ## Current decision · 28 December 2026
 
+The [forecast under a different command](body-forecast.md) tests the consequence of that signal before the second movement. Both the single-posture and ten-sample projections pass 2/4 comparisons at 200 ms and 0/4 at 400 ms. Keep these simple comparators. No learned advantage or change to the signed floor effect follows.
+
+The [rigid-floor sensor check](body-sensors.md) detects reference load across exposed starts. At 200 ms a single posture beats the full joint history in this comparison. With mismatched commands the posture rule falls to one-third accuracy in both directions. An unloaded offset recovers some performance but misses the interpolation test. Keep the posture baseline and require a physical prediction beyond this simple signal. The sensor result cannot certify walking or establish learned recombination.
+
 The [hidden-state controls](hidden-state.md) distinguish knowing a material law from knowing a particular preparation. Even an exact filter cannot infer an independent hidden reset. Motion after loading reveals a preparation difference in several reduced fixtures, but the simple reader at 600 ms scores 50% on both held extreme payloads. Require a physical link from the allowed history before claiming preparation transfer. The [four hypotheses](hidden-state-design.md) retain the signed effect as primary, protect the original controls and keep training closed.
 
 The [body reference comparison](body-reference.md) recovers much of that loss by weighting the two reference trajectories using speed before contact. A [damped force balance](ramp-control.md) predicts the observed delay within 2.125 ms on the relaxing plate given exact parameters. Keep both controls. The unresolved question is whether legal, separate sensor histories can predict a repeatable, command-specific response beyond what those simple methods can recover from the same evidence.

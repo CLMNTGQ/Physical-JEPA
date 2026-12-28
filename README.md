@@ -10,4 +10,4 @@ MicroDuck has walked on soft ground without a load and carried a load on rigid g
 
 ## Current status
 
-**The JEPA has yet to outperform simpler methods.** In the [historical study](research/centred.md), its command-specific error was 3.62 mm against 3.57 mm for zero. A [body reference](research/body-reference.md) improves prediction on two reduced fixtures. Robot training awaits [simulator validation](https://github.com/CLMNTGQ/Demiurge/blob/main/nextstep.md) after a [motor mapping error](sweep/MOTOR-AUDIT.md).
+**No JEPA advantage has been established.** A single [joint posture](research/body-sensors.md) often reveals the load. Predicting a [different movement](research/body-forecast.md) remains unreliable. Training awaits [walking validation](https://github.com/CLMNTGQ/Demiurge/blob/main/ISOLATION.md) after the [historical motor error](sweep/MOTOR-AUDIT.md).

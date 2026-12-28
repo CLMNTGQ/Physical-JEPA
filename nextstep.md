@@ -8,7 +8,17 @@
 
 Identify which physical property a JEPA can predict better than simple alternatives and explain when that advantage disappears. No such advantage has been established. Keep training and confirmation closed. The review dates below are proposed checkpoints, conditional on evidence. This section takes precedence over earlier plans.
 
-### 28 December 2026 · Decisions from the new controls
+### 28 December 2026 · Current evidence and release decisions
+
+| Owner | New evidence | Decision for the next check |
+| --- | --- | --- |
+| Démiurge | [Crossed settling and walking](https://github.com/CLMNTGQ/Demiurge/blob/main/LAUNCH.md) shows that each phase can produce large endpoint differences. [Reference effects](https://github.com/CLMNTGQ/Demiurge/blob/main/BODY.md) vary by numerical step and start. | Keep the 9/9 walking requirement and all independent branch checks. Compare a continuous rigid floor with the rigid seam before attributing drift to the material. |
+| Physical-JEPA | [A single posture](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/research/body-sensors.md) carries load information for a matched command. [Forecasting a different command](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/research/body-forecast.md) passes in 2/4 cells at 200 ms and 0/4 at 400 ms for both simple projections. | Retain blind, direct-copy and posture controls. Require a reproducible change in physical response, with only off-pair inputs, before a JEPA comparison. Preserve the signed floor effect as primary. |
+| Probe-or-Step | [Same-floor conflicts](https://github.com/CLMNTGQ/probe-or-step/blob/main/revision/launch.md) exceed what the saved corrections can resolve. The [perfect-information bound](https://github.com/CLMNTGQ/probe-or-step/blob/main/revision/menu-capacity.md) reaches only 38/720 queries above five points even with eight choices. | Separate launch information available before motion from that gained by the exploratory step. Preserve the existing decoder and pricing controls. Perfect information cannot establish value from the actual reading. |
+
+**29 December review.** Inspect the lateral drift and the launch observation boundary. **2 January 2027.** Require the original walking criteria before rebuilding the reference and branch banks. **5 January.** Conditional on qualification, first verify repeatability and legal evidence in each study. Check command transfer and incremental sensor value separately. **12 January.** Decide on each study independently. No signal in the reference checks authorizes training, confirmation or transfer.
+
+### Earlier controls · 28 December 2026
 
 | Owner | Completed check | Next condition |
 | --- | --- | --- |
