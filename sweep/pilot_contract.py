@@ -100,7 +100,12 @@ def numerical_screen(xy_mm, families, *, upstream_passed):
     rng = np.random.default_rng(72130001)
     resamples = rng.integers(0, n, size=(5000, n))
     low = np.quantile(margins[resamples].mean(1).min(1), .025)
-    return dict(decision="audit_sources_only" if low > 0 else "hold_interaction",
+    r = gamma - gamma.mean(-1, keepdims=True)
+    rep = (r[:,:,0] * r[:,:,1]).mean(axis=-1)
+    noise = np.square(r[:,0]-r[:,1]).mean(axis=(1,2))
+    r_low = np.quantile((rep-noise[:,None])[resamples].mean(1).min(1), .025)
+    decision = "hold_interaction" if low<=0 else ("hold_action" if r_low<=0 else "audit_sources_only")
+    return dict(decision=decision, action_lower_mm2=float(r_low),
                 signed_rms_mm=float(np.sqrt((d**2).mean())),
                 interaction_rms_mm=float(np.sqrt((gamma**2).mean())),
                 coarse_product_mm2=float(repeated[:, 0].mean()),

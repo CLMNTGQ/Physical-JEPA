@@ -80,7 +80,7 @@ class Contract(unittest.TestCase):
         x[:, :, :, :, 0, :, -1, 0] = 4
         self.assertEqual(evaluate()["decision"], "hold_interaction")  # load-independent shift
         x[:, :, :, 1, 0, :, -1, 0] += 3
-        self.assertEqual(evaluate()["decision"], "audit_sources_only")
+        self.assertEqual(evaluate()["decision"], "hold_action")
         self.assertEqual(evaluate()["lower_mm2"], 9.)
         x[:, 1, :, 1, 0, :, -1, 0] -= 6
         self.assertEqual(evaluate()["decision"], "hold_interaction")

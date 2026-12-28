@@ -12,7 +12,23 @@ Identify which physical property a JEPA can predict better than simple alternati
 
 **Held combinations.** At a 7.9 mm gap exclude both 15 g and 120 g on both 80 and 800 ms supports from all fitting, preprocessing, target updates, tuning, calibration and readout. Use other gaps (7.6 and 8.2 mm) and the intermediate 67.5 g condition to expose factors separately. Partition families by reset ancestry. Forecast from 18 other-pair walks at 50 Hz per query, command and horizon, with zero target transitions. Verify [reference supports](https://github.com/CLMNTGQ/Demiurge/blob/main/nextstep.md) first.
 
-### 29 December · three independent preparations
+### 28 December · repeat across starts
+
+[Démiurge](https://github.com/CLMNTGQ/Demiurge/blob/main/CONTACT.md) records no material contact for command 5 in 54 walks across all three exposed starts. Command 2 loads the plate but exceeds 5 mm of terminal drift in 16 of 27 comparisons. Keep the source menu fixed. Resolve trajectory divergence after contact before collecting the development bank. The [two-launch teacher average](research/intact-sadl.md) retains a higher effective rank than the forecasts. Test how much of this variation survives independent launches before attributing the difference to a failure of learning.
+
+### 27 December · results and next decision
+
+The work originally scheduled for 29 December and the first nine-case screen were completed early. The proposed local refinement failed. The wider simulation and study releases stay on hold.
+
+| Evidence | Decision |
+| --- | --- |
+| [Démiurge](https://github.com/CLMNTGQ/Demiurge/blob/main/CONTACT.md) · With refreshed motor forces the full screen falls from 5/9 to 3/9 under contact refinement. In the separate reference check, command 5 never touches the plate on one exposed start. Command 2 loads it, with more than 5 mm of drift in 7/9 pairs. | Track divergence through successive support phases. Preserve the existing menu. Treat 5 as a negative material control where it misses the plate. Check 2 at both steps on all reference paths. |
+| [Physical-JEPA](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/research/centred.md) · Historical command-specific interaction R has RMSE 3.617 mm against 3.568 for zero. The actual future reader loses its advantage on another launch. Factor isolation and loss gradients passed synthetic tests only. | Establish cross-launch agreement above numerical sensitivity before screening inputs or training. Keep the primary signed effect d. |
+| [Probe-or-Step](https://github.com/CLMNTGQ/probe-or-step/blob/main/revision/resolution.md) · On a single engineering start, successful correction sets change in 22/60 contexts and the best score changes in nine. Revealing only material identity adds zero at both steps. | Retain all failures and ties. Count contexts where a measurement could change a useful action. Repeat with independent launches after qualification. |
+
+The [INTACT and SADL review](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/research/intact-sadl.md) separates action recovery, representation geometry, prospective prediction and paid information. The historical representations vary but do not establish an advantage on R. Log geometry during future eligible training. Treat inverse prediction as a separate matched control. Only a physical improvement could support the prediction claim. Only a net benefit at fixed motion could support the decision claim.
+
+### Completed preparation checks · original 29 December plan
 
 | Owner | Deliverable and recipient | First check |
 | --- | --- | --- |
@@ -22,7 +38,7 @@ Identify which physical property a JEPA can predict better than simple alternati
 
 Use millimetres, milliseconds and percentage points in comparison tables. Record controller and data versions separately. Keep every failure and all exposed starts. Freeze the proposed comparisons, family counts, uncertainty calculations and useful margins before collecting affected outcomes. Until the simulator qualifies, use synthetic controls or historical diagnostics only in the studies.
 
-### 2 January · engineering decision
+### 2 January · requalification after a revised candidate
 
 **Can the local contact discrepancy explain the endpoint failures?** Compare each proposed physical repair with the unchanged reference on all three engineering starts and three surfaces. A smaller 5 ms velocity error alone is insufficient. Reproduce fixed-step replays, settle independently at 2.5 and 1.25 ms, and retain the [original checks](https://github.com/CLMNTGQ/Demiurge/blob/main/REFRESH-DESIGN.md) on support order, onset, peak compression, alignment and terminal XY. Any failed cell keeps the candidate on hold. A full pass still requires the separate branch checks and independent development starts before a change of default.
 
@@ -45,7 +61,7 @@ Only then test the 1,000 ms packet, masking and shuffled corrections at fixed mo
 ### 12 January · decide separately
 
 - **Prediction.** Proceed only with stable, observable effects. Compare zero, an action template, bilinear and kernel regression, fitted mechanics, matched supervised XY and interaction prediction, ordinary and paired JEPA. Match evidence, supervision and compute. Select competitors on tuning families only.
-- **One candidate ablation.** Record a proposed AIDR before training. Preserve ordinary JEPA prediction and collapse controls. On training rectangles only, form R in latent coordinates from actual futures. Align online contrasts on one launch with detached EMA contrasts on another by normalized inner product, then reverse roles. Test shuffled commands, equal weighting and contrast collapse. Swapping equally weighted detached targets alone leaves the squared loss and gradient unchanged for a shared prediction. Verify this on a synthetic batch.
+- **One candidate ablation.** Keep the [proposed alignment test](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/AIDR/0024-test-centred-interaction-alignment.md) conditional. Preserve ordinary JEPA prediction and collapse controls. On training rectangles only, form R in latent coordinates from actual futures. Align online contrasts on one launch with detached EMA contrasts on another by normalized inner product, then reverse roles. Test shuffled commands, equal weighting and contrast collapse. Swapping equally weighted detached targets alone leaves the squared loss and gradient unchanged for a shared prediction. The synthetic check passed. A comparison on qualified physical data remains open.
 - **Evidence threshold.** Freeze useful margins for d and R above numerical uncertainty, an ordinary XY degradation limit and a sample size before evaluation. Target 90% joint power and 5% family-wise error. Resample independent families and paired fits. Require simultaneous lower bounds above both margins against the strongest matched alternatives, improvement over ordinary JEPA on R and protected XY. If precision is inadequate, report uncertainty. Reserve fresh families and a second physical regime for independent confirmation.
 - **Decision.** Continue the information claim only where a fixed-motion disclosure changes a useful choice after cost. If the arc still wins without the packet, report the value of the movement separately from any incremental gain from reading. Preserve unresolved cases and negative results.
 - **Integration.** Each study can advance independently. Consider forecast exchange only after both pass and the exact action sequences and horizons agree. Constant-command predictions cannot stand in for switched commands. No confirmation families, hardware run or paper submission are opened by this proposal.

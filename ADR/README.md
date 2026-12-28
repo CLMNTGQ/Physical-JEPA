@@ -24,6 +24,7 @@ This register covers system boundaries, simulation, storage and reproducibility.
 | [ADR-0016](0016-share-mujoco-outcomes-without-a-runtime-dependency.md) | Share MuJoCo outcomes without a runtime dependency | Accepted |
 | [ADR-0017](0017-separate-candidate-prediction-from-response-fitting.md) | Separate candidate prediction from response fitting | Accepted for development |
 | [ADR-0018](0018-isolate-source-inputs-and-audit-exposure.md) | Isolate source inputs and audit exposure before a crossing pilot | Accepted for contract tests, pilot on hold |
+| [ADR-0019](0019-project-crossing-factors.md) | Project crossing factors from branch indices | Synthetic checks only |
 
 ## Add a decision
 

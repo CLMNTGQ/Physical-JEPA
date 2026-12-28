@@ -1,0 +1,3 @@
+# Does an interaction distinguish commands?
+
+27 December 2026 · Follow-up after the historical [load interaction](interaction.md) was known. Reproduction on 28 December. The original signed contrast remains primary. Subtract the mean interaction over the eight commands separately for each family, tile pair and launch. Compare zero, all historical readers, the frozen forecast and both masked inputs under same and exchanged launches. Preserve folds, reader fitting, 32 exposed families, 11 non-null pairs, five exports and 5,000 paired family resamples. Report pooled RMSE and pointwise MSE differences against zero conditional on the fitted readers. Failure against zero or sensitivity to launch prevents a claim of transferable response. No qualification on this archive.

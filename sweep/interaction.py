@@ -89,6 +89,10 @@ def run(traces, out):
     labels = layout(xy)
     groups, scores, family_rows, moments = {}, [], [], {}
 
+    centred = {}
+    per_fit = []
+    response = gamma - gamma.mean(-1, keepdims=True)
+
     def record(name, seed, pred):
         if name.startswith("mask_"):
             np.testing.assert_allclose(effects(pred)[1], 0., rtol=0., atol=1e-10)
@@ -96,6 +100,9 @@ def run(traces, out):
         for pairing, aligned in (("same", g), ("other", g[:, :, ::-1])):
             def family(x):
                 return x.reshape(len(g), -1).mean(1)
+            err = family((aligned - aligned.mean(-1,keepdims=True) - response)**2)
+            centred.setdefault((name,pairing),[]).append(err)
+            per_fit.append(dict(model=name, pairing=pairing, seed=seed, rmse_mm=np.sqrt(err.mean())))
             cols = family(aligned**2), family(aligned*gamma), family((aligned-gamma)**2)
             np.testing.assert_allclose(cols[0] - 2*cols[1], cols[2] - family(gamma**2), atol=1e-10)
             moments.setdefault((name, pairing), []).append(cols)
@@ -149,6 +156,19 @@ def run(traces, out):
         check.append(dict(model=name, pairing=pairing, amplitude_mm=np.sqrt(power.mean()),
                           product_mm2=product.mean(), rmse_mm=np.sqrt(mse.mean()),
                           delta_mm2=delta.mean(), low=lo, high=hi))
+    table, individual = [], []
+    for (name, pairing), data in centred.items():
+        mse = np.mean(data, axis=0)
+        delta = mse - np.mean(centred["zero", pairing], axis=0)
+        lo, hi = np.quantile(draws @ delta, [.025,.975])
+        table.append(dict(model=name, pairing=pairing, rmse_mm=np.sqrt(mse.mean()),
+                          delta_mm2=delta.mean(), low=lo, high=hi,
+                          first_delta=delta[:16].mean(), second_delta=delta[16:].mean()))
+        individual.extend(dict(model=name,pairing=pairing,family=320+i,mse_mm2=v)
+                          for i,v in enumerate(mse))
+    save(out / "centred.csv", table)
+    save(out / "centred_scores.csv", per_fit)
+    save(out / "centred_families.csv", individual)
     save(out / "launch_check.csv", check)
     save(out / "collisions.csv", collisions(h, gamma))
     save(out / "scores.csv", scores)

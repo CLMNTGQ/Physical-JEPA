@@ -28,7 +28,10 @@ PY
         ;;
     *) echo "Use --cache CACHE or --assets ASSETS" >&2; exit 2 ;;
 esac
-python -m unittest -v test_pilot_contract
+python -m unittest -v test_pilot_contract test_centred
+python geometry.py --cache "$cache" --out "$tmp"
+cmp geometry.csv "$tmp/geometry.csv"
+cmp retrieval.csv "$tmp/retrieval.csv"
 python interaction.py --cache "$cache" --out "$tmp/score"
 diff -r interaction "$tmp/score"
 echo "Historical interaction diagnostics reproduced. The corrected simulator pilot remains separate."

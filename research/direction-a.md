@@ -6,7 +6,11 @@
 
 The first study found that a shared reference can affect a decision. A proposed scalar loss failed against direct prediction. Wider controls limited the forecast substitution finding. A subsequent study identified a predictor–decoder compatibility issue. Keep that study as an auxiliary diagnostic. It did not establish the central capability. The scientific question stays fixed, and the current change is to the memory and the evaluation.
 
-## Current decision · 27 December 2026
+## Current decision · 28 December 2026
+
+The [centred interaction audit](centred.md) finds no transferable advantage over zero. [INTACT and SADL](intact-sadl.md) motivate testing whether action recognition survives differencing and whether predictions lose variation. The forecasts have a lower effective rank even against the teacher averaged over both launches. This alone cannot establish loss of a useful signal. Before testing [cross-launch alignment](../AIDR/0024-test-centred-interaction-alignment.md), require both load interaction and action-specific repeatability above step sensitivity. The [new contract](../ADR/0019-project-crossing-factors.md) is synthetic only. No training.
+
+## Previous decision · 27 December 2026
 
 The [historical interaction audit](interaction.md) finds that a reader on the actual sensor future beats zero only on the matching launch. The EMA target and reader fail even with privileged access. Predicted effects shrink toward zero. Keep the five exports frozen. Require a qualified simulator and evidence of a stable cross-launch response before changing the target. [AIDR-0023](../AIDR/0023-check-load-interactions-before-training.md)
 

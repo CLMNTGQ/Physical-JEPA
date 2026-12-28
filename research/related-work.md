@@ -2,6 +2,8 @@
 
 [Overview](../README.md) · [Problem](problem.md) · [Theory](theory.md) · [Method](method.md) · [Evaluation](evaluation.md)
 
+**28 December 2026** · [INTACT and SADL](intact-sadl.md) examines action recovery, collapse and transfer to an unseen load and support. Includes a code review and frozen-model diagnostics.
+
 Focused review, 16 December 2026. Conference links point to proceedings. An arXiv link identifies the consulted manuscript and makes no claim about peer review. The selection is targeted and cannot establish priority.
 
 ## Closest challenges to the claim

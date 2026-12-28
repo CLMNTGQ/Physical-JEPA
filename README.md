@@ -10,6 +10,6 @@ MicroDuck has walked on soft ground without a load and carried a load on rigid g
 
 ## Current status
 
-**Direct regression was more accurate.** In the [original benchmark](research/response.md), the corrected JEPA predicted the change in distance with a root mean square error of 4.00 mm, compared with 3.51 mm for direct regression.
+**The JEPA has yet to outperform simpler methods.** In the [original benchmark](research/response.md), direct regression predicted the floor effect more accurately. For the [command-specific effect of load and floor](research/centred.md), the JEPA obtained 3.62 mm RMSE against 3.57 mm for zero.
 
-A [motor friction error](sweep/MOTOR-AUDIT.md) limits these findings. Training is paused pending validation of [Démiurge](https://github.com/CLMNTGQ/Demiurge).
+A [motor friction error](sweep/MOTOR-AUDIT.md) limits these historical results. Training is paused while [Démiurge](https://github.com/CLMNTGQ/Demiurge/blob/main/CONTACT.md) undergoes validation.
