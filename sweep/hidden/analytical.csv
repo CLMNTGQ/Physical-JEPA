@@ -1,0 +1,13 @@
+material,gap,link,queries,reset_rmse_mm,assume_link_rmse_mm,optimal_100ms_rmse_mm,optimal_400ms_rmse_mm,optimal_1400ms_rmse_mm
+elastic,off,linked,8,0,0,0,0,0
+elastic,off,independent,16,0,0,0,0,0
+elastic,off,reversed,8,0,0,0,0,0
+elastic,on,linked,8,0,0,0,0,0
+elastic,on,independent,16,0,0,0,0,0
+elastic,on,reversed,8,0,0,0,0,0
+memory,off,linked,8,0.5808328692,0,0.2638176982,0,0
+memory,off,independent,16,0.5808328692,0.3730945668,0.2638176982,0.2638176982,0.2638176982
+memory,off,reversed,8,0.5808328692,0.5276353965,0.2638176982,0,0
+memory,on,linked,8,0.5193122436,0,0.235874669,0,0
+memory,on,independent,16,0.5193122436,0.333577156,0.235874669,0.235874669,0.235874669
+memory,on,reversed,8,0.5193122436,0.4717493381,0.235874669,0,0

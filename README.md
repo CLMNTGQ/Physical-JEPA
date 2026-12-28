@@ -10,6 +10,4 @@ MicroDuck has walked on soft ground without a load and carried a load on rigid g
 
 ## Current status
 
-**The JEPA has yet to outperform simpler methods.** In the [original benchmark](research/response.md), direct regression predicted the floor effect more accurately. For the [command-specific effect of load and floor](research/centred.md), the JEPA obtained 3.62 mm RMSE against 3.57 mm for zero.
-
-A [motor friction error](sweep/MOTOR-AUDIT.md) limits these historical results. Training is paused while [Démiurge](https://github.com/CLMNTGQ/Demiurge/blob/main/CONTACT.md) undergoes validation.
+**The JEPA has yet to outperform simpler methods.** In the [historical study](research/centred.md), its command-specific error was 3.62 mm against 3.57 mm for zero. A [body reference](research/body-reference.md) improves prediction on two reduced fixtures. Robot training awaits [simulator validation](https://github.com/CLMNTGQ/Demiurge/blob/main/nextstep.md) after a [motor mapping error](sweep/MOTOR-AUDIT.md).

@@ -8,6 +8,12 @@ The first study found that a shared reference can affect a decision. A proposed 
 
 ## Current decision · 28 December 2026
 
+The [hidden-state controls](hidden-state.md) distinguish knowing a material law from knowing a particular preparation. Even an exact filter cannot infer an independent hidden reset. Motion after loading reveals a preparation difference in several reduced fixtures, but the simple reader at 600 ms scores 50% on both held extreme payloads. Require a physical link from the allowed history before claiming preparation transfer. The [four hypotheses](hidden-state-design.md) retain the signed effect as primary, protect the original controls and keep training closed.
+
+The [body reference comparison](body-reference.md) recovers much of that loss by weighting the two reference trajectories using speed before contact. A [damped force balance](ramp-control.md) predicts the observed delay within 2.125 ms on the relaxing plate given exact parameters. Keep both controls. The unresolved question is whether legal, separate sensor histories can predict a repeatable, command-specific response beyond what those simple methods can recover from the same evidence.
+
+## Previous decision · 28 December 2026
+
 The [centred interaction audit](centred.md) finds no transferable advantage over zero. [INTACT and SADL](intact-sadl.md) motivate testing whether action recognition survives differencing and whether predictions lose variation. The forecasts have a lower effective rank even against the teacher averaged over both launches. This alone cannot establish loss of a useful signal. Before testing [cross-launch alignment](../AIDR/0024-test-centred-interaction-alignment.md), require both load interaction and action-specific repeatability above step sensitivity. The [new contract](../ADR/0019-project-crossing-factors.md) is synthetic only. No training.
 
 ## Previous decision · 27 December 2026

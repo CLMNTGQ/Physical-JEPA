@@ -1,12 +1,22 @@
 # MicroDuck · Two studies and one shared MuJoCo simulator
 
-**27 December 2026 · Development only · No transfer or confirmation**
+**28 December 2026 · Development only · No transfer or confirmation**
 
 [Démiurge](https://github.com/CLMNTGQ/Demiurge) supplies simulation and engineering checks. [Physical-JEPA](https://github.com/CLMNTGQ/Physical-JEPA) owns the prediction study and [Probe-or-Step](https://github.com/CLMNTGQ/probe-or-step) owns the decision study. The software is independently runnable. The studies exchange versioned evidence, with separate access rules for model inputs, decisions and evaluation.
 
-## Active directive · 27 December 2026
+## Active directive · 28 December 2026
 
 Identify which physical property a JEPA can predict better than simple alternatives and explain when that advantage disappears. No such advantage has been established. Keep training and confirmation closed. The review dates below are proposed checkpoints, conditional on evidence. This section takes precedence over earlier plans.
+
+### 28 December 2026 · Decisions from the new controls
+
+| Owner | Completed check | Next condition |
+| --- | --- | --- |
+| Démiurge | [Full policy replay](https://github.com/CLMNTGQ/Demiurge/blob/main/FEEDBACK12.md) loses alignment on all 180 cross-step paths. [Two guided fixtures](https://github.com/CLMNTGQ/Demiurge/blob/main/LADDER.md) isolate impact from slow loading. | Keep feedback active. Use [brief replay](https://github.com/CLMNTGQ/Demiurge/blob/main/SHORT-REPLAY.md) to localize divergence. Preserve the original nine-case walking screen. |
+| Physical-JEPA | [Four hypotheses](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/research/hidden-state-design.md) separate state, recombination, threshold and command. A [body reference](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/research/body-reference.md) helps extrapolate to held loads. [Known mechanics](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/research/ramp-control.md) explains the ramp delay. | Estimate the body response and material law only from allowed histories. Compare prediction of the conditional mean under independent resets. Require evidence linking a preparation before attempting to recover its state. |
+| Probe-or-Step | The [historical sensor rule](https://github.com/CLMNTGQ/probe-or-step/blob/main/revision/channels.md) resolves 9/88 incompatible arc pairs. At five points, motion wins in 70/720 queries but reading alone in 0/720 across both blocks. | Separate launch uncertainty from floor identity. Keep the 60 + 20 archive separate from the 50 + 70 engineering fork. Require reproducible correction sets, distinguishable packets and net benefit at fixed motion. |
+
+**29 December review.** Retain these development controls and failures. The 2 January walking review still requires 9/9 and the separate branch and reference checks before study access. On 5 January, proceed only with qualified inputs and stable labels. Compare matched simple controls and bound unresolved uncertainty first. On 12 January, decide separately on forecasting and paid sensing. No training, confirmation or transfer is authorized by the reduced fixtures or historical diagnostics.
 
 **Candidate mechanism.** Payload may change when an extra spring engages during stance, affecting a straight walk differently from a turn. Measure engagement timing, normal impulse, slip and second-stance compression with the evaluator. Repeat with the spring disabled, linear supports and memoryless controls. Persistence without the spring weakens this explanation. Test preparation history separately at fixed material.
 
