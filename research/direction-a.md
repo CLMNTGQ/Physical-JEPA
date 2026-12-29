@@ -6,7 +6,11 @@
 
 The first study found that a shared reference can affect a decision. A proposed scalar loss failed against direct prediction. Wider controls limited the forecast substitution finding. A subsequent study identified a predictor–decoder compatibility issue. Keep that study as an auxiliary diagnostic. It did not establish the central capability. The scientific question stays fixed, and the current change is to the memory and the evaluation.
 
-## Current decision · 28 December 2026
+## Current decision · 29 December 2026
+
+The [controlled physical pilot](fixture-learning.md) tested persistence, intervention differences and two time scales. Stop the combined configuration. The difference-loss JEPA improves on direct prediction and kernel ridge at 200 ms in a coupled system. Kernel ridge wins on one-mass recombination and the nominal full coupled trajectory. The [observability check](fixture-ident.md) also identifies a precise failure mode when an extra spring remains inactive during all observations. The new guide results cannot qualify the walking study. See the [development decisions](../AIDR/0027-test-physical-differences.md) and [next replication](../nextstep.md).
+
+## Earlier decision · 28 December 2026
 
 The [amplitude test](amplitude.md) rules out global reweighting of the two frozen contributions as a sufficient repair. Even allowing the actual teacher code from the scored launch leaves 4.036 mm of effect error against 3.744 mm for direct XY. The secondary action gaps leave some room under hindsight scaling. No usable improvement follows. Keep [AIDR-0026](../AIDR/0026-isolate-physical-action-response.md).
 

@@ -1,0 +1,11 @@
+model,seed,max_prediction_drift_mm
+kernel,,0.0
+jepa,1501,0.0
+jepa,1502,0.0
+jepa,1503,0.0
+interventions,1501,0.0
+interventions,1502,0.0
+interventions,1503,0.0
+direct_both,1501,0.0
+direct_both,1502,0.0
+direct_both,1503,0.0

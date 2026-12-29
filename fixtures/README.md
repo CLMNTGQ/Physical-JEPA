@@ -1,0 +1,28 @@
+# Controlled transfer on horizontal guides
+
+[Design](DESIGN.md) · [Results and limitations](../research/fixture-learning.md) · [Observability](../research/fixture-ident.md) · [Model decision](../AIDR/0027-test-physical-differences.md)
+
+The pilot runs without MicroDuck assets, a GPU or a checkout of another repository. The development run used Python 3.12.16, NumPy 2.3.5 and PyTorch 2.8.0+cpu on Linux. From the repository root run
+
+```bash
+bash fixtures/verify.sh
+```
+
+With a sibling copy of Démiurge, use `bash fixtures/verify.sh ../Demiurge/fixtures/results` to include the 140 independent MuJoCo cases. The script runs three seeds in parallel and restricts each process to one math thread. The expected CPU results use exact file comparisons. Other numerical libraries can change the last digits or the training path. The verifier regenerates forecasts in a temporary directory, including the two exploratory controls. No model is deployed. The tables store metrics and per-run hashes of the contiguous little-endian float64 forecast arrays. Rerun the scripts to reconstruct predictions.
+
+## Mechanics and measurement
+
+The [independent MuJoCo implementation](https://github.com/CLMNTGQ/Demiurge/blob/main/fixtures/DESIGN.md) specifies the equations in SI units. The [local simulator](dynamics.py) implements first-order RK4, with launch as time zero. History and future shapes are family × role × speed × time. Only the six noisy displacement histories are visible to a learned predictor. Each position in the role and speed dimensions has a fixed public meaning. A predictor combines the test body's reference movement with one material's history. Swapping the second material leaves the first prediction unchanged. Outputs are scored only after generation.
+
+The [numerical audit](results/numerics.csv) compares local 2 ms and 1 ms integration on every evaluation trajectory. The maximum change in a signed answer at 200 ms is below 0.00124 mm. On the independent 140-case grid, the maximum discrepancy across 3,500 readings between local 2 ms and native 0.125 ms integration is below 0.00087 mm. These comparisons use distinct denominators. Neither validates a robot walk.
+
+## Learning
+
+- [Data](panels.py) generate fixed draws and an input-only view. The supervised controls and JEPA receive the same fitting trajectories. Only the direct predictors propagate displacement errors into their encoders.
+- [Models](models.py) encode each source trace with two linear layers of widths 64 and 32 separated by SiLU, or a 32-unit GRU. The predictor receives 128 context features plus a speed scalar centered at 0.42 m/s and scaled by 0.18 m/s. Two hidden layers of width 96 use SiLU. A direct output has 25 coordinates and a latent output has 32. The plain direct model has 27,961 trainable parameters, the GRU 27,577 and the plain JEPA 28,640. The JEPA teacher starts as a copy of the encoder. It receives clean training futures and is updated after each optimizer step by EMA. Its gradients are disabled.
+- Every JEPA adds 0.1 times the mean positive deficit of the source standard deviations below 0.5, with 0.0001 inside the square root. The persistent variant also adds 0.1 times squared disagreement of the first 16 coordinates across source speeds. Its context pools only those coordinates. A two-scale input replaces each 100 ms block with its mean and the first four deviations. The omitted deviation is their negative sum. The transformation preserves dimension and information.
+- In the intervention variant let E be predicted code minus detached target. Add the mean square of E at one speed minus E at another across all three unordered pairs, then the mean square of E on A minus E on B. Supervised controls use the same calculation on displacements divided by 20 mm. After JEPA fitting, a shared ridge reader converts a forecast to mm. Fit this reader only on the fitting teacher codes. It cannot consume the command directly.
+- [Generation](forecast.py) precedes [scoring](score.py). [Factorial controls](matched.py), [counterfactual pairs](paired.py) and [time profiles](horizons.py) are exploratory. Use [the physical inverse](ident_inverse.py) only with its structural assumptions disclosed. The known-level row has additional metadata. The independent inverse infers each law using the body and one material.
+- [Training logs](results/training.csv) cover the original eight neural configurations. [Family squared errors](results/family_mse.csv) average over commands and fits in mm². The score for each method is the square root of the average family error. The zero control predicts the training mean trajectory by speed for absolute metrics and zero contrast for every pair. Numerical validation and [information-boundary tests](test_pilot.py) run alongside the inverse checks.
+
+The [coupling grid](ROBUSTNESS-DESIGN.md) is a post hoc sensitivity check. Its [runner](robustness.py) regenerates the same predictors and checks the nominal output against the archived run before scoring any variant. The [nine cells](results/coupling.csv) share all 192 families. After learning, all nine settings were independently implemented on the [MuJoCo engineering grid](https://github.com/CLMNTGQ/Demiurge/blob/main/fixtures/COUPLING.md). The optional [grid comparison](bench_grid.py) uses 7,875 native readings. The maximum absolute discrepancy is 0.001013 mm with the 2 ms study step and 0.000217 mm at 1 ms. The coarser study step slightly exceeds the 0.001 mm tolerance used for comparisons between fine native runs. The separate 0.01 mm study threshold applies to signed step sensitivity at 200 ms. [Cross-check](results/bench_grid.csv)

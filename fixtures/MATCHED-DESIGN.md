@@ -1,0 +1,9 @@
+# Does the intervention objective need a learned target?
+
+29 December 2026 · Post hoc attribution after the [primary screen](DESIGN.md) and counterfactual scores. The combined candidate failed. The intervention-only JEPA was the strongest JEPA on recombination and coupling and outperformed the original kernel only on coupling. That observation motivated this check on the same exposed families. It cannot change the primary decision.
+
+Compare plain and intervention objectives in predicted embeddings and directly in displacement. The original direct combined control includes pooling and the two-scale transform, so it cannot isolate the objective. Factor the extra losses on differences between commands and differences between supports into a full 2 by 2 table in each prediction space. Add only the five missing cells. Keep original batches, seeds, initialization algorithm, training steps, reader and scores. No selection. Report the three seeds and both family halves.
+
+For each panel report the change in signed-effect MSE from adding both difference losses for each prediction space, the difference between those two improvements, and the difference in MSE between the two models with both losses. Reuse 2,000 paired family resamples after seed averaging. Also compare the effect of replacing the commanded prediction with its mean across commands and of changing the body history. A gain that a direct learner can match is insufficient evidence for the learned target. A drop in signed effect error is distinct from a drop in whole-trajectory error.
+
+For a diagnostic of kernel sensitivity, retain the original penalty and multiply the training median squared distance by 0.25 and 4. Report both controls on every panel, without choosing a width on these evaluations. A claim of general superiority is out of scope.

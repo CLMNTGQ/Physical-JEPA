@@ -10,4 +10,4 @@ MicroDuck has walked on soft ground without a load and carried a load on rigid g
 
 ## Current status
 
-**No JEPA advantage has been established.** On the [historical data](sweep/MOTOR-AUDIT.md), the [frozen JEPA](research/command-routing.md) has 4.150 mm of error on the signed floor effect, versus 3.744 mm for direct prediction. [Rescaling](research/amplitude.md) cannot close this gap. New training awaits [walking validation](https://github.com/CLMNTGQ/Demiurge/blob/main/LOCAL14.md).
+A [controlled study](research/fixture-learning.md) found lower error at 200 ms for one JEPA variant on a two-mass system. A kernel predictor won on one-mass recombination and the full nominal coupled trajectory. **A general JEPA advantage remains unproven.**

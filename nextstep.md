@@ -1,14 +1,29 @@
 # MicroDuck · Two studies and one shared MuJoCo simulator
 
-**28 December 2026 · Development only · No transfer or confirmation**
+**29 December 2026 · Controlled development · No robot transfer or confirmation**
 
 [Démiurge](https://github.com/CLMNTGQ/Demiurge) supplies simulation and engineering checks. [Physical-JEPA](https://github.com/CLMNTGQ/Physical-JEPA) owns the prediction study and [Probe-or-Step](https://github.com/CLMNTGQ/probe-or-step) owns the decision study. The software is independently runnable. The studies exchange versioned evidence, with separate access rules for model inputs, decisions and evaluation.
 
-## Active directive · 28 December 2026
+## Active directive · 29 December 2026
 
-Identify which physical property a JEPA can predict better than simple alternatives and explain when that advantage disappears. No such advantage has been established. Keep training and confirmation closed. The review dates below are proposed checkpoints, conditional on evidence. This section takes precedence over earlier plans.
+**Test whether the advantage is specific to a time window in coupled systems.** On controlled guides the planned combined JEPA failed. The difference-loss JEPA was stronger than matched direct prediction and the original kernel in a secondary comparison with an attached mass. On the one-mass recombination panel the kernel won. Keep the 200 ms target and all negative results. No general JEPA advantage, robot release, use of confirmation families or change to the manuscripts.
 
-### 28 December 2026 · Current evidence and release decisions
+The approved pivot permits new development learning on controlled systems independently of walking qualification. Preserve all robot restrictions. Allocate about 45% of exploration to architectures, 25% to physical experiments, 20% to simulator validation and 10% to decision controls. These are planning weights. The evidence below supersedes any broader training hold in earlier plans.
+
+| Cycle | Evidence delivered | Decision |
+| --- | --- | --- |
+| 15 · Observability | [MuJoCo guide checks](https://github.com/CLMNTGQ/Demiurge/blob/main/fixtures/README.md) pass in 140 cases. [Weak references](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/research/fixture-ident.md) can hide an extra spring. Full histories suffice for a solver that knows the candidate laws. | Preserve both information regimes. Report the solver's structural prior. |
+| 16 · Learning | [Three changes and their combination](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/research/fixture-learning.md) were tested at equal update budgets. Global pooling and fixed time scales do not improve the main candidate. | Stop the combination. Preserve the difference-loss JEPA and direct controls without selecting a new primary from these results. |
+| 17 · Transfer | [Nine coupled settings](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/fixtures/results/coupling.csv) support a local effect, while only three favor JEPA over the full trajectory. [Paid observation](https://github.com/CLMNTGQ/probe-or-step/blob/main/fixtures/README.md) wins in 10/24 stiffness cases and 0/24 relaxation cases under equal priors. | Separate time-specific prediction from full trajectories. A two-goal decision claim fails. There is no model transfer to the correction branch. |
+
+### Next experiment and stopping conditions
+
+1. **29 December · Numerical extension complete.** The [native MuJoCo extension](https://github.com/CLMNTGQ/Demiurge/blob/main/fixtures/COUPLING.md) handles all nine settings. All 315 cases pass, including the 35 original coupled cases. **2 January 2027.** Review the separate walking issue and freeze the development replication design. The guide results have no walking release authority.
+2. **5 January · Development replication.** Physical-JEPA records a new protocol before generating new development draws. Freeze the intervention-only JEPA, direct predictor with the same losses, plain JEPA, kernel width policy, physical solver assumptions and seed list. Compare independent draws with one and two masses, holding the source budget fixed. Keep signed effects at 200 ms primary and 160–240 ms plus full trajectories mandatory. Test time shifts by changing the coupling independently of the primary mass. Include a simple predictor of the signed difference itself and isolate reader quality. A result confined to the observed phase can only support a local claim. No tuning on evaluation families.
+3. **5 January · Decision check.** Probe-or-Step first requires stable scored branches with a correction at 100 ms. Evaluate model mismatch and uncertain priors before a learned policy. Keep every free launch, including waiting, and pay once. Stop if fixed-motion improvements vanish after the best free first choice or fail across both goals.
+4. **12 January · Independent decisions.** Require the predeclared 5% error reduction and consistent family blocks against matched controls on both transfer conditions before advancing a broad prediction claim. A narrower hypothesis needs its own independent evidence. Do not spend confirmation families on this pilot. Retain the original robot experiment only after its full engineering screen.
+
+## Earlier decisions · 28 December 2026
 
 **Candidate physical property.** Does the load change how strongly the support affects forward travel under a straight command compared with a turn? A threshold spring could engage during one stance and remain inactive during the other. The signed change in travel remains the primary target. A change in the relative response of commands is a mechanism test. A latent gain alone cannot support the claim.
 

@@ -24,4 +24,8 @@ Aim for a defensible world-model contribution at NeurIPS or ICLR level, relevant
 
 Follow the [active next steps](nextstep.md). Démiurge supplies MuJoCo engineering only. Keep the two scientific claims independent. Require both to pass and the action sequences to match before evaluating transfer.
 
-For Physical-JEPA, predict the signed floor effect before any target-pair experience. Test whether the model also captures the reproducible interaction of payload, support and command. A common shift or smaller latent error alone cannot establish this mechanism. Keep training on hold pending qualification, observability and a justified comparison design.
+For Physical-JEPA, predict the signed floor effect before any target-pair experience. Test whether the model also captures the reproducible interaction of payload, support and command. A common shift or smaller latent error alone cannot establish this mechanism. Keep robot training on hold pending qualification, observability and a justified comparison design.
+
+## Controlled development · 29 December 2026
+
+The approved pivot permits fitting and evaluating JEPA variants on isolated controlled systems independently of walking qualification. Preserve the off-pair input boundary, genuine predictive embedding objective, matched direct controls, physical identification and negative results. Document exploratory comparisons separately from planned tests. Do not promote the guide result to a robot, decision or general superiority claim.

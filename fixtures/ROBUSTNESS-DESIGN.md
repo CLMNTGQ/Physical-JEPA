@@ -1,0 +1,9 @@
+# Does the 200 ms result depend on one coupling setting?
+
+29 December 2026 · Post hoc stress test after viewing the original and factorial scores and time profiles. No new families or hyperparameter changes. The coupled endpoint favored the intervention-only JEPA. Its full signed trajectory trailed the kernel.
+
+Vary only the secondary mass (0.30, 0.45, 0.60 kg) and coupling spring (70, 95, 120 N/m) in the fourth equation. Evaluate all nine cells, retaining the original central cell. Preserve the same 192 exposed draws of primary mass, support properties and noise for all nine. Regenerate the frozen predictors from the original fitting data and seeds. Require exact agreement with every original central-cell forecast, to numeric tolerance 0.0001 mm for changes in batch shape. No coupled examples, extra readout calibration or model selection in training.
+
+Keep the plain and difference-loss JEPAs, direct learner with the same two difference losses, kernel at its original bandwidth and zero contrast. Recompute the six references on the current system for every cell. Each predictor sees only the same noisy off-pair displacement roles. Score at 200 ms, across all 25 times, and over the symmetric five samples at 160, 180, 200, 220 and 240 ms. Preserve the speed-dependent contrast separately. Check every signed answer at 200 ms by halving the step, with the original 0.01 mm tolerance. The eight noncentral variants have no independent native MuJoCo replay.
+
+Report how often the intervention JEPA beats both matched direct and kernel, including every individual seed and every cell. Require all nine cells at 200 ms and over the five samples before calling the observation uniform across these settings. Never pool them as independent replications. A failed test bounds the claim, even with a favorable average. No effect on the original decision or any robot release.

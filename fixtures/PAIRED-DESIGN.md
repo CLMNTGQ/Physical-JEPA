@@ -1,0 +1,7 @@
+# Does stronger evidence allow predictors to resolve the threshold?
+
+29 December 2026 · Post hoc test after observing the physical inverse and the collision in [paired histories](ident_results/paired.csv). Initial training is complete. Learned errors have not yet been inspected. This check is outside the [primary screen](DESIGN.md).
+
+Recompute the original fits without changing any seed, batch, loss or hyperparameter. Require identical original predictions. Pair levels 1 and 2 for each of the 192 cross draws. Use the same input noise across the two counterfactuals. Each source-only prediction sees both speeds and exactly one of the two laws, with no law flag. A predictor never receives the paired counterfactual as an observation. Generate all forecasts before scoring.
+
+For signed travel effects at 200 ms, report ordinary RMSE across these equiprobable laws. Decompose MSE into error on the pair mean and error on half the difference between the two laws. An estimator with only weak histories cannot distinguish these laws, even if given the continuous parameters. Its optimal conditional mean incurs the mean squared half-difference. Report whether each data-only model beats that bound with the full evidence and how much of the half-difference error remains. A low error on one component alone cannot establish a primary gain. This comparison uses a different prior and denominator from the main three-level panel. Do not select or refit a winner on it.
