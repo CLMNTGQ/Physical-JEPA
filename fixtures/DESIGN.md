@@ -1,0 +1,37 @@
+# Does an action-conditioned representation recombine mass and support response?
+
+29 December 2026 · Development protocol before learning and evaluation · [Robot baseline](../research/amplitude.md)
+
+This is a new controlled task. All families here are exposed development data. The robot's signed travel target, untouched combinations, archived models and study holds remain unchanged. The new pilot permits training on controlled guides only. No scientific novelty or transfer to a walking controller is assumed.
+
+## Cycles 15–17
+
+1. **Observability.** A mass and a support have each been observed in a separate reference experiment. Estimate whether the signed difference between two supports is recoverable at a new mass. Compare a linear control, a kernel, a direct neural predictor, a recurrent predictor and inversion of the equations. If physical inversion solves it within the input noise scale, record this condition as a control with a simple solution. We will run the same fixed JEPA screen regardless, to measure how far learned prediction gets without the equations. Do not select a regime based on weakness of a comparator.
+2. **Mechanism.** Does sharing features across source speeds, learning differences of action-conditioned futures or separating short and long time scales improve on a plain JEPA and supervised direct controls? The signed change in displacement in mm at 200 ms is primary. A smaller latent error or higher output variance cannot pass.
+3. **Transfer.** Add a second dynamic mass at evaluation only. Preserve every network, reader and transformation. No refit or selection on the new law. Compare the same physical contrasts on the paired draws. A drop in accuracy could also reflect a change in signal magnitude.
+
+## Data contract
+
+Use the [equations and engineering controls](https://github.com/CLMNTGQ/Demiurge/blob/main/fixtures/DESIGN.md) of oscillator-1. [RK4](dynamics.py) integrates states in SI at 2 ms. Measure displacement x in mm every 20 ms through 500 ms. Check 2 ms against 1 ms on evaluation outcomes and the independent engineering grid. Require less than 0.01 mm maximum change in 200 ms signed contrasts for interpreting the screen. A failure is an engineering hold. The threshold is one fifth of the input noise standard deviation.
+
+Each family contains a mass m and two independently sampled surfaces A and B from the same stiffness band. Both share the same law level. The source is six histories, each with independent 0.05 mm Gaussian noise. Launch each role at 0.15 and 0.50 m/s. The roles are m on a 200 N/m, 0.16 s reference, then 1 kg on A and 1 kg on B. Forecast m on each surface independently at 0.24, 0.42 and 0.60 m/s. Every trajectory starts at zero position and memory. The target is a clean sensor future from a separate launch. No scored mass–surface transition, parameter, level, family index, future, partner surface or evaluator signal enters a learned prediction. Actions are known. The law-based diagnostic is structurally privileged and is reported separately, including whether the level is given.
+
+Use [fixed draws](panels.py) with low/high mass 0.55–0.85 / 1.15–1.45 kg, low/high stiffness 100–180 / 220–340 N/m and relaxation 0.04–0.28 s. The fitting set has 1,152 families from low/low, low/high and high/low combinations with levels 0, 1, 2 (spring, memory, memory with threshold). The 192 IID development draws use the same distribution. The 192 recombination draws use only high/high with those three levels equally represented. The coupled panel reuses these 192 mass, material and noise draws at level 3. It tests a new mechanism and shares families with recombination. IID is a performance check. There are no independent confirmation data. No collected robot observations are included.
+
+## Fixed comparisons
+
+All neural runs use seeds 1501–1503, the same sampled batches of 64 families, 450 updates with AdamW, initial learning rate 0.002, final 100 updates at 0.0005, weight decay 0.001, gradient norm limit 2. CPU deterministic float32. Report all fits. There is no model search. Scale x by 20 mm. Evaluate a zero-change forecast, linear ridge, Gaussian kernel ridge, a trajectory MLP and a GRU, followed by five JEPAs. Fit linear and kernel models with a fixed 0.01 diagonal penalty, using a separate output per speed. Kernel bandwidth squared is the median squared distance on training data. The neural direct comparator and JEPA predictor have the same hidden widths. A second direct comparator receives the combined mechanisms to test their benefit outside latent prediction. Equal update budgets do not imply equal FLOPs.
+
+Use one online encoder for each source trajectory and a 32-coordinate EMA teacher (decay 0.99) for each future. No gradients from a physical reader during JEPA learning. Match the future code with squared error and retain the same source variance penalty. Compare plain JEPA, each of the following modifications separately, and all three together.
+
+- **Persistence.** Half the coordinates are pooled across the two speeds of each source and penalized for disagreement. The other half stays speed-specific. This encourages invariance and does not guarantee identification of physical parameters.
+- **Interventions.** Give unit weight to the additional mean squared residual on changes between every pair of commands and unit weight to differences across surfaces at matched commands. Direct combined uses the same losses in displacement space.
+- **Time scale.** Use an invertible linear transform exposing five 100 ms means and four within-window deviations per window in place of each raw trace. This is a fixed two-scale representation with the same input dimension.
+
+Freeze all JEPA weights. Fit one shared affine ridge reader from training teacher codes to training trajectories. Use the same penalty 0.01, without a command-specific reader. Test command removal by averaging over predicted commands and body dependence by replacing each test mass source with the next family's source in the same original level (rotate by three rows). Do not use any of these interventions to choose a model.
+
+## Scoring and stop rule
+
+For each family compute squared error of the signed A minus B displacement at 200 ms averaged over the three commands. Aggregate mean squared errors over families and seeds before the square root. Report both halves of each panel, individual fits and law levels. Secondary scores are the difference between the 0.60 and 0.24 m/s signed effects at 200 ms, the entire signed trajectory and absolute trajectory error. Use 2,000 paired family resamples after seed averaging for descriptive 95% intervals on differences in primary MSE. Report all comparisons. Intervals are pointwise.
+
+The primary candidate is the combined JEPA. Advance only if it reduces primary RMSE by at least 5% against the best non-JEPA data-only control on both high/high and coupled panels, wins in both family halves with a positive lower bound on comparator minus candidate MSE, and beats plain JEPA on both. Five percent is a development screen chosen to exclude marginal wins. Require worsening under each relevant source or command intervention before attributing a gain. Treat the known-physics benchmark separately. No secondary metric can rescue a failed primary screen. A positive result would justify independent replication only. A negative result closes this configuration, with no rescue tuning on these draws.
