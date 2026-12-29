@@ -10,4 +10,4 @@ MicroDuck has walked on soft ground without a load and carried a load on rigid g
 
 ## Current status
 
-A [controlled study](research/fixture-learning.md) found lower error at 200 ms for one JEPA variant on a two-mass system. A kernel predictor won on one-mass recombination and the full nominal coupled trajectory. **A general JEPA advantage remains unproven.**
+In a [controlled replication](research/mode-transfer.md), a kernel predictor won on one-mass systems and a direct predictor won on the nominal two-mass system at 200 ms. **No JEPA advantage over the strongest simple controls has been established.**

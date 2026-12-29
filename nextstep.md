@@ -6,6 +6,25 @@
 
 ## Active directive · 29 December 2026
 
+**Close the current prediction and exploration claims.** No new architecture, new mechanism family, confirmation draw, learned policy, robot transfer or manuscript change. Keep the two scientific decisions independent. The review dates below are proposed checkpoints, not scheduled runs.
+
+| Completed development work | Consequence |
+| --- | --- |
+| 18 · [Grounded link](https://github.com/CLMNTGQ/Demiurge/blob/main/mode_test/README.md) | 280/280 paths passed. Locking preserves local force. Walking remains unqualified. |
+| 19 · [Forecast replication](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/research/mode-transfer.md) | The kernel wins on the mixed system. Direct signed prediction wins on the nominal mobile system. Stop the broad claim. |
+| 20 · [Physical properties and interventions](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/research/mode-latent.md) | No unique property identified. Forecasting the effect of releasing the link loses to zero change. Threshold response remains an exploratory observation. |
+| 21 · [Active movement](https://github.com/CLMNTGQ/probe-or-step/blob/main/active_test/README.md) | Waiting and correcting reaches the perfect-information bound in 30/30 primary contexts. No basis for learned exploration on this panel. |
+
+### Next decisions
+
+1. **2 January 2027 · Engineering.** Pin the three evidence versions. Check whether the existing reference histories excite the extra spring before any forecast. Audit the archive separately for both launch speeds, sensor noise and any indistinguishable histories. Démiurge continues the existing walking convergence investigation independently. Preserve rejected starts.
+2. **5 January · Prediction feasibility.** Use existing draws only. Define the effect of switching the threshold spring as the change of A minus B, evaluated at 200 ms. Bound the unavoidable error when both candidate laws give identical reference histories but differ under a stronger command. For equal priors and identical observations the conditional squared-error floor is one quarter of their squared target separation. Separate this exact ambiguity from noisy near-matches. Keep all settings. No model selection on the inspected low-stiffness case.
+3. **8 January · Decision feasibility.** For each proposed task, bound the value of information by optimal success with perfect knowledge at correction minus optimal free success. Require an independently justified movement constraint, positive headroom above the fee, and success under both goals before considering a new test. If feasible, compare against all tied free choices and conditional exchange. Preserve the current null result and freeze a separate protocol before any new simulation.
+4. **12 January · Go or stop.** A new development replication needs an observable property, a reason the kernel and direct signed predictor should fail, and a preregistered comparison against both, the fixed teacher, random features and a separately ranked known-law inverse. Require at least 5% lower RMSE than each data-only alternative, both blocks in agreement, paired lower bound above zero, plus useful matched changes. Otherwise close the superiority line and report the limits. Keep the decision branch closed unless its own feasibility test passes.
+5. **19 January · Conditional only.** A third system and independent confirmation remain on hold. Reopen only after replication and mechanism evidence. Any cross-study test also requires the identical action sequence, including correction, and independent decision value.
+
+## Archived directive · cycles 15–17
+
 **Test whether the advantage is specific to a time window in coupled systems.** On controlled guides the planned combined JEPA failed. The difference-loss JEPA was stronger than matched direct prediction and the original kernel in a secondary comparison with an attached mass. On the one-mass recombination panel the kernel won. Keep the 200 ms target and all negative results. No general JEPA advantage, robot release, use of confirmation families or change to the manuscripts.
 
 The approved pivot permits new development learning on controlled systems independently of walking qualification. Preserve all robot restrictions. Allocate about 45% of exploration to architectures, 25% to physical experiments, 20% to simulator validation and 10% to decision controls. These are planning weights. The evidence below supersedes any broader training hold in earlier plans.
@@ -16,7 +35,7 @@ The approved pivot permits new development learning on controlled systems indepe
 | 16 · Learning | [Three changes and their combination](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/research/fixture-learning.md) were tested at equal update budgets. Global pooling and fixed time scales do not improve the main candidate. | Stop the combination. Preserve the difference-loss JEPA and direct controls without selecting a new primary from these results. |
 | 17 · Transfer | [Nine coupled settings](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/fixtures/results/coupling.csv) support a local effect, while only three favor JEPA over the full trajectory. [Paid observation](https://github.com/CLMNTGQ/probe-or-step/blob/main/fixtures/README.md) wins in 10/24 stiffness cases and 0/24 relaxation cases under equal priors. | Separate time-specific prediction from full trajectories. A two-goal decision claim fails. There is no model transfer to the correction branch. |
 
-### Next experiment and stopping conditions
+### Earlier plan, now evaluated
 
 1. **29 December · Numerical extension complete.** The [native MuJoCo extension](https://github.com/CLMNTGQ/Demiurge/blob/main/fixtures/COUPLING.md) handles all nine settings. All 315 cases pass, including the 35 original coupled cases. **2 January 2027.** Review the separate walking issue and freeze the development replication design. The guide results have no walking release authority.
 2. **5 January · Development replication.** Physical-JEPA records a new protocol before generating new development draws. Freeze the intervention-only JEPA, direct predictor with the same losses, plain JEPA, kernel width policy, physical solver assumptions and seed list. Compare independent draws with one and two masses, holding the source budget fixed. Keep signed effects at 200 ms primary and 160–240 ms plus full trajectories mandatory. Test time shifts by changing the coupling independently of the primary mass. Include a simple predictor of the signed difference itself and isolate reader quality. A result confined to the observed phase can only support a local claim. No tuning on evaluation families.

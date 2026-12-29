@@ -8,6 +8,10 @@ The first study found that a shared reference can affect a decision. A proposed 
 
 ## Current decision · 29 December 2026
 
+The [replication](mode-transfer.md) rejects the broad JEPA advantage and the specific moving-mass explanation. The [frozen representation](mode-latent.md) responds to the threshold spring. A kernel predictor matches this response at nominal coupling. Follow the [observability and stopping plan](../nextstep.md) before considering any more learning. Preserve the original off-pair question and keep confirmation untouched.
+
+## Earlier decision · 29 December 2026
+
 The [controlled physical pilot](fixture-learning.md) tested persistence, intervention differences and two time scales. Stop the combined configuration. The difference-loss JEPA improves on direct prediction and kernel ridge at 200 ms in a coupled system. Kernel ridge wins on one-mass recombination and the nominal full coupled trajectory. The [observability check](fixture-ident.md) also identifies a precise failure mode when an extra spring remains inactive during all observations. The new guide results cannot qualify the walking study. See the [development decisions](../AIDR/0027-test-physical-differences.md) and [next replication](../nextstep.md).
 
 ## Earlier decision · 28 December 2026
