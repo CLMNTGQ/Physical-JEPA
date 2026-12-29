@@ -8,6 +8,8 @@ The first study found that a shared reference can affect a decision. A proposed 
 
 ## Current decision · 29 December 2026
 
+[Cycle 22](../measurement22/README.md) confirms the first observable sample of the fast reference at fixed physical parameters and verifies numerical refinement. The observation model is synthetic. Test competing masses and support parameters under the opposite threshold state before considering more learning. The [walking perturbation](https://github.com/CLMNTGQ/Demiurge/blob/main/propagation/README.md) leaves robot transfer on hold.
+
 The [replication](mode-transfer.md) rejects the broad JEPA advantage and the specific moving-mass explanation. The [frozen representation](mode-latent.md) responds to the threshold spring. A kernel predictor matches this response at nominal coupling. Follow the [observability and stopping plan](../nextstep.md) before considering any more learning. Preserve the original off-pair question and keep confirmation untouched.
 
 ## Earlier decision · 29 December 2026
