@@ -8,6 +8,10 @@ The first study found that a shared reference can affect a decision. A proposed 
 
 ## Current decision · 30 December 2026
 
+**Prioritize Capsule-JEPA architecture and mathematics.** [The prototype](../capsule/architecture/README.md) separates writing, opening and fitting errors. Its graph analysis finds no independent interaction cycle per command in the original training manifest. Fixed-code tests on a frozen network favor adding products of bits before projecting back to the original width. The scalar control stays competitive. Keep new simulations and sensor training on hold until the evidence boundary, anchor conditioning and comparison design are explicit. [Architecture note](../capsule/architecture/Capsule-JEPA.pdf) · [AIDR-10](../AIDR/10-seal-messages-before-recombination.md)
+
+## Earlier decision · 30 December 2026
+
 **Study whether a finite memory survives a new partner.** The [Capsule-JEPA feasibility study](../capsule/README.md) separates four-byte retention from a physical claim. The earlier full-precision model already mispredicts the change on the mixed guide. At 16 bits a kernel wins on mixed and the allocation result reverses on mobile. Preserve the earlier stops. The [response-curve experiment](../capsule/inertia/README.md) reduces coding error on partner changes but exposes a body estimation failure on the mobile rig. Check cross-rig identification before fitting a new network. The curve readout is exploratory.
 
 ## Earlier decision · 30 December 2026

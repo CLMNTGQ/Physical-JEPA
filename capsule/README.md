@@ -2,6 +2,10 @@
 
 **Can a short message about one physical component still predict what happens when its partner changes?**
 
+[Current architecture](architecture/README.md) · [Mathematical note (PDF)](architecture/Capsule-JEPA.pdf)
+
+## Earlier compression pilot
+
 [Protocol fixed before scoring](DESIGN.md) · [Code](seal_forecasts.py) · [Scores](results/scores.csv) · [Reproduction](#reproduce)
 
 **Four bytes per object retained the frozen JEPA's endpoint accuracy within 1.4% on the four development groups.** Compressing the sensor traces before using the same JEPA needed eight bytes to stay within the preset 5% tolerance. The four-byte capsule also preserved a failure. On a single-mass guide, predicting zero change after replacing the body beat both the compressed and full JEPA.

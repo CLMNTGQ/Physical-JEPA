@@ -2,6 +2,22 @@
 
 These development experiments explain specific forecasts, limits and negative results. The linked designs and evidence retain their original scope. See [the research direction](direction-a.md) for the current scientific position.
 
+## Capsule opening under a change of partner · 30 December 2026
+
+[Note and derivations](../capsule/architecture/Capsule-JEPA.pdf) · [Implementation and reproduction](../capsule/architecture/README.md) · [All cases](../capsule/architecture/transfer.json)
+
+On new synthetic messages from the frozen pilot, projecting products of signs to six features reduces median relative squared interaction error from 7.129% to 1.639% on random splits and from 5.810% to 0.396% on parity splits. The projections add 252 shared weights. Scalar features selected directly on displacement win all parity cases on that output and 25 of 54 random cases. These are overlapping code grids of one predictor. There are no new physical observations, trained sensor writers or JEPA-specific gains.
+
+The training manifest has no independent cycle at any single command. With arbitrary per-object effects, this cannot isolate the interaction. The code checks both unsupported contrasts and noise amplification on identifiable ones. [Next steps](../nextstep.md) keep the physical controls and reserve new measurements for a justified protocol.
+
+## Capsule writing under a signed-effect constraint · 30 December 2026
+
+[Exact tolerance](../capsule/architecture/writer.json) · [Mask selection diagnostics](../capsule/architecture/selection.json) · [Independent check](../capsule/architecture/check_lp.py)
+
+For fixed messages on a complete scalar grid, the maximum cycle mean of the difference constraints gives the exact worst-case error floor. A separate linear program agrees across all 108 omissions. A uniform average over the four possible completions achieves a sharp 1.5 approximation when each message has two compatible objects on each side.
+
+On the frozen model's code grid the five-bit selector wins seven of nine cells against dropping the lowest-variance sign, and ties direct worst-case calibration in every cell. Each scored cell's speed and radius are excluded from mask selection. The network has seen those commands. The diagnostic gives a bound for known packet assignments and a way to falsify them. It does not show that the learned sensor writer finds such assignments.
+
 ## Load and surface seam
 
 The ballast changes trunk mass and inertia. The far tile changes both friction and the solver time constant. Interpret them jointly. The held pair is the load and complete scene. Exclude the early collection with a duplicated reference.

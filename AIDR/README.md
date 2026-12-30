@@ -15,5 +15,6 @@ These choices define the learning problem, comparison rules and conditions for a
 | [AIDR-07](07-evaluate-a-learned-ema-target-on-paired-futures.md) | Use an action-conditioned JEPA with a learned target | Model architecture |
 | [AIDR-08](08-test-physical-differences.md) | Test difference losses with one shared physical reader | Controlled guides · combined candidate stopped |
 | [AIDR-09](09-compare-signed-and-frozen-targets.md) | Require strong target and signed-effect controls before promotion | Controlled replication · superiority claim closed |
+| [AIDR-10](10-seal-messages-before-recombination.md) | Seal each capsule before its partner and command are known | Independent finite memory and evidence |
 
 Use the [template](templates/template.md) for a new decision. Start at `AIDR-01` and number entries consecutively within this register.

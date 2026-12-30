@@ -1,0 +1,260 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=22mm,bottom=22mm,headheight=15pt,headsep=13pt,footskip=27pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\definecolor{navy}{HTML}{152C42}
+\definecolor{teal}{HTML}{006C66}
+\definecolor{rust}{HTML}{A04426}
+\definecolor{muted}{HTML}{4A6073}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Capsule-JEPA / What can a sealed message predict about a new partner?},pdfauthor={Physical-JEPA}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{navy}PHYSICAL-JEPA \quad \textcolor{teal}{/}\quad CAPSULE-JEPA}
+\fancyhead[R]{\sffamily\small\color{muted}Architecture note \enspace / \enspace 30 December 2026}
+\fancyfoot[L]{\sffamily\small\color{muted}Research draft \quad \textcolor{teal}{/}\quad Algebra and frozen-model diagnostics}
+\fancyfoot[R]{\sffamily\small\bfseries\color{navy}\thepage\quad/\quad 8}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\setlength{\emergencystretch}{1.7em}
+\newcommand{\lead}[1]{\textbf{\textcolor{navy}{#1}}}
+\newcommand{\secmark}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{teal}#1\par}\vspace{-2pt}}
+\newcommand{\titleline}[2]{{\sffamily\bfseries\color{navy}\fontsize{21}{25}\selectfont #1\par}{\sffamily\large\color{teal}#2\par}\vspace{4pt}}
+\newcommand{\figtext}[1]{{\small\sffamily\color{muted}#1\par}}
+\newcommand{\mat}[1]{\lVert #1\rVert_F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ds}{\mathcal D}
+\newcommand{\arx}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\begin{document}
+\color{navy}
+\titleline{Capsule-JEPA}{What can a sealed message predict about a new partner?}
+
+Imagine a load measured on one reference support and a new support measured with a standard load. Both histories are then discarded. Can two short messages predict how these objects will move together under a command chosen later?
+
+\lead{Hypothesis.} Write each object once. Compute products of bits within each message at read time, project them to a small set of features and combine the two feature vectors with one command-dependent matrix. This separates three resources that are easy to confuse in a world model. They are the stored bits, the dimension of the interaction and the evidence available to learn it.
+
+\smallskip
+\includegraphics[width=\linewidth]{opening.pdf}
+\figtext{Figure 1. Candidate inference path. Each packet is 2 bytes. The two projections are shared across commands, with separate weights for the two roles. The target encoder is absent at inference.}
+
+\secmark{One opening operation}
+For role $a\in\{B,S\}$, a writer receives only its own ordered history $h_a$. It produces signed bits $c_a=\operatorname{sign}(W_a(h_a))\in\{-1,+1\}^B$, using $+1$ at zero. Define
+\[
+  \phi(c)=(c_1,\ldots,c_B,\,(c_i c_j)_{i<j}),\qquad
+  u_a(c)=R_a^\top\phi(c)\in\mathbb R^r,\qquad \tilde u_a=(1,u_a^\top)^\top .
+\]
+For each coordinate $\ell$ of the future embedding, the complete predictor is
+\begin{equation}
+ \boxed{\quad \widehat z_\ell(c_B,c_S,q)
+  =\tilde u_B(c_B)^\top K_\ell(q)\,\tilde u_S(c_S).\quad}
+\end{equation}
+The leading ones allow a command bias and separate effects. The lower-right $r\times r$ block carries all mixed effects. With $B=r=16$, each side has 136 candidate features and the mixed block has 256 coefficients per coordinate at a fixed command. Computing all pair products adds no object bits. The two projection matrices add 4,352 shared weights.
+
+\lead{A testable prediction.} If a different partner changes the effect of replacing a support, that change must pass through the mixed block. For feature differences $\delta_B,\delta_S$ between the chosen objects, it equals $\delta_B^\top K_{\ell,\times}(q)\delta_S$. This identity makes the behavior of the opening directly testable without knowing the sensor encoder.
+
+\secmark{What this note establishes}
+The error decomposition on page 2 distinguishes a bad message from a limited opening. Page 3 explains why the current training graph cannot isolate arbitrary object effects. Page 4 gives a minimum anchor count and a sharp noise bound. Page 5 tests a six-bit opening on a frozen network. Pages 6 and 7 give a sharp error floor for fixed messages and a guarantee for a simple reader. Page 8 defines a learning objective and a stopping rule. \lead{The new sensor writers have not been trained.} No new physical trajectories were generated.
+\newpage
+\titleline{Where does the information disappear?}{A diagnostic for complete grids of partners}
+
+Fix a command and a scalar target $F_{ij}$ for $n$ bodies and $m$ supports. This can be a teacher coordinate or a physical displacement. For independent uniform indices $i,i',j,j'$ sampled with replacement, define the change in the signed support effect when the body changes,
+\[
+ \ds F=F_{ij}-F_{ij'}-F_{i'j}+F_{i'j'} .
+\]
+Let $H_n=I-\mathbf1\mathbf1^\top/n$ and $T=H_n F H_m$. Then $\ds F=\ds T$. Every cross term in the expected square vanishes by conditioning on any shared index and using the zero row and column means. Hence $\E(\ds F)^2=4\mat{T}^2/(nm)$.
+
+\secmark{Proposition 1 \quad Three sources of error}
+For each role, let $P$ project onto vectors constant on objects with identical messages. Let $Q$ project onto the span of the centered features supplied to the interaction matrix. The features are functions of the messages, so $\operatorname{im}Q\subseteq\operatorname{im}P$. Write
+\[
+  G=P_B T P_S,\qquad A=Q_B T Q_S,\qquad \widehat T=H_n\widehat F H_m.
+\]
+For a bilinear opening with these fixed features and an affine readout,
+\begin{equation}
+ \frac{nm}{4}\E\!\left[(\ds(F-\widehat F))^2\right] =
+ \underbrace{\mat{T-G}^2}_{\text{writing}}+
+ \underbrace{\mat{G-A}^2}_{\text{opening}}+
+ \underbrace{\mat{A-\widehat T}^2}_{\text{fitting}} .
+\end{equation}
+\lead{Proof.} The two-sided maps are orthogonal projectors in Frobenius inner product. Their ranges are nested, and $\widehat T$ belongs to the smaller range. The three residuals are therefore mutually orthogonal. Apply the identity above to the prediction error. Sum over coordinates for an embedding. The decomposition is conditional on the writers and features. Finite grids with unique codes have zero measured writing loss even when unseen objects could collide.
+
+\secmark{An exact separation at two bits}
+Consider four states per role, with response $F=4I_4-\mathbf1\mathbf1^\top$. Each of its three nonzero singular values equals four. With two raw bits on each side, any centered bilinear prediction has rank at most two, whatever the writers. The best rank-two approximation leaves at least $16$ squared Frobenius error. The expected squared double change is at least $4$.
+
+Assign all four sign patterns in the same order to the two roles. With $u(c)=(c_1,c_2,c_1c_2)$,
+\[
+  u(c)^\top u(d)=(1+c_1d_1)(1+c_2d_2)-1
+    =4\,\mathbf1_{\{c=d\}}-1 .
+\]
+The two raw terms attain the lower bound. Adding the third term gives zero error with the same two stored bits. \lead{The interaction width increases from two to three.} Projecting back to two cannot solve this example. An equality test also solves it, so this is a capacity result for a specified class. It offers no general advantage over nonlinear predictors.
+
+\lead{Generalization.} With $n=2^B$ states and target $n I-\mathbf1\mathbf1^\top$, the minimum squared swap error at width $r\leq n-1$ is $4(n-1-r)$ if arbitrary products are available. The rank argument gives the lower bound. Products over the nonempty bit subsets form $n-1$ mutually orthogonal zero-mean columns of squared norm $n$. Summing any $r$ of their outer products attains it. Full recovery here would require exponentially many features.
+\newpage
+\titleline{Can the training pairs identify a swap?}{An evidence check at fixed codes, features and command}
+
+Let $E$ be the number of distinct observed pairs, $V$ the total number of objects and $g$ the number of connected components. Put $+1$ at the body and $-1$ at the support in each row of the signed incidence matrix $M$. A vector $M\alpha$ represents arbitrary additive object effects. Stack $u_B(i)\otimes u_S(j)$ as rows of $Z$ and consider one response coordinate,
+\[
+ y=M\alpha+Z\theta+\eta,\qquad U^\top M=0,\qquad U^\top U=I,\qquad D=U^\top Z .
+\]
+Take all $c=E-V+g$ orthonormal cycle directions in $U$. A rectangle gives the four signs of $\ds$ divided by two. Longer cycles also count. The mixed contrast of interest is $d^\top\theta$, with $d=(u_B(i)-u_B(i'))\otimes(u_S(j)-u_S(j'))$.
+
+\secmark{Proposition 2 \quad A witness and its cost}
+In this model a nonzero contrast is identifiable without noise if and only if $d\in\operatorname{row}(D)$. Equivalently, there are calibration weights $w$ with $M^\top w=0$ and $Z^\top w=d$. The minimum-norm choice, with $+$ denoting the Moore--Penrose inverse, is
+\begin{equation}
+ w_* = U(D^+)^\top d,\qquad
+ |w_*^\top y-d^\top\theta|\leq \epsilon\,\|w_*\|_2 \quad\text{if }\|\eta\|_2\leq\epsilon .
+\end{equation}
+\lead{Proof.} Every admissible $w$ is $Uv$, so solve $D^\top v=d$ by least norm. If $d$ lies outside the row space, its nonzero orthogonal residual $h$ satisfies $Dh=0$. Then $Zh$ is an additive effect. Changing $\theta$ by $h$ and cancelling with $\alpha$ leaves $y$ unchanged but moves the answer by $\|h\|^2$. The noise bound follows by Cauchy--Schwarz.
+
+\lead{Sharpness.} The vector $w_*$ lies in the column space of $UU^\top Z$. Realize either sign of $\epsilon w_*/\|w_*\|$ as a noiseless signal by choosing $\theta$ and cancelling its additive component. Opposite noise makes both observations zero. The two answers are separated by twice the bound. A zero $d$ is vacuous and can reflect a code collision.
+
+\secmark{What the current archive permits}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+One command & Edges & Bodies & Supports & Components & Cycles\\
+\midrule
+Current training manifest & 2,304 & 1,152 & 2,304 & 1,152 & 0\\
+Candidate rearrangement & 2,304 & 1,152 & 1,156 & 578 & 574\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For each of three commands, every training support occurs once. Pairing bodies within each law and parameter range and reusing two supports per pair would create 574 rectangles and four remaining stars. It sacrifices 1,148 distinct supports. No new outcomes were collected. Even 574 cycles only upper-bound the rank. This test permits arbitrary object effects, a larger class than (1). Shared physics or learned restrictions may still predict well on the original graph.
+
+\lead{A failure mode.} If every rectangle repeats the same two feature differences, all projected rows are proportional. A thousand such rectangles still identify at most one direction. For $r=16$ the rank required to recover every mixed coefficient is 256. That count addresses the frozen opening only. Learning the two projections raises an additional estimation problem.
+\newpage
+\titleline{How many partners are enough?}{Full rank is a starting point. Noise sets the useful limit.}
+
+On a complete calibration grid, put the opening features in the rows of $X_B$ and $X_S$. Let $C_a$ be the column-centered version of $X_a$. Holding the features fixed, the observed mixed table for one coordinate is
+\[
+  H_n Y H_m=C_B K_\times C_S^\top + H_n N H_m ,
+\]
+where $N$ is measurement error and $K_\times$ is the lower-right block in (1). Vectorization turns the map on $K_\times$ into a Kronecker product. Its rank is $\operatorname{rank}(C_B)\operatorname{rank}(C_S)$. Thus $r+1$ objects per side are necessary on a complete grid to identify all $r^2$ coefficients. They suffice when both centered matrices have rank $r$.
+
+\secmark{Read a new interaction as a signed mix of anchors}
+For desired feature differences $\delta_B,\delta_S$, solve $\alpha=(C_B^\top)^+\delta_B$ and $\beta=(C_S^\top)^+\delta_S$. Check both equations for consistency. The solutions sum to zero. Consequently,
+\begin{equation}
+ \widehat{\ds F}=\alpha^\top Y\beta,\qquad
+ \sup_{\mat{N}\leq\epsilon}|\alpha^\top N\beta|
+      =\epsilon \|\alpha\|_2\|\beta\|_2 .
+\end{equation}
+The pseudoinverse of a Kronecker product is the product of the pseudoinverses in the same Kronecker order, by singular value decomposition. Thus $\alpha\beta^\top$ realizes the minimum-norm witness on page 3. Calibration can be folded into $K_\times$ before deployment. No query outcome enters the writer.
+
+\secmark{Two exact tests on the 16-bit cube}
+Use raw signs as features and change every bit from $-1$ to $+1$ on both roles. Each row below uses the same design for each role and a fixed total error budget $\epsilon$.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Anchor design & Objects per role & Pairs & Mixed rank & Noise gain\\
+\midrule
+All positive and each single flip & 17 & 289 & 256 & 272\\
+Hadamard rows and their opposites & 32 & 1,024 & 256 & 2\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For the first design the weights are $(16,-1,\ldots,-1)$ per role. For the second, stack a Sylvester matrix of order 16 and its negative. Each centered Gram matrix is $32I$. All antipodal contrasts now have squared weight norm $64/32=2$ per role.
+
+\lead{Optimality at fixed size for raw signs.} Write $G=C^\top C$ for a full-rank design on $n$ sign vectors in $r$ dimensions. For a uniform sign vector $v$, the mean squared weight norm for $\delta=2v$ is $4\operatorname{tr}(G^{-1})\geq4r^2/\operatorname{tr}(G)\geq4r/n$. The worst case is at least the mean. The balanced design attains the bound on each role at $n=32$ and therefore on their product. The two rows have different costs. Real writers may never emit these anchors, and products of two bits do not change under global sign reversal. Recompute the rank and gain on realized features.
+\newpage
+\titleline{What survives on unseen messages?}{A controlled approximation of one frozen JEPA}
+
+\lead{Target.} The archived predictor from fit 1801 maps a body, a support and a speed to a 32-dimensional future embedding. For each role choose all 64 sign patterns on its six calibrated principal axes. Use radii 0.5, 1 and 2 in standard-deviation units before the original 32-bit quantizer. These synthetic messages can lie outside the physical distribution. Six bits index a grid at a known radius. This construction does not compress an arbitrary sensor observation to six bits.
+
+\lead{Separation.} At each radius, calibrate on $32\times32$ codes and score the complementary $32\times32$ block. Both roles change. Four parity splits use each choice of even or odd sign parity on either role. Six random splits use three deterministic partitions and their complements. At every split, all three commands are known. The cells overlap and are descriptive.
+
+\lead{Opening.} Center the six signs and fifteen pair products on the calibration objects. Whiten their span separately on each side. Project the calibration embedding tables onto these bases. The top six left and right singular directions of the corresponding mode unfoldings, pooled over all commands and output coordinates, give two shared maps. Solve the command cores by least squares on the same calibration objects. No optimizer or physics engine is used.
+
+\secmark{Median relative squared interaction error}
+\includegraphics[width=\linewidth]{capacity.pdf}
+\figtext{Figure 2. Lower is better. Each value summarizes the squared Frobenius error on the double-centered evaluation embedding divided by its double-centered energy. This is the relative squared swap error by (2). Cases are radius, split and command combinations.}
+
+Both six-wide methods have 36 mixed coefficients per coordinate. Projecting 21 features to six adds 252 shared weights over the two roles. Using all pairs directly takes 441 mixed coefficients. The projected opening beats the raw signs in all 90 cells. Choosing the projections from the other two commands only gives medians of $0.397\%$ and $1.698\%$. Each scored command still has its own calibrated core.
+
+\secmark{A control that limits the claim}
+Repeat the comparison after the frozen linear displacement readout at 200 ms. Choosing the same-width maps directly from scalar outputs gives lower error in 36 of 36 parity cells and 25 of 54 random cells. The scalar medians are $0.253\%$ and $1.091\%$, versus $0.297\%$ and $1.130\%$ with embedding-derived maps. The scalar control deserves a full comparison.
+
+\lead{Boundary.} All targets here are outputs of a fitted model. The curves measure approximation of its interactions, including its errors. They cannot establish better physical forecasts, a benefit from the JEPA objective, or performance of the proposed 16-bit writers.
+
+\lead{Why use both splits?} On the even half of a six-bit cube, the product of the first four signs equals the product of the last two. On the odd half the signs reverse. The even-half design is perfectly conditioned for degree two but a degree-four target can still be learned with the wrong sign. Conditioning alone cannot detect model misspecification.
+\newpage
+\titleline{Which objects can share a message?}{An exact error floor for the writer, independent of the neural reader}
+
+For a complete scalar response table $F_{ijq}$, ask for the signed support effect $F_{ijq}-F_{ikq}$ under each command. A body writer assigns a code $b(i)$ and a support writer assigns a code $s(j)$. A reader returns one scalar $g_{b(i),s(j),q}$ per queried pair. Differences must be formed from these same scalar outputs. We allow an unrestricted table of outputs to isolate the best performance permitted by the messages.
+
+\secmark{Lossless messages are asymmetric}
+At zero error, two bodies may share a message exactly when their response rows agree up to a command-dependent constant. Their effects relative to a fixed support must agree. Two supports may share a message exactly when their entire columns agree, because the predicted difference between identical messages is zero. These conditions are jointly sufficient. Use one representative row per body class and column per support class.
+
+Thus, for observable object identities, count distinct rows after subtracting their first entry at each command, and count distinct unmodified columns across all bodies and commands. The ceilings of the base-two logarithms of these counts are the respective minimum fixed lengths. If the allowed histories alias two required classes, increasing packet size cannot restore exactness.
+
+\secmark{Proposition 3 \quad Exact tolerance for fixed assignments}
+Fix one body code $a$ and one command. For each ordered pair of occupied support codes $u,v$, including self-pairs, assign the directed weight
+\[
+  w_{uv}=\max_{\substack{b(i)=a,\ s(j)=v\\s(k)=u}}\big(F_{ijq}-F_{ikq}\big).
+\]
+To guarantee absolute error at most $\epsilon$ we need $g_v-g_u\geq w_{uv}-\epsilon$. The reverse arcs supply all upper bounds. The smallest achievable maximum absolute error is
+\begin{equation}
+ \boxed{\quad\epsilon_*=\max_{a,q}\ \max_{\text{directed cycles }C}
+              \frac{1}{|C|}\sum_{(u,v)\in C} w_{uv}.\quad}
+\end{equation}
+\lead{Proof.} Sum the inequalities around a cycle to obtain necessity. At the proposed tolerance, all cycles have nonpositive shifted weight. Add a zero-cost source to every code. Longest path weights are finite and satisfy the inequalities, because appending any one arc cannot exceed the maximum path weight at its destination. Each body-code and command block can be solved independently.
+
+\lead{Why pairwise checks miss an obstruction.} Merge three bodies with rows $(0,1,2)$, $(2,0,1)$ and $(1,2,0)$. Give the three supports distinct messages. Every pair of supports requires tolerance $1.5$ by its interval of effects. A three-arc cycle has mean $2$. No consistent reader can beat $2$.
+
+\figtext{The cycle here connects support messages. The graph on page 3 connects observed body--support pairs. The two tests answer different questions. We use \href{https://doi.org/10.1016/0012-365X(78)90011-0}{Karp's cycle-mean algorithm} and check the result with a separate linear program. See also \href{https://www.mit.edu/~medard/2010papers/funccomp.pdf}{functional compression via graph coloring}.}
+\newpage
+\titleline{A reader with a worst-case guarantee}{One omitted sign per object on the frozen model's grid}
+
+Drop one of the six sign axes independently for each role. Each five-bit message now has two possible completions. A simple reader averages the four original model outputs, one for each pair of completions. The shared model, radius and chosen axes are known. The discarded signs remain hidden. This reader costs four evaluations of the archived predictor per endpoint.
+
+\secmark{Proposition 4 \quad A tight factor of 1.5}
+On any complete scalar table with exactly two objects in every message class on both sides, the uniform completion reader has worst absolute signed-effect error at most $1.5\epsilon_*$.
+
+\lead{Proof.} Subtract an optimal reader from each table entry. The residuals in each body row have range at most $\epsilon_*$ by definition. Averaging over message classes preserves the subtracted reader, so it suffices to study these residuals. Write $d$ for the true residual difference and $\bar d_i$ for the difference after averaging the two supports inside each of their classes on row $i$. Each endpoint moves by at most $\epsilon_*/2$, hence $|d-\bar d_i|\leq\epsilon_*$. On the other body row $i'$ both $|d|$ and $|\bar d_{i'}|$ are at most $\epsilon_*$. Now
+\[
+ \left|d-\frac{\bar d_i+\bar d_{i'}}{2}\right|
+ \leq \tfrac12\epsilon_*+\tfrac12(2\epsilon_*) .
+\]
+The bound is attained by rows $(1,0,0,1)$ and $(0,0,1,1)$ in the same body class. Merge supports one and two, and three and four. The optimal error is one. On row one, comparing the first and third supports gives a true difference of one and a prediction of $-0.5$.
+
+\secmark{A check of the selection rule}
+We evaluated all 36 choices of omitted axes per radius, taking the worst case across all three speeds and every body and support comparison. The exact floor agrees with an independent linear program to within $2\times10^{-13}$ mm on all 108 comparisons in this run.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Minimum achievable maximum error (model mm) & Radius 0.5 & Radius 1 & Radius 2\\
+\midrule
+Drop axis 6 on both sides (smallest variance) & 0.198 & 1.040 & 1.185\\
+Drop axis 5 on both sides (best of 36 on each grid) & 0.100 & 0.482 & 0.759\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For a separate diagnostic, exclude the scored radius and speed from mask selection. Minimize the largest floor across the four remaining cells, then apply the completion reader on the scored cell. Across nine overlapping folds, the median maximum error falls from 0.715 to 0.483 model mm. Seven folds improve. The two losses are $(0.5,0.60)$ and $(2,0.24)$ in radius and speed order.
+
+\lead{Strong control.} Selecting the mask by the completion reader's own worst calibration error chooses the same masks in all nine folds. The bound certifies what the packets lose. It offers no selection advantage over this control here. All these targets come from the old network.
+\newpage
+\titleline{What would justify learning the writers?}{A falsifiable architecture proposal for a physical world model}
+
+\secmark{Learning objective}
+A shared encoder $f_\theta$ maps each 25-sample reference trace to 16 coordinates. Each role head takes two ordered encodings and writes 16 signed bits. During fitting the forward pass is discrete, and the backward pass uses the derivative of $\tanh$. A small network maps a speed to $K(q)$. A target encoder $f_{\bar\theta}$ follows $f_\theta$ by exponential moving average after each update. Its future trace is available only at training time.
+
+Let $L$ be the latent dimension, $R$ the matrix of edge residuals $\widehat z-\operatorname{stopgrad}(f_{\bar\theta}(\mathrm{future}))$, and $\mathcal V$ the mean unit-standard-deviation hinge over the two sets of online reference embeddings and the two sets of logits. For a graph at a single command, propose
+\[
+  \mathcal L=\frac{\mat{R}^2}{EL}
+     +\lambda\frac{\mat{U^\top R}^2}{cL}+\beta\mathcal V .
+\]
+Omit the cycle term when $c=0$ and explicitly record its absence. The term upweights interaction residuals without selecting an arbitrary cycle basis. A collapsed code can still score well on weak targets. Monitor distinct codes, bit correlations, effective rank, collisions on response-changing objects and target variance. Freeze the model before fitting an affine physical reader.
+
+\secmark{Decisions before any new physical campaign}
+\lead{1 \quad Check what the history reveals.} If a measurement is $h=gm$ with an unknown rig gain, the pairs $(g,m)=(1,2)$ and $(2,1)$ alias. If their responses differ by $\delta$, any common estimate misses at least one by $|\delta|/2$. This example motivates a matched-body test across reference rigs. State which anchors the writer observes. The archived training manifest lacks those matched identities.
+
+\lead{2 \quad Check the comparison.} Freeze the calibration budget and the planned contrasts. Audit the realized rank, witness gains and collisions with fixed features. Compare identical packets with a raw bilinear opening, a parameter-matched MLP, projected products and uncompressed products. Compare independent writers with direct targets, a fixed teacher and a learned teacher. Retain the kernel and separate the known-law solver. A test of width alone cannot establish a learning advantage.
+
+\lead{3 \quad Keep the failure visible.} The previous weighted response curve scored 0.827 mm on the mobile substitution versus 0.262 mm for the original JEPA. Protect the signed support effect at 200 ms. Require lower physical substitution error on new partners across rigs under a frozen protocol. Stop the JEPA-specific claim if a simpler matched control explains the gain.
+
+\lead{Attribution.} A lower-dimensional opening that matches an unconstrained baseline at lower cost would support an efficiency claim. A physical benefit from a learned target requires gains beyond direct prediction and a fixed teacher at matched evidence and compute. These are separate hypotheses.
+
+\secmark{Intellectual lineage}
+{\small
+\arx{2301.08243}{Assran et al., I-JEPA} and \arx{2602.11389}{Nam et al., Causal-JEPA} motivate predictive and relational embeddings. \arx{2604.03266}{Kaszyński} studies discrete messages about physical properties. \arx{2202.06137}{Jin et al., MIONet} provide a multiple-input operator precedent. The feature dictionary and width reduction build on \arx{2105.10386}{Boolean Fourier analysis} and \href{https://doi.org/10.1137/S0895479896305696}{multilinear SVD}. See also \arx{2307.06457}{Simchowitz et al.} on bilinear shift and \arx{2409.03980}{Chen et al.} on graph-based estimation. Priority for the combined proposal remains open.\par}
+\end{document}

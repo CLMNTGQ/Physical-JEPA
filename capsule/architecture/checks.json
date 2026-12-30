@@ -1,0 +1,272 @@
+{
+  "layout": {
+    "seed": 271801,
+    "commands": [
+      0.24,
+      0.42,
+      0.6
+    ],
+    "sizes": [
+      130,
+      132,
+      122,
+      133,
+      118,
+      133,
+      149,
+      122,
+      113
+    ],
+    "original": {
+      "edges": 2304,
+      "bodies": 1152,
+      "supports": 2304,
+      "components": 1152,
+      "cycles": 0
+    },
+    "proposed": {
+      "edges": 2304,
+      "bodies": 1152,
+      "supports": 1156,
+      "components": 578,
+      "cycles": 574
+    }
+  },
+  "exact": {
+    "raw": {
+      "writing": 0.0,
+      "opening": 4.0,
+      "fitting": 0.0,
+      "total": 4.0
+    },
+    "one_product": {
+      "writing": 0.0,
+      "opening": 0.0,
+      "fitting": 0.0,
+      "total": 0.0
+    }
+  },
+  "anchors": {
+    "single_flip": {
+      "objects_per_side": 17,
+      "edges": 289,
+      "mixed_rank": 256,
+      "gain": 272.0
+    },
+    "balanced": {
+      "objects_per_side": 32,
+      "edges": 1024,
+      "mixed_rank": 256,
+      "gain": 2.0
+    }
+  },
+  "frozen": [
+    {
+      "radius": 0.5,
+      "speed": 0.24,
+      "latent": {
+        "rms_double_swap": 0.57389848,
+        "raw": 0.02849568,
+        "first_pair": 0.02561763,
+        "all_pairs": 0.00041459,
+        "quadratic_6": 0.00097306,
+        "unrestricted_6": 0.00076512
+      },
+      "x200": {
+        "rms_double_swap": 1.34974052,
+        "raw": 0.00567953,
+        "first_pair": 0.00367279,
+        "all_pairs": 0.0004042,
+        "quadratic_6": 0.00105602,
+        "unrestricted_6": 0.00103469,
+        "best_rank_6": 4.05e-06,
+        "best_rank_7": 1.65e-06,
+        "best_rank_21": 0.0
+      }
+    },
+    {
+      "radius": 0.5,
+      "speed": 0.42,
+      "latent": {
+        "rms_double_swap": 1.00126438,
+        "raw": 0.02984372,
+        "first_pair": 0.026355,
+        "all_pairs": 0.00041076,
+        "quadratic_6": 0.00054118,
+        "unrestricted_6": 0.0001762
+      },
+      "x200": {
+        "rms_double_swap": 2.00231985,
+        "raw": 0.00739111,
+        "first_pair": 0.00466685,
+        "all_pairs": 0.00049742,
+        "quadratic_6": 0.00113345,
+        "unrestricted_6": 0.00072817,
+        "best_rank_6": 3.82e-06,
+        "best_rank_7": 1.79e-06,
+        "best_rank_21": 0.0
+      }
+    },
+    {
+      "radius": 0.5,
+      "speed": 0.6,
+      "latent": {
+        "rms_double_swap": 1.4483758,
+        "raw": 0.03546445,
+        "first_pair": 0.03072343,
+        "all_pairs": 0.00047568,
+        "quadratic_6": 0.00063393,
+        "unrestricted_6": 0.00021992
+      },
+      "x200": {
+        "rms_double_swap": 2.57215486,
+        "raw": 0.0113101,
+        "first_pair": 0.00712741,
+        "all_pairs": 0.00061609,
+        "quadratic_6": 0.00156708,
+        "unrestricted_6": 0.00103283,
+        "best_rank_6": 3.06e-06,
+        "best_rank_7": 1.23e-06,
+        "best_rank_21": 0.0
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.24,
+      "latent": {
+        "rms_double_swap": 2.01676272,
+        "raw": 0.07100702,
+        "first_pair": 0.06325668,
+        "all_pairs": 0.00547883,
+        "quadratic_6": 0.00695024,
+        "unrestricted_6": 0.00195845
+      },
+      "x200": {
+        "rms_double_swap": 5.18196501,
+        "raw": 0.06490829,
+        "first_pair": 0.05854734,
+        "all_pairs": 0.00307778,
+        "quadratic_6": 0.00462171,
+        "unrestricted_6": 0.00231769,
+        "best_rank_6": 2.681e-05,
+        "best_rank_7": 9.79e-06,
+        "best_rank_21": 0.0
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.42,
+      "latent": {
+        "rms_double_swap": 3.53950025,
+        "raw": 0.05809883,
+        "first_pair": 0.04774393,
+        "all_pairs": 0.00354047,
+        "quadratic_6": 0.00383321,
+        "unrestricted_6": 0.00048025
+      },
+      "x200": {
+        "rms_double_swap": 8.29535466,
+        "raw": 0.05705194,
+        "first_pair": 0.04730649,
+        "all_pairs": 0.0022751,
+        "quadratic_6": 0.00286525,
+        "unrestricted_6": 0.00087671,
+        "best_rank_6": 1.951e-05,
+        "best_rank_7": 7.28e-06,
+        "best_rank_21": 0.0
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.6,
+      "latent": {
+        "rms_double_swap": 5.10171069,
+        "raw": 0.05964047,
+        "first_pair": 0.0463446,
+        "all_pairs": 0.00309327,
+        "quadratic_6": 0.00340614,
+        "unrestricted_6": 0.00052287
+      },
+      "x200": {
+        "rms_double_swap": 11.09558967,
+        "raw": 0.06146281,
+        "first_pair": 0.04695655,
+        "all_pairs": 0.00216757,
+        "quadratic_6": 0.00286098,
+        "unrestricted_6": 0.00109025,
+        "best_rank_6": 1.834e-05,
+        "best_rank_7": 6.28e-06,
+        "best_rank_21": 0.0
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.24,
+      "latent": {
+        "rms_double_swap": 6.22813347,
+        "raw": 0.08119874,
+        "first_pair": 0.05579198,
+        "all_pairs": 0.00939894,
+        "quadratic_6": 0.01130631,
+        "unrestricted_6": 0.00350675
+      },
+      "x200": {
+        "rms_double_swap": 18.37743197,
+        "raw": 0.07408206,
+        "first_pair": 0.07050822,
+        "all_pairs": 0.00848158,
+        "quadratic_6": 0.00994398,
+        "unrestricted_6": 0.00336352,
+        "best_rank_6": 0.0001639,
+        "best_rank_7": 5.811e-05,
+        "best_rank_21": 0.0
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.42,
+      "latent": {
+        "rms_double_swap": 9.63427626,
+        "raw": 0.06095452,
+        "first_pair": 0.03923317,
+        "all_pairs": 0.00590713,
+        "quadratic_6": 0.00636864,
+        "unrestricted_6": 0.00106686
+      },
+      "x200": {
+        "rms_double_swap": 26.6840758,
+        "raw": 0.05335831,
+        "first_pair": 0.04733059,
+        "all_pairs": 0.00589621,
+        "quadratic_6": 0.00672573,
+        "unrestricted_6": 0.00208255,
+        "best_rank_6": 8.875e-05,
+        "best_rank_7": 3.83e-05,
+        "best_rank_21": 0.0
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.6,
+      "latent": {
+        "rms_double_swap": 12.91586498,
+        "raw": 0.05445145,
+        "first_pair": 0.03397179,
+        "all_pairs": 0.00457781,
+        "quadratic_6": 0.0052114,
+        "unrestricted_6": 0.00125098
+      },
+      "x200": {
+        "rms_double_swap": 34.14745305,
+        "raw": 0.04731197,
+        "first_pair": 0.03879236,
+        "all_pairs": 0.00451446,
+        "quadratic_6": 0.0057361,
+        "unrestricted_6": 0.00265017,
+        "best_rank_6": 6.316e-05,
+        "best_rank_7": 2.879e-05,
+        "best_rank_21": 0.0
+      }
+    }
+  ]
+}

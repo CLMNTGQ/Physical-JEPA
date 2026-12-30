@@ -1,0 +1,1960 @@
+{
+  "summary": {
+    "parity": {
+      "n": 36,
+      "latent": {
+        "raw": {
+          "median": 0.05809935,
+          "min": 0.02849461,
+          "max": 0.08120209,
+          "beats_raw": 0,
+          "beats_quadratic_6": 0
+        },
+        "quadratic_6": {
+          "median": 0.00397066,
+          "min": 0.00055501,
+          "max": 0.01210048,
+          "beats_raw": 36,
+          "beats_quadratic_6": 0
+        },
+        "shared_6": {
+          "median": 0.00395765,
+          "min": 0.00054447,
+          "max": 0.0116813,
+          "beats_raw": 36,
+          "beats_quadratic_6": 36
+        },
+        "all_pairs": {
+          "median": 0.00373348,
+          "min": 0.00042676,
+          "max": 0.01064753,
+          "beats_raw": 36,
+          "beats_quadratic_6": 36
+        }
+      },
+      "x200": {
+        "raw": {
+          "median": 0.05335863,
+          "min": 0.00567362,
+          "max": 0.07408836,
+          "beats_raw": 0,
+          "beats_quadratic_6": 0
+        },
+        "quadratic_6": {
+          "median": 0.00300165,
+          "min": 0.00106619,
+          "max": 0.01056516,
+          "beats_raw": 36,
+          "beats_quadratic_6": 0
+        },
+        "shared_6": {
+          "median": 0.00296518,
+          "min": 0.00105188,
+          "max": 0.01054261,
+          "beats_raw": 36,
+          "beats_quadratic_6": 28
+        },
+        "all_pairs": {
+          "median": 0.00250985,
+          "min": 0.00040849,
+          "max": 0.00951876,
+          "beats_raw": 36,
+          "beats_quadratic_6": 36
+        },
+        "scalar_shared_6": {
+          "median": 0.00253144,
+          "min": 0.00046044,
+          "max": 0.0098021,
+          "beats_raw": 36,
+          "beats_quadratic_6": 36
+        },
+        "scalar_6": {
+          "median": 0.00252991,
+          "min": 0.0005217,
+          "max": 0.00999551,
+          "beats_raw": 36,
+          "beats_quadratic_6": 36
+        }
+      }
+    },
+    "random": {
+      "n": 54,
+      "latent": {
+        "raw": {
+          "median": 0.07128999,
+          "min": 0.0300773,
+          "max": 0.11646894,
+          "beats_raw": 0,
+          "beats_quadratic_6": 0
+        },
+        "quadratic_6": {
+          "median": 0.01698003,
+          "min": 0.00154137,
+          "max": 0.07825601,
+          "beats_raw": 54,
+          "beats_quadratic_6": 0
+        },
+        "shared_6": {
+          "median": 0.01638966,
+          "min": 0.00153049,
+          "max": 0.07472276,
+          "beats_raw": 54,
+          "beats_quadratic_6": 42
+        },
+        "all_pairs": {
+          "median": 0.01647445,
+          "min": 0.00134025,
+          "max": 0.07901171,
+          "beats_raw": 54,
+          "beats_quadratic_6": 31
+        }
+      },
+      "x200": {
+        "raw": {
+          "median": 0.06768117,
+          "min": 0.00562849,
+          "max": 0.11485553,
+          "beats_raw": 0,
+          "beats_quadratic_6": 0
+        },
+        "quadratic_6": {
+          "median": 0.01168276,
+          "min": 0.00169232,
+          "max": 0.05928923,
+          "beats_raw": 54,
+          "beats_quadratic_6": 0
+        },
+        "shared_6": {
+          "median": 0.01129685,
+          "min": 0.00169846,
+          "max": 0.05941978,
+          "beats_raw": 54,
+          "beats_quadratic_6": 36
+        },
+        "all_pairs": {
+          "median": 0.0110884,
+          "min": 0.00124727,
+          "max": 0.06435223,
+          "beats_raw": 54,
+          "beats_quadratic_6": 26
+        },
+        "scalar_shared_6": {
+          "median": 0.01091333,
+          "min": 0.00129405,
+          "max": 0.07145902,
+          "beats_raw": 54,
+          "beats_quadratic_6": 25
+        },
+        "scalar_6": {
+          "median": 0.01111567,
+          "min": 0.00130867,
+          "max": 0.07310743,
+          "beats_raw": 54,
+          "beats_quadratic_6": 25
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "radius": 0.5,
+      "speed": 0.24,
+      "split": "parity",
+      "fold": 0,
+      "latent": {
+        "raw": 0.02849678,
+        "quadratic_6": 0.00099766,
+        "shared_6": 0.00087071,
+        "all_pairs": 0.00043213
+      },
+      "x200": {
+        "raw": 0.00567362,
+        "quadratic_6": 0.00106619,
+        "shared_6": 0.00105188,
+        "all_pairs": 0.00040849,
+        "scalar_shared_6": 0.00046044,
+        "scalar_6": 0.00052739
+      }
+    },
+    {
+      "radius": 0.5,
+      "speed": 0.42,
+      "split": "parity",
+      "fold": 0,
+      "latent": {
+        "raw": 0.02984404,
+        "quadratic_6": 0.00055501,
+        "shared_6": 0.00054447,
+        "all_pairs": 0.00042676
+      },
+      "x200": {
+        "raw": 0.00738453,
+        "quadratic_6": 0.00113289,
+        "shared_6": 0.00113779,
+        "all_pairs": 0.00050354,
+        "scalar_shared_6": 0.00051798,
+        "scalar_6": 0.0005217
+      }
+    },
+    {
+      "radius": 0.5,
+      "speed": 0.6,
+      "split": "parity",
+      "fold": 0,
+      "latent": {
+        "raw": 0.03546495,
+        "quadratic_6": 0.00064651,
+        "shared_6": 0.00057244,
+        "all_pairs": 0.00049182
+      },
+      "x200": {
+        "raw": 0.01130392,
+        "quadratic_6": 0.00156532,
+        "shared_6": 0.00141574,
+        "all_pairs": 0.00062205,
+        "scalar_shared_6": 0.00063482,
+        "scalar_6": 0.00067939
+      }
+    },
+    {
+      "radius": 0.5,
+      "speed": 0.24,
+      "split": "parity",
+      "fold": 1,
+      "latent": {
+        "raw": 0.02849641,
+        "quadratic_6": 0.00099709,
+        "shared_6": 0.00087089,
+        "all_pairs": 0.00043316
+      },
+      "x200": {
+        "raw": 0.00567527,
+        "quadratic_6": 0.00106665,
+        "shared_6": 0.00105401,
+        "all_pairs": 0.00041023,
+        "scalar_shared_6": 0.00046211,
+        "scalar_6": 0.00052925
+      }
+    },
+    {
+      "radius": 0.5,
+      "speed": 0.42,
+      "split": "parity",
+      "fold": 1,
+      "latent": {
+        "raw": 0.02984409,
+        "quadratic_6": 0.00055618,
+        "shared_6": 0.00054555,
+        "all_pairs": 0.00042761
+      },
+      "x200": {
+        "raw": 0.00738636,
+        "quadratic_6": 0.00113567,
+        "shared_6": 0.00114054,
+        "all_pairs": 0.00050536,
+        "scalar_shared_6": 0.00051991,
+        "scalar_6": 0.00052368
+      }
+    },
+    {
+      "radius": 0.5,
+      "speed": 0.6,
+      "split": "parity",
+      "fold": 1,
+      "latent": {
+        "raw": 0.03546476,
+        "quadratic_6": 0.00064732,
+        "shared_6": 0.00057339,
+        "all_pairs": 0.00049264
+      },
+      "x200": {
+        "raw": 0.01130578,
+        "quadratic_6": 0.00156802,
+        "shared_6": 0.00141822,
+        "all_pairs": 0.00062363,
+        "scalar_shared_6": 0.00063628,
+        "scalar_6": 0.00068045
+      }
+    },
+    {
+      "radius": 0.5,
+      "speed": 0.24,
+      "split": "parity",
+      "fold": 2,
+      "latent": {
+        "raw": 0.02849498,
+        "quadratic_6": 0.0009992,
+        "shared_6": 0.00087273,
+        "all_pairs": 0.00043517
+      },
+      "x200": {
+        "raw": 0.00568379,
+        "quadratic_6": 0.00107495,
+        "shared_6": 0.00106075,
+        "all_pairs": 0.00041507,
+        "scalar_shared_6": 0.00046703,
+        "scalar_6": 0.00053443
+      }
+    },
+    {
+      "radius": 0.5,
+      "speed": 0.42,
+      "split": "parity",
+      "fold": 2,
+      "latent": {
+        "raw": 0.02984336,
+        "quadratic_6": 0.00055797,
+        "shared_6": 0.00054751,
+        "all_pairs": 0.00042996
+      },
+      "x200": {
+        "raw": 0.00739585,
+        "quadratic_6": 0.00114339,
+        "shared_6": 0.0011484,
+        "all_pairs": 0.00051058,
+        "scalar_shared_6": 0.00052504,
+        "scalar_6": 0.00052878
+      }
+    },
+    {
+      "radius": 0.5,
+      "speed": 0.6,
+      "split": "parity",
+      "fold": 2,
+      "latent": {
+        "raw": 0.03546416,
+        "quadratic_6": 0.00065031,
+        "shared_6": 0.0005761,
+        "all_pairs": 0.00049525
+      },
+      "x200": {
+        "raw": 0.01131445,
+        "quadratic_6": 0.00157639,
+        "shared_6": 0.00142661,
+        "all_pairs": 0.00062894,
+        "scalar_shared_6": 0.00064167,
+        "scalar_6": 0.000686
+      }
+    },
+    {
+      "radius": 0.5,
+      "speed": 0.24,
+      "split": "parity",
+      "fold": 3,
+      "latent": {
+        "raw": 0.02849461,
+        "quadratic_6": 0.00099863,
+        "shared_6": 0.00087292,
+        "all_pairs": 0.0004362
+      },
+      "x200": {
+        "raw": 0.00568545,
+        "quadratic_6": 0.0010754,
+        "shared_6": 0.00106288,
+        "all_pairs": 0.00041682,
+        "scalar_shared_6": 0.00046871,
+        "scalar_6": 0.00053627
+      }
+    },
+    {
+      "radius": 0.5,
+      "speed": 0.42,
+      "split": "parity",
+      "fold": 3,
+      "latent": {
+        "raw": 0.02984342,
+        "quadratic_6": 0.00055913,
+        "shared_6": 0.00054859,
+        "all_pairs": 0.00043082
+      },
+      "x200": {
+        "raw": 0.00739772,
+        "quadratic_6": 0.00114617,
+        "shared_6": 0.00115114,
+        "all_pairs": 0.0005124,
+        "scalar_shared_6": 0.00052697,
+        "scalar_6": 0.00053076
+      }
+    },
+    {
+      "radius": 0.5,
+      "speed": 0.6,
+      "split": "parity",
+      "fold": 3,
+      "latent": {
+        "raw": 0.03546398,
+        "quadratic_6": 0.00065112,
+        "shared_6": 0.00057705,
+        "all_pairs": 0.00049608
+      },
+      "x200": {
+        "raw": 0.01131627,
+        "quadratic_6": 0.00157908,
+        "shared_6": 0.00142908,
+        "all_pairs": 0.00063053,
+        "scalar_shared_6": 0.00064314,
+        "scalar_6": 0.00068707
+      }
+    },
+    {
+      "radius": 0.5,
+      "speed": 0.24,
+      "split": "random",
+      "fold": 0,
+      "latent": {
+        "raw": 0.03976822,
+        "quadratic_6": 0.00349318,
+        "shared_6": 0.00310065,
+        "all_pairs": 0.0030199
+      },
+      "x200": {
+        "raw": 0.00794024,
+        "quadratic_6": 0.00400427,
+        "shared_6": 0.00355623,
+        "all_pairs": 0.00361606,
+        "scalar_shared_6": 0.00403392,
+        "scalar_6": 0.00544191
+      }
+    },
+    {
+      "radius": 0.5,
+      "speed": 0.42,
+      "split": "random",
+      "fold": 0,
+      "latent": {
+        "raw": 0.03887129,
+        "quadratic_6": 0.0027569,
+        "shared_6": 0.00280691,
+        "all_pairs": 0.00300898
+      },
+      "x200": {
+        "raw": 0.00995246,
+        "quadratic_6": 0.00293439,
+        "shared_6": 0.0030563,
+        "all_pairs": 0.00449308,
+        "scalar_shared_6": 0.00401524,
+        "scalar_6": 0.00381654
+      }
+    },
+    {
+      "radius": 0.5,
+      "speed": 0.6,
+      "split": "random",
+      "fold": 0,
+      "latent": {
+        "raw": 0.04470813,
+        "quadratic_6": 0.00379687,
+        "shared_6": 0.00351037,
+        "all_pairs": 0.0034623
+      },
+      "x200": {
+        "raw": 0.01475694,
+        "quadratic_6": 0.00436843,
+        "shared_6": 0.00401084,
+        "all_pairs": 0.00543735,
+        "scalar_shared_6": 0.00518505,
+        "scalar_6": 0.00600775
+      }
+    },
+    {
+      "radius": 0.5,
+      "speed": 0.24,
+      "split": "random",
+      "fold": 1,
+      "latent": {
+        "raw": 0.04113548,
+        "quadratic_6": 0.00239582,
+        "shared_6": 0.00196309,
+        "all_pairs": 0.00134025
+      },
+      "x200": {
+        "raw": 0.00562849,
+        "quadratic_6": 0.00236771,
+        "shared_6": 0.00187624,
+        "all_pairs": 0.00124727,
+        "scalar_shared_6": 0.00129405,
+        "scalar_6": 0.00130867
+      }
+    },
+    {
+      "radius": 0.5,
+      "speed": 0.42,
+      "split": "random",
+      "fold": 1,
+      "latent": {
+        "raw": 0.04538552,
+        "quadratic_6": 0.00154924,
+        "shared_6": 0.00153049,
+        "all_pairs": 0.00140443
+      },
+      "x200": {
+        "raw": 0.00714608,
+        "quadratic_6": 0.00169232,
+        "shared_6": 0.00169846,
+        "all_pairs": 0.00150004,
+        "scalar_shared_6": 0.00143701,
+        "scalar_6": 0.0014136
+      }
+    },
+    {
+      "radius": 0.5,
+      "speed": 0.6,
+      "split": "random",
+      "fold": 1,
+      "latent": {
+        "raw": 0.05505657,
+        "quadratic_6": 0.00165014,
+        "shared_6": 0.0016451,
+        "all_pairs": 0.00175465
+      },
+      "x200": {
+        "raw": 0.01129547,
+        "quadratic_6": 0.00244245,
+        "shared_6": 0.00221185,
+        "all_pairs": 0.00192433,
+        "scalar_shared_6": 0.00195348,
+        "scalar_6": 0.002226
+      }
+    },
+    {
+      "radius": 0.5,
+      "speed": 0.24,
+      "split": "random",
+      "fold": 2,
+      "latent": {
+        "raw": 0.03643456,
+        "quadratic_6": 0.00388779,
+        "shared_6": 0.0029988,
+        "all_pairs": 0.00182224
+      },
+      "x200": {
+        "raw": 0.00662637,
+        "quadratic_6": 0.00413373,
+        "shared_6": 0.00297627,
+        "all_pairs": 0.00202301,
+        "scalar_shared_6": 0.00224139,
+        "scalar_6": 0.00310329
+      }
+    },
+    {
+      "radius": 0.5,
+      "speed": 0.42,
+      "split": "random",
+      "fold": 2,
+      "latent": {
+        "raw": 0.03778641,
+        "quadratic_6": 0.00192715,
+        "shared_6": 0.00192297,
+        "all_pairs": 0.0018421
+      },
+      "x200": {
+        "raw": 0.00843284,
+        "quadratic_6": 0.00210721,
+        "shared_6": 0.00218049,
+        "all_pairs": 0.00245086,
+        "scalar_shared_6": 0.00225385,
+        "scalar_6": 0.00222445
+      }
+    },
+    {
+      "radius": 0.5,
+      "speed": 0.6,
+      "split": "random",
+      "fold": 2,
+      "latent": {
+        "raw": 0.0444877,
+        "quadratic_6": 0.00201801,
+        "shared_6": 0.00195968,
+        "all_pairs": 0.00214655
+      },
+      "x200": {
+        "raw": 0.01290966,
+        "quadratic_6": 0.00246951,
+        "shared_6": 0.0023809,
+        "all_pairs": 0.00290112,
+        "scalar_shared_6": 0.00270487,
+        "scalar_6": 0.00271238
+      }
+    },
+    {
+      "radius": 0.5,
+      "speed": 0.24,
+      "split": "random",
+      "fold": 3,
+      "latent": {
+        "raw": 0.03540231,
+        "quadratic_6": 0.00228403,
+        "shared_6": 0.00198272,
+        "all_pairs": 0.00161558
+      },
+      "x200": {
+        "raw": 0.00634344,
+        "quadratic_6": 0.00283211,
+        "shared_6": 0.00255747,
+        "all_pairs": 0.00177532,
+        "scalar_shared_6": 0.00194611,
+        "scalar_6": 0.00199247
+      }
+    },
+    {
+      "radius": 0.5,
+      "speed": 0.42,
+      "split": "random",
+      "fold": 3,
+      "latent": {
+        "raw": 0.03554812,
+        "quadratic_6": 0.00154137,
+        "shared_6": 0.00154154,
+        "all_pairs": 0.00155735
+      },
+      "x200": {
+        "raw": 0.00839673,
+        "quadratic_6": 0.00205297,
+        "shared_6": 0.00207958,
+        "all_pairs": 0.00200125,
+        "scalar_shared_6": 0.00206085,
+        "scalar_6": 0.00201659
+      }
+    },
+    {
+      "radius": 0.5,
+      "speed": 0.6,
+      "split": "random",
+      "fold": 3,
+      "latent": {
+        "raw": 0.04146564,
+        "quadratic_6": 0.00187671,
+        "shared_6": 0.00172152,
+        "all_pairs": 0.00174182
+      },
+      "x200": {
+        "raw": 0.0130101,
+        "quadratic_6": 0.00266836,
+        "shared_6": 0.0024492,
+        "all_pairs": 0.00229617,
+        "scalar_shared_6": 0.00246494,
+        "scalar_6": 0.0029202
+      }
+    },
+    {
+      "radius": 0.5,
+      "speed": 0.24,
+      "split": "random",
+      "fold": 4,
+      "latent": {
+        "raw": 0.05093307,
+        "quadratic_6": 0.00341223,
+        "shared_6": 0.00297168,
+        "all_pairs": 0.0019816
+      },
+      "x200": {
+        "raw": 0.01063472,
+        "quadratic_6": 0.00384043,
+        "shared_6": 0.00345018,
+        "all_pairs": 0.00206706,
+        "scalar_shared_6": 0.00229061,
+        "scalar_6": 0.00259671
+      }
+    },
+    {
+      "radius": 0.5,
+      "speed": 0.42,
+      "split": "random",
+      "fold": 4,
+      "latent": {
+        "raw": 0.0500729,
+        "quadratic_6": 0.00217495,
+        "shared_6": 0.00215967,
+        "all_pairs": 0.00197006
+      },
+      "x200": {
+        "raw": 0.01458586,
+        "quadratic_6": 0.00314837,
+        "shared_6": 0.00321326,
+        "all_pairs": 0.00259772,
+        "scalar_shared_6": 0.00260779,
+        "scalar_6": 0.00260864
+      }
+    },
+    {
+      "radius": 0.5,
+      "speed": 0.6,
+      "split": "random",
+      "fold": 4,
+      "latent": {
+        "raw": 0.05759643,
+        "quadratic_6": 0.00223483,
+        "shared_6": 0.00222933,
+        "all_pairs": 0.0022394
+      },
+      "x200": {
+        "raw": 0.0227982,
+        "quadratic_6": 0.00414724,
+        "shared_6": 0.00380045,
+        "all_pairs": 0.00321385,
+        "scalar_shared_6": 0.00314319,
+        "scalar_6": 0.00315121
+      }
+    },
+    {
+      "radius": 0.5,
+      "speed": 0.24,
+      "split": "random",
+      "fold": 5,
+      "latent": {
+        "raw": 0.0300773,
+        "quadratic_6": 0.0027484,
+        "shared_6": 0.00249405,
+        "all_pairs": 0.00191891
+      },
+      "x200": {
+        "raw": 0.00588449,
+        "quadratic_6": 0.00291014,
+        "shared_6": 0.00243432,
+        "all_pairs": 0.00182187,
+        "scalar_shared_6": 0.00231016,
+        "scalar_6": 0.00206524
+      }
+    },
+    {
+      "radius": 0.5,
+      "speed": 0.42,
+      "split": "random",
+      "fold": 5,
+      "latent": {
+        "raw": 0.03450441,
+        "quadratic_6": 0.00200814,
+        "shared_6": 0.00200929,
+        "all_pairs": 0.00190573
+      },
+      "x200": {
+        "raw": 0.00794072,
+        "quadratic_6": 0.00236862,
+        "shared_6": 0.00237609,
+        "all_pairs": 0.00200009,
+        "scalar_shared_6": 0.00221952,
+        "scalar_6": 0.00220839
+      }
+    },
+    {
+      "radius": 0.5,
+      "speed": 0.6,
+      "split": "random",
+      "fold": 5,
+      "latent": {
+        "raw": 0.04275628,
+        "quadratic_6": 0.0025353,
+        "shared_6": 0.00230487,
+        "all_pairs": 0.00221844
+      },
+      "x200": {
+        "raw": 0.01260403,
+        "quadratic_6": 0.00305656,
+        "shared_6": 0.00288322,
+        "all_pairs": 0.00245368,
+        "scalar_shared_6": 0.00253045,
+        "scalar_6": 0.00267823
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.24,
+      "split": "parity",
+      "fold": 0,
+      "latent": {
+        "raw": 0.07100313,
+        "quadratic_6": 0.00728082,
+        "shared_6": 0.00669025,
+        "all_pairs": 0.00573549
+      },
+      "x200": {
+        "raw": 0.06491399,
+        "quadratic_6": 0.00475065,
+        "shared_6": 0.00445492,
+        "all_pairs": 0.00325454,
+        "scalar_shared_6": 0.00335072,
+        "scalar_6": 0.00355228
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.42,
+      "split": "parity",
+      "fold": 0,
+      "latent": {
+        "raw": 0.0581002,
+        "quadratic_6": 0.00395446,
+        "shared_6": 0.00394231,
+        "all_pairs": 0.00372027
+      },
+      "x200": {
+        "raw": 0.05706262,
+        "quadratic_6": 0.00296763,
+        "shared_6": 0.00294751,
+        "all_pairs": 0.00250451,
+        "scalar_shared_6": 0.00252559,
+        "scalar_6": 0.00252407
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.6,
+      "split": "parity",
+      "fold": 0,
+      "latent": {
+        "raw": 0.05964455,
+        "quadratic_6": 0.00352936,
+        "shared_6": 0.0034435,
+        "all_pairs": 0.00327069
+      },
+      "x200": {
+        "raw": 0.06147782,
+        "quadratic_6": 0.00299304,
+        "shared_6": 0.00289429,
+        "all_pairs": 0.00242342,
+        "scalar_shared_6": 0.0024489,
+        "scalar_6": 0.00249109
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.24,
+      "split": "parity",
+      "fold": 1,
+      "latent": {
+        "raw": 0.07101188,
+        "quadratic_6": 0.00731364,
+        "shared_6": 0.00672637,
+        "all_pairs": 0.00576522
+      },
+      "x200": {
+        "raw": 0.06494214,
+        "quadratic_6": 0.00482486,
+        "shared_6": 0.00453609,
+        "all_pairs": 0.00327182,
+        "scalar_shared_6": 0.00337128,
+        "scalar_6": 0.00356342
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.42,
+      "split": "parity",
+      "fold": 1,
+      "latent": {
+        "raw": 0.05810332,
+        "quadratic_6": 0.00397373,
+        "shared_6": 0.00396028,
+        "all_pairs": 0.00373657
+      },
+      "x200": {
+        "raw": 0.05707244,
+        "quadratic_6": 0.00300247,
+        "shared_6": 0.00298048,
+        "all_pairs": 0.00250928,
+        "scalar_shared_6": 0.00253108,
+        "scalar_6": 0.00252941
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.6,
+      "split": "parity",
+      "fold": 1,
+      "latent": {
+        "raw": 0.05964459,
+        "quadratic_6": 0.0035385,
+        "shared_6": 0.00345402,
+        "all_pairs": 0.00328362
+      },
+      "x200": {
+        "raw": 0.06147907,
+        "quadratic_6": 0.00299842,
+        "shared_6": 0.0029057,
+        "all_pairs": 0.00242151,
+        "scalar_shared_6": 0.00244585,
+        "scalar_6": 0.00248197
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.24,
+      "split": "parity",
+      "fold": 2,
+      "latent": {
+        "raw": 0.0710035,
+        "quadratic_6": 0.00730251,
+        "shared_6": 0.00671377,
+        "all_pairs": 0.00575527
+      },
+      "x200": {
+        "raw": 0.06487641,
+        "quadratic_6": 0.00475822,
+        "shared_6": 0.00445928,
+        "all_pairs": 0.0032652,
+        "scalar_shared_6": 0.00336053,
+        "scalar_6": 0.00354266
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.42,
+      "split": "parity",
+      "fold": 2,
+      "latent": {
+        "raw": 0.05809539,
+        "quadratic_6": 0.00396759,
+        "shared_6": 0.00395501,
+        "all_pairs": 0.00373038
+      },
+      "x200": {
+        "raw": 0.05703321,
+        "quadratic_6": 0.00296977,
+        "shared_6": 0.00294989,
+        "all_pairs": 0.00251042,
+        "scalar_shared_6": 0.00253179,
+        "scalar_6": 0.00253041
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.6,
+      "split": "parity",
+      "fold": 2,
+      "latent": {
+        "raw": 0.0596373,
+        "quadratic_6": 0.00353593,
+        "shared_6": 0.00345128,
+        "all_pairs": 0.00327778
+      },
+      "x200": {
+        "raw": 0.06144818,
+        "quadratic_6": 0.00299561,
+        "shared_6": 0.00289515,
+        "all_pairs": 0.00242722,
+        "scalar_shared_6": 0.00245258,
+        "scalar_6": 0.00249183
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.24,
+      "split": "parity",
+      "fold": 3,
+      "latent": {
+        "raw": 0.07101238,
+        "quadratic_6": 0.00733549,
+        "shared_6": 0.00675004,
+        "all_pairs": 0.00578516
+      },
+      "x200": {
+        "raw": 0.06490445,
+        "quadratic_6": 0.00483243,
+        "shared_6": 0.00454046,
+        "all_pairs": 0.00328237,
+        "scalar_shared_6": 0.00338098,
+        "scalar_6": 0.00355282
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.42,
+      "split": "parity",
+      "fold": 3,
+      "latent": {
+        "raw": 0.05809851,
+        "quadratic_6": 0.00398689,
+        "shared_6": 0.003973,
+        "all_pairs": 0.0037467
+      },
+      "x200": {
+        "raw": 0.05704292,
+        "quadratic_6": 0.00300451,
+        "shared_6": 0.00298275,
+        "all_pairs": 0.00251505,
+        "scalar_shared_6": 0.00253715,
+        "scalar_6": 0.00253561
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.6,
+      "split": "parity",
+      "fold": 3,
+      "latent": {
+        "raw": 0.05963731,
+        "quadratic_6": 0.00354502,
+        "shared_6": 0.00346178,
+        "all_pairs": 0.0032907
+      },
+      "x200": {
+        "raw": 0.06144931,
+        "quadratic_6": 0.00300084,
+        "shared_6": 0.00290641,
+        "all_pairs": 0.00242517,
+        "scalar_shared_6": 0.00244943,
+        "scalar_6": 0.00248265
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.24,
+      "split": "random",
+      "fold": 0,
+      "latent": {
+        "raw": 0.09804693,
+        "quadratic_6": 0.04918191,
+        "shared_6": 0.04864413,
+        "all_pairs": 0.04392115
+      },
+      "x200": {
+        "raw": 0.09782524,
+        "quadratic_6": 0.0242826,
+        "shared_6": 0.02523027,
+        "all_pairs": 0.03185772,
+        "scalar_shared_6": 0.03148674,
+        "scalar_6": 0.0317695
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.42,
+      "split": "random",
+      "fold": 0,
+      "latent": {
+        "raw": 0.07421499,
+        "quadratic_6": 0.02953859,
+        "shared_6": 0.02934611,
+        "all_pairs": 0.02926908
+      },
+      "x200": {
+        "raw": 0.07802276,
+        "quadratic_6": 0.0159339,
+        "shared_6": 0.01584989,
+        "all_pairs": 0.02289469,
+        "scalar_shared_6": 0.02139607,
+        "scalar_6": 0.02125392
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.6,
+      "split": "random",
+      "fold": 0,
+      "latent": {
+        "raw": 0.07250296,
+        "quadratic_6": 0.0245405,
+        "shared_6": 0.02513023,
+        "all_pairs": 0.0258681
+      },
+      "x200": {
+        "raw": 0.07846987,
+        "quadratic_6": 0.01473287,
+        "shared_6": 0.01474944,
+        "all_pairs": 0.02053623,
+        "scalar_shared_6": 0.01938407,
+        "scalar_6": 0.02011687
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.24,
+      "split": "random",
+      "fold": 1,
+      "latent": {
+        "raw": 0.08954079,
+        "quadratic_6": 0.02661344,
+        "shared_6": 0.02457854,
+        "all_pairs": 0.02232346
+      },
+      "x200": {
+        "raw": 0.0805443,
+        "quadratic_6": 0.02074648,
+        "shared_6": 0.01906193,
+        "all_pairs": 0.01068765,
+        "scalar_shared_6": 0.01064079,
+        "scalar_6": 0.01105772
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.42,
+      "split": "random",
+      "fold": 1,
+      "latent": {
+        "raw": 0.07679494,
+        "quadratic_6": 0.01465349,
+        "shared_6": 0.01460197,
+        "all_pairs": 0.01436437
+      },
+      "x200": {
+        "raw": 0.0714243,
+        "quadratic_6": 0.01033842,
+        "shared_6": 0.01022165,
+        "all_pairs": 0.00834647,
+        "scalar_shared_6": 0.00825507,
+        "scalar_6": 0.00818104
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.6,
+      "split": "random",
+      "fold": 1,
+      "latent": {
+        "raw": 0.0808749,
+        "quadratic_6": 0.0121829,
+        "shared_6": 0.01206985,
+        "all_pairs": 0.01234978
+      },
+      "x200": {
+        "raw": 0.07666759,
+        "quadratic_6": 0.00844866,
+        "shared_6": 0.00848877,
+        "all_pairs": 0.00821535,
+        "scalar_shared_6": 0.0084863,
+        "scalar_6": 0.00911262
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.24,
+      "split": "random",
+      "fold": 2,
+      "latent": {
+        "raw": 0.08757808,
+        "quadratic_6": 0.03111071,
+        "shared_6": 0.03010727,
+        "all_pairs": 0.02931176
+      },
+      "x200": {
+        "raw": 0.07908179,
+        "quadratic_6": 0.01652999,
+        "shared_6": 0.01780869,
+        "all_pairs": 0.01995595,
+        "scalar_shared_6": 0.01888759,
+        "scalar_6": 0.01915846
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.42,
+      "split": "random",
+      "fold": 2,
+      "latent": {
+        "raw": 0.07054953,
+        "quadratic_6": 0.01815508,
+        "shared_6": 0.01812767,
+        "all_pairs": 0.0190294
+      },
+      "x200": {
+        "raw": 0.0700557,
+        "quadratic_6": 0.01203032,
+        "shared_6": 0.01198302,
+        "all_pairs": 0.01471963,
+        "scalar_shared_6": 0.01401582,
+        "scalar_6": 0.0139331
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.6,
+      "split": "random",
+      "fold": 2,
+      "latent": {
+        "raw": 0.07203046,
+        "quadratic_6": 0.01566348,
+        "shared_6": 0.0152734,
+        "all_pairs": 0.01630691
+      },
+      "x200": {
+        "raw": 0.07539064,
+        "quadratic_6": 0.01133521,
+        "shared_6": 0.01061069,
+        "all_pairs": 0.01318761,
+        "scalar_shared_6": 0.01299266,
+        "scalar_6": 0.01366463
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.24,
+      "split": "random",
+      "fold": 3,
+      "latent": {
+        "raw": 0.08407214,
+        "quadratic_6": 0.02348525,
+        "shared_6": 0.0229239,
+        "all_pairs": 0.01958248
+      },
+      "x200": {
+        "raw": 0.07600256,
+        "quadratic_6": 0.01306952,
+        "shared_6": 0.0131298,
+        "all_pairs": 0.01020379,
+        "scalar_shared_6": 0.01089244,
+        "scalar_6": 0.01117363
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.42,
+      "split": "random",
+      "fold": 3,
+      "latent": {
+        "raw": 0.0680205,
+        "quadratic_6": 0.01307952,
+        "shared_6": 0.01309116,
+        "all_pairs": 0.01221614
+      },
+      "x200": {
+        "raw": 0.0642234,
+        "quadratic_6": 0.00636594,
+        "shared_6": 0.00635703,
+        "all_pairs": 0.00714262,
+        "scalar_shared_6": 0.00731538,
+        "scalar_6": 0.00726668
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.6,
+      "split": "random",
+      "fold": 3,
+      "latent": {
+        "raw": 0.06955556,
+        "quadratic_6": 0.01124281,
+        "shared_6": 0.01098249,
+        "all_pairs": 0.01059694
+      },
+      "x200": {
+        "raw": 0.0676681,
+        "quadratic_6": 0.00556071,
+        "shared_6": 0.00548817,
+        "all_pairs": 0.00683083,
+        "scalar_shared_6": 0.00715825,
+        "scalar_6": 0.00766448
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.24,
+      "split": "random",
+      "fold": 4,
+      "latent": {
+        "raw": 0.11646894,
+        "quadratic_6": 0.03111376,
+        "shared_6": 0.0286323,
+        "all_pairs": 0.0259196
+      },
+      "x200": {
+        "raw": 0.1060784,
+        "quadratic_6": 0.02143727,
+        "shared_6": 0.02002295,
+        "all_pairs": 0.01566567,
+        "scalar_shared_6": 0.01513994,
+        "scalar_6": 0.01565654
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.42,
+      "split": "random",
+      "fold": 4,
+      "latent": {
+        "raw": 0.09194808,
+        "quadratic_6": 0.01639699,
+        "shared_6": 0.01639424,
+        "all_pairs": 0.01664199
+      },
+      "x200": {
+        "raw": 0.09214587,
+        "quadratic_6": 0.01040767,
+        "shared_6": 0.01048591,
+        "all_pairs": 0.01145838,
+        "scalar_shared_6": 0.01093421,
+        "scalar_6": 0.01078851
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.6,
+      "split": "random",
+      "fold": 4,
+      "latent": {
+        "raw": 0.09244784,
+        "quadratic_6": 0.01376776,
+        "shared_6": 0.01376297,
+        "all_pairs": 0.01428383
+      },
+      "x200": {
+        "raw": 0.09915446,
+        "quadratic_6": 0.00848622,
+        "shared_6": 0.00846426,
+        "all_pairs": 0.01071842,
+        "scalar_shared_6": 0.01057716,
+        "scalar_6": 0.01090377
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.24,
+      "split": "random",
+      "fold": 5,
+      "latent": {
+        "raw": 0.0809974,
+        "quadratic_6": 0.02852403,
+        "shared_6": 0.02704719,
+        "all_pairs": 0.02607457
+      },
+      "x200": {
+        "raw": 0.07061807,
+        "quadratic_6": 0.01842999,
+        "shared_6": 0.01780639,
+        "all_pairs": 0.01460172,
+        "scalar_shared_6": 0.01376644,
+        "scalar_6": 0.01376242
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.42,
+      "split": "random",
+      "fold": 5,
+      "latent": {
+        "raw": 0.06929285,
+        "quadratic_6": 0.01552316,
+        "shared_6": 0.01555286,
+        "all_pairs": 0.01563496
+      },
+      "x200": {
+        "raw": 0.06449024,
+        "quadratic_6": 0.01055873,
+        "shared_6": 0.01051165,
+        "all_pairs": 0.00920186,
+        "scalar_shared_6": 0.00891989,
+        "scalar_6": 0.008878
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.6,
+      "split": "random",
+      "fold": 5,
+      "latent": {
+        "raw": 0.07273161,
+        "quadratic_6": 0.01380072,
+        "shared_6": 0.01308122,
+        "all_pairs": 0.01290633
+      },
+      "x200": {
+        "raw": 0.07136066,
+        "quadratic_6": 0.00939405,
+        "shared_6": 0.00894617,
+        "all_pairs": 0.00794185,
+        "scalar_shared_6": 0.00785734,
+        "scalar_6": 0.00830759
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.24,
+      "split": "parity",
+      "fold": 0,
+      "latent": {
+        "raw": 0.08120209,
+        "quadratic_6": 0.01209616,
+        "shared_6": 0.01167847,
+        "all_pairs": 0.01064753
+      },
+      "x200": {
+        "raw": 0.07408417,
+        "quadratic_6": 0.01056516,
+        "shared_6": 0.01054261,
+        "all_pairs": 0.00951328,
+        "scalar_shared_6": 0.00979587,
+        "scalar_6": 0.00998232
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.42,
+      "split": "parity",
+      "fold": 0,
+      "latent": {
+        "raw": 0.06095721,
+        "quadratic_6": 0.00697373,
+        "shared_6": 0.00695808,
+        "all_pairs": 0.00665458
+      },
+      "x200": {
+        "raw": 0.0533598,
+        "quadratic_6": 0.00723352,
+        "shared_6": 0.00726496,
+        "all_pairs": 0.00675684,
+        "scalar_shared_6": 0.00676341,
+        "scalar_6": 0.00676967
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.6,
+      "split": "parity",
+      "fold": 0,
+      "latent": {
+        "raw": 0.05445191,
+        "quadratic_6": 0.00582535,
+        "shared_6": 0.0054779,
+        "all_pairs": 0.00513413
+      },
+      "x200": {
+        "raw": 0.04731156,
+        "quadratic_6": 0.00633727,
+        "shared_6": 0.00578844,
+        "all_pairs": 0.00528665,
+        "scalar_shared_6": 0.00532035,
+        "scalar_6": 0.00540033
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.24,
+      "split": "parity",
+      "fold": 1,
+      "latent": {
+        "raw": 0.08119919,
+        "quadratic_6": 0.01209784,
+        "shared_6": 0.01167985,
+        "all_pairs": 0.0106455
+      },
+      "x200": {
+        "raw": 0.07407689,
+        "quadratic_6": 0.01056367,
+        "shared_6": 0.01054012,
+        "all_pairs": 0.00951564,
+        "scalar_shared_6": 0.00979571,
+        "scalar_6": 0.00998611
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.42,
+      "split": "parity",
+      "fold": 1,
+      "latent": {
+        "raw": 0.06095408,
+        "quadratic_6": 0.00697723,
+        "shared_6": 0.00696152,
+        "all_pairs": 0.00665702
+      },
+      "x200": {
+        "raw": 0.05335419,
+        "quadratic_6": 0.00722728,
+        "shared_6": 0.00725864,
+        "all_pairs": 0.00675959,
+        "scalar_shared_6": 0.00676468,
+        "scalar_6": 0.00677018
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.6,
+      "split": "parity",
+      "fold": 1,
+      "latent": {
+        "raw": 0.05445146,
+        "quadratic_6": 0.00582858,
+        "shared_6": 0.00548131,
+        "all_pairs": 0.00513737
+      },
+      "x200": {
+        "raw": 0.04730833,
+        "quadratic_6": 0.0063315,
+        "shared_6": 0.00578259,
+        "all_pairs": 0.0052879,
+        "scalar_shared_6": 0.00532427,
+        "scalar_6": 0.00540836
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.24,
+      "split": "parity",
+      "fold": 2,
+      "latent": {
+        "raw": 0.08120093,
+        "quadratic_6": 0.01209879,
+        "shared_6": 0.0116799,
+        "all_pairs": 0.01064732
+      },
+      "x200": {
+        "raw": 0.07408836,
+        "quadratic_6": 0.01056267,
+        "shared_6": 0.01053793,
+        "all_pairs": 0.00951651,
+        "scalar_shared_6": 0.0098021,
+        "scalar_6": 0.00999181
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.42,
+      "split": "parity",
+      "fold": 2,
+      "latent": {
+        "raw": 0.06095636,
+        "quadratic_6": 0.00697211,
+        "shared_6": 0.00695643,
+        "all_pairs": 0.00665338
+      },
+      "x200": {
+        "raw": 0.05336313,
+        "quadratic_6": 0.00722745,
+        "shared_6": 0.0072583,
+        "all_pairs": 0.00675875,
+        "scalar_shared_6": 0.0067651,
+        "scalar_6": 0.00677154
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.6,
+      "split": "parity",
+      "fold": 2,
+      "latent": {
+        "raw": 0.05445231,
+        "quadratic_6": 0.00582064,
+        "shared_6": 0.00547475,
+        "all_pairs": 0.0051324
+      },
+      "x200": {
+        "raw": 0.04731614,
+        "quadratic_6": 0.00632478,
+        "shared_6": 0.00578091,
+        "all_pairs": 0.00528855,
+        "scalar_shared_6": 0.00532037,
+        "scalar_6": 0.0054008
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.24,
+      "split": "parity",
+      "fold": 3,
+      "latent": {
+        "raw": 0.08119806,
+        "quadratic_6": 0.01210048,
+        "shared_6": 0.0116813,
+        "all_pairs": 0.01064532
+      },
+      "x200": {
+        "raw": 0.07408099,
+        "quadratic_6": 0.01056106,
+        "shared_6": 0.01053533,
+        "all_pairs": 0.00951876,
+        "scalar_shared_6": 0.00980178,
+        "scalar_6": 0.00999551
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.42,
+      "split": "parity",
+      "fold": 3,
+      "latent": {
+        "raw": 0.06095325,
+        "quadratic_6": 0.00697564,
+        "shared_6": 0.00695989,
+        "all_pairs": 0.00665585
+      },
+      "x200": {
+        "raw": 0.05335746,
+        "quadratic_6": 0.00722114,
+        "shared_6": 0.00725192,
+        "all_pairs": 0.00676141,
+        "scalar_shared_6": 0.00676628,
+        "scalar_6": 0.00677194
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.6,
+      "split": "parity",
+      "fold": 3,
+      "latent": {
+        "raw": 0.05445188,
+        "quadratic_6": 0.00582388,
+        "shared_6": 0.00547817,
+        "all_pairs": 0.00513564
+      },
+      "x200": {
+        "raw": 0.0473129,
+        "quadratic_6": 0.00631898,
+        "shared_6": 0.00577503,
+        "all_pairs": 0.00528974,
+        "scalar_shared_6": 0.00532422,
+        "scalar_6": 0.00540876
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.24,
+      "split": "random",
+      "fold": 0,
+      "latent": {
+        "raw": 0.10296408,
+        "quadratic_6": 0.07825601,
+        "shared_6": 0.07472276,
+        "all_pairs": 0.07901171
+      },
+      "x200": {
+        "raw": 0.10374611,
+        "quadratic_6": 0.04857874,
+        "shared_6": 0.04826463,
+        "all_pairs": 0.06435223,
+        "scalar_shared_6": 0.07145902,
+        "scalar_6": 0.07310743
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.42,
+      "split": "random",
+      "fold": 0,
+      "latent": {
+        "raw": 0.07474107,
+        "quadratic_6": 0.04641261,
+        "shared_6": 0.04675555,
+        "all_pairs": 0.05084417
+      },
+      "x200": {
+        "raw": 0.06912056,
+        "quadratic_6": 0.03871803,
+        "shared_6": 0.03850933,
+        "all_pairs": 0.04741831,
+        "scalar_shared_6": 0.04652899,
+        "scalar_6": 0.04634629
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.6,
+      "split": "random",
+      "fold": 0,
+      "latent": {
+        "raw": 0.0649139,
+        "quadratic_6": 0.03697778,
+        "shared_6": 0.03660954,
+        "all_pairs": 0.0400566
+      },
+      "x200": {
+        "raw": 0.05739161,
+        "quadratic_6": 0.0345798,
+        "shared_6": 0.03314578,
+        "all_pairs": 0.0380358,
+        "scalar_shared_6": 0.03433199,
+        "scalar_6": 0.03181589
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.24,
+      "split": "random",
+      "fold": 1,
+      "latent": {
+        "raw": 0.09840794,
+        "quadratic_6": 0.03437652,
+        "shared_6": 0.03197085,
+        "all_pairs": 0.03269292
+      },
+      "x200": {
+        "raw": 0.11485553,
+        "quadratic_6": 0.02478441,
+        "shared_6": 0.02479228,
+        "all_pairs": 0.03689301,
+        "scalar_shared_6": 0.03427044,
+        "scalar_6": 0.03316808
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.42,
+      "split": "random",
+      "fold": 1,
+      "latent": {
+        "raw": 0.07520256,
+        "quadratic_6": 0.01941077,
+        "shared_6": 0.01957223,
+        "all_pairs": 0.02147962
+      },
+      "x200": {
+        "raw": 0.07821049,
+        "quadratic_6": 0.01740317,
+        "shared_6": 0.01749823,
+        "all_pairs": 0.02579117,
+        "scalar_shared_6": 0.02549252,
+        "scalar_6": 0.02527571
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.6,
+      "split": "random",
+      "fold": 1,
+      "latent": {
+        "raw": 0.06830435,
+        "quadratic_6": 0.01761711,
+        "shared_6": 0.01638509,
+        "all_pairs": 0.01743128
+      },
+      "x200": {
+        "raw": 0.06774206,
+        "quadratic_6": 0.01673016,
+        "shared_6": 0.01485932,
+        "all_pairs": 0.0200537,
+        "scalar_shared_6": 0.02102525,
+        "scalar_6": 0.0218845
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.24,
+      "split": "random",
+      "fold": 2,
+      "latent": {
+        "raw": 0.09821805,
+        "quadratic_6": 0.04556862,
+        "shared_6": 0.04481684,
+        "all_pairs": 0.0491528
+      },
+      "x200": {
+        "raw": 0.10041862,
+        "quadratic_6": 0.04522878,
+        "shared_6": 0.04455258,
+        "all_pairs": 0.05226334,
+        "scalar_shared_6": 0.04724744,
+        "scalar_6": 0.04996161
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.42,
+      "split": "random",
+      "fold": 2,
+      "latent": {
+        "raw": 0.07316276,
+        "quadratic_6": 0.02836735,
+        "shared_6": 0.02848812,
+        "all_pairs": 0.0310824
+      },
+      "x200": {
+        "raw": 0.0692082,
+        "quadratic_6": 0.03240379,
+        "shared_6": 0.03270854,
+        "all_pairs": 0.0352871,
+        "scalar_shared_6": 0.03111218,
+        "scalar_6": 0.03104859
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.6,
+      "split": "random",
+      "fold": 2,
+      "latent": {
+        "raw": 0.06537344,
+        "quadratic_6": 0.02322784,
+        "shared_6": 0.02264724,
+        "all_pairs": 0.02389849
+      },
+      "x200": {
+        "raw": 0.05946931,
+        "quadratic_6": 0.02870145,
+        "shared_6": 0.02695363,
+        "all_pairs": 0.0261935,
+        "scalar_shared_6": 0.02313548,
+        "scalar_6": 0.02261609
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.24,
+      "split": "random",
+      "fold": 3,
+      "latent": {
+        "raw": 0.09546207,
+        "quadratic_6": 0.03563639,
+        "shared_6": 0.0343064,
+        "all_pairs": 0.03416133
+      },
+      "x200": {
+        "raw": 0.09703161,
+        "quadratic_6": 0.02704002,
+        "shared_6": 0.02594142,
+        "all_pairs": 0.03290522,
+        "scalar_shared_6": 0.03259884,
+        "scalar_6": 0.03219939
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.42,
+      "split": "random",
+      "fold": 3,
+      "latent": {
+        "raw": 0.07262383,
+        "quadratic_6": 0.02038267,
+        "shared_6": 0.0206752,
+        "all_pairs": 0.02114084
+      },
+      "x200": {
+        "raw": 0.06769424,
+        "quadratic_6": 0.01780266,
+        "shared_6": 0.01789566,
+        "all_pairs": 0.02242869,
+        "scalar_shared_6": 0.02225452,
+        "scalar_6": 0.02214989
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.6,
+      "split": "random",
+      "fold": 3,
+      "latent": {
+        "raw": 0.06528015,
+        "quadratic_6": 0.01756308,
+        "shared_6": 0.01645418,
+        "all_pairs": 0.0161649
+      },
+      "x200": {
+        "raw": 0.05818076,
+        "quadratic_6": 0.01508965,
+        "shared_6": 0.01384196,
+        "all_pairs": 0.01660587,
+        "scalar_shared_6": 0.01689316,
+        "scalar_6": 0.01769184
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.24,
+      "split": "random",
+      "fold": 4,
+      "latent": {
+        "raw": 0.11299146,
+        "quadratic_6": 0.05058283,
+        "shared_6": 0.04817509,
+        "all_pairs": 0.04966863
+      },
+      "x200": {
+        "raw": 0.10049479,
+        "quadratic_6": 0.03040179,
+        "shared_6": 0.02941606,
+        "all_pairs": 0.03668016,
+        "scalar_shared_6": 0.03414494,
+        "scalar_6": 0.03529809
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.42,
+      "split": "random",
+      "fold": 4,
+      "latent": {
+        "raw": 0.08755275,
+        "quadratic_6": 0.02852956,
+        "shared_6": 0.02929439,
+        "all_pairs": 0.03167002
+      },
+      "x200": {
+        "raw": 0.0744047,
+        "quadratic_6": 0.02120585,
+        "shared_6": 0.02106672,
+        "all_pairs": 0.02540062,
+        "scalar_shared_6": 0.02403657,
+        "scalar_6": 0.0236316
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.6,
+      "split": "random",
+      "fold": 4,
+      "latent": {
+        "raw": 0.07931327,
+        "quadratic_6": 0.02344989,
+        "shared_6": 0.02277708,
+        "all_pairs": 0.02407952
+      },
+      "x200": {
+        "raw": 0.06688127,
+        "quadratic_6": 0.01800273,
+        "shared_6": 0.01706321,
+        "all_pairs": 0.01945983,
+        "scalar_shared_6": 0.01914426,
+        "scalar_6": 0.01898157
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.24,
+      "split": "random",
+      "fold": 5,
+      "latent": {
+        "raw": 0.10335691,
+        "quadratic_6": 0.06272305,
+        "shared_6": 0.058776,
+        "all_pairs": 0.05530963
+      },
+      "x200": {
+        "raw": 0.09105788,
+        "quadratic_6": 0.05928923,
+        "shared_6": 0.05941978,
+        "all_pairs": 0.05752437,
+        "scalar_shared_6": 0.05782836,
+        "scalar_6": 0.05694962
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.42,
+      "split": "random",
+      "fold": 5,
+      "latent": {
+        "raw": 0.07729338,
+        "quadratic_6": 0.03235848,
+        "shared_6": 0.03290765,
+        "all_pairs": 0.0334833
+      },
+      "x200": {
+        "raw": 0.06504924,
+        "quadratic_6": 0.03851299,
+        "shared_6": 0.03943773,
+        "all_pairs": 0.03802013,
+        "scalar_shared_6": 0.03801365,
+        "scalar_6": 0.03794039
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.6,
+      "split": "random",
+      "fold": 5,
+      "latent": {
+        "raw": 0.06846059,
+        "quadratic_6": 0.02682731,
+        "shared_6": 0.02494627,
+        "all_pairs": 0.02455774
+      },
+      "x200": {
+        "raw": 0.05743151,
+        "quadratic_6": 0.03570563,
+        "shared_6": 0.03083018,
+        "all_pairs": 0.02799171,
+        "scalar_shared_6": 0.02754878,
+        "scalar_6": 0.02724142
+      }
+    }
+  ]
+}

@@ -10,6 +10,10 @@ MicroDuck has walked on soft ground without a load and carried a load on rigid g
 
 ## Capsule-JEPA
 
+**[Architecture note (PDF)](capsule/architecture/Capsule-JEPA.pdf)** · [Prototype and proofs](capsule/architecture/README.md)
+
+Write a short message about each object once. Can the same bytes predict what happens with a different partner under a later command? The prototype tests how the messages interact. Its new sensor writers remain untrained.
+
 [Can four bytes preserve a physical prediction?](capsule/README.md) On controlled guides, the compressed model stayed within 1.4% of its original endpoint error. The [16-bit response curve](capsule/inertia/README.md) helps on a single-mass guide and fails to beat the original model on a coupled guide. [Run the example](capsule/README.md#open-a-capsule).
 
 ## Current status
