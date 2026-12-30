@@ -10,4 +10,4 @@ MicroDuck has walked on soft ground without a load and carried a load on rigid g
 
 ## Current status
 
-In a [controlled replication](research/mode-transfer.md), a kernel predictor won on one-mass systems and a direct predictor won on the nominal two-mass system at 200 ms. **No JEPA advantage over the strongest simple controls has been established.**
+A [simple test](ambiguity23/README.md) detects an extra spring from the full reference histories. The [JEPA forecast](use23/README.md) leads all controls in both blocks on 3 of 15 combinations of mechanism and speed. **A general advantage remains unproven.**

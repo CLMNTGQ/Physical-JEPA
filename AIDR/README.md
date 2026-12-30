@@ -34,6 +34,7 @@ This register covers model choices, observations, learning objectives, metrics a
 | [AIDR-0026](0026-isolate-physical-action-response.md) | Isolate the predictor contribution to the physical action response | Development controls accepted, training on hold |
 | [AIDR-0027](0027-test-physical-differences.md) | Test predictive embeddings of physical differences | Combined candidate stopped, individual loss exploratory |
 | [AIDR-0028](0028-compare-signed-and-frozen-targets.md) | Compare direct signed prediction and a frozen target | Candidate stopped |
+| [AIDR-0029](0029-score-threshold-response-by-command.md) | Score threshold response by command | Development diagnostic complete |
 
 ## Add a decision
 

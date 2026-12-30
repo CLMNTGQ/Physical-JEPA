@@ -28,6 +28,7 @@ This register covers system boundaries, simulation, storage and reproducibility.
 | [ADR-0020](0020-separate-controlled-guides.md) | Separate controlled guides from robot qualification | Accepted for controlled development |
 | [ADR-0021](0021-freeze-guide-forecasts.md) | Freeze predictions before matched mechanical tests | Accepted for controlled development |
 | [ADR-0020](0020-separate-material-and-state-evidence.md) | Separate material response and evidence of the current state | Accepted for development |
+| [ADR-0022](0022-separate-law-detection-from-response.md) | Separate law detection from estimating its effect | Accepted for controlled development |
 
 ## Add a decision
 

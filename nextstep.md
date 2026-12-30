@@ -1,10 +1,10 @@
 # MicroDuck · Two studies and one shared MuJoCo simulator
 
-**29 December 2026 · Controlled development · No robot transfer or confirmation**
+**30 December 2026 · Controlled development · No robot transfer or confirmation**
 
 [Démiurge](https://github.com/CLMNTGQ/Demiurge) supplies simulation and engineering checks. [Physical-JEPA](https://github.com/CLMNTGQ/Physical-JEPA) owns the prediction study and [Probe-or-Step](https://github.com/CLMNTGQ/probe-or-step) owns the decision study. The software is independently runnable. The studies exchange versioned evidence, with separate access rules for model inputs, decisions and evaluation.
 
-## Active directive · 29 December 2026
+## Active directive · 30 December 2026
 
 **Close the current prediction and exploration claims.** No new architecture, new mechanism family, confirmation draw, learned policy, robot transfer or manuscript change. Keep the two scientific decisions independent. The review dates below are proposed checkpoints, not scheduled runs.
 
@@ -20,13 +20,22 @@
 
 At 0.50 m/s, [continuous source histories](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/measurement22/README.md) first differ on the 40 ms sample across all matched families. This assumes the same physical parameters on both sides. The [single-bit audit](https://github.com/CLMNTGQ/probe-or-step/blob/main/measurement22/README.md) gives mean error 49.16% at 40 ms and 29.80% at 100 ms under its own noise and launch grid. The two measurements have different meanings. There is no evidence of a learned advantage or decision transfer.
 
+### Cycle 23 · 30 December 2026 · complete
+
+| Question | Evidence and decision |
+| --- | --- |
+| Do early policy changes cause every numerical violation? | [Démiurge](https://github.com/CLMNTGQ/Demiurge/blob/main/prefix23/README.md) replayed 144 walks. With identical policy outputs for 100 ms, six of nine launch perturbations that previously exceeded 5 mm still exceed it. All six are forward walks. Keep walking on hold. |
+| Can unknown parameters hide a change of law? | [Source search](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/ambiguity23/README.md) found 2,727 of 3,840 directed matches with at least 10% ideal identification error and a signed answer gap of at least 1 mm at 40 ms. None meet both conditions at 60 ms. These comparisons reuse 384 families. A linearity test detects the spring in all original 500 ms on-law packets. |
+| Does the learned response scale with the command? | The [difference-loss JEPA](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/use23/README.md) improves on zero and the fixed teacher in 15/15 mode–speed cells. It leads every alternative in both blocks in 3/15 cells and 1/5 extreme-speed contrasts. The kernel wins the nominal mobile contrast. Keep the broad claim closed. |
+| Does buying information require a different first move? | [Probe-or-Step](https://github.com/CLMNTGQ/probe-or-step/blob/main/headroom23/README.md) verified that at least one free optimum is also optimal with both readings in all 78 nominal contexts for any prior. This uses the actual correction menus and independent midpoint bits. A five-point purchase helps in ten equal-prior stiffness cases. Stop the active-movement claim here. |
+
 ### Next decisions
 
-1. **2 January 2027 · Independent engineering review.** Démiurge isolates how early command feedback contributes to growth after a single change of integration step. All calibration and confirmation restrictions remain in force.
-2. **5 January · Prediction feasibility.** Test whether unknown mass, stiffness or relaxation can mimic the extra spring in the fast reference. Use the existing parameter grid and noise model, with the opposite threshold state and the same observation roles. Compare closest traces, their displacement separation in noise units and their signed answers. A finite grid can exhibit ambiguity but cannot certify identifiability. Then use frozen forecasts and the existing weak and strong source swaps to check effect magnitude by command against the kernel and direct controls. Treat partial swaps as sensitivity tests. Keep all settings. No model selection on the inspected low-stiffness case.
-3. **8 January · Decision feasibility.** For each proposed task, bound the value of information by optimal success with perfect knowledge at correction minus optimal free success. Require an independently justified movement constraint, positive headroom above the fee, and success under both goals before considering a new test. If feasible, compare against all tied free choices and conditional exchange. Preserve the current null result and freeze a separate protocol before any new simulation.
-4. **12 January · Go or stop.** A new development replication needs an observable property, a reason the kernel and direct signed predictor should fail, and a preregistered comparison against both, the fixed teacher, random features and a separately ranked known-law inverse. Require at least 5% lower RMSE than each data-only alternative, both blocks in agreement, paired lower bound above zero, plus useful matched changes. Otherwise close the superiority line and report the limits. Keep the decision branch closed unless its own feasibility test passes.
-5. **19 January · Conditional only.** A third system and independent confirmation remain on hold. Reopen only after replication and mechanism evidence. Any cross-study test also requires the identical action sequence, including correction, and independent decision value.
+1. **2 January 2027 · Démiurge.** Test the necessity of the first 20 torque-command changes on all 36 existing launch comparisons. Freeze the [intervention](https://github.com/CLMNTGQ/Demiurge/blob/main/nextstep.md) before running. Keep friction, contacts, lag and time stepping live. Require exact native copies, correct clocks and no falls. Report reversals of signed plate effects even within XY tolerance. No qualification from this diagnostic.
+2. **5 January · Physical-JEPA.** Keep the 500 ms forecast and both development blocks fixed. The next low-cost diagnostic is to decompose the existing three-speed residuals into their common mean and their centered component. Compare all models in every mode. A larger centered component relative to the kernel would localize a command-dependent error. No tuning on the two favorable settings. A separate proposal would be needed to evaluate predictive distributions on short histories.
+3. **8 January · Probe-or-Step.** Stop new runs on the current menus. Reopen only for a separately motivated task with a physical movement constraint, attainable outcomes in both worlds and headroom above the fee on both goals. Check for a tradeoff between sensing quality and reachable corrections before collecting outcomes. Then compare against every tied free optimum and conditional exchange.
+4. **12 January · Scientific decision.** No new architecture or confirmation. A replication needs an observable property, a reason the kernel and direct signed predictor should fail, and a preregistered comparison against both, the fixed teacher, random features and a separately ranked known-law inverse. Require at least 5% lower RMSE than each data-only alternative, both blocks in agreement, paired lower bound above zero, plus useful matched changes. No change of primary, A1 or manuscript.
+5. **19 January · Conditional only.** A third system and independent confirmation remain on hold. Reopen only after replication and mechanism evidence. Joint work requires the identical action sequence, including the 100 ms correction, and independent decision value. Study 01 currently predicts uncorrected trajectories. Its 0.05 mm continuous noise and Study 02's thresholded 1.5 mm noise define different observation models.
 
 ## Archived directive · cycles 15–17
 
