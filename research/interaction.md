@@ -1,6 +1,6 @@
 # What can the robot know about a load–floor interaction?
 
-27 December 2026 · [Protocol and post hoc extension](interaction-design.md) · [Code](../sweep/interaction.py) · [Scores](../sweep/interaction/summary.csv) · [Decision](../AIDR/0015-report-the-signed-material-intervention-alongside-ordinary-walking.md)
+27 December 2026 · [Protocol and post hoc extension](interaction-design.md) · [Code](../sweep/interaction.py) · [Scores](../sweep/interaction/summary.csv) · [Decision](../AIDR/06-report-the-signed-material-intervention-alongside-ordinary-walking.md)
 
 **Only a reader of the actual sensor trajectory from the same launch beats zero on the interaction.** The corresponding reader on the learned JEPA target fails before the predictor is involved. The source-only forecast also fails. This localizes a problem with the tested target and reader together. It leaves open what a different reader could recover.
 

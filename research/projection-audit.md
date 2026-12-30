@@ -53,7 +53,7 @@ At 0.2 and 0.4 s command 2 has zero measured effect. Reconstructing the whole tr
 
 ## Decision and next falsifier
 
-Keep the original [failed energy comparison](../AIDR/0013-keep-the-failed-primary-energy-comparison.md). In 2A test a **single change to the training target** at fixed width and capacity, preserving paired material responses on training families. Keep the same predictor and include both ridge variants. A better privileged reconstruction with unchanged or worse signed forecast error would reject this proposed remedy. Retain the ordinary trajectory safeguard and the zero-effect controls. Agree margins on development before any independent test. No new family, fit, hardware result or transfer to a planner is claimed here.
+Keep the original [failed energy comparison](../AIDR/05-keep-the-failed-primary-energy-comparison.md). In 2A test a **single change to the training target** at fixed width and capacity, preserving paired material responses on training families. Keep the same predictor and include both ridge variants. A better privileged reconstruction with unchanged or worse signed forecast error would reject this proposed remedy. Retain the ordinary trajectory safeguard and the zero-effect controls. Agree margins on development before any independent test. No new family, fit, hardware result or transfer to a planner is claimed here.
 
 ## Evidence
 

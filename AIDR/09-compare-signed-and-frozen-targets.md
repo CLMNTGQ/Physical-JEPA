@@ -1,6 +1,6 @@
-# AIDR-0028 · Require strong target and signed-effect controls before promotion
+# AIDR-09 · Require strong target and signed-effect controls before promotion
 
-Controlled replication · superiority claim closed · First recorded 29 December 2026 · Reviewed 30 December 2026
+Controlled replication · superiority claim closed · 29 December 2026
 
 ## Context
 
@@ -17,5 +17,3 @@ The tested candidate failed the broad comparison and the matched change test. Pr
 ## Evidence
 
 [Replication design](../mode_test/DESIGN.md) · [Transfer results](../research/mode-transfer.md) · [Representation controls](../research/mode-latent.md) · [Command audit](../use23/README.md)
-
-Original records · [AIDR-0028](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/AIDR/0028-compare-signed-and-frozen-targets.md)

@@ -1,6 +1,6 @@
-# AIDR-0019 · Use an action-conditioned JEPA with a learned target
+# AIDR-07 · Use an action-conditioned JEPA with a learned target
 
-Model architecture · First recorded 21 December 2026 · Reviewed 30 December 2026
+Model architecture · 21 December 2026
 
 ## Context
 
@@ -16,6 +16,4 @@ Keep true futures out of inference. The fixed-horizon implementation and prospec
 
 ## Evidence
 
-[Implemented model](../research/jepa-architecture.md) · [Paired design](../sweep/DESIGN.md) · [Reader attribution](0003-disentangle-predictor-accuracy-from-decoder-compatibility.md)
-
-Original records · [AIDR-0019](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/AIDR/0019-evaluate-a-learned-ema-target-on-paired-futures.md)
+[Implemented model](../research/jepa-architecture.md) · [Paired design](../sweep/DESIGN.md) · [Reader attribution](02-disentangle-predictor-accuracy-from-decoder-compatibility.md)

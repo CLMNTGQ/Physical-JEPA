@@ -1,6 +1,6 @@
-# ADR-0005 · Use a pinned MicroDuck stack for robot experiments
+# ADR-03 · Use a pinned MicroDuck stack for robot experiments
 
-Robot reference · release on hold · First recorded 21 December 2026 · Reviewed 30 December 2026
+Robot reference · release on hold · 21 December 2026
 
 ## Context
 
@@ -16,6 +16,4 @@ The robot suite superseded the initial reduced-system reference. Later guided ex
 
 ## Evidence
 
-[Robot design](../research/microduck-design.md) · [Asset verification](../experiments/microduck/fetch.sh) · [Guided systems](0023-separate-controlled-guides.md)
-
-Original records · [ADR-0005](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/ADR/0005-use-microduck-in-mujoco-for-the-active-empirical-suite.md) · [ADR-0006](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/ADR/0006-pin-policy-and-actuator-dependencies-outside-git.md)
+[Robot design](../research/microduck-design.md) · [Asset verification](../experiments/microduck/fetch.sh) · [Guided systems](09-separate-controlled-guides.md)

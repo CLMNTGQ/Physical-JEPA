@@ -1,6 +1,6 @@
-# AIDR-0001 · Predict an unseen body–environment pair before any target experience
+# AIDR-01 · Predict an unseen body–environment pair before any target experience
 
-Primary research question · First recorded 21 December 2026 · Reviewed 30 December 2026
+Primary research question · 21 December 2026
 
 ## Context
 
@@ -16,6 +16,4 @@ Report planning regret separately. Label exact-load and paired-template controls
 
 ## Evidence
 
-[Research direction](../research/direction-a.md) · [Body and action controls](../research/body-forecast.md) · [Exposure checks](../ADR/0018-isolate-source-inputs-and-audit-exposure.md)
-
-Original records · [AIDR-0001](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/AIDR/0001-make-unseen-physical-combinations-the-primary-question.md) · [AIDR-0025](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/AIDR/0025-require-action-transfer-controls.md)
+[Research direction](../research/direction-a.md) · [Body and action controls](../research/body-forecast.md) · [Exposure checks](../ADR/08-isolate-source-inputs-and-audit-exposure.md)

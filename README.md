@@ -12,4 +12,4 @@ MicroDuck has walked on soft ground without a load and carried a load on rigid g
 
 A [simple test](ambiguity23/README.md) detects an extra spring from the full reference histories. The [JEPA forecast](use23/README.md) leads all controls in both blocks on 3 of 15 combinations of mechanism and speed. **A general advantage remains unproven.**
 
-[ADR](ADR/README.md) · [AIDR](AIDR/README.md) · [Decision history](docs/decision-history.md)
+[ADR](ADR/README.md) · [AIDR](AIDR/README.md)

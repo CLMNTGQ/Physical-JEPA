@@ -1,6 +1,6 @@
-# AIDR-0015 · Measure signed physical effects and their interactions
+# AIDR-06 · Measure signed physical effects and their interactions
 
-Physical evaluation · First recorded 21 December 2026 · Reviewed 30 December 2026
+Physical evaluation · 21 December 2026
 
 ## Context
 
@@ -16,6 +16,4 @@ Report action dependence separately from a common offset. A contact diagnostic c
 
 ## Evidence
 
-[Interaction analysis](../research/interaction.md) · [Load controls](../research/body.md) · [Historical criterion](0013-keep-the-failed-primary-energy-comparison.md)
-
-Original records · [AIDR-0015](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/AIDR/0015-report-the-signed-material-intervention-alongside-ordinary-walking.md) · [AIDR-0023](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/AIDR/0023-check-load-interactions-before-training.md)
+[Interaction analysis](../research/interaction.md) · [Load controls](../research/body.md) · [Historical criterion](05-keep-the-failed-primary-energy-comparison.md)

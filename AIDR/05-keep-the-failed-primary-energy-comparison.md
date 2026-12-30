@@ -1,6 +1,6 @@
-# AIDR-0013 · Preserve the failed primary energy comparison
+# AIDR-05 · Preserve the failed primary energy comparison
 
-Historical benchmark · closed · First recorded 21 December 2026 · Reviewed 30 December 2026
+Historical benchmark · closed · 21 December 2026
 
 ## Context
 
@@ -16,6 +16,4 @@ The original comparison failed. Later signed-effect and deterministic diagnostic
 
 ## Evidence
 
-[Original design](../research/microduck-design.md) · [Benchmark results](../research/microduck-results.md) · [Signed effect](0015-report-the-signed-material-intervention-alongside-ordinary-walking.md)
-
-Original records · [AIDR-0013](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/AIDR/0013-keep-the-failed-primary-energy-comparison.md)
+[Original design](../research/microduck-design.md) · [Benchmark results](../research/microduck-results.md) · [Signed effect](06-report-the-signed-material-intervention-alongside-ordinary-walking.md)

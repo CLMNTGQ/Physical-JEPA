@@ -1,6 +1,6 @@
 # Controlled transfer on horizontal guides
 
-[Design](DESIGN.md) · [Results and limitations](../research/fixture-learning.md) · [Observability](../research/fixture-ident.md) · [Model decision](../AIDR/0027-test-physical-differences.md)
+[Design](DESIGN.md) · [Results and limitations](../research/fixture-learning.md) · [Observability](../research/fixture-ident.md) · [Model decision](../AIDR/08-test-physical-differences.md)
 
 The pilot runs without MicroDuck assets, a GPU or a checkout of another repository. The development run used Python 3.12.16, NumPy 2.3.5 and PyTorch 2.8.0+cpu on Linux. From the repository root run
 

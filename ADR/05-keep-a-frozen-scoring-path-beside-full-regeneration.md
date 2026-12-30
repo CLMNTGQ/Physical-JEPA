@@ -1,6 +1,6 @@
-# ADR-0011 · Support frozen scoring and complete regeneration
+# ADR-05 · Support frozen scoring and complete regeneration
 
-Reproducibility · First recorded 21 December 2026 · Reviewed 30 December 2026
+Reproducibility · 21 December 2026
 
 ## Context
 
@@ -17,5 +17,3 @@ Recomputing a score checks the arithmetic. Recovering a trajectory or inspecting
 ## Evidence
 
 [Robot replay](../experiments/microduck/reproduce.sh) · [Guide replay](../mode_test/README.md) · [Frozen forecasts](../use23/README.md)
-
-Original records · [ADR-0011](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/ADR/0011-keep-a-frozen-scoring-path-beside-full-regeneration.md) · [ADR-0009](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/ADR/0009-count-physical-contacts-and-preserve-full-trajectories.md) · [ADR-0021](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/ADR/0021-freeze-guide-forecasts.md)

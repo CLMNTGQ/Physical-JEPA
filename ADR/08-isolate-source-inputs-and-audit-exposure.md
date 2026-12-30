@@ -1,6 +1,6 @@
-# ADR-0018 · Enforce holdouts across every preparation stage
+# ADR-08 · Enforce holdouts across every preparation stage
 
-Development contract · synthetic checks only · First recorded 27 December 2026 · Reviewed 30 December 2026
+Development contract · synthetic checks only · 27 December 2026
 
 ## Context
 
@@ -17,5 +17,3 @@ Reject shared ancestry, ambiguous aliases and incomplete coverage. Synthetic che
 ## Evidence
 
 [Exposure contract](../sweep/pilot_contract.py) · [Manifest checks](../sweep/pilot_manifest.py) · [Adapter controls](../sweep/test_response.py) · [Synthetic tests](../sweep/test_centred.py)
-
-Original records · [ADR-0018](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/ADR/0018-isolate-source-inputs-and-audit-exposure.md) · [ADR-0017](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/ADR/0017-separate-candidate-prediction-from-response-fitting.md) · [ADR-0019](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/ADR/0019-project-crossing-factors.md)

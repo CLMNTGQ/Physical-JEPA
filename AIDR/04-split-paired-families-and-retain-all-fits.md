@@ -1,6 +1,6 @@
-# AIDR-0012 · Split by family and retain every fit
+# AIDR-04 · Split by family and retain every fit
 
-Evidence policy · First recorded 21 December 2026 · Reviewed 30 December 2026
+Evidence policy · 21 December 2026
 
 ## Context
 
@@ -17,5 +17,3 @@ New scores on reused families remain development evidence. Review independence b
 ## Evidence
 
 [Original split](../research/microduck-design.md) · [Training implementation](../experiments/microduck/train.py) · [Controlled replication](../mode_test/DESIGN.md)
-
-Original records · [AIDR-0012](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/AIDR/0012-split-paired-families-and-retain-all-fits.md)

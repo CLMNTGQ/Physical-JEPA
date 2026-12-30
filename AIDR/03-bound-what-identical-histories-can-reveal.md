@@ -1,6 +1,6 @@
-# AIDR-0006 · Bound uncertainty before attributing forecast error to the model
+# AIDR-03 · Bound uncertainty before attributing forecast error to the model
 
-Observability rule · First recorded 21 December 2026 · Reviewed 30 December 2026
+Observability rule · 21 December 2026
 
 ## Context
 
@@ -17,5 +17,3 @@ A selected pair bounds its own risk. Do not extrapolate it to a longer history o
 ## Evidence
 
 [Identical histories](../research/action-limits.md) · [Material and state](../research/hidden-state.md) · [Noisy pairs](../ambiguity23/README.md) · [Response audit](../use23/README.md)
-
-Original records · [AIDR-0006](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/AIDR/0006-bound-what-identical-histories-can-reveal.md) · [ADR-0020 · material state](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/ADR/0020-separate-material-and-state-evidence.md) · [ADR-0022](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/ADR/0022-separate-law-detection-from-response.md)

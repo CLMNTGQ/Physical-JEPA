@@ -1,6 +1,6 @@
-# ADR-0023 · Evaluate controlled guides independently of the robot
+# ADR-09 · Evaluate controlled guides independently of the robot
 
-Controlled development · First recorded 29 December 2026 · Reviewed 30 December 2026
+Controlled development · 29 December 2026
 
 ## Context
 
@@ -16,6 +16,4 @@ Agreement applies to the tested grid only. Keep guide examples out of robot fitt
 
 ## Evidence
 
-[Guide protocol](../fixtures/DESIGN.md) · [Study replay](../fixtures/README.md) · [Engineering boundary](https://github.com/CLMNTGQ/Demiurge/blob/main/ADR/0005-guided-contact-fixtures.md)
-
-Original records · [ADR-0020 · guided systems](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/ADR/0020-separate-controlled-guides.md)
+[Guide protocol](../fixtures/DESIGN.md) · [Study replay](../fixtures/README.md) · [Engineering boundary](https://github.com/CLMNTGQ/Demiurge/blob/main/ADR/04-guided-contact-fixtures.md)

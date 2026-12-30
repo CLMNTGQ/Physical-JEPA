@@ -1,6 +1,6 @@
-# AIDR-0027 · Test difference losses with one shared physical reader
+# AIDR-08 · Test difference losses with one shared physical reader
 
-Controlled guides · combined candidate stopped · First recorded 29 December 2026 · Reviewed 30 December 2026
+Controlled guides · combined candidate stopped · 29 December 2026
 
 ## Context
 
@@ -17,5 +17,3 @@ The combined configuration was stopped. An isolated difference loss remains expl
 ## Evidence
 
 [Controlled design](../fixtures/DESIGN.md) · [Results](../research/fixture-learning.md) · [Matched controls](../fixtures/MATCHED-DESIGN.md)
-
-Original records · [AIDR-0027](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/AIDR/0027-test-physical-differences.md)

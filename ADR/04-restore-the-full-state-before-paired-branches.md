@@ -1,6 +1,6 @@
-# ADR-0008 · Restore complete state before counterfactual branches
+# ADR-04 · Restore complete state before counterfactual branches
 
-Robot reference · First recorded 21 December 2026 · Reviewed 30 December 2026
+Robot reference · 21 December 2026
 
 ## Context
 
@@ -17,5 +17,3 @@ Reject differences before a physical intervention can act. Test repeated replay 
 ## Evidence
 
 [Simulation](../experiments/microduck/simulator.py) · [Replay checks](../experiments/microduck/check.py)
-
-Original records · [ADR-0008](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/ADR/0008-restore-the-full-state-before-paired-branches.md)

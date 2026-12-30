@@ -1,6 +1,6 @@
-# ADR-0004 · Represent experience as a graph of observed pairs
+# ADR-02 · Represent experience as a graph of observed pairs
 
-Representation contract · First recorded 21 December 2026 · Reviewed 30 December 2026
+Representation contract · 21 December 2026
 
 ## Context
 
@@ -17,5 +17,3 @@ Path order is supplied to the model. Reordering storage alone cannot demonstrate
 ## Evidence
 
 [Bank construction](../experiments/microduck/bank.py) · [Path reader](../experiments/microduck/memory.py) · [Dependence controls](../research/evidence-lock.md)
-
-Original records · [ADR-0004](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/ADR/0004-represent-observations-as-a-graph-of-load-and-scene-pairs.md) · [AIDR-0005](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/AIDR/0005-distinguish-repeated-from-independent-evidence.md)

@@ -1,6 +1,6 @@
-# AIDR-0003 · Separate the predictor’s contribution from the reader’s
+# AIDR-02 · Separate the predictor’s contribution from the reader’s
 
-Attribution rule · First recorded 21 December 2026 · Reviewed 30 December 2026
+Attribution rule · 21 December 2026
 
 ## Context
 
@@ -17,5 +17,3 @@ Keep true-future diagnostics outside deployed rankings. Credit the predictor onl
 ## Evidence
 
 [Projection audit](../research/projection-audit.md) · [Command routing](../research/command-routing.md) · [Reader transfer](../experiments/microduck/transfer.py)
-
-Original records · [AIDR-0003](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/AIDR/0003-disentangle-predictor-accuracy-from-decoder-compatibility.md) · [AIDR-0017](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/AIDR/0017-locate-attenuation-before-changing-the-predictor.md) · [AIDR-0018](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/AIDR/0018-keep-projected-ridge-as-a-control-for-the-target.md) · [AIDR-0026](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/AIDR/0026-isolate-physical-action-response.md)

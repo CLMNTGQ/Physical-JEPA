@@ -1,6 +1,6 @@
 # How long can two different systems look alike?
 
-30 December 2026 · Cycle 23 · [Protocol](DESIGN.md) · [Decision](../AIDR/0006-bound-what-identical-histories-can-reveal.md) · [Forecast audit](../use23/README.md)
+30 December 2026 · Cycle 23 · [Protocol](DESIGN.md) · [Decision](../AIDR/03-bound-what-identical-histories-can-reveal.md) · [Forecast audit](../use23/README.md)
 
 **At 40 ms, two physically different systems can hide an 11.25 mm difference in the answer. At 60 ms, the same systems are easy to tell apart.** This is a result for a controlled guide with Gaussian displacement noise. The frozen JEPA sees 500 ms of source history. Early ambiguity alone cannot explain its error on the full packet.
 

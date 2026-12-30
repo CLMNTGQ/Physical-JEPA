@@ -1,6 +1,6 @@
-# ADR-0012 · Separate first forecasts from paid observations
+# ADR-06 · Separate first forecasts from paid observations
 
-Study boundary · First recorded 21 December 2026 · Reviewed 30 December 2026
+Study boundary · 21 December 2026
 
 ## Context
 
@@ -16,6 +16,4 @@ Any transfer requires compatible clocks, actions, packet semantics and independe
 
 ## Evidence
 
-[Prediction objective](../AIDR/0001-make-unseen-physical-combinations-the-primary-question.md) · [Decision ownership](https://github.com/CLMNTGQ/probe-or-step/blob/main/ADR/0011-separate-the-measurement-study-from-the-prediction-study.md) · [Development plan](../nextstep.md)
-
-Original records · [ADR-0012](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/ADR/0012-keep-prediction-and-paid-measurement-as-separate-studies.md)
+[Prediction objective](../AIDR/01-make-unseen-physical-combinations-the-primary-question.md) · [Decision ownership](https://github.com/CLMNTGQ/probe-or-step/blob/main/ADR/07-separate-the-measurement-study-from-the-prediction-study.md) · [Development plan](../nextstep.md)

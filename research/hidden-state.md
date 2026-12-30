@@ -1,6 +1,6 @@
 # What can a history reveal about a new contact?
 
-28 December 2026 · [Protocol and four hypotheses](hidden-state-design.md) · [Evaluation boundary](../AIDR/0006-bound-what-identical-histories-can-reveal.md) · [Earlier robot audit](centred.md)
+28 December 2026 · [Protocol and four hypotheses](hidden-state-design.md) · [Evaluation boundary](../AIDR/03-bound-what-identical-histories-can-reveal.md) · [Earlier robot audit](centred.md)
 
 **A history helps identify the state of a particular support only if it carries information about that preparation.** A second obstacle appears even when motion after contact is visible. Two trajectories may differ reliably at fixed load, yet their difference may be hard to interpret at another load. These are development diagnostics. No JEPA was trained, no study targets were generated and no robot transfer follows.
 
