@@ -10,7 +10,7 @@ MicroDuck has walked on soft ground without a load and carried a load on rigid g
 
 ## Capsule-JEPA
 
-[Can four bytes preserve a physical prediction?](capsule/README.md) On controlled guides, the compressed model stayed within 1.4% of its original endpoint error. Replacing the body exposed a failure that also occurs at full precision. [Run the example](capsule/README.md#open-a-capsule).
+[Can four bytes preserve a physical prediction?](capsule/README.md) On controlled guides, the compressed model stayed within 1.4% of its original endpoint error. The [16-bit response curve](capsule/inertia/README.md) helps on a single-mass guide and fails to beat the original model on a coupled guide. [Run the example](capsule/README.md#open-a-capsule).
 
 ## Current status
 

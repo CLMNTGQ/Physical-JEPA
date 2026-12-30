@@ -8,7 +8,7 @@ The first study found that a shared reference can affect a decision. A proposed 
 
 ## Current decision · 30 December 2026
 
-**Study whether a finite memory survives a new partner.** The [Capsule-JEPA feasibility study](../capsule/README.md) separates four-byte retention from a physical claim. The earlier full-precision model already mispredicts the change on the mixed guide. At 16 bits a kernel wins on mixed and the allocation result reverses on mobile. Preserve the earlier stops. Test the mechanical dependence that the composition rule must learn. Keep this track on exposed guides.
+**Study whether a finite memory survives a new partner.** The [Capsule-JEPA feasibility study](../capsule/README.md) separates four-byte retention from a physical claim. The earlier full-precision model already mispredicts the change on the mixed guide. At 16 bits a kernel wins on mixed and the allocation result reverses on mobile. Preserve the earlier stops. The [response-curve experiment](../capsule/inertia/README.md) reduces coding error on partner changes but exposes a body estimation failure on the mobile rig. Check cross-rig identification before fitting a new network. The curve readout is exploratory.
 
 ## Earlier decision · 30 December 2026
 

@@ -31,7 +31,9 @@ At 0.50 m/s, [continuous source histories](https://github.com/CLMNTGQ/Physical-J
 
 ### Capsule-JEPA · Physical-JEPA development only
 
-The [finite-memory pilot](capsule/README.md) reuses the fitted models and exposed guide families. At 32 bits the endpoint error stays within 1.4% of its uncompressed value. The original model still misses the effect of replacing the body on the mixed guide. Check whether the sign of that effect changes across training and evaluation ranges on the linear law. Distinguish compression losses from errors of the uncompressed composition rule. Earlier claims remain closed.
+The [finite-memory pilot](capsule/README.md) reuses the fitted models and exposed guide families. At 32 bits the endpoint error stays within 1.4% of its uncompressed value. The original model still misses the effect of replacing the body on the mixed guide. The [sign analysis and response-curve test](capsule/inertia/README.md) confirm a sign reversal on 128 matched spring cases. At 16 bits the support code improves within the same operator, but the body estimator fails on a new coupled rig. Earlier claims remain closed.
+
+**Next mathematical question.** Can a body message remain stable under a change of reference rig? Specify matched bodies across rigs with independent resets, define what calibration the decoder can access, and bound indistinguishable histories before fitting. Keep the ratio proxy, weighted curve, unweighted curve, frozen JEPA, fixed teacher, direct model and known-equation calibration as separate controls. Require improvement on the actual substitution and protection of the original signed effect. See the [candidate objective](capsule/inertia/THEORY.md). No new neural training or confirmation follows from this diagnostic.
 
 ### Pending designs
 

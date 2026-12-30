@@ -8,6 +8,8 @@
 
 ![The JEPA representation reaches the five percent tolerance at 32 bits. Its body-swap error beats zero change on the mobile guide only.](rates.svg)
 
+[Follow-up at 16 bits](inertia/README.md) · Encoding a response curve improves the same physical operator on both panels. The original JEPA remains stronger on the mobile guide.
+
 ## Open a capsule
 
 From this directory run the example with NumPy. It loads a fixed model, two bodies and two supports. It can evaluate either body with either support without a simulator, source histories or training.

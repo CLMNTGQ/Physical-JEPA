@@ -73,3 +73,9 @@ Frozen predictions improved on zero and the fixed teacher in all fifteen mode–
 On two exposed guide panels, four bytes per object retained the JEPA endpoint error within 1.4%. Compressing the input traces instead required eight bytes to stay within the 5% tolerance across all larger budgets. The 16-bit candidate failed its comparison. A donor body reveals a mixed-panel failure even without compression. The post hoc law breakdown is descriptive.
 
 [Protocol](../capsule/DESIGN.md) · [Results and demo](../capsule/README.md) · [Follow-up](../capsule/AUDIT.md)
+
+## Encoding responses to future partners
+
+At 16 bits, encoding a weighted response curve before the partner is known cuts change RMSE by 45.9% and 27.8% against the same physical operator applied after compression. The original JEPA still wins on mobile. The body proxy underestimates the mass on this unseen rig. The calibrated catalogue and non-JEPA controls preclude a general advantage claim. The first discrete implementation failed free motion and was corrected before replaying all forecasts.
+
+[Results](../capsule/inertia/README.md) · [Derivation](../capsule/inertia/THEORY.md) · [Follow-up design](../capsule/inertia/CURVE.md)
