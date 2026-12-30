@@ -8,6 +8,10 @@ Physical-JEPA is a world model for MicroDuck, a biped simulated in MuJoCo. It en
 
 MicroDuck has walked on soft ground without a load and carried a load on rigid ground. Can it predict how switching to soft ground will change its travel distance under load?
 
+## Capsule-JEPA
+
+[Can four bytes preserve a physical prediction?](capsule/README.md) On controlled guides, the compressed model stayed within 1.4% of its original endpoint error. Replacing the body exposed a failure that also occurs at full precision. [Run the example](capsule/README.md#open-a-capsule).
+
 ## Current status
 
 A [simple test](ambiguity23/README.md) detects an extra spring from the full reference histories. The [JEPA forecast](use23/README.md) leads all controls in both blocks on 3 of 15 combinations of mechanism and speed. **A general advantage remains unproven.**

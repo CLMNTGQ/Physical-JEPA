@@ -8,6 +8,10 @@ The first study found that a shared reference can affect a decision. A proposed 
 
 ## Current decision · 30 December 2026
 
+**Study whether a finite memory survives a new partner.** The [Capsule-JEPA feasibility study](../capsule/README.md) separates four-byte retention from a physical claim. The earlier full-precision model already mispredicts the change on the mixed guide. At 16 bits a kernel wins on mixed and the allocation result reverses on mobile. Preserve the earlier stops. Test the mechanical dependence that the composition rule must learn. Keep this track on exposed guides.
+
+## Earlier decision · 30 December 2026
+
 **Cycle 23 separates short-history ambiguity from full-history forecast error.** Two systems in the [opposite-law search](../ambiguity23/README.md) differ by 11.25 mm on the 200 ms signed response. With 40 ms of reference history, even the posterior mean under a known equal-prior mixture has 4.77 mm RMSE on this selected pair. At 60 ms the same pair is readily distinguishable. At 500 ms a parameter-free linearity test detects the switch on every exposed on-law call. This establishes no general parameter identifiability.
 
 The [frozen forecast audit](../use23/README.md) finds a useful threshold response in all fifteen mode–speed comparisons. Only three lead all alternatives in both blocks. At nominal coupling the predicted fastest-minus-slowest change has RMSE 0.787 mm versus 0.611 mm for the kernel. Keep the JEPA and the simpler baselines. Stop the general superiority claim and preserve the original failures. The [decision audit](https://github.com/CLMNTGQ/probe-or-step/blob/main/headroom23/README.md) and [walking hold](https://github.com/CLMNTGQ/Demiurge/blob/main/prefix23/README.md) are independent. See [next steps](../nextstep.md), [AIDR-03](../AIDR/03-bound-what-identical-histories-can-reveal.md) and [Experiment note](JOURNAL.md#threshold-response-by-command).

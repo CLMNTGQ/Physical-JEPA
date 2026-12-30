@@ -29,6 +29,10 @@ At 0.50 m/s, [continuous source histories](https://github.com/CLMNTGQ/Physical-J
 | Does the learned response scale with the command? | The [difference-loss JEPA](https://github.com/CLMNTGQ/Physical-JEPA/blob/main/use23/README.md) improves on zero and the fixed teacher in 15/15 mode–speed cells. It leads every alternative in both blocks in 3/15 cells and 1/5 extreme-speed contrasts. The kernel wins the nominal mobile contrast. Keep the broad claim closed. |
 | Does buying information require a different first move? | [Probe-or-Step](https://github.com/CLMNTGQ/probe-or-step/blob/main/headroom23/README.md) verified that at least one free optimum is also optimal with both readings in all 78 nominal contexts for any prior. This uses the actual correction menus and independent midpoint bits. A five-point purchase helps in ten equal-prior stiffness cases. Stop the active-movement claim here. |
 
+### Capsule-JEPA · Physical-JEPA development only
+
+The [finite-memory pilot](capsule/README.md) reuses the fitted models and exposed guide families. At 32 bits the endpoint error stays within 1.4% of its uncompressed value. The original model still misses the effect of replacing the body on the mixed guide. Check whether the sign of that effect changes across training and evaluation ranges on the linear law. Distinguish compression losses from errors of the uncompressed composition rule. Earlier claims remain closed.
+
 ### Pending designs
 
 [Forecast exchange with Probe-or-Step](research/forecast-interface.md) and [centered alignment](research/centred-alignment-proposal.md) remain proposals. No training or transfer follows from their inclusion here.

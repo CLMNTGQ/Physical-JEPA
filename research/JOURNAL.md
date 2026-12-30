@@ -67,3 +67,9 @@ The latent comparison passed on both blocks. The forward response failed against
 Frozen predictions improved on zero and the fixed teacher in all fifteen mode–speed cells. They led all alternatives in both blocks in three cells and one of five speed contrasts. The main comparison remains closed.
 
 [use23](../use23/README.md) · [AUDIT](../use23/AUDIT.md)
+
+## Physical memory under a bit budget
+
+On two exposed guide panels, four bytes per object retained the JEPA endpoint error within 1.4%. Compressing the input traces instead required eight bytes to stay within the 5% tolerance across all larger budgets. The 16-bit candidate failed its comparison. A donor body reveals a mixed-panel failure even without compression. The post hoc law breakdown is descriptive.
+
+[Protocol](../capsule/DESIGN.md) · [Results and demo](../capsule/README.md) · [Follow-up](../capsule/AUDIT.md)
