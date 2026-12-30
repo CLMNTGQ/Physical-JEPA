@@ -1,25 +1,21 @@
-# 2. Separate the simulator from learned inference
+# ADR-0002 · Separate inference from simulation and paired evaluation
 
-Date: 2026-12-21
-
-## Status
-
-Accepted
+Study contract · First recorded 21 December 2026 · Reviewed 30 December 2026
 
 ## Context
 
-The simulator knows physical parameters and outcomes that a deployed predictor would never receive at the first choice.
+The simulator knows both possible outcomes, hidden material parameters and the pose. A joint inference call or a color-coded figure could silently reveal the answer.
 
 ## Decision
 
-Generate complete records offline. Present a restricted historical view to the learner and let an evaluator join it with future trajectories for scoring. Keep simulation, fitting, scoring and visualization in separate modules.
+Generate trajectories offline. Present one authorized history at a time to the frozen predictor. Compute signed differences, projections of true futures and paired scores only inside the evaluator. Separate explanatory renders from visual inputs and hold the visible material appearance fixed in vision controls.
 
-## Consequences
+## Consequences and review
 
-Prediction can be rerun without stepping physics. The data store contains privileged information, so masks and branch-index tests must guard the interface.
+Inference can be replayed independently. Recheck masking, sibling independence, image leakage and the independent score calculation whenever the inputs or evaluator change.
 
-**Evidence and related documents**
+## Evidence
 
-- [experiments/microduck/memory.py](../experiments/microduck/memory.py)
-- [experiments/microduck/check.py](../experiments/microduck/check.py)
-- [5f49d71 · 2026-12-21](https://github.com/CLMNTGQ/Physical-JEPA/commit/5f49d71317a85b6c58c004a89d6c01a6d4c8b25c)
+[Observation checks](../experiments/microduck/check.py) · [Visual control](../experiments/microduck/transfer.py) · [Projection checks](../experiments/microduck/projection_check.py)
+
+Original records · [ADR-0002](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/ADR/0002-separate-the-simulator-from-learned-inference.md) · [ADR-0010](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/ADR/0010-separate-explanatory-renders-from-model-inputs.md) · [ADR-0015](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/ADR/0015-separate-forecast-generation-from-projection-scoring.md)

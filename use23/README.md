@@ -1,6 +1,6 @@
 # Does JEPA predict how the spring response changes with speed?
 
-30 December 2026 · Cycle 23 · 5 January 2027 review · [Design](DESIGN.md) · [Decision](../AIDR/0029-score-threshold-response-by-command.md)
+30 December 2026 · Cycle 23 · 5 January 2027 review · [Design](DESIGN.md) · [Experiment note](../research/JOURNAL.md#threshold-response-by-command)
 
 **JEPA predicts a useful change at each speed. Its advantage over simpler predictors is local.** The difference-loss JEPA beats zero change and its fixed-teacher control in both blocks for all 15 mode–speed combinations. It has lower error than every alternative in both blocks for only three. When predicting the difference between the fastest and slowest responses, it leads in one of five modes. Keep the [failed primary comparisons](../research/mode-transfer.md) closed.
 

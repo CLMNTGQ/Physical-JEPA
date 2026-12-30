@@ -1,25 +1,21 @@
-# 16. Share MuJoCo outcomes without a runtime dependency
+# ADR-0016 · Share immutable MuJoCo results without a runtime dependency
 
-Date: 2026-12-21
-
-## Status
-
-Accepted
+Joint data contract · First recorded 21 December 2026 · Reviewed 30 December 2026
 
 ## Context
 
-The studies used the same robot with different starts, material settings and action menus. A distance-based value in one task could not justify a price in the other. The repositories must remain independently runnable.
+The two studies need comparable physical outcomes while retaining different input permissions. Importing the other checkout at runtime would couple reproducibility to its current state.
 
 ## Decision
 
-Pin the same robot, gait, BAM model, reset generator, surface grid, fork logic and evaluator schema in both repositories. Store compact, checksummed outcomes and independent scoring paths. Share the derived comparison tables by snapshot. Keep the two inference interfaces separate. Record all five goals, all tolerances and every price.
+Use checksummed file snapshots. Pin robot, controller, reset generator, surfaces, fork logic and evaluator schema for the shared bank. Compare implementation and data hashes before exchange. Each repository keeps an independent scorer and enforces its own input contract.
 
-## Consequences
+## Consequences and review
 
-The six shared data files and joint evaluations are reproducible without the other checkout. Copies can drift, so compare the implementation and bank hashes before any future exchange. The 48 exposed families remain development data. No predictor or hidden measurement crosses the study boundary.
+A shared bank retains its original exposure history. Sharing outcomes authorizes neither a forecast transfer nor a target observation. Revisit the format when action sequences, clocks, calibration lineage or roles change. This record is the common reference for both consumers.
 
-**Evidence and related documents**
+## Evidence
 
-- [Design recorded before integration](../sweep/DESIGN.md)
-- [Interface, counts and checksums](../sweep/README.md)
-- [Simulation](../sweep/integrate.py) and [joint evaluation](../sweep/joint.py)
+[Shared design](../sweep/DESIGN.md) · [Producer replay](../sweep/README.md) · [Joint scorer](../sweep/joint.py) · [Consumer replay](https://github.com/CLMNTGQ/probe-or-step/blob/main/sweep/README.md)
+
+Original records · [ADR-0016](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/ADR/0016-share-mujoco-outcomes-without-a-runtime-dependency.md) · [Probe-or-Step ADR-0015](https://github.com/CLMNTGQ/probe-or-step/blob/07e424f136c0280404a8012cb564728bc7473f19/ADR/0015-share-mujoco-outcomes-without-a-runtime-dependency.md)

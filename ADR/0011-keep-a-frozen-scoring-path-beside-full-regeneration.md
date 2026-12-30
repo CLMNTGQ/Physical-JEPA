@@ -1,27 +1,21 @@
-# 11. Keep a frozen scoring path beside full regeneration
+# ADR-0011 · Support frozen scoring and complete regeneration
 
-Date: 2026-12-21
-
-## Status
-
-Accepted
+Reproducibility · First recorded 21 December 2026 · Reviewed 30 December 2026
 
 ## Context
 
-Reintegrating every step and retraining every fit would make a routine numerical audit unnecessarily expensive.
+A single path through simulation and learning makes routine audits expensive. Aggregate scores alone cannot reveal which actions actually loaded a surface or how fits varied.
 
 ## Decision
 
-Store family hashes and result tables in Git. Keep the 448 generated family files, neutral frames, transforms and 30 fitted state dictionaries in a checksum-verified external archive. Support separate run and score commands.
+Provide separate generation and scoring paths. Retain family and per-fit forecast hashes, trajectories or verified archive references, observed contacts, failures and per-family losses. Freeze predictions before matched mechanical comparisons. Record the sensor clock and contact definition with each bank.
 
-## Consequences
+## Consequences and review
 
-The unpacked archive reproduced the 18 CSV tables and the time-course figure on the recorded machine. Cross-platform graphics and floating point differences still require inspection. Archive access is needed for the shortcut.
+Recomputing a score checks the arithmetic. Recovering a trajectory or inspecting the input boundary may require the original archive or full regeneration. Review the replay contract before changing storage, sampling or the scored quantity.
 
-**Evidence and related documents**
+## Evidence
 
-- [experiments/microduck/reproduce.sh](../experiments/microduck/reproduce.sh)
-- [results/microduck/families.csv](../results/microduck/families.csv)
-- [research/microduck-results.md](../research/microduck-results.md)
-- [5f49d71 · 2026-12-21](https://github.com/CLMNTGQ/Physical-JEPA/commit/5f49d71317a85b6c58c004a89d6c01a6d4c8b25c)
-- [c4370d9 · 2026-12-21](https://github.com/CLMNTGQ/Physical-JEPA/commit/c4370d9b4c7d4086c0520d5d4e13a4fe0e720d35)
+[Robot replay](../experiments/microduck/reproduce.sh) · [Guide replay](../mode_test/README.md) · [Frozen forecasts](../use23/README.md)
+
+Original records · [ADR-0011](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/ADR/0011-keep-a-frozen-scoring-path-beside-full-regeneration.md) · [ADR-0009](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/ADR/0009-count-physical-contacts-and-preserve-full-trajectories.md) · [ADR-0021](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/ADR/0021-freeze-guide-forecasts.md)

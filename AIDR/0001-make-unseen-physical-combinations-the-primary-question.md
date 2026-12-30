@@ -1,26 +1,21 @@
-# 1. Make unseen physical combinations the primary question
+# AIDR-0001 · Predict an unseen body–environment pair before any target experience
 
-Date: 2026-12-21
-
-## Status
-
-Accepted
+Primary research question · First recorded 21 December 2026 · Reviewed 30 December 2026
 
 ## Context
 
-High planning accuracy can arise from the goal distribution or decoder while the world model has learnt little about physical interactions.
+Goal geometry, a strong decoder or a calibration trial on the target can improve decisions without demonstrating recombination of physical experience.
 
 ## Decision
 
-At the first decision fix the weights and allow no transition, calibration or probe on the target load–scene pair. Evaluate action-conditioned futures directly. Treat planning regret as a separate readout.
+Fix the model before the first choice. Allow only reference interactions on other pairs. Exclude target transitions, calibration and probes. Evaluate action-conditioned physical futures directly. For transfer to a new movement, withhold its examples on the queried body and separate observation, template and outcome resets.
 
-## Consequences
+## Consequences and review
 
-A useful model must transfer evidence from other interactions. A better cost decoder alone cannot establish the central claim. New target feedback belongs to the companion study.
+Report planning regret separately. Label exact-load and paired-template controls as privileged. Any permission to observe the target changes the question and requires an explicit review of the study boundary.
 
-**Evidence and related documents**
+## Evidence
 
-- [AGENTS.md](../AGENTS.md)
-- [research/direction-a.md](../research/direction-a.md)
-- [5fdad36 · 2026-12-16](https://github.com/CLMNTGQ/Physical-JEPA/commit/5fdad367b205004035471ca5056a25b8a688268a)
-- [19ca51c · 2026-12-17](https://github.com/CLMNTGQ/Physical-JEPA/commit/19ca51c05885566a80c9401fb6260ac360a1a165)
+[Research direction](../research/direction-a.md) · [Body and action controls](../research/body-forecast.md) · [Exposure checks](../ADR/0018-isolate-source-inputs-and-audit-exposure.md)
+
+Original records · [AIDR-0001](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/AIDR/0001-make-unseen-physical-combinations-the-primary-question.md) · [AIDR-0025](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/AIDR/0025-require-action-transfer-controls.md)

@@ -4,7 +4,7 @@
 
 **Simulation limitation.** The [motor audit](../sweep/MOTOR-AUDIT.md) found a friction indexing error in the original dynamics. All 16 sampled trajectories changed under the corrected lookup. The scores below describe the historical version only.
 
-[Replay design](switch-replay-design.md) · [Forecast design](switch-design.md) · [Decision](../AIDR/0022-test-observations-after-a-switch.md) · [All scores](../sweep/switch/summary.csv)
+[Replay design](switch-replay-design.md) · [Forecast design](switch-design.md) · [Historical stop](../docs/decision-history.md#stopped-low-rank-correction) · [All scores](../sweep/switch/summary.csv)
 
 **Stop the current correction.** It predicts part of the change in terminal position when the robot switches commands. At 1,600 ms its sensor error is 0.90381, against 0.90132 for predicting that the floor has no effect on the switch. Ordinary position error also increases. Both requirements were set before this scoring run in the recovered development design. It was local, with no external preregistration.
 

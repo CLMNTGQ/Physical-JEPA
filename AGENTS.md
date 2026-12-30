@@ -29,3 +29,7 @@ For Physical-JEPA, predict the signed floor effect before any target-pair experi
 ## Controlled development · 29 December 2026
 
 The approved pivot permits fitting and evaluating JEPA variants on isolated controlled systems independently of walking qualification. Preserve the off-pair input boundary, genuine predictive embedding objective, matched direct controls, physical identification and negative results. Document exploratory comparisons separately from planned tests. Do not promote the guide result to a robot, decision or general superiority claim.
+
+## Decision records · 30 December 2026
+
+Follow the [recording rules](CONTRIBUTING.md). Reserve ADR or AIDR for consequential choices with a durable effect on architecture, evidence or permission to proceed. Update an existing decision when its scope already covers the change. Put experiments and outcomes in [the notes](research/JOURNAL.md) or the relevant study journal. Keep proposals in [the plan](nextstep.md). A research cycle does not require a new decision record. Preserve earlier evidence and retired numbers.

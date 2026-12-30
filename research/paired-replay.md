@@ -1,6 +1,6 @@
 # Does the paired JEPA preserve a change of floor?
 
-22 December 2026 · [Design and scope amendment](paired-replay-design.md) · [Frozen model](jepa-architecture.md) · [Decision](../AIDR/0020-audit-the-frozen-sensor-target.md)
+22 December 2026 · [Design and scope amendment](paired-replay-design.md) · [Frozen model](jepa-architecture.md) · [Experiment note](JOURNAL.md#frozen-target-audit)
 
 **Decision.** Keep the negative benchmark. The source arc carries a detectable floor signal. Even with the actual future, the frozen target encoder and its reader recover the signed change less accurately than direct XY prediction from source walks. The ordinary JEPA further attenuates the response. A larger predictor alone has a weak justification.
 

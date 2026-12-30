@@ -10,7 +10,7 @@ The first study found that a shared reference can affect a decision. A proposed 
 
 **Cycle 23 separates short-history ambiguity from full-history forecast error.** Two systems in the [opposite-law search](../ambiguity23/README.md) differ by 11.25 mm on the 200 ms signed response. With 40 ms of reference history, even the posterior mean under a known equal-prior mixture has 4.77 mm RMSE on this selected pair. At 60 ms the same pair is readily distinguishable. At 500 ms a parameter-free linearity test detects the switch on every exposed on-law call. This establishes no general parameter identifiability.
 
-The [frozen forecast audit](../use23/README.md) finds a useful threshold response in all fifteen mode–speed comparisons. Only three lead all alternatives in both blocks. At nominal coupling the predicted fastest-minus-slowest change has RMSE 0.787 mm versus 0.611 mm for the kernel. Keep the JEPA and the simpler baselines. Stop the general superiority claim and preserve the original failures. The [decision audit](https://github.com/CLMNTGQ/probe-or-step/blob/main/headroom23/README.md) and [walking hold](https://github.com/CLMNTGQ/Demiurge/blob/main/prefix23/README.md) are independent. See [next steps](../nextstep.md), [ADR 22](../ADR/0022-separate-law-detection-from-response.md) and [AIDR 29](../AIDR/0029-score-threshold-response-by-command.md).
+The [frozen forecast audit](../use23/README.md) finds a useful threshold response in all fifteen mode–speed comparisons. Only three lead all alternatives in both blocks. At nominal coupling the predicted fastest-minus-slowest change has RMSE 0.787 mm versus 0.611 mm for the kernel. Keep the JEPA and the simpler baselines. Stop the general superiority claim and preserve the original failures. The [decision audit](https://github.com/CLMNTGQ/probe-or-step/blob/main/headroom23/README.md) and [walking hold](https://github.com/CLMNTGQ/Demiurge/blob/main/prefix23/README.md) are independent. See [next steps](../nextstep.md), [AIDR-0006](../AIDR/0006-bound-what-identical-histories-can-reveal.md) and [Experiment note](JOURNAL.md#threshold-response-by-command).
 
 ## Earlier decision · 29 December 2026
 
@@ -24,7 +24,7 @@ The [controlled physical pilot](fixture-learning.md) tested persistence, interve
 
 ## Earlier decision · 28 December 2026
 
-The [amplitude test](amplitude.md) rules out global reweighting of the two frozen contributions as a sufficient repair. Even allowing the actual teacher code from the scored launch leaves 4.036 mm of effect error against 3.744 mm for direct XY. The secondary action gaps leave some room under hindsight scaling. No usable improvement follows. Keep [AIDR-0026](../AIDR/0026-isolate-physical-action-response.md).
+The [amplitude test](amplitude.md) rules out global reweighting of the two frozen contributions as a sufficient repair. Even allowing the actual teacher code from the scored launch leaves 4.036 mm of effect error against 3.744 mm for direct XY. The secondary action gaps leave some room under hindsight scaling. No usable improvement follows. Keep [AIDR-0003](../AIDR/0003-disentangle-predictor-accuracy-from-decoder-compatibility.md).
 
 The [frozen command intervention](command-routing.md) separates the action supplied to the predictor from the action selecting its reader. Averaging the predictor's response across commands leaves 0.689 mm of predicted gap variation against 0.695 mm intact. The correct command helps slightly in the teacher's coordinates. Its gain in physical gap accuracy reverses between the two family blocks. Keep both interventions and direct XY in the next qualified comparison. No learned advantage has been established.
 
@@ -38,11 +38,11 @@ The [body reference comparison](body-reference.md) recovers much of that loss by
 
 ## Previous decision · 28 December 2026
 
-The [centred interaction audit](centred.md) finds no transferable advantage over zero. [INTACT and SADL](intact-sadl.md) motivate testing whether action recognition survives differencing and whether predictions lose variation. The forecasts have a lower effective rank even against the teacher averaged over both launches. This alone cannot establish loss of a useful signal. Before testing [cross-launch alignment](../AIDR/0024-test-centred-interaction-alignment.md), require both load interaction and action-specific repeatability above step sensitivity. The [new contract](../ADR/0019-project-crossing-factors.md) is synthetic only. No training.
+The [centred interaction audit](centred.md) finds no transferable advantage over zero. [INTACT and SADL](intact-sadl.md) motivate testing whether action recognition survives differencing and whether predictions lose variation. The forecasts have a lower effective rank even against the teacher averaged over both launches. This alone cannot establish loss of a useful signal. Before testing [cross-launch alignment](centred-alignment-proposal.md), require both load interaction and action-specific repeatability above step sensitivity. The [new contract](../ADR/0018-isolate-source-inputs-and-audit-exposure.md) is synthetic only. No training.
 
 ## Previous decision · 27 December 2026
 
-The [historical interaction audit](interaction.md) finds that a reader on the actual sensor future beats zero only on the matching launch. The EMA target and reader fail even with privileged access. Predicted effects shrink toward zero. Keep the five exports frozen. Require a qualified simulator and evidence of a stable cross-launch response before changing the target. [AIDR-0023](../AIDR/0023-check-load-interactions-before-training.md)
+The [historical interaction audit](interaction.md) finds that a reader on the actual sensor future beats zero only on the matching launch. The EMA target and reader fail even with privileged access. Predicted effects shrink toward zero. Keep the five exports frozen. Require a qualified simulator and evidence of a stable cross-launch response before changing the target. [AIDR-0015](../AIDR/0015-report-the-signed-material-intervention-alongside-ordinary-walking.md)
 
 ## Previous decision · 27 December 2026
 
@@ -52,7 +52,7 @@ The [matched payload experiment](body.md) found a repeatable component of the ob
 
 **Stop the tested switch correction.** The [historical switch study](switch.md) fills the observation gap for 14 command changes. The repeatable correction misses the zero-effect sensor control at 1,600 ms and increases ordinary XY error. A correction fitted without the JEPA predictor term obtains similar results. The gain on a secondary position contrast does not establish a contribution from that predictor.
 
-Keep the five trained JEPA exports frozen. A [nested calibration check](switch-scale.md) improves the correction over zero but favors direct regression on both family blocks. The next proposed comparison isolates whether the direct forecast needs the body–floor interaction, using matched calibration and a test of the difference across loads. Keep the 60 + 20 archive separate from any 50 + 70 policy. [AIDR-0022](../AIDR/0022-test-observations-after-a-switch.md) · [Joint plan](../nextstep.md)
+Keep the five trained JEPA exports frozen. A [nested calibration check](switch-scale.md) improves the correction over zero but favors direct regression on both family blocks. The next proposed comparison isolates whether the direct forecast needs the body–floor interaction, using matched calibration and a test of the difference across loads. Keep the 60 + 20 archive separate from any 50 + 70 policy. [Historical stop](../docs/decision-history.md#stopped-low-rank-correction) · [Joint plan](../nextstep.md)
 
 ## Previous decision · 23 December 2026
 

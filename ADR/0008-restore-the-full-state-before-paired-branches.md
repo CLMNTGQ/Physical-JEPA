@@ -1,25 +1,21 @@
-# 8. Restore the full state before paired branches
+# ADR-0008 · Restore complete state before counterfactual branches
 
-Date: 2026-12-21
-
-## Status
-
-Accepted
+Robot reference · First recorded 21 December 2026 · Reviewed 30 December 2026
 
 ## Context
 
-A copied pose alone loses actuator history, walking policy state and pending commands. Such differences could masquerade as a floor effect.
+Restoring a pose alone leaves actuator memory, queued commands and random draws from another future. Those differences can masquerade as a material effect.
 
 ## Decision
 
-Settle each historical edge with its own reset, then preserve MuJoCo data, motor targets and torques, command delay queue and random state, policy action and mutable friction terms. Restore before every command and tile branch.
+Settle each reference edge from its own reset. Restore MuJoCo and mutable physical state, targets, torques, policy memory, command delays and random state before each matched command or surface branch. Keep reset ancestry with the evaluator.
 
-## Consequences
+## Consequences and review
 
-Differences before the first far-tile contact are an integrity failure. Reverse-order and repeat replays check for contamination, at the cost of extra stored state during generation.
+Reject differences before a physical intervention can act. Test repeated replay and reversed branch order after every change to stored state, delay handling or the controller.
 
-**Evidence and related documents**
+## Evidence
 
-- [experiments/microduck/simulator.py](../experiments/microduck/simulator.py)
-- [experiments/microduck/check.py](../experiments/microduck/check.py)
-- [5f49d71 · 2026-12-21](https://github.com/CLMNTGQ/Physical-JEPA/commit/5f49d71317a85b6c58c004a89d6c01a6d4c8b25c)
+[Simulation](../experiments/microduck/simulator.py) · [Replay checks](../experiments/microduck/check.py)
+
+Original records · [ADR-0008](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/ADR/0008-restore-the-full-state-before-paired-branches.md)

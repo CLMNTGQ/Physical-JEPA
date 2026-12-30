@@ -1,26 +1,21 @@
-# 12. Keep prediction and paid measurement as separate studies
+# ADR-0012 · Separate first forecasts from paid observations
 
-Date: 2026-12-21
-
-## Status
-
-Accepted
+Study boundary · First recorded 21 December 2026 · Reviewed 30 December 2026
 
 ## Context
 
-An observation from the target pair would invalidate this project's first prediction. Probe-or-Step deliberately studies acquiring such information.
+A target-pair reading would invalidate a first forecast and can be legitimate evidence after a decision to move. A single shared outcome contract would obscure that distinction.
 
 ## Decision
 
-Retain two repositories, seed ledgers and outcome contracts. Reuse compatible robot and actuator conventions. Keep the historical studies independently reproducible and link the companion paper from the new series layout.
+Keep Physical-JEPA responsible for action-conditioned forecasts before any target experience. Probe-or-Step owns the timing and price of access and the correction decision. Keep distinct repositories, exposure ledgers and evaluation contracts. Shared conventions do not imply shared weights.
 
-## Consequences
+## Consequences and review
 
-Model or data transfer is an explicit future experiment. Shared assets alone do not justify pooling results or claiming an integrated controller.
+Any transfer requires compatible clocks, actions, packet semantics and independent evidence of decision value. Review the boundary before a controller uses a forecast in a correction branch.
 
-**Evidence and related documents**
+## Evidence
 
-- [research/microduck-design.md](../research/microduck-design.md)
-- [research/microduck-results.md](../research/microduck-results.md)
-- [e45eb96 · 2026-12-21](https://github.com/CLMNTGQ/Physical-JEPA/commit/e45eb9625860bb5a719166362e72329df795638a)
-- [c4370d9 · 2026-12-21](https://github.com/CLMNTGQ/Physical-JEPA/commit/c4370d9b4c7d4086c0520d5d4e13a4fe0e720d35)
+[Prediction objective](../AIDR/0001-make-unseen-physical-combinations-the-primary-question.md) · [Decision ownership](https://github.com/CLMNTGQ/probe-or-step/blob/main/ADR/0011-separate-the-measurement-study-from-the-prediction-study.md) · [Development plan](../nextstep.md)
+
+Original records · [ADR-0012](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/ADR/0012-keep-prediction-and-paid-measurement-as-separate-studies.md)

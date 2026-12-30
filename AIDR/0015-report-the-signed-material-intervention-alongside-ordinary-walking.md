@@ -1,26 +1,21 @@
-# 15. Report the signed material intervention alongside ordinary walking
+# AIDR-0015 · Measure signed physical effects and their interactions
 
-Date: 2026-12-21
-
-## Status
-
-Accepted
+Physical evaluation · First recorded 21 December 2026 · Reviewed 30 December 2026
 
 ## Context
 
-A controller can predict most of the gait from a command while missing the response to changing the floor.
+A forecast can reproduce the average gait while missing the effect of changing the support. Correct marginal magnitudes can conceal an incorrect sign.
 
 ## Decision
 
-Predict each tile independently, then pair outputs for evaluation. Distinguish the RMS magnitude of each response from the RMSE of predicted minus measured signed differences. Report command 2 as a contact diagnostic alongside all actions, with zero and ridge controls.
+Predict each support independently. Form signed differences in the evaluator. Report RMS response magnitude, signed-effect RMSE and ordinary trajectory accuracy separately. Compare against zero and linear prediction. For a load interaction, difference the support effects across matched loads and verify repeatability across launches before fitting.
 
-## Consequences
+## Consequences and review
 
-Measured and predicted magnitudes are 5.242 and 1.255 mm. Signed change RMSE is 5.434 mm versus 4.635 mm for ridge. The difference of magnitudes is not the signed prediction error. This diagnostic cannot replace the primary result.
+Report action dependence separately from a common offset. A contact diagnostic cannot replace the registered energy comparison. Review the target if the physical intervention, error units or independent launch definition changes.
 
-**Evidence and related documents**
+## Evidence
 
-- [results/microduck/time_course.csv](../results/microduck/time_course.csv)
-- [results/microduck/tile_effect.csv](../results/microduck/tile_effect.csv)
-- [results/microduck/actions.csv](../results/microduck/actions.csv)
-- [c4370d9 · 2026-12-21](https://github.com/CLMNTGQ/Physical-JEPA/commit/c4370d9b4c7d4086c0520d5d4e13a4fe0e720d35)
+[Interaction analysis](../research/interaction.md) · [Load controls](../research/body.md) · [Historical criterion](0013-keep-the-failed-primary-energy-comparison.md)
+
+Original records · [AIDR-0015](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/AIDR/0015-report-the-signed-material-intervention-alongside-ordinary-walking.md) · [AIDR-0023](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/AIDR/0023-check-load-interactions-before-training.md)

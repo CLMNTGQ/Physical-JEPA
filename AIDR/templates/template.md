@@ -1,23 +1,19 @@
-# NUMBER. TITLE
+# AIDR-NNNN · State the choice in one sentence
 
-Date: DATE
-
-## Status
-
-STATUS
+Scope and status · Date recorded · Last review
 
 ## Context
 
-What physical prediction or decision is at stake? Which simpler method could explain the effect?
+Which evidence, target, baseline, acceptance rule or stopping condition changes the scientific conclusion? Explain the cost of the strongest alternative.
 
 ## Decision
 
-State the admissible evidence, model or intervention, comparator, unit of analysis, metric, split and decision rule.
+State the binding rule, who applies it and the limits of its scope.
 
-## Consequences
+## Consequences and review
 
-Report the observed or expected effect, uncertainty, limitations and stopping condition. Distinguish development from confirmation and simulation from hardware.
+What changes for future work? Which observation or compatibility change would justify reopening this choice?
 
-**Evidence and related documents**
+## Evidence
 
-- Link the relevant protocol, implementation, results and any earlier record.
+Link the protocol, checks and results. Link any earlier decision in both directions. Keep experiment settings and detailed outcomes in their own records.

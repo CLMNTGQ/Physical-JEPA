@@ -1,28 +1,21 @@
-# 4. Represent observations as a graph of load and scene pairs
+# ADR-0004 · Represent experience as a graph of observed pairs
 
-Date: 2026-12-21
-
-## Status
-
-Accepted
+Representation contract · First recorded 21 December 2026 · Reviewed 30 December 2026
 
 ## Context
 
-A bag of observations hides which interactions link the target body to the target environment. Repeated and partially shared histories can be mistaken for independent ones.
+An unordered bag hides how a body and support connect through reference pairs. Repetition can also inflate the apparent number of independent interactions.
 
 ## Decision
 
-Represent each observed pair as an edge. Provide the ordered path to the model. Reserve the queried edge for the evaluator. Encode distinct, shared, repeated and duplicated routes separately.
+Represent a measured body–scene pair as an edge. Provide ordered paths while reserving the query edge for evaluation. Distinguish exact copies, repeated routes with fresh resets, overlapping paths and disjoint routes. Preserve their provenance for analysis.
 
-## Consequences
+## Consequences and review
 
-The reader can inspect precisely which physical evidence changes. The model receives the path order, so storage permutation alone cannot establish learned graph traversal.
+Path order is supplied to the model. Reordering storage alone cannot demonstrate learned traversal. Revisit the representation when adding an observation role or changing what constitutes independent evidence.
 
-**Evidence and related documents**
+## Evidence
 
-- [experiments/microduck/bank.py](../experiments/microduck/bank.py)
-- [experiments/microduck/memory.py](../experiments/microduck/memory.py)
-- [dd6d1ad · 2026-12-17](https://github.com/CLMNTGQ/Physical-JEPA/commit/dd6d1ad431e71371842e625f8c4b218779dc2353)
-- [b954b0f · 2026-12-17](https://github.com/CLMNTGQ/Physical-JEPA/commit/b954b0f1869fcba8eafd765d78c97f9c3419252a)
-- [431ef52 · 2026-12-17](https://github.com/CLMNTGQ/Physical-JEPA/commit/431ef52afda50f950ff587e2f3dfced9e9db3a80)
-- [5f49d71 · 2026-12-21](https://github.com/CLMNTGQ/Physical-JEPA/commit/5f49d71317a85b6c58c004a89d6c01a6d4c8b25c)
+[Bank construction](../experiments/microduck/bank.py) · [Path reader](../experiments/microduck/memory.py) · [Dependence controls](../research/evidence-lock.md)
+
+Original records · [ADR-0004](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/ADR/0004-represent-observations-as-a-graph-of-load-and-scene-pairs.md) · [AIDR-0005](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/AIDR/0005-distinguish-repeated-from-independent-evidence.md)

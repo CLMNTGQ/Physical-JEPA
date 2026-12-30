@@ -1,29 +1,21 @@
-# 5. Use MicroDuck in MuJoCo for the active empirical suite
+# ADR-0005 · Use a pinned MicroDuck stack for robot experiments
 
-Date: 2026-12-21
-
-## Status
-
-Accepted
-
-Supersedes [ADR-0003](0003-run-the-first-mechanics-studies-on-reduced-systems.md)
+Robot reference · release on hold · First recorded 21 December 2026 · Reviewed 30 December 2026
 
 ## Context
 
-The previous analytical controls have no closed-loop gait and cannot test actual foot engagement with a second tile.
+Reduced mechanisms isolate physical questions but cannot establish closed-loop gait or foot engagement. A change to the robot, gait checkpoint or servo model can change both.
 
 ## Decision
 
-Use Pollen Robotics’ ground-contact MicroDuck MJCF, BAM M6 actuators and velstand v10 with MuJoCo 3.10.0. Carry over research questions as walking experiments. Archive the earlier mechanisms, their proofs and their own scores.
+Use the Pollen Robotics ground-contact MicroDuck model, BAM M6 actuators and velstand v10 under MuJoCo for robot evidence. Pin external archives and the ONNX policy by revision and digest outside Git. Keep each collection’s versions, gains, clocks and lag in its own manifest.
 
-## Consequences
+## Consequences and review
 
-All active comparisons share the same robot physics. Translation changes the task, invalidating a numerical comparison to the old grasp and spring results. Hardware performance remains unknown.
+The robot suite superseded the initial reduced-system reference. Later guided experiments have separate qualification. A stack change requires replay and an explicit compatibility review before combining results. Preserve asset attribution.
 
-**Evidence and related documents**
+## Evidence
 
-- [research/microduck-design.md](../research/microduck-design.md)
-- [research/microduck-results.md](../research/microduck-results.md)
-- [e45eb96 · 2026-12-21](https://github.com/CLMNTGQ/Physical-JEPA/commit/e45eb9625860bb5a719166362e72329df795638a)
-- [5f49d71 · 2026-12-21](https://github.com/CLMNTGQ/Physical-JEPA/commit/5f49d71317a85b6c58c004a89d6c01a6d4c8b25c)
-- [c4370d9 · 2026-12-21](https://github.com/CLMNTGQ/Physical-JEPA/commit/c4370d9b4c7d4086c0520d5d4e13a4fe0e720d35)
+[Robot design](../research/microduck-design.md) · [Asset verification](../experiments/microduck/fetch.sh) · [Guided systems](0023-separate-controlled-guides.md)
+
+Original records · [ADR-0005](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/ADR/0005-use-microduck-in-mujoco-for-the-active-empirical-suite.md) · [ADR-0006](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/ADR/0006-pin-policy-and-actuator-dependencies-outside-git.md)

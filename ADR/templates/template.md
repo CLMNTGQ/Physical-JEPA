@@ -1,23 +1,19 @@
-# NUMBER. TITLE
+# ADR-NNNN · State the choice in one sentence
 
-Date: DATE
-
-## Status
-
-STATUS
+Scope and status · Date recorded · Last review
 
 ## Context
 
-What component boundary, operating constraint or reproducibility problem prompted this choice? Which alternatives were feasible?
+Which component boundary, compatibility guarantee or qualification condition changes? Explain the cost of the strongest alternative.
 
 ## Decision
 
-Describe the component, its contract, the chosen option and how to verify it.
+State the binding rule, who applies it and the limits of its scope.
 
-## Consequences
+## Consequences and review
 
-State the trade-off, failure mode, operational cost and circumstances that would justify revisiting this choice.
+What changes for future work? Which observation or compatibility change would justify reopening this choice?
 
-**Evidence and related documents**
+## Evidence
 
-- Link the relevant protocol, implementation, results and any earlier record.
+Link the protocol, checks and results. Link any earlier decision in both directions. Keep experiment settings and detailed outcomes in their own records.

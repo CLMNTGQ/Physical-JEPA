@@ -13,7 +13,7 @@ The [historical result](centred.md) motivates four possible mechanisms. Keep sig
 | H3. A change of load engages a second stiffness regime. | Smooth dynamics or preparation alone explain the interaction. | Compare the same loads with and without the extra spring. Verify actual threshold crossing, impulse and compression separately with the evaluator. Persistence without engagement weakens the mechanism. Measure history separately at fixed material. |
 | H4. The model preserves which command changes the response. | A common shift, command template or ordinary inverse model suffices. | Require both Γ and R to repeat above step sensitivity. Keep d primary and protect XY. Require R improvement over ordinary JEPA and retain shifted, shuffled and masked controls. Reject a gain confined to same-launch reading or action recognition. |
 
-For a future qualified test use the [frozen scope and decision sequence](../nextstep.md) and [proposed alignment ablation](../AIDR/0024-test-centred-interaction-alignment.md). Freeze useful margins, ordinary XY tolerance and adequately powered family counts before collecting study outcomes. No significance tests on deterministic controls.
+For a future qualified test use the [frozen scope and decision sequence](../nextstep.md) and [proposed alignment ablation](centred-alignment-proposal.md). Freeze useful margins, ordinary XY tolerance and adequately powered family counts before collecting study outcomes. No significance tests on deterministic controls.
 
 ## A. Analytical mechanism check
 

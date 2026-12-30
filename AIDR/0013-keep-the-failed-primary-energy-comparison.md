@@ -1,27 +1,21 @@
-# 13. Keep the failed primary energy comparison
+# AIDR-0013 · Preserve the failed primary energy comparison
 
-Date: 2026-12-21
-
-## Status
-
-Accepted
+Historical benchmark · closed · First recorded 21 December 2026 · Reviewed 30 December 2026
 
 ## Context
 
-Mean trajectory error and probabilistic action-contrast quality can rank models differently. Post hoc metric selection would obscure the hypothesis.
+Changing the primary outcome after inspecting results would erase the distinction between probabilistic command contrasts and ordinary trajectory error.
 
 ## Decision
 
-Use command 0 as the reference for seven standardized action contrasts. Require at least 5% gain against both command weighting and direct prediction, positive lower 95% limits, four of five paired wins for each and lower trajectory error than the action mean. Resample whole families and paired fits.
+Keep the original seven standardized contrasts against command 0. Require at least 5% improvement over both command weighting and direct prediction, positive lower 95% limits, four of five paired wins against each, and lower trajectory error than the action mean. Resample whole families and paired fits.
 
-## Consequences
+## Consequences and review
 
-Neither primary comparison passes. The gain against direct prediction is about 0.44%. The sensor gate and command gate are effectively tied. Comparisons with deterministic ridge and retrieval require separate point metrics.
+The original comparison failed. Later signed-effect and deterministic diagnostics cannot replace it. A new primary requires a separate prospective design and independent evidence. Keep this failure visible when reporting successors.
 
-**Evidence and related documents**
+## Evidence
 
-- [research/microduck-design.md](../research/microduck-design.md)
-- [results/microduck/paired.csv](../results/microduck/paired.csv)
-- [results/microduck/mean.csv](../results/microduck/mean.csv)
-- [e45eb96 · 2026-12-21](https://github.com/CLMNTGQ/Physical-JEPA/commit/e45eb9625860bb5a719166362e72329df795638a)
-- [c4370d9 · 2026-12-21](https://github.com/CLMNTGQ/Physical-JEPA/commit/c4370d9b4c7d4086c0520d5d4e13a4fe0e720d35)
+[Original design](../research/microduck-design.md) · [Benchmark results](../research/microduck-results.md) · [Signed effect](0015-report-the-signed-material-intervention-alongside-ordinary-walking.md)
+
+Original records · [AIDR-0013](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/AIDR/0013-keep-the-failed-primary-energy-comparison.md)

@@ -1,6 +1,6 @@
 # What can a history reveal about a new contact?
 
-28 December 2026 · [Protocol and four hypotheses](hidden-state-design.md) · [Evaluation boundary](../ADR/0020-separate-material-and-state-evidence.md) · [Earlier robot audit](centred.md)
+28 December 2026 · [Protocol and four hypotheses](hidden-state-design.md) · [Evaluation boundary](../AIDR/0006-bound-what-identical-histories-can-reveal.md) · [Earlier robot audit](centred.md)
 
 **A history helps identify the state of a particular support only if it carries information about that preparation.** A second obstacle appears even when motion after contact is visible. Two trajectories may differ reliably at fixed load, yet their difference may be hard to interpret at another load. These are development diagnostics. No JEPA was trained, no study targets were generated and no robot transfer follows.
 
@@ -55,7 +55,7 @@ The checker consumes the [pinned evaluator tables](https://github.com/CLMNTGQ/De
 - **29 December · H1 and H2.** Retain the preparation link as an explicit control. Before claiming that a model predicts the current hidden state, identify a legal source observation linked to it. Otherwise target the response averaged over launches and report the remaining ambiguity.
 - **2 January · conditional on instrumentation.** Check whether estimating body load from a separate reference helps normalize the response. Compare a load-only normalization, a fitted mechanics filter and the unchanged reader. Preserve both held extremes, all cutoffs and the elastic null. A lower error only on the middle load fails transfer.
 - **5 January · conditional on simulation.** Check H3 and H4 with the registered two-load, two-support, two-launch designs, including disabled spring and memory controls. Keep the eight commands and the primary signed floor effect. Require repeatability above step sensitivity for Γ and R and audit source access separately.
-- **12 January · review only.** Consider the [cross-launch ablation](../AIDR/0024-test-centred-interaction-alignment.md) only after qualification, observable sources and a powered comparison. The [frozen JEPA](centred.md) still lacks an advantage. Information acquired after movement belongs to the decision study under its own cost and timing rules.
+- **12 January · review only.** Consider the [cross-launch ablation](centred-alignment-proposal.md) only after qualification, observable sources and a powered comparison. The [frozen JEPA](centred.md) still lacks an advantage. Information acquired after movement belongs to the decision study under its own cost and timing rules.
 
 ## Follow-up on the two fixtures
 

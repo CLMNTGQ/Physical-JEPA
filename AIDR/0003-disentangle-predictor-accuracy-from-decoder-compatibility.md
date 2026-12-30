@@ -1,32 +1,21 @@
-# 3. Disentangle predictor accuracy from decoder compatibility
+# AIDR-0003 · Separate the predictor’s contribution from the reader’s
 
-Date: 2026-12-21
-
-## Status
-
-Accepted
+Attribution rule · First recorded 21 December 2026 · Reviewed 30 December 2026
 
 ## Context
 
-A new predictor changes the distribution seen by a decoder trained on earlier forecasts. Substituting true futures may therefore raise regret.
+A decoder can compensate for a weak forecast or fail because a new predictor changes its input distribution. A command-specific reader can also inject action information.
 
 ## Decision
 
-Compare an initial predictor, the updated predictor with the original decoder, a matched decoder refit and privileged substitution. On MicroDuck repeat at widths 1, 8, 16 and 32 for 0.8 s and 1.6 s futures, with sensor and image histories.
+Compare the original and updated predictors under a common frozen reader. Report a matched refit separately. When projection is involved, pass both true futures and a training-only linear baseline through the same basis. With command-specific readers, change the predictor’s command while holding the reader fixed.
 
-## Consequences
+## Consequences and review
 
-The update lowers latent MSE in 15 of 24 configurations. Regret can move either way. Substituted truth diagnoses mismatch and is excluded from deployed rankings.
+Keep true-future diagnostics outside deployed rankings. Credit the predictor only for gains that survive these controls in physical units. Reassess whenever the target space, reader or command routing changes.
 
-**Evidence and related documents**
+## Evidence
 
-- [experiments/microduck/transfer.py](../experiments/microduck/transfer.py)
-- [results/microduck/transfer.csv](../results/microduck/transfer.csv)
-- [results/microduck/decisions.csv](../results/microduck/decisions.csv)
-- [9535bae · 2026-12-16](https://github.com/CLMNTGQ/Physical-JEPA/commit/9535bae918ac4bc1c28be75870a7e57cf3a07169)
-- [cd9bf2d · 2026-12-16](https://github.com/CLMNTGQ/Physical-JEPA/commit/cd9bf2d0646b572d6de54ce9aedc92297598a979)
-- [2d3d050 · 2026-12-16](https://github.com/CLMNTGQ/Physical-JEPA/commit/2d3d0500cf2d68add998011521a48ba554e2410f)
-- [75ccdff · 2026-12-16](https://github.com/CLMNTGQ/Physical-JEPA/commit/75ccdff8dbc4d4a772f49f5af4b79795c4b11631)
-- [4eb35c3 · 2026-12-16](https://github.com/CLMNTGQ/Physical-JEPA/commit/4eb35c376fc88993aa2a8187a806c260714be883)
-- [91bec1e · 2026-12-17](https://github.com/CLMNTGQ/Physical-JEPA/commit/91bec1e3b6deddc4916d8a2ca2ead14c57698d90)
-- [c4370d9 · 2026-12-21](https://github.com/CLMNTGQ/Physical-JEPA/commit/c4370d9b4c7d4086c0520d5d4e13a4fe0e720d35)
+[Projection audit](../research/projection-audit.md) · [Command routing](../research/command-routing.md) · [Reader transfer](../experiments/microduck/transfer.py)
+
+Original records · [AIDR-0003](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/AIDR/0003-disentangle-predictor-accuracy-from-decoder-compatibility.md) · [AIDR-0017](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/AIDR/0017-locate-attenuation-before-changing-the-predictor.md) · [AIDR-0018](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/AIDR/0018-keep-projected-ridge-as-a-control-for-the-target.md) · [AIDR-0026](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/AIDR/0026-isolate-physical-action-response.md)

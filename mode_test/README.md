@@ -1,6 +1,6 @@
 # Reproduce the controlled replication
 
-[Design](DESIGN.md) · [Forecast results](../research/mode-transfer.md) · [Diagnostics](../research/mode-latent.md) · [Interface](../ADR/0021-freeze-guide-forecasts.md) · [Model choice](../AIDR/0028-compare-signed-and-frozen-targets.md)
+[Design](DESIGN.md) · [Forecast results](../research/mode-transfer.md) · [Diagnostics](../research/mode-latent.md) · [Interface](../ADR/0011-keep-a-frozen-scoring-path-beside-full-regeneration.md) · [Model choice](../AIDR/0028-compare-signed-and-frozen-targets.md)
 
 Use the repository checkout with the adjacent fixtures directory. CPU reference environment uses Python 3.12.16, NumPy 2.3.5 and PyTorch 2.8.0+cpu. From this directory run
 

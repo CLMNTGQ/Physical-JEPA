@@ -1,28 +1,21 @@
-# 6. Bound what identical histories can reveal
+# AIDR-0006 · Bound uncertainty before attributing forecast error to the model
 
-Date: 2026-12-21
-
-## Status
-
-Accepted
+Observability rule · First recorded 21 December 2026 · Reviewed 30 December 2026
 
 ## Context
 
-Two worlds may agree on every available reading while differing on only some possible commands.
+Knowing a material law does not identify a particular support’s preparation. Conversely, detecting a threshold in a trace does not determine the size of its effect on a new pair.
 
 ## Decision
 
-Compare equal-probability twins one command at a time. When histories agree exactly, report one quarter of squared response separation as the irreducible contribution for a common prediction. Keep the oracle alternatives outside inference.
+Compare admissible histories before reading target outcomes. For identical equal-prior histories, use one quarter of the squared answer gap as a per-command MSE floor. For noisy pairs state the noise, prior and cutoff. Count shared body evidence once. Require a physical continuity link and independent-reset and wrong-link controls for preparation-specific claims.
 
-## Consequences
+## Consequences and review
 
-This is a lower bound from explicit collisions. A distinct history does not prove learnability. For the weak walking layout command 2 has a nonzero bound while commands 0 and 5 have none from this construction.
+A selected pair bounds its own risk. Do not extrapolate it to a longer history or a different population. Keep post-contact state and known-law oracles with the evaluator. Review the bound whenever timing, noise, prior or available history changes.
 
-**Evidence and related documents**
+## Evidence
 
-- [research/action-limits.md](../research/action-limits.md)
-- [results/microduck/limits.csv](../results/microduck/limits.csv)
-- [41aea5c · 2026-12-18](https://github.com/CLMNTGQ/Physical-JEPA/commit/41aea5c71063cc52fc1a0d44374220dc5eb98dc5)
-- [98db2fb · 2026-12-18](https://github.com/CLMNTGQ/Physical-JEPA/commit/98db2fb9e89d45cc8692a7cc9b8f968f8f0b3ff9)
-- [0bd72cd · 2026-12-18](https://github.com/CLMNTGQ/Physical-JEPA/commit/0bd72cdf585d848199648ea910335c5445629306)
-- [c4370d9 · 2026-12-21](https://github.com/CLMNTGQ/Physical-JEPA/commit/c4370d9b4c7d4086c0520d5d4e13a4fe0e720d35)
+[Identical histories](../research/action-limits.md) · [Material and state](../research/hidden-state.md) · [Noisy pairs](../ambiguity23/README.md) · [Response audit](../use23/README.md)
+
+Original records · [AIDR-0006](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/AIDR/0006-bound-what-identical-histories-can-reveal.md) · [ADR-0020 · material state](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/ADR/0020-separate-material-and-state-evidence.md) · [ADR-0022](https://github.com/CLMNTGQ/Physical-JEPA/blob/806d2f34a77c218409c440fe1d69c1f34d126111/ADR/0022-separate-law-detection-from-response.md)
