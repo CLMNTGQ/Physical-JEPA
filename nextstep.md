@@ -39,12 +39,15 @@ The [finite-memory pilot](capsule/README.md) reuses the fitted models and expose
 
 **Adaptive writer.** [Selecting a bit from four known signs](capsule/architecture/adaptive/README.md) reduces signed RMSE by 14.77% against a single global RMS choice. Independent and joint scalar selection attain the same certified optimum on all nine balanced calibration grids. In a separate follow-up with the scored pairs and speed withheld from selection, the reduction is 8.00% against a prefix-matched global choice. Direct trajectory selection is competitive with the learned embedding target. This checks fidelity to one predictor only.
 
-**Order of work.** Complete the following checks before expanding physical coverage.
+**Next Capsule-JEPA reviews.** The [research plan](capsule/architecture/PLAN.md) specifies the proposed comparisons and stopping rules. These dates are for reviewing evidence. The three reviews take priority over the optional residual analysis below.
 
-1. Test whether the writer depends on a particular ordering or a particular frozen network. Freeze the coordinate choices, the available archives and split rules before scoring. Separate repeating the method with new calibration from moving the same masks unchanged. Give the global, one-sign, independent scalar, trajectory and embedding rules identical information and reading cost. If the gain disappears outside the original grid, keep it as a compression example and stop the transfer claim.
-2. Apply the [reference ambiguity test](capsule/architecture/adaptive/rig.py) to matched measurements when available. The abstract example with one unknown gain is solved. Bound the unavoidable error when the same body is measured on different reference rigs. Specify the legal calibration and the matched resets. If indistinguishable histories affect the physical answer beyond tolerance, revisit the observation protocol before increasing the bit count.
-3. Compare candidate openings with a nonlinear network at matched parameters and compute. Separate packet collisions, feature span, fitting error and response differences caused by the teacher. Audit rank and worst-case noise amplification on actual candidate features. A 17 by 17 complete grid can identify a frozen width-16 interaction only at full centered rank. It cannot certify the writers or guarantee stability.
-4. Freeze a low-cost crossed development protocol only after an observable physical distinction survives simple controls. Include the ratio proxy, both curves, direct learning, a kernel, the existing JEPA, a fixed teacher and a separately ranked known-law calibration. Require improvement on actual partner changes while protecting the signed support effect. Preserve the earlier [mathematical motivation](capsule/inertia/THEORY.md).
+| 2027 | Question | Decision |
+| --- | --- | --- |
+| 5 January | Can the same bytes serve all three commands? | Fit once and hold out combinations. Derive when the preferred sign changes. Compare a fixed choice including parity, a one-sign rule and four-sign routing. The previous 8.00% gain over a fixed choice falls to 1.83% over one-sign routing on the held pairs. |
+| 12 January | Is the result specific to the axes or the pilot? | Separate coordinate relabeling from changing the competing signs. Check the [replay inventory](capsule/architecture/checkpoints.csv). Test five additional fits after recovering their readers and bases. Report recalibrated rules and unchanged policies separately. |
+| 19 January | Is the 16-bit sensor comparison ready? | Check matched observations, ambiguity, feature rank and noise. Separate the writer from the opening with matched learned controls. Preserve the [physical baselines](capsule/inertia/THEORY.md) and signed-effect criteria. |
+
+Keep sensor fitting, physical collection and confirmation on hold. The checkpoint inventory records file identities only. No transfer scores are available yet.
 
 ### Pending designs
 

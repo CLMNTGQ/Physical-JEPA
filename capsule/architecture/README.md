@@ -84,7 +84,7 @@ The shared projection adds 252 parameters. It beats the raw signs in every cell.
 
 ## Next decision
 
-Check whether the selection method survives a change of frozen predictor and sign ordering. Compare it with the one-sign rule, global selection and direct trajectory profiles at matched evidence and reading cost. The [unknown-gain example](adaptive/rig.py) shows how a common reference can resolve a collision. Establish whether actual matched reference histories suffice before fitting the sensor writers. Compare the proposed opening with a small nonlinear network, direct scalar prediction, the fixed teacher and the learned target. Select calibration objects by the rank and noise of their observed features. Freeze an independent protocol before collecting physical outcomes. Preserve the signed support effect, the original controls and all earlier stops. [Decision](../../AIDR/10-seal-messages-before-recombination.md) · [Active plan](../../nextstep.md)
+The [January research plan](PLAN.md) starts with one policy reused at all three speeds and a comparison against a selector that consults a single sign. It then separates transferring the method from copying the same mask to another fitted predictor. The final review covers reference ambiguity, interaction coverage and matched 16-bit writers and openings. [Decision](../../AIDR/10-seal-messages-before-recombination.md) · [Study plan](../../nextstep.md)
 
 ## Reproduce
 
