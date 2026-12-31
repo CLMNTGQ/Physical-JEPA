@@ -1,0 +1,3706 @@
+{
+  "metadata": {
+    "CROSSING.md": "507255d2e0a3837174b2fda76a04127f75f8f2c6974cc68c5da5963d351eb268",
+    "design.json": "1ed4919ed9ef4c6ae598bd4dcea2cd8e96912b4881721f9eea1793046afb9e7e"
+  },
+  "records": [
+    {
+      "name": "equal_13001",
+      "archive": null,
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              52,
+              52
+            ],
+            "squared": [
+              16,
+              49
+            ],
+            "fixed": [
+              52,
+              52
+            ]
+          },
+          "validation": 0.04563356101690386,
+          "scale": 1.0,
+          "payload": "346f88127d9d7525371777b72f4d9d4b58247816fc26976f837d73b36f4ea583"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              52,
+              52
+            ],
+            "squared": [
+              16,
+              49
+            ],
+            "fixed": [
+              52,
+              52
+            ]
+          },
+          "validation": 0.029655298326400056,
+          "scale": 1.0,
+          "payload": "95b5110c44d6a367667d9e864434767afa2986518bae61bc3da1482845caad04"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              52,
+              52
+            ],
+            "squared": [
+              16,
+              52
+            ],
+            "fixed": [
+              52,
+              52
+            ]
+          },
+          "validation": 1.1677597020926369e-15,
+          "scale": 1.0,
+          "payload": "c75a6733620aece390328fbc51cca7c2743060455c1948ee78e3a1f177637f6f"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              52,
+              52
+            ],
+            "squared": [
+              16,
+              52
+            ],
+            "fixed": [
+              52,
+              52
+            ]
+          },
+          "validation": null,
+          "scale": 1.0,
+          "payload": "7966f1d53fa4f4566ad566fa4ea2ebeff9ebb48985644c636e695350c98b55fb"
+        }
+      ]
+    },
+    {
+      "name": "equal_13002",
+      "archive": null,
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              16,
+              0
+            ],
+            "squared": [
+              16,
+              0
+            ],
+            "fixed": [
+              0,
+              0
+            ]
+          },
+          "validation": 0.053389613619738936,
+          "scale": 1.0,
+          "payload": "9503598f204d37cd59110495d9c63ad486ff4fdc939a3b8c741473ac8f1cc368"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              49,
+              0
+            ],
+            "squared": [
+              16,
+              51
+            ],
+            "fixed": [
+              0,
+              0
+            ]
+          },
+          "validation": 0.01533955596165995,
+          "scale": 1.0,
+          "payload": "e54e251ac6c23c6d6f4a4f151987b33ae10fe712e654a1611e364d4fbdff04a7"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              49,
+              0
+            ],
+            "squared": [
+              16,
+              51
+            ],
+            "fixed": [
+              0,
+              0
+            ]
+          },
+          "validation": 1.0090192238329853e-15,
+          "scale": 1.0,
+          "payload": "f6ab3f519f687660d2cd41cd128960d92f9c982ac11f9270a83f8b3e620dfc82"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              49,
+              0
+            ],
+            "squared": [
+              16,
+              51
+            ],
+            "fixed": [
+              0,
+              0
+            ]
+          },
+          "validation": null,
+          "scale": 1.0,
+          "payload": "d61f9f3fd9e81d410afc57a403cfe4047d974600dae810f09b7e1334051b6616"
+        }
+      ]
+    },
+    {
+      "name": "equal_13003",
+      "archive": null,
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              49,
+              0
+            ],
+            "squared": [
+              16,
+              0
+            ],
+            "fixed": [
+              16,
+              52
+            ]
+          },
+          "validation": 0.051262559363586056,
+          "scale": 1.0,
+          "payload": "b1daed3064a70487fb8f708e9637b2288a76c4d068625407b75907d308e6e0f2"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              49,
+              0
+            ],
+            "squared": [
+              16,
+              0
+            ],
+            "fixed": [
+              16,
+              52
+            ]
+          },
+          "validation": 0.028451692153886397,
+          "scale": 1.0,
+          "payload": "511aca17bcd5d4b58ca8022d8b46898c9a32ed012f08aa8d959e6c1b97780485"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              49,
+              0
+            ],
+            "squared": [
+              16,
+              0
+            ],
+            "fixed": [
+              16,
+              52
+            ]
+          },
+          "validation": 1.0161858749888865e-15,
+          "scale": 1.0,
+          "payload": "f46f177a2cb247f42df9c7b67a70224383533e7f190a86c350cfffd767b56b85"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              49,
+              0
+            ],
+            "squared": [
+              16,
+              0
+            ],
+            "fixed": [
+              16,
+              52
+            ]
+          },
+          "validation": null,
+          "scale": 1.0,
+          "payload": "804e34c863501ee32d850ae442150a17a8eaf874fa8e193f12dd977c2840a158"
+        }
+      ]
+    },
+    {
+      "name": "equal_13004",
+      "archive": null,
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              1,
+              52
+            ],
+            "squared": [
+              0,
+              52
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": 0.047407860732905635,
+          "scale": 1.0,
+          "payload": "3ec1755ac24d90bd44c594c73655a8b70de55458a97a1f55e4aaee5ac65fcb09"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              1,
+              52
+            ],
+            "squared": [
+              0,
+              52
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": 0.03310543118821524,
+          "scale": 1.0,
+          "payload": "f75c28c8b47e9915ace0a6cb32ea94c38d803600dbadced0f5262c9ebf9ab09c"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              1,
+              52
+            ],
+            "squared": [
+              0,
+              52
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": 8.727894740210053e-16,
+          "scale": 1.0,
+          "payload": "77a096afb343d381b5b63e4b8c67ed61ed32531888536b88562243701fd8d92f"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              1,
+              52
+            ],
+            "squared": [
+              0,
+              52
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": null,
+          "scale": 1.0,
+          "payload": "dffe92f2331ff0b87d516b74805f327172876e72a70aba4fcd99378f234086b4"
+        }
+      ]
+    },
+    {
+      "name": "equal_13005",
+      "archive": null,
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              16,
+              16
+            ],
+            "squared": [
+              16,
+              16
+            ],
+            "fixed": [
+              0,
+              16
+            ]
+          },
+          "validation": 0.037463778521366446,
+          "scale": 1.0,
+          "payload": "589bd63c8e958fea5422b2b3606f8b8be8dc6e2d25cee599e4a08e47ba3519b6"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              16,
+              16
+            ],
+            "squared": [
+              16,
+              16
+            ],
+            "fixed": [
+              0,
+              16
+            ]
+          },
+          "validation": 0.02845749257057317,
+          "scale": 1.0,
+          "payload": "4cccfcdc76c2f21847935a0ba34874d40c18ec4d6ea286d71a46491697dca5ca"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              16,
+              16
+            ],
+            "squared": [
+              16,
+              16
+            ],
+            "fixed": [
+              0,
+              16
+            ]
+          },
+          "validation": 9.677632400108691e-16,
+          "scale": 1.0,
+          "payload": "b4e499dbf84619b029bdd7ed3c01e1e22dc0958f9491ca4c6bb8a48b8d04c808"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              16,
+              16
+            ],
+            "squared": [
+              16,
+              16
+            ],
+            "fixed": [
+              0,
+              16
+            ]
+          },
+          "validation": null,
+          "scale": 1.0,
+          "payload": "ba1931e14b9d9a95311b8ec3a4213fa7f7ed193269270a348e6c39177990eb9a"
+        }
+      ]
+    },
+    {
+      "name": "equal_13006",
+      "archive": null,
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              16,
+              52
+            ],
+            "squared": [
+              16,
+              52
+            ],
+            "fixed": [
+              16,
+              52
+            ]
+          },
+          "validation": 0.0482296687412229,
+          "scale": 1.0,
+          "payload": "cb2407eb5749e55a399c3d294bd7ce12b2ecc7a1151c4301de3cec23861c4d01"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              23,
+              52
+            ],
+            "squared": [
+              16,
+              52
+            ],
+            "fixed": [
+              16,
+              52
+            ]
+          },
+          "validation": 0.027449550335508027,
+          "scale": 1.0,
+          "payload": "7841853b50a5bd79efa500f8e9cf38c7f44ce8a2e0f0dc007185613ebd3e6617"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              23,
+              52
+            ],
+            "squared": [
+              16,
+              52
+            ],
+            "fixed": [
+              16,
+              52
+            ]
+          },
+          "validation": 1.0282643214468209e-15,
+          "scale": 1.0,
+          "payload": "de143023def7598601d41465d4fe2bfb21dc4d20e84219832fbf42d955ef5a95"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              23,
+              52
+            ],
+            "squared": [
+              16,
+              52
+            ],
+            "fixed": [
+              16,
+              52
+            ]
+          },
+          "validation": null,
+          "scale": 1.0,
+          "payload": "c0ce9082db8d1d274cff0f29daa490ec1e2af7fd4a1302014e7bba97da860521"
+        }
+      ]
+    },
+    {
+      "name": "equal_13007",
+      "archive": null,
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              16,
+              0
+            ],
+            "squared": [
+              16,
+              0
+            ],
+            "fixed": [
+              16,
+              0
+            ]
+          },
+          "validation": 0.0387703088751462,
+          "scale": 1.0,
+          "payload": "02f74a87f48649112e6f77ad63e6bcf62aaada3b7b90b6871b79984831d6177e"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              16,
+              0
+            ],
+            "squared": [
+              16,
+              0
+            ],
+            "fixed": [
+              16,
+              0
+            ]
+          },
+          "validation": 0.03421478860299183,
+          "scale": 1.0,
+          "payload": "5e0a6342c0234e9b9cdf64906c67c5e901138fd8763d09905e2d78eeb16db628"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              16,
+              0
+            ],
+            "squared": [
+              16,
+              0
+            ],
+            "fixed": [
+              16,
+              0
+            ]
+          },
+          "validation": 9.678720665997146e-16,
+          "scale": 1.0,
+          "payload": "8e60531e09c946aeb373034abe26f194e261ae9d348707adb21c65868f8ebac3"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              16,
+              0
+            ],
+            "squared": [
+              16,
+              0
+            ],
+            "fixed": [
+              16,
+              0
+            ]
+          },
+          "validation": null,
+          "scale": 1.0,
+          "payload": "b07a6bdceb529bcbce83de04b7649d7129f36648ea12bb47be8a6901c8d40005"
+        }
+      ]
+    },
+    {
+      "name": "equal_13008",
+      "archive": null,
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              0,
+              0
+            ],
+            "squared": [
+              0,
+              16
+            ],
+            "fixed": [
+              0,
+              0
+            ]
+          },
+          "validation": 0.05393612914378155,
+          "scale": 1.0,
+          "payload": "0748bbc2416c9d2c154b580bfc5b72bb3d3f9faa12c726d5531a1ba4447ad754"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              0,
+              0
+            ],
+            "squared": [
+              0,
+              16
+            ],
+            "fixed": [
+              0,
+              0
+            ]
+          },
+          "validation": 0.020782597389417512,
+          "scale": 1.0,
+          "payload": "7f0142b958fbf6c9af93800252c17ec1bb6e231975c638ed6dfe7cc3422ff6fe"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              0,
+              0
+            ],
+            "squared": [
+              0,
+              16
+            ],
+            "fixed": [
+              0,
+              0
+            ]
+          },
+          "validation": 7.760401365972566e-16,
+          "scale": 1.0,
+          "payload": "905f2280165d96a09acba729234abf9fce97e77149858c0bdc27e750ae06e4d5"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              0,
+              0
+            ],
+            "squared": [
+              0,
+              16
+            ],
+            "fixed": [
+              0,
+              0
+            ]
+          },
+          "validation": null,
+          "scale": 1.0,
+          "payload": "8a421a208673721d58ab33e2be71286ecc5b472e3e1c1182e4b624eb705923d3"
+        }
+      ]
+    },
+    {
+      "name": "equal_13009",
+      "archive": null,
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              23,
+              16
+            ],
+            "squared": [
+              52,
+              16
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": 0.0403506560019864,
+          "scale": 1.0,
+          "payload": "f6e50b80a238dc7f831ad93eb44b700fc0434146a21c9edd4917b81c0eea5964"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              23,
+              16
+            ],
+            "squared": [
+              52,
+              16
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": 0.030424084954039733,
+          "scale": 1.0,
+          "payload": "8146df5e2fff9cc2ce54f705567fa63bc941ac0b414ea212111d378633ed1a5f"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              52,
+              16
+            ],
+            "squared": [
+              52,
+              16
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": 9.954189357023636e-16,
+          "scale": 1.0,
+          "payload": "a323213768b6e040092424f5b903a91f9fd1d8f76f0393c7688bbf9eb85a55b2"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              52,
+              16
+            ],
+            "squared": [
+              52,
+              16
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": null,
+          "scale": 1.0,
+          "payload": "e27697ece2c8d8ffc66384c4b1d7029210b64638ca47fd20a2e1408496a46c11"
+        }
+      ]
+    },
+    {
+      "name": "equal_13010",
+      "archive": null,
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              16,
+              52
+            ],
+            "squared": [
+              16,
+              52
+            ],
+            "fixed": [
+              16,
+              52
+            ]
+          },
+          "validation": 0.04169063246108112,
+          "scale": 1.0,
+          "payload": "8e9e0c37b8b1db4f34e40b918774a7393bf4fa37ddcc69b0decd6a2826d47b22"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              16,
+              52
+            ],
+            "squared": [
+              16,
+              52
+            ],
+            "fixed": [
+              16,
+              52
+            ]
+          },
+          "validation": 0.03437363441610682,
+          "scale": 1.0,
+          "payload": "28d9ad6cb404d2eb015df5265b2f930cc1ec708cf2d5cc23e4a083521674d7e1"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              16,
+              52
+            ],
+            "squared": [
+              16,
+              52
+            ],
+            "fixed": [
+              16,
+              52
+            ]
+          },
+          "validation": 1.0344170293567254e-15,
+          "scale": 1.0,
+          "payload": "dda4d1d2f2ea1bfd5d78f366986962482cbb725c0bb3629c5d90286d531a6b0e"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              16,
+              52
+            ],
+            "squared": [
+              16,
+              52
+            ],
+            "fixed": [
+              16,
+              52
+            ]
+          },
+          "validation": null,
+          "scale": 1.0,
+          "payload": "dc05fb108af3c7d3148545ea2558e73bdfa613d8e8739b22630a25027bf33e7b"
+        }
+      ]
+    },
+    {
+      "name": "equal_13011",
+      "archive": null,
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              0,
+              0
+            ],
+            "squared": [
+              52,
+              0
+            ],
+            "fixed": [
+              0,
+              0
+            ]
+          },
+          "validation": 0.05687701860960252,
+          "scale": 1.0,
+          "payload": "515b776a8e4941453c4256bbafca514a4eb67c9ffe1e027289685333ab3ceafc"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              0,
+              0
+            ],
+            "squared": [
+              52,
+              0
+            ],
+            "fixed": [
+              0,
+              0
+            ]
+          },
+          "validation": 0.021617852085198626,
+          "scale": 1.0,
+          "payload": "e697302f137285ac0b2cf38ba4f5c12451ce9d9e99fdbe93d54148b08e93c4a8"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              0,
+              0
+            ],
+            "squared": [
+              52,
+              0
+            ],
+            "fixed": [
+              0,
+              0
+            ]
+          },
+          "validation": 1.1230656589227141e-15,
+          "scale": 1.0,
+          "payload": "5e30206828ef88a2e0fb42eda505025ece6f20d7acd5cea5886919f4b5eb0e61"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              0,
+              0
+            ],
+            "squared": [
+              52,
+              0
+            ],
+            "fixed": [
+              0,
+              0
+            ]
+          },
+          "validation": null,
+          "scale": 1.0,
+          "payload": "d7f12e7c3303059cf13fb5506759db5849afd3d3f42af163becf86d27b64b876"
+        }
+      ]
+    },
+    {
+      "name": "equal_13012",
+      "archive": null,
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              0,
+              16
+            ],
+            "squared": [
+              0,
+              16
+            ],
+            "fixed": [
+              0,
+              0
+            ]
+          },
+          "validation": 0.042719196331988146,
+          "scale": 1.0,
+          "payload": "145966b6ee92a46d3755d51c2224c4cbdc904eae917099fb595670c74a129847"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              0,
+              16
+            ],
+            "squared": [
+              0,
+              16
+            ],
+            "fixed": [
+              0,
+              0
+            ]
+          },
+          "validation": 0.024916802346419954,
+          "scale": 1.0,
+          "payload": "18ba8ad7753682d2e3d29dc1915a6dc0c41dca8cbeee2f39cc1c181e1aee0e99"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              0,
+              16
+            ],
+            "squared": [
+              0,
+              16
+            ],
+            "fixed": [
+              0,
+              0
+            ]
+          },
+          "validation": 9.737393971400949e-16,
+          "scale": 1.0,
+          "payload": "1271081841c7e77a7d1cf14bd7f1ee24fba415c6afa5ab16305256db9fc2c494"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              0,
+              16
+            ],
+            "squared": [
+              0,
+              16
+            ],
+            "fixed": [
+              0,
+              0
+            ]
+          },
+          "validation": null,
+          "scale": 1.0,
+          "payload": "366cabbfda04ced47017c16c334c9c011d7303612a2bee186b208f2042298f33"
+        }
+      ]
+    },
+    {
+      "name": "scaled_13101",
+      "archive": null,
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              16,
+              52
+            ],
+            "squared": [
+              16,
+              52
+            ],
+            "fixed": [
+              16,
+              52
+            ]
+          },
+          "validation": 0.05164674562392948,
+          "scale": 1.0,
+          "payload": "a03d5ac612899024a4d94c8d313ee0884e8ad683a7e9373c0c022f4434d52b6b"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              16,
+              52
+            ],
+            "squared": [
+              16,
+              52
+            ],
+            "fixed": [
+              16,
+              52
+            ]
+          },
+          "validation": 0.01620283828750974,
+          "scale": 1.0,
+          "payload": "2ff0a2077fa2358e13d26421fcbee643daf9732cf4f66bc66425229c3ad99829"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              16,
+              52
+            ],
+            "squared": [
+              16,
+              52
+            ],
+            "fixed": [
+              16,
+              52
+            ]
+          },
+          "validation": 1.1289554081782702e-15,
+          "scale": 1.0,
+          "payload": "2aa3447edc7eba8cb023051f7a45ce4c94925ff2f3d80814bc5e5fdff9d55a3f"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              16,
+              52
+            ],
+            "squared": [
+              16,
+              52
+            ],
+            "fixed": [
+              16,
+              52
+            ]
+          },
+          "validation": null,
+          "scale": 1.0,
+          "payload": "74d8d9e167a4a2a56a01dfda05bac9f921ceed7833023e508cf37e5824b41e98"
+        }
+      ]
+    },
+    {
+      "name": "scaled_13102",
+      "archive": null,
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              52,
+              52
+            ],
+            "squared": [
+              52,
+              52
+            ],
+            "fixed": [
+              52,
+              52
+            ]
+          },
+          "validation": 0.049112629980354455,
+          "scale": 1.0,
+          "payload": "2f95086d5525d91f96bbdd3e59e9cdaedc3e04b0bf3c8f3eaf33a70c9a6031de"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              52,
+              52
+            ],
+            "squared": [
+              52,
+              52
+            ],
+            "fixed": [
+              52,
+              52
+            ]
+          },
+          "validation": 0.006601759567323761,
+          "scale": 1.0,
+          "payload": "2c50921e011d049503618fcd269de272529307d7b08703c27df1b103a4b798de"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              52,
+              52
+            ],
+            "squared": [
+              52,
+              52
+            ],
+            "fixed": [
+              52,
+              52
+            ]
+          },
+          "validation": 1.0004928981152554e-15,
+          "scale": 1.0,
+          "payload": "f195ce061f920a6723c9fd9bde788125c45baef08e66dd3e6565e06dc9678707"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              52,
+              52
+            ],
+            "squared": [
+              52,
+              52
+            ],
+            "fixed": [
+              52,
+              52
+            ]
+          },
+          "validation": null,
+          "scale": 1.0,
+          "payload": "2c2690732e73bc80ec2d8f61691c9ccc85be8316e859f93ececb7591ae3dcac6"
+        }
+      ]
+    },
+    {
+      "name": "scaled_13103",
+      "archive": null,
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              0,
+              52
+            ],
+            "squared": [
+              0,
+              52
+            ],
+            "fixed": [
+              0,
+              52
+            ]
+          },
+          "validation": 0.05461102751356834,
+          "scale": 1.0,
+          "payload": "f970273b91be14501c4637e780fd9e2c5c61dbca2b72015d1f374e0654012e7a"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              0,
+              52
+            ],
+            "squared": [
+              0,
+              52
+            ],
+            "fixed": [
+              0,
+              52
+            ]
+          },
+          "validation": 0.02569735382258456,
+          "scale": 1.0,
+          "payload": "15c37ba98c73921e6213e4f34bed05d3415be4b29dd0e69e656804d30766a274"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              0,
+              52
+            ],
+            "squared": [
+              0,
+              52
+            ],
+            "fixed": [
+              0,
+              52
+            ]
+          },
+          "validation": 1.1787153491131787e-15,
+          "scale": 1.0,
+          "payload": "1d410e5b6e006d0734f285d13bff9eb8c4c0130636c520128a13c983a718f9bb"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              0,
+              52
+            ],
+            "squared": [
+              0,
+              52
+            ],
+            "fixed": [
+              0,
+              52
+            ]
+          },
+          "validation": null,
+          "scale": 1.0,
+          "payload": "cc3407815b632f14e5912cfaafc3231c791216795e1c3afd92a81f62e5becd21"
+        }
+      ]
+    },
+    {
+      "name": "scaled_13104",
+      "archive": null,
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              16,
+              16
+            ],
+            "squared": [
+              16,
+              16
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": 0.05052668380952837,
+          "scale": 1.0,
+          "payload": "e8fe6fdc9bd843c51839468caca6032ab15484da636f137a8644a81b6674bb84"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              16,
+              16
+            ],
+            "squared": [
+              16,
+              16
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": 0.016702359745239356,
+          "scale": 1.0,
+          "payload": "414a93e3b5bf9a597743bc59eb55654fee3932b8dee1adca227f37bae846eb89"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              16,
+              16
+            ],
+            "squared": [
+              16,
+              16
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": 1.2758436151481694e-15,
+          "scale": 1.0,
+          "payload": "b782e11e4ddd4bdd9caf40acacbdba987373d29fb8c0ffbc48ea91c9ec122293"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              16,
+              16
+            ],
+            "squared": [
+              16,
+              16
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": null,
+          "scale": 1.0,
+          "payload": "a0e812198618ca9b2f20a746ac83216aeef9d0980aef491281427f8a43a3afb5"
+        }
+      ]
+    },
+    {
+      "name": "scaled_13105",
+      "archive": null,
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              0,
+              16
+            ],
+            "squared": [
+              0,
+              16
+            ],
+            "fixed": [
+              0,
+              16
+            ]
+          },
+          "validation": 0.04306899701653421,
+          "scale": 1.0,
+          "payload": "ab175fafeed29b173b43d3f584c3812b349efd90debdcbb67c474b768b7cb8a8"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              0,
+              16
+            ],
+            "squared": [
+              0,
+              16
+            ],
+            "fixed": [
+              0,
+              16
+            ]
+          },
+          "validation": 0.013699576266952052,
+          "scale": 1.0,
+          "payload": "f1eba6f4e90f4fdf3f10d2968fdb91e744de913a519311a4a49bca1c6de56904"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              0,
+              16
+            ],
+            "squared": [
+              0,
+              16
+            ],
+            "fixed": [
+              0,
+              16
+            ]
+          },
+          "validation": 8.85740135454097e-16,
+          "scale": 1.0,
+          "payload": "0ea12823aa23562c5d24c1db859f73f1dfa0b247cf37220f209d170ad78ec923"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              0,
+              16
+            ],
+            "squared": [
+              0,
+              16
+            ],
+            "fixed": [
+              0,
+              16
+            ]
+          },
+          "validation": null,
+          "scale": 1.0,
+          "payload": "cd60b9d6c2e6c34a7cad3508a63e3430f84dca4a10d69533a31008780bb441d8"
+        }
+      ]
+    },
+    {
+      "name": "scaled_13106",
+      "archive": null,
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              52,
+              0
+            ],
+            "squared": [
+              52,
+              0
+            ],
+            "fixed": [
+              52,
+              0
+            ]
+          },
+          "validation": 0.060989329842434256,
+          "scale": 1.0,
+          "payload": "7f09c2b8823ea18782e56259ca454fc02228f44c7fbedac13a0f7b2a16eeb5ae"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              52,
+              0
+            ],
+            "squared": [
+              52,
+              0
+            ],
+            "fixed": [
+              52,
+              0
+            ]
+          },
+          "validation": 0.019919022010130176,
+          "scale": 1.0,
+          "payload": "6b4c837bec3ba6a0e5d7aff1a16a27fbd7beb8c891280d5fd5de8f9e2ba9c997"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              52,
+              0
+            ],
+            "squared": [
+              52,
+              0
+            ],
+            "fixed": [
+              52,
+              0
+            ]
+          },
+          "validation": 9.453441860456098e-16,
+          "scale": 1.0,
+          "payload": "8da4ae22aeb4330b7b55cc8e4771753ffce2872fb8947d4ca07f3152576e47b2"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              52,
+              0
+            ],
+            "squared": [
+              52,
+              0
+            ],
+            "fixed": [
+              52,
+              0
+            ]
+          },
+          "validation": null,
+          "scale": 1.0,
+          "payload": "566ec031660289d29fc4d7987d8a2a97a108dde4b7083c013908aa186f9a0abf"
+        }
+      ]
+    },
+    {
+      "name": "scaled_13107",
+      "archive": null,
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              16,
+              16
+            ],
+            "squared": [
+              16,
+              16
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": 0.05202418999617696,
+          "scale": 1.0,
+          "payload": "41770726762645f0896ebd94775a253cb46642701b7882203c39beb5c0f1dd23"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              16,
+              16
+            ],
+            "squared": [
+              16,
+              16
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": 0.016282444041463538,
+          "scale": 1.0,
+          "payload": "7ee41336c0268b4b10b69e12cb9652b0d45e331ff5953f503dc263b1839f671d"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              16,
+              16
+            ],
+            "squared": [
+              16,
+              16
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": 7.591775716353082e-16,
+          "scale": 1.0,
+          "payload": "3bc74a2a09c70b20c4bcfb122d868092d10f3c8153d28a578f3b5a5fd5ba2c4d"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              16,
+              16
+            ],
+            "squared": [
+              16,
+              16
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": null,
+          "scale": 1.0,
+          "payload": "a6d5f77c4b3c1d3f46a495fffe7f72b8dceb8f1a457eda4eb2697ed3244c99ae"
+        }
+      ]
+    },
+    {
+      "name": "scaled_13108",
+      "archive": null,
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              16,
+              16
+            ],
+            "squared": [
+              16,
+              16
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": 0.051468777089594804,
+          "scale": 1.0,
+          "payload": "cd60e0e34d33fa6dedd65641b8552391dea36b4c8e38ffd920aea88f243cebe7"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              16,
+              16
+            ],
+            "squared": [
+              16,
+              16
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": 0.01924285145141496,
+          "scale": 1.0,
+          "payload": "17e4682e2d9b220e77163bd1c42d0f9c9d8bdb95c1d64aa074b9435ebaba32e0"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              16,
+              16
+            ],
+            "squared": [
+              16,
+              16
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": 9.116947011488944e-16,
+          "scale": 1.0,
+          "payload": "db060d101ede5e2321df20ee2ea943d9f7a88cf0ade0e38b2568cc207ca49da6"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              16,
+              16
+            ],
+            "squared": [
+              16,
+              16
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": null,
+          "scale": 1.0,
+          "payload": "3ca56735905fdd8246a5d28179ad4cf8e633e7770f451333f03a2e5914fbe41a"
+        }
+      ]
+    },
+    {
+      "name": "scaled_13109",
+      "archive": null,
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              52,
+              0
+            ],
+            "squared": [
+              52,
+              0
+            ],
+            "fixed": [
+              52,
+              0
+            ]
+          },
+          "validation": 0.05189295165790723,
+          "scale": 1.0,
+          "payload": "f78da1a954725555ee22632adc8bc9a2226b7a35101d4cea2411bde239625713"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              52,
+              0
+            ],
+            "squared": [
+              52,
+              0
+            ],
+            "fixed": [
+              52,
+              0
+            ]
+          },
+          "validation": 0.015149158899600852,
+          "scale": 1.0,
+          "payload": "66439aa5acdbeec74ba47084dd50ee4d04fa4646b6de79900510cb863a496536"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              52,
+              0
+            ],
+            "squared": [
+              52,
+              0
+            ],
+            "fixed": [
+              52,
+              0
+            ]
+          },
+          "validation": 1.366269208165479e-15,
+          "scale": 1.0,
+          "payload": "d039c10646ae740f7cfb8c50d9d4d8965346ec889810ecf2c9ab20d2edde6fd3"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              52,
+              0
+            ],
+            "squared": [
+              52,
+              0
+            ],
+            "fixed": [
+              52,
+              0
+            ]
+          },
+          "validation": null,
+          "scale": 1.0,
+          "payload": "b023a1d8f02836c31ae40f4e6c66e7195e0cfa59d4c55ce8ed9400947ceb0dc2"
+        }
+      ]
+    },
+    {
+      "name": "scaled_13110",
+      "archive": null,
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              0,
+              0
+            ],
+            "squared": [
+              0,
+              0
+            ],
+            "fixed": [
+              0,
+              0
+            ]
+          },
+          "validation": 0.04452334293948224,
+          "scale": 1.0,
+          "payload": "74b7497e731bef5b2d0b9e4a8e1f45602ce245e7273644988570fca76f5c3417"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              0,
+              0
+            ],
+            "squared": [
+              0,
+              0
+            ],
+            "fixed": [
+              0,
+              0
+            ]
+          },
+          "validation": 0.022047123449364638,
+          "scale": 1.0,
+          "payload": "31a3857deb01f6017ecded4c94664977ec82b3f26bbad5993bfaf1b5d93d4d8f"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              0,
+              0
+            ],
+            "squared": [
+              0,
+              0
+            ],
+            "fixed": [
+              0,
+              0
+            ]
+          },
+          "validation": 9.082322533725501e-16,
+          "scale": 1.0,
+          "payload": "b1cfe88f4413aa63d42de68366e20c1e305dc6a25580ceff728c2c74099d9425"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              0,
+              0
+            ],
+            "squared": [
+              0,
+              0
+            ],
+            "fixed": [
+              0,
+              0
+            ]
+          },
+          "validation": null,
+          "scale": 1.0,
+          "payload": "683da5332d28ff9cf5c33c4df2bb53355b6d990dca9e0b31eaa220272559c366"
+        }
+      ]
+    },
+    {
+      "name": "scaled_13111",
+      "archive": null,
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              52,
+              52
+            ],
+            "squared": [
+              52,
+              52
+            ],
+            "fixed": [
+              52,
+              52
+            ]
+          },
+          "validation": 0.04578658592035372,
+          "scale": 1.0,
+          "payload": "f27a97887689af2181ef2261bb54800dfa96291294da693bd252129ccff23866"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              52,
+              52
+            ],
+            "squared": [
+              52,
+              52
+            ],
+            "fixed": [
+              52,
+              52
+            ]
+          },
+          "validation": 0.00827411801123363,
+          "scale": 1.0,
+          "payload": "738bd151f171587e8d930c45998f2189678974ec0bc84078802afafbbed744cf"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              52,
+              52
+            ],
+            "squared": [
+              52,
+              52
+            ],
+            "fixed": [
+              52,
+              52
+            ]
+          },
+          "validation": 9.596864101212088e-16,
+          "scale": 1.0,
+          "payload": "c413219b363eef683a362aaf0e3b0de78f9761e70f74f6e13b4bb64f0915ce60"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              52,
+              52
+            ],
+            "squared": [
+              52,
+              52
+            ],
+            "fixed": [
+              52,
+              52
+            ]
+          },
+          "validation": null,
+          "scale": 1.0,
+          "payload": "1084da11f4071feb00ef64f335130f4b56116aa020525168ec83cc2bcd74049b"
+        }
+      ]
+    },
+    {
+      "name": "scaled_13112",
+      "archive": null,
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              52,
+              52
+            ],
+            "squared": [
+              52,
+              52
+            ],
+            "fixed": [
+              52,
+              52
+            ]
+          },
+          "validation": 0.03953554027662977,
+          "scale": 1.0,
+          "payload": "603fc80face4d3553432b9e77c97195347daa476ab3ef6eb264bd50c474f0e22"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              52,
+              52
+            ],
+            "squared": [
+              52,
+              52
+            ],
+            "fixed": [
+              52,
+              52
+            ]
+          },
+          "validation": 0.014950860560542152,
+          "scale": 1.0,
+          "payload": "0358a8aab10ab0e2b6b933af361a552b1342119cd5756b2d822e09fdc27105c7"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              52,
+              52
+            ],
+            "squared": [
+              52,
+              52
+            ],
+            "fixed": [
+              52,
+              52
+            ]
+          },
+          "validation": 8.90227569662756e-16,
+          "scale": 1.0,
+          "payload": "aed8767f02c2bdeaa827910f5818579c91f1cd406792cdaed1ad20c2f63d805d"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              52,
+              52
+            ],
+            "squared": [
+              52,
+              52
+            ],
+            "fixed": [
+              52,
+              52
+            ]
+          },
+          "validation": null,
+          "scale": 1.0,
+          "payload": "cfd24a4c4281b1b52f646e178f28fc17cfe5c0283414dea74581619a1e4c64ca"
+        }
+      ]
+    },
+    {
+      "name": "pilot_1801",
+      "archive": "c715bbad71e7fb348ad7b56f5883b8394e5b79a7a0472a8b07c1b95af6ca0eda",
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              15,
+              15
+            ],
+            "squared": [
+              15,
+              16
+            ],
+            "fixed": [
+              0,
+              16
+            ]
+          },
+          "validation": 0.08626663553948574,
+          "scale": 4.482090526477224,
+          "payload": "e095d2f391f6b21b7b04b099c025b18b0d1ddde8041d28b1255d1a033f00d20d"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              0,
+              15
+            ],
+            "squared": [
+              16,
+              15
+            ],
+            "fixed": [
+              0,
+              16
+            ]
+          },
+          "validation": 0.10870505060689085,
+          "scale": 4.482090526477224,
+          "payload": "50fac12112f1029ab79c0eacfb9cb5770de177790ed1601005d1a6ce500f6b53"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              0,
+              15
+            ],
+            "squared": [
+              16,
+              16
+            ],
+            "fixed": [
+              0,
+              16
+            ]
+          },
+          "validation": 0.10667080272451843,
+          "scale": 4.482090526477224,
+          "payload": "f996e2528361ffeaf5ac63f0bb3d1ef69daf4e91eec0416c6f48556ede1b3d60"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              15,
+              15
+            ],
+            "squared": [
+              15,
+              15
+            ],
+            "fixed": [
+              0,
+              16
+            ]
+          },
+          "validation": null,
+          "scale": 4.482090526477224,
+          "payload": "0be77b4e05a20e092bfc18f2b77e4fb73c8ac46f19d3bf7b1f38fd288f03be46"
+        }
+      ]
+    },
+    {
+      "name": "interventions_1801",
+      "archive": "6cf7d4d609bda104093baa47ac5be3f3535beb86e4103e3eb44f7d00bbe6600e",
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              0,
+              16
+            ],
+            "squared": [
+              16,
+              16
+            ],
+            "fixed": [
+              0,
+              16
+            ]
+          },
+          "validation": 0.08941039757949588,
+          "scale": 4.46320238067889,
+          "payload": "25239a55e9a818ff765948581cbcef4586fc34aa0759e042b6cfbf79032eaa09"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              1,
+              15
+            ],
+            "squared": [
+              16,
+              15
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": 0.09571029251058001,
+          "scale": 4.46320238067889,
+          "payload": "8ccbf3ce60b9ab7f4ed2657ac85ba9bb8a9e8d9d278ba1e51722d59350dbb90c"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              1,
+              16
+            ],
+            "squared": [
+              16,
+              15
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": 0.11142155949927132,
+          "scale": 4.46320238067889,
+          "payload": "4e36b3d8061337adfc759ace7e5a5981bcfacd3b4573e8838563a49f831882df"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              0,
+              15
+            ],
+            "squared": [
+              16,
+              15
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": null,
+          "scale": 4.46320238067889,
+          "payload": "25315a0ed04b4d4b2f729752bf82c92059f9390cad540cca72181f7102258815"
+        }
+      ]
+    },
+    {
+      "name": "interventions_1802",
+      "archive": "c307ac2bd7e742b7626dd0a700865338c13ee1390700294790acdd618d306133",
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              0,
+              15
+            ],
+            "squared": [
+              1,
+              15
+            ],
+            "fixed": [
+              0,
+              16
+            ]
+          },
+          "validation": 0.09847951744453527,
+          "scale": 4.597708496158756,
+          "payload": "bc4699c63dc5464fd3bcdc1c164dfb734c5f6074b1ef30a3710fcc78dc0d3ed9"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              1,
+              15
+            ],
+            "squared": [
+              1,
+              15
+            ],
+            "fixed": [
+              16,
+              0
+            ]
+          },
+          "validation": 0.157300937192958,
+          "scale": 4.597708496158756,
+          "payload": "de3cc575fdd478a27bbe855093ffbb841a98ab838637d6b88d4d83101b8e6f18"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              1,
+              15
+            ],
+            "squared": [
+              1,
+              15
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": 0.1502845270878634,
+          "scale": 4.597708496158756,
+          "payload": "fa62da77003ebba8527c74363d160a575d3c290892b857c00e072c5b89cbf4ee"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              1,
+              15
+            ],
+            "squared": [
+              1,
+              15
+            ],
+            "fixed": [
+              16,
+              0
+            ]
+          },
+          "validation": null,
+          "scale": 4.597708496158756,
+          "payload": "23b89a1703e0650da049835fafa91ac24c92f92f874d28351621d77168f7eb4d"
+        }
+      ]
+    },
+    {
+      "name": "interventions_1803",
+      "archive": "6969ea84f6d7568e2ef95672ea64f9cd987d23f4caa738a10945fd796611daa8",
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              0,
+              15
+            ],
+            "squared": [
+              1,
+              15
+            ],
+            "fixed": [
+              0,
+              16
+            ]
+          },
+          "validation": 0.10810121048934895,
+          "scale": 4.370953501443123,
+          "payload": "ee5a3fb9c2986334478c2ef4aec599da59caf54ed27d3bfce12407bf5b2b7e24"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              0,
+              15
+            ],
+            "squared": [
+              1,
+              16
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": 0.12389771120428168,
+          "scale": 4.370953501443123,
+          "payload": "4797ead2e8dd1ce30e4538f96d724e8fc4df06693fa68071b490bd119395d086"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              0,
+              15
+            ],
+            "squared": [
+              1,
+              16
+            ],
+            "fixed": [
+              0,
+              16
+            ]
+          },
+          "validation": 0.1567613698959781,
+          "scale": 4.370953501443123,
+          "payload": "b72c20ed926ef31fee6fd108cb4703ed75bb6eefde88c3d9237d230c49edfc63"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              0,
+              15
+            ],
+            "squared": [
+              1,
+              16
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": null,
+          "scale": 4.370953501443123,
+          "payload": "a2384234eed90b82e49b854f2bdd00543ab0311fa72bd963b186471e5f0328a9"
+        }
+      ]
+    },
+    {
+      "name": "interventions_1804",
+      "archive": "8ec1b59e22ed91f22aab83dd03f819af7f8144d962f208ec96ead0e42d3cfe2e",
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              0,
+              15
+            ],
+            "squared": [
+              1,
+              15
+            ],
+            "fixed": [
+              0,
+              16
+            ]
+          },
+          "validation": 0.10320361716561233,
+          "scale": 5.0003661579749314,
+          "payload": "bd3c232e1d60c893fc1288581ae40d910b679945bcc944c9a4d8b59e4426fab4"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              1,
+              15
+            ],
+            "squared": [
+              1,
+              15
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": 0.12040619279796928,
+          "scale": 5.0003661579749314,
+          "payload": "24d4db324fbd628ba3ef58ab20170ee4f2fc98af73b7dfe42eeef4f5a8ed667e"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              1,
+              15
+            ],
+            "squared": [
+              1,
+              15
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": 0.10943609052974497,
+          "scale": 5.0003661579749314,
+          "payload": "9a54c78d6f99891036d0d8bd6a5c0db0b43b24b6044998e7c1358be6160340e1"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              0,
+              15
+            ],
+            "squared": [
+              1,
+              15
+            ],
+            "fixed": [
+              0,
+              16
+            ]
+          },
+          "validation": null,
+          "scale": 5.0003661579749314,
+          "payload": "249aac1f57759ee6bf77a0ab1b48fe44502f32fa57fb515ae887b696aa832a8d"
+        }
+      ]
+    },
+    {
+      "name": "interventions_1805",
+      "archive": "485ac54f025f9d39689a0e2f8af1bae3b6203d7d6e52d49add64955145a9c066",
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              0,
+              15
+            ],
+            "squared": [
+              16,
+              15
+            ],
+            "fixed": [
+              0,
+              16
+            ]
+          },
+          "validation": 0.09234393220747314,
+          "scale": 5.025257498928062,
+          "payload": "9e44a3f58d893b2bdc6c6b0922799720c86ac25dc32bc726c1604a7d0dfc46bc"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              1,
+              15
+            ],
+            "squared": [
+              1,
+              15
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": 0.1093198848557928,
+          "scale": 5.025257498928062,
+          "payload": "b40dc5a874ff61794c7e732b46a1813db9db28f8113a75164bbf1457523719be"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              1,
+              15
+            ],
+            "squared": [
+              1,
+              15
+            ],
+            "fixed": [
+              0,
+              16
+            ]
+          },
+          "validation": 0.11436449279792459,
+          "scale": 5.025257498928062,
+          "payload": "22947cd55f7e9d58895e5fb961c0392aa6fcfe71d1c8e4636fc38d0dde57f025"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              0,
+              15
+            ],
+            "squared": [
+              1,
+              15
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": null,
+          "scale": 5.025257498928062,
+          "payload": "00e59f33c9dd95f3d8a6af6a1e655cad5758002ee553bbe783e95c7f09606df4"
+        }
+      ]
+    },
+    {
+      "name": "interventions_1806",
+      "archive": "bc4f861259b276dc7701ea3b96fe805c2113a8d14c062e094964f71fbba4a7f9",
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              15,
+              16
+            ],
+            "squared": [
+              16,
+              15
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": 0.08176977109130357,
+          "scale": 4.588321982661113,
+          "payload": "b158fd051f39983b3c37aafa91b1a277b5c146ef327b877256adf0c748f3f64f"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              16,
+              15
+            ],
+            "squared": [
+              16,
+              15
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": 0.10415163591065549,
+          "scale": 4.588321982661113,
+          "payload": "8a0dc992d90b1843d1f6de2795b144f4022607b33d01e683330427f2cfc81622"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              1,
+              15
+            ],
+            "squared": [
+              16,
+              16
+            ],
+            "fixed": [
+              0,
+              16
+            ]
+          },
+          "validation": 0.12318669806928767,
+          "scale": 4.588321982661113,
+          "payload": "4b3192888ecc20e66105b9def0b96ee9119b45cf43ba9aba23087f9547207d47"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              15,
+              15
+            ],
+            "squared": [
+              16,
+              15
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": null,
+          "scale": 4.588321982661113,
+          "payload": "aba62c015e7a41ea57452767669c9916e0e3b19249fe8a157971014ac624cb5b"
+        }
+      ]
+    },
+    {
+      "name": "fixed_1801",
+      "archive": "429e7e7c060d5cf2391b95c13b5eaa4f101821e394b1eed185332b31f9e0e7a5",
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              0,
+              0
+            ],
+            "squared": [
+              0,
+              0
+            ],
+            "fixed": [
+              16,
+              0
+            ]
+          },
+          "validation": 0.14371783806571378,
+          "scale": 0.5240447792729963,
+          "payload": "a542180614d8fc0f417eeb978f55e58949ba38dd55c213912fd3d5ab6038b6c3"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              0,
+              0
+            ],
+            "squared": [
+              16,
+              0
+            ],
+            "fixed": [
+              0,
+              0
+            ]
+          },
+          "validation": 0.10786193459145302,
+          "scale": 0.5240447792729963,
+          "payload": "bd68c6e5a022dc6f8f19d822c603e7584deb5b4109c6bd5249cc1e9cefb781e1"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              0,
+              0
+            ],
+            "squared": [
+              16,
+              0
+            ],
+            "fixed": [
+              0,
+              0
+            ]
+          },
+          "validation": 0.10054327333918146,
+          "scale": 0.5240447792729963,
+          "payload": "eee75587765cdc7517707e4db97dcf3c2cf5fe65cb6e29d63f169f229ce7f6ae"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              0,
+              0
+            ],
+            "squared": [
+              16,
+              15
+            ],
+            "fixed": [
+              0,
+              0
+            ]
+          },
+          "validation": null,
+          "scale": 0.5240447792729963,
+          "payload": "9cdf619aa095e855e0316e4eb0ddb95069831310ecdd4e9159b954315989e550"
+        }
+      ]
+    },
+    {
+      "name": "fixed_1802",
+      "archive": "4d67db27d00e536ea6a63c050ab32019901607c505f854aa6d9cec8fda4b1b60",
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              0,
+              0
+            ],
+            "squared": [
+              0,
+              0
+            ],
+            "fixed": [
+              0,
+              0
+            ]
+          },
+          "validation": 0.1154608224958168,
+          "scale": 0.583745616058916,
+          "payload": "891fc98c7afe640f2405c0159f850b346bbd4df983c130d385bbfdd3d8ed17e4"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              1,
+              0
+            ],
+            "squared": [
+              1,
+              0
+            ],
+            "fixed": [
+              0,
+              0
+            ]
+          },
+          "validation": 0.13406758760230014,
+          "scale": 0.583745616058916,
+          "payload": "f26417c18dfbf11f690b0b0bffbc6f667364c8ef148331e91fabaf9ecee18ad9"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              1,
+              0
+            ],
+            "squared": [
+              1,
+              0
+            ],
+            "fixed": [
+              0,
+              0
+            ]
+          },
+          "validation": 0.11269104655366943,
+          "scale": 0.583745616058916,
+          "payload": "7c82b8222a292bbb0f2d651a28c848a46f224be70cd1cf6304217c0eb7778ddf"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              1,
+              0
+            ],
+            "squared": [
+              1,
+              0
+            ],
+            "fixed": [
+              0,
+              0
+            ]
+          },
+          "validation": null,
+          "scale": 0.583745616058916,
+          "payload": "a36d5706b91b6356ed5397bf548acb763df246f066e54b847ce774d86c81bb56"
+        }
+      ]
+    },
+    {
+      "name": "fixed_1803",
+      "archive": "377780acf386e0f4773ffb6307ef58455baa8bdf0f9666291bebef5073200f3c",
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              0,
+              15
+            ],
+            "squared": [
+              0,
+              0
+            ],
+            "fixed": [
+              0,
+              16
+            ]
+          },
+          "validation": 0.10792716763475144,
+          "scale": 0.5729453601285825,
+          "payload": "2ddc5ece0a3f5ec32e16acf2d65ee2a898dcaef142cd0f5cb8e7ed9d76999a86"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              0,
+              15
+            ],
+            "squared": [
+              0,
+              15
+            ],
+            "fixed": [
+              0,
+              16
+            ]
+          },
+          "validation": 0.08912049075274078,
+          "scale": 0.5729453601285825,
+          "payload": "c1eba03128f891e718f9565de6bb406e62886c5aceefacda3eda37d94b84bf21"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              0,
+              15
+            ],
+            "squared": [
+              0,
+              15
+            ],
+            "fixed": [
+              0,
+              16
+            ]
+          },
+          "validation": 0.09942785476984836,
+          "scale": 0.5729453601285825,
+          "payload": "8d37f3f72de09b07262e11b2c6f03002480e59d8345dc84af6395334cad1679b"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              0,
+              15
+            ],
+            "squared": [
+              0,
+              15
+            ],
+            "fixed": [
+              0,
+              16
+            ]
+          },
+          "validation": null,
+          "scale": 0.5729453601285825,
+          "payload": "50088c2b1123cb23661ab919c18ae07938d72dad0e443dfdbe146c84293aabef"
+        }
+      ]
+    },
+    {
+      "name": "fixed_1804",
+      "archive": "3ed70f0ee3ac9bd10fbe917cd14ceb6dc02fc35ccef65ddc9ec91eac1c74e584",
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              0,
+              0
+            ],
+            "squared": [
+              0,
+              0
+            ],
+            "fixed": [
+              16,
+              0
+            ]
+          },
+          "validation": 0.10248678746829573,
+          "scale": 0.5230806280185363,
+          "payload": "4bca6a2736f1263fd32faa7ac6ee5b35a6db5996ccd4d05fe6e96454b5e8e904"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              1,
+              0
+            ],
+            "squared": [
+              0,
+              0
+            ],
+            "fixed": [
+              16,
+              0
+            ]
+          },
+          "validation": 0.1226637638571768,
+          "scale": 0.5230806280185363,
+          "payload": "92fb1e191dbd13a30a4ca94fb700641264b72f9a58ace032be333978ac063b33"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              0,
+              0
+            ],
+            "squared": [
+              0,
+              0
+            ],
+            "fixed": [
+              16,
+              0
+            ]
+          },
+          "validation": 0.10194262329574776,
+          "scale": 0.5230806280185363,
+          "payload": "497636ab95daec08905f0c90924461a7ea30bc5246608ce40b9b47b6068330f2"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              0,
+              0
+            ],
+            "squared": [
+              0,
+              0
+            ],
+            "fixed": [
+              0,
+              0
+            ]
+          },
+          "validation": null,
+          "scale": 0.5230806280185363,
+          "payload": "c365839d65ec8980838a2ae490b1a0ca7e5474e964411858e2b6b3cec5cda55b"
+        }
+      ]
+    },
+    {
+      "name": "fixed_1805",
+      "archive": "9e638305b43241be57fca3de880af6ebe905377d57c438aebd5d233cc9415a85",
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              0,
+              15
+            ],
+            "squared": [
+              0,
+              0
+            ],
+            "fixed": [
+              0,
+              16
+            ]
+          },
+          "validation": 0.12581851455006496,
+          "scale": 0.5898907498955227,
+          "payload": "80e9e932981681e03502803417d3257be3858faa5e5e94253bdb2f299185f764"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              0,
+              15
+            ],
+            "squared": [
+              0,
+              15
+            ],
+            "fixed": [
+              0,
+              16
+            ]
+          },
+          "validation": 0.09842618254844639,
+          "scale": 0.5898907498955227,
+          "payload": "a26504f01188a186c59a08f74385bfb5cc77c73501f3915520dad4edbe8223ed"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              0,
+              15
+            ],
+            "squared": [
+              0,
+              15
+            ],
+            "fixed": [
+              0,
+              0
+            ]
+          },
+          "validation": 0.08953942419966997,
+          "scale": 0.5898907498955227,
+          "payload": "e479fa682fd6a72d327f54bb399f48a4e597709f6343220875fb5f45f6bc988f"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              0,
+              15
+            ],
+            "squared": [
+              15,
+              15
+            ],
+            "fixed": [
+              0,
+              0
+            ]
+          },
+          "validation": null,
+          "scale": 0.5898907498955227,
+          "payload": "7a0a069cf5c4246e31e0ea929d601e33871c41d289ec63fc4e1064bf93b8c51b"
+        }
+      ]
+    },
+    {
+      "name": "fixed_1806",
+      "archive": "c9df1f0f23952fad7a858ae84ed102a8657b775df2f59859b30eaeb67a2a5d74",
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              0,
+              0
+            ],
+            "squared": [
+              0,
+              0
+            ],
+            "fixed": [
+              0,
+              0
+            ]
+          },
+          "validation": 0.10007707869951944,
+          "scale": 0.5757776831245062,
+          "payload": "c19ad13ed6b6b6fc7ccb282a9375379a06b0365f295c516f707441e58a9f914f"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              0,
+              0
+            ],
+            "squared": [
+              0,
+              0
+            ],
+            "fixed": [
+              0,
+              0
+            ]
+          },
+          "validation": 0.08702796769012629,
+          "scale": 0.5757776831245062,
+          "payload": "1431a00241b360cca4c0f2def0b974b82860ea9717a36262e45020016e022d24"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              0,
+              0
+            ],
+            "squared": [
+              0,
+              0
+            ],
+            "fixed": [
+              0,
+              0
+            ]
+          },
+          "validation": 0.0828915540846662,
+          "scale": 0.5757776831245062,
+          "payload": "4e1bff0c33a910c09ce887472fef1d8628006c893d13a2769e8bd6d4a3431e4c"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              0,
+              0
+            ],
+            "squared": [
+              0,
+              0
+            ],
+            "fixed": [
+              16,
+              0
+            ]
+          },
+          "validation": null,
+          "scale": 0.5757776831245062,
+          "payload": "dc9cde4dbd3c23277bea9fcdba9560ee3d6d9d153591dabe4d60348e385dbc0d"
+        }
+      ]
+    },
+    {
+      "name": "direct_both_1801",
+      "archive": "7c42068fd947b98c81f691e03e04e7c810cdc1058733103985dbdabae39e19e6",
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              15,
+              16
+            ],
+            "squared": [
+              16,
+              16
+            ],
+            "fixed": [
+              0,
+              16
+            ]
+          },
+          "validation": 0.1874535335202452,
+          "scale": 2.282328627317571,
+          "payload": "0c98232e377600e40a8b85065f36f370ac894d96c1ca7d57618449633adf1d83"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              16,
+              16
+            ],
+            "squared": [
+              16,
+              16
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": 0.09310686998403783,
+          "scale": 2.282328627317571,
+          "payload": "0db1fc9af19dccfc310ed71bf2ce421987170b51a3081adef7dec1b39450a451"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              16,
+              16
+            ],
+            "squared": [
+              16,
+              16
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": 0.07298608744594862,
+          "scale": 2.282328627317571,
+          "payload": "35e8cecc22b2c019bbcba2670a51babf633773c4ea10b12482d257afc4c5a479"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              16,
+              16
+            ],
+            "squared": [
+              16,
+              16
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": null,
+          "scale": 2.282328627317571,
+          "payload": "c98f43cadc4688124ea264c61b7b4419f0dabccaf119ecddb494c9ffc51eee51"
+        }
+      ]
+    },
+    {
+      "name": "direct_both_1802",
+      "archive": "1053719fc1603cde82f54a3e76d900132e602c31e33c615dc3290ee935698d84",
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              15,
+              15
+            ],
+            "squared": [
+              16,
+              16
+            ],
+            "fixed": [
+              16,
+              0
+            ]
+          },
+          "validation": 0.15957676227392809,
+          "scale": 2.209708930663033,
+          "payload": "aabebf54359a25f7a9a99700a74dcd572b72975ed3cc113aba45ca84fc3fad20"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              16,
+              16
+            ],
+            "squared": [
+              16,
+              16
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": 0.10412175584823075,
+          "scale": 2.209708930663033,
+          "payload": "eb6b4bcc1eca8aab7e2d9730e7b7ae28d94bf4913bac6d9c980682ea7da10d9d"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              16,
+              16
+            ],
+            "squared": [
+              16,
+              16
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": 0.09693964669617766,
+          "scale": 2.209708930663033,
+          "payload": "ba9d88cf365ec9e069f27912326de582a63827be9e1add80aa4765c515e051ff"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              16,
+              16
+            ],
+            "squared": [
+              16,
+              16
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": null,
+          "scale": 2.209708930663033,
+          "payload": "c9b2b3c422e81250453db95b037bf3baee53c21f10fa25d20efcb2ca22b5487c"
+        }
+      ]
+    },
+    {
+      "name": "direct_both_1803",
+      "archive": "b5c42133778172c8fbc158039cb56c663773b31e1181f5c5a52f624d5b93abf7",
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              15,
+              15
+            ],
+            "squared": [
+              16,
+              16
+            ],
+            "fixed": [
+              0,
+              16
+            ]
+          },
+          "validation": 0.14801457029722484,
+          "scale": 2.2475641373610222,
+          "payload": "d645c22aca28d15d0ebd7bf7542dced81560be1dc3209f29569e349e1b1d70ac"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              16,
+              16
+            ],
+            "squared": [
+              16,
+              16
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": 0.08518341411856707,
+          "scale": 2.2475641373610222,
+          "payload": "7a823697ee96216a9b18aaf1774c72279bd132fce531974ed26f5c4da50a27fa"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              16,
+              16
+            ],
+            "squared": [
+              16,
+              16
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": 0.06869282195984841,
+          "scale": 2.2475641373610222,
+          "payload": "6b1dbfd4c5067ade55b8a59c860e0fcf9934458dabfcf499df7079d83fac45e1"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              16,
+              16
+            ],
+            "squared": [
+              16,
+              16
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": null,
+          "scale": 2.2475641373610222,
+          "payload": "fe5897721c9cf7d339efa5948254cbe96f8162448c84f89c7c275853c591d480"
+        }
+      ]
+    },
+    {
+      "name": "direct_both_1804",
+      "archive": "b3f36c857d0f4fd47aa338adf73496e39f0d403832b1f9cb97f2bfc7dfe836ed",
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              15,
+              16
+            ],
+            "squared": [
+              16,
+              16
+            ],
+            "fixed": [
+              0,
+              16
+            ]
+          },
+          "validation": 0.1485426667355934,
+          "scale": 2.2395977032885566,
+          "payload": "165c86abc6c34237c8256f3e28cd5c9f64738ffaf7ce204c99e3a6b78d2dfafe"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              16,
+              15
+            ],
+            "squared": [
+              16,
+              16
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": 0.10279561837197695,
+          "scale": 2.2395977032885566,
+          "payload": "7177cd40b85dbfe43de644fdae47376fa52b09864b59ef76f622e15e5a3dd404"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              16,
+              15
+            ],
+            "squared": [
+              16,
+              16
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": 0.08024226482548741,
+          "scale": 2.2395977032885566,
+          "payload": "fc1d557f81e5af177255ca5bf8ad0e897fb1ce3fd4a460ea8680eaad9aec9cc6"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              16,
+              15
+            ],
+            "squared": [
+              16,
+              15
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": null,
+          "scale": 2.2395977032885566,
+          "payload": "345de8b2d8acf47c375ed475ea10c9b5b72951138a2fa71799cf8a9df9ba3856"
+        }
+      ]
+    },
+    {
+      "name": "direct_both_1805",
+      "archive": "4f4b94b4c3533cc0a7139dcc2cfd8d9dbb7c1e2715b5cf98006d94d96c444e35",
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              15,
+              15
+            ],
+            "squared": [
+              16,
+              16
+            ],
+            "fixed": [
+              0,
+              16
+            ]
+          },
+          "validation": 0.16804871859509554,
+          "scale": 2.1859078452420797,
+          "payload": "b1956e0d8c9a419f7e0643426cd33077001c6c4a4362f07e515c3c89e2c21063"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              16,
+              15
+            ],
+            "squared": [
+              16,
+              16
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": 0.09894134747863964,
+          "scale": 2.1859078452420797,
+          "payload": "75d870dbd582d9cbd179ff3daf8bd4ca114855ea4dbdb4f05c78d325e3f088a5"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              16,
+              15
+            ],
+            "squared": [
+              16,
+              16
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": 0.07649108191523635,
+          "scale": 2.1859078452420797,
+          "payload": "31cf9449494d7bb68fddef3dfedff5bdaccdf2ea6f2ea7bcc45b4a48fc3df90b"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              16,
+              15
+            ],
+            "squared": [
+              16,
+              15
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": null,
+          "scale": 2.1859078452420797,
+          "payload": "cfd059aba87241b7b8dd12192700fca32c19e3329ac16a9222a7e363fea6503f"
+        }
+      ]
+    },
+    {
+      "name": "direct_both_1806",
+      "archive": "dc6aafd7a32fa47a07bbeaba111da48b89154505b7f0e39f5f4f271fd3f24634",
+      "arms": [
+        {
+          "name": "diagonal",
+          "policies": {
+            "independent": [
+              15,
+              15
+            ],
+            "squared": [
+              16,
+              15
+            ],
+            "fixed": [
+              16,
+              0
+            ]
+          },
+          "validation": 0.1480502452049515,
+          "scale": 2.2128166884999763,
+          "payload": "6279b8abac52b68250f41951e1d57f44c0c7771631278a33d531e6afabf5dacd"
+        },
+        {
+          "name": "deficient",
+          "policies": {
+            "independent": [
+              16,
+              15
+            ],
+            "squared": [
+              16,
+              15
+            ],
+            "fixed": [
+              16,
+              0
+            ]
+          },
+          "validation": 0.08625206844831221,
+          "scale": 2.2128166884999763,
+          "payload": "d17c7887e97370b7cdf47dfb0079d534280de5133b519fc8b812e3a99c8d9d5a"
+        },
+        {
+          "name": "chosen",
+          "policies": {
+            "independent": [
+              16,
+              15
+            ],
+            "squared": [
+              16,
+              15
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": 0.07103505751948481,
+          "scale": 2.2128166884999763,
+          "payload": "8b14e3931aff64977257934d4ed9fec744a90f337558ea156b091f0f76655224"
+        },
+        {
+          "name": "complete",
+          "policies": {
+            "independent": [
+              16,
+              15
+            ],
+            "squared": [
+              16,
+              15
+            ],
+            "fixed": [
+              16,
+              16
+            ]
+          },
+          "validation": null,
+          "scale": 2.2128166884999763,
+          "payload": "699730bfeb0691a1a573aae9829d20dc744ae78655bf382d1f212e94c8740415"
+        }
+      ]
+    }
+  ]
+}
