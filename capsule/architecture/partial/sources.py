@@ -16,6 +16,9 @@ from demo import codec, layer, silu
 REGISTRY = HERE.parent/"reuse"/"registry.json"
 SEEDS = (*range(12001, 12013), *range(12101, 12113))
 FROZEN = ("interventions", "fixed", "direct_both")
+PILOT_BYTES = dict(
+    body="b4ac1674b42c2974b4d2d693b45229944badd6734b2d296c4bd3d68b4b53e993",
+    support="b42c0b92b4ac1492b4520b72b4d214724b2deb8d4badf48d4b53eb714bd3f471")
 
 
 @dataclass(frozen=True)
@@ -58,7 +61,11 @@ class Frozen:
         if role+"_basis" in p:
             return p[role+"_center"]+signs @ p[role+"_basis"]
         c = codec(p, role)
-        return c.open(c.seal(c.mean+(signs*c.sd) @ c.axes))
+        # Freeze the original eight-row object batches once, before forming
+        # pairs. A new matrix product on a shorter batch can move a zero
+        # coordinate across its quantization boundary. See correction.json.
+        packet = bytes.fromhex(PILOT_BYTES[role])
+        return c.open(np.frombuffer(packet, dtype=np.uint8).reshape(8, 4))[x]
 
     @property
     def direction(self):

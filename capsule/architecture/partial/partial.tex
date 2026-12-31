@@ -1,0 +1,183 @@
+\titleline{Write before the question is known}{Which future embeddings can one short message still support?}
+
+A capsule has to work with a later partner and command. We now also postpone the choice of a linear readout. The reader produces one future vector. If $e$ is its interaction error, the worst absolute error over unit linear readouts is $\sup_{\|w\|\le1}|w^\top e|=\|e\|_2$. This gives the encoder a task without fixing one downstream coordinate. The guarantee depends on the metric of the target embedding.
+
+\includegraphics[width=\linewidth]{partial/late.pdf}
+\figtext{Figure 14. Separate memories produce a common vector before a task is specified. The finite test uses two active bits per role. Physical readouts still require independent grounding.}
+
+\secmark{A controlled missing-pair problem}
+Take three raw signs per role. At each of three command knots let the latent table be $Z=XU+HV$ on 64 pairs. $X$ contains 22 products through degree two in the six signs, including the constant. $H$ contains the 20 cubics. Leave $U$ free and assume $\|V\|_F\le B=0.08$ independently per knot. Interpolate linearly between adjacent knots.
+
+Write $A=X_\Omega$, $D=H_\Omega$ and $Y=Z_\Omega$ for 24 observed pairs. Assume $A$ has full column rank. Set $M=I-AA^\dagger$, $C=MD$, $V_0=C^\dagger MY$ and $U_0=A^\dagger(Y-DV_0)$. Reject inconsistent fits and $\|V_0\|_F>B$. Define
+\[
+ Z_0=XU_0+HV_0,\qquad L=(H-XA^\dagger D)(I-C^\dagger C).
+\]
+
+\secmark{Theorem 18 \quad Exact error for an arbitrary later projection}
+For a row $d$ selecting any contrast and a fixed predicted vector $p$, the largest possible error over all compatible tables and unit linear projections is
+\begin{equation}
+ \boxed{\quad \|p-dZ_0\|_2+\sqrt{B^2-\|V_0\|_F^2}\,\|dL\|_2 .\quad}
+\end{equation}
+\lead{Proof.} All compatible tables are $Z_0+LW$, with $\|W\|_F$ bounded by the square root above, by orthogonal elimination as on page 25. The image of this ball under $dL$ is a Euclidean ball. A rank-one $W$ realizes its extreme in any chosen direction. Use the direction opposite the prediction error. \hfill$\square$
+
+At an intermediate command the centers and radii interpolate with the same weights. For linearly interpolated predictions the worst error occurs at a knot by convexity. Maximizing the bound over interaction rows gives the uniform $\tau$ of page 30 when $p=dZ_0$. This is a finite application of \arx{2111.02601}{optimal recovery}.
+\newpage
+\titleline{A better bound can give a worse code}{Sealed test on 24 constructed worlds and previously exposed models}
+
+Use 24 equal-parity pairs at three commands, eight other pairs at two validation commands and 32 opposite-parity pairs at two intermediate commands. Both writers receive three signs and send two bits. Each code represents two objects. The reader averages the four compatible center vectors. A validation miss vetoes certification. The 12 equal-scale and 12 anisotropic tables have four latent coordinates. All policies were frozen before scoring.
+
+\secmark{The guarantee and the forecast have different rankings}
+The joint search considers all $105^2$ balanced writer pairs. For each, the robust objective is the maximum of (19) over all double changes and knots. The nominal search drops the radius. Each visited contrast gives a lower bound for every candidate. We stop when the lowest bound meets the complete cost of that candidate.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+& All pairs & \multicolumn{3}{c}{Held rectangles at later commands}\\
+Writer & Bound & Worst & Support RMSE & Double RMSE\\
+\midrule
+Fixed deletion selected from nine & 3.840 & 1.055 & 0.498 & 0.625\\
+Independent diameters & 3.928 & 1.032 & 0.494 & 0.609\\
+Independent squared errors & 3.965 & 1.029 & 0.488 & 0.601\\
+Joint nominal & 3.729 & 1.114 & 0.507 & 0.649\\
+Joint robust & 3.637 & 1.097 & 0.513 & 0.628\\
+First coordinate specialist & 4.133 & 1.305 & 0.546 & 0.694\\
+Uncompressed center & 2.218 & 0.371 & 0.132 & 0.175\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\figtext{Each worst error is first maximized within a world and then averaged. RMSE pools squared vector norms. The specialist knows a later task. The uncompressed center knows all three signs.}
+
+The robust writer loses the primary comparison. Against selected deletion it wins three worlds, ties eleven and loses ten. The independent diameter rule clears both average criteria but ties on all twelve anisotropic worlds. Simple squared-error grouping does slightly better. Knowing the first head helps its specific double RMSE, 0.314 versus 0.339 for the robust writer, while increasing worst error across heads.
+
+\secmark{Why does sign coverage collapse?}
+No in-family interval missed. Yet the robust writer can guarantee only 4 of 3,456 first-coordinate interaction signs when every compatible object identity must agree. The observed low-degree block leaves just two independent constraints on 20 cubic directions. The mean uncertainty radius at the worst interaction is 2.218 even before compression.
+
+\lead{Model check.} All six frozen predictive embedding fits pass validation. Fourteen of 864 held interaction vectors lie outside their predicted balls. The direct and fixed-teacher controls also violate the assumed family. We withhold these guarantees on networks. A validation pass cannot identify the missing directions.
+\newpage
+\titleline{Can three blocks predict the fourth?}{The observation pattern needed to identify an unseen interaction}
+
+Split bodies and supports into two groups of size $n$ per role. Align their indices across groups before seeing responses. At one command arrange the four $n\times n$ latent tables as
+\[
+             \begin{pmatrix} E & S\\ T & G\end{pmatrix}.
+\]
+Observe $E,G$ completely. Choose some cells in $S$. No entry of $T$ may be observed. Apply the following algebra coordinate by coordinate. Write $J=\mathbf1\mathbf1^\top/n$, $H=I-J$.
+
+\secmark{The structural assumption}
+Allow arbitrary additive effects per original object. Each block also has an interaction $U_B=HBH$. Require $U_E+U_G+U_S+U_T=0$. Thus the row and column effects must be shared between appearances of each object. This is a restriction on the future representation.
+
+For the three-sign cube, take positive body parity first and negative support parity second. Align opposite groups by sign reversal. A mixed product of degree at most three is odd on at least one role, so its contribution cancels when summed over the four blocks. Within each group the three signs form a centered basis. The 15 additive and $3\times9$ free mixed dimensions exhaust the 42-term model of page 31.
+
+Put $D=EJ+JG$. The unknown $S-D$ is a centered matrix plus a constant. For complete $S$ the model gives
+\begin{equation}
+ \boxed{\quad T=E+G-2H(E+G)H-S .\quad}
+\end{equation}
+
+\secmark{Theorem 19 \quad Minimum observations away from the target}
+For $n\ge 3$, at least $(n-1)^2+1$ entries of $S$ are necessary for all double changes of $T$. A set suffices exactly when the bipartite graph of \emph{missing} cells in $S$ is a forest with at least one component having unequal numbers of row and column vertices. Include isolates.
+
+\lead{Proof.} A perturbation invisible on $E,G$ can change $S$ by any centered matrix plus a constant, and $T$ by its negative. An observed cell pins any purely constant perturbation to zero. Hence recovering every contrast requires injectivity on a space of dimension $(n-1)^2+1$.
+
+The hidden matrix must have a common sum on every row and column. A cycle supports alternating entries with all sums zero. If every component is balanced, a common nonzero sum is feasible by routing unit supplies from rows to columns on spanning trees with signed flows. Conversely an unbalanced component forces the common sum to zero. Leaf elimination then kills every edge of a forest. \hfill$\square$
+
+\lead{Consequence.} All 32 equal-parity pairs alone still leave nine interaction directions invisible for $n=4$. A ten-cell design attaining the bound follows on page 34. No amount of training on the same two blocks removes that ambiguity.
+\newpage
+\titleline{A square and a corner minimize noise gain}{A sharp design result at the smallest observation budget}
+
+For $n\ge4$, observe an $(n-1)\times(n-1)$ square in $S$ and the single opposite corner. Subtract $D$ from page 33. Call the observed residual square $V$ and the residual corner $v$. The common row and column sum must be
+\[
+ t=(\mathbf1^\top V\mathbf1-v)/(n-2).
+\]
+Subtract each known row sum from $t$ for the last column, and each known column sum for the last row. Add $D$ and apply (20). This rule needs only sums of observed vectors.
+
+\includegraphics[width=\linewidth]{partial/designs.pdf}
+\figtext{Figure 15. Colored cells are the ten observations in $S$. The two diagonal blocks are always complete. Of 8,008 designs, 4,048 identify every interaction. Exactly 16 attain the minimum noise gain.}
+
+\secmark{Theorem 20 \quad Unique optimal pattern up to permutations}
+With exactly $(n-1)^2+1$ crossings, the smallest worst amplification of a unit Frobenius perturbation of all observed entries into one double change of $T$ is $\sqrt{12+4n}$. Only the square and corner attain it up to permutations.
+
+\lead{Proof.} Let $L=ab^\top$ for two differences of coordinate vectors. To read $\langle L,S\rangle$ from observations of $S-D$, use weights $W=L+r\mathbf1^\top+\mathbf1 s^\top$ zero on missing cells with $r,s$ centered. This is the unique extension matching the functional on centered matrices plus constants. From (20) the three weight matrices on $S,E,G$ are $-W,-L+r\mathbf1^\top,-L+\mathbf1 s^\top$. Orthogonality gives squared gain
+\begin{equation}
+                 12+2n(\|r\|_2^2+\|s\|_2^2).
+\end{equation}
+
+Among $2n-2$ missing edges some row has two neighbors. Choose that row in $a$ and those columns in $b$. Their $s$ entries differ by two, costing at least two in squared norm. Equality forces $r=0$ and $s$ supported on those columns. Neither column can have another missing neighbor, since we could exclude it from $a$. The same argument applies to columns. Every component is a star. With two components and equal vertex counts on the two sides, they must be opposite stars.
+
+For this pattern the norm sum is zero when neither difference uses the last index and two when just one does. When both do, $r_n=s_n=a_nb_n/(n-2)$ and $r_i=-a_i b_n-s_n$ for $i<n$, with the transposed rule for $s$. The sum is $2+2(4-n)/(n-2)^2\le2$. \hfill$\square$
+\newpage
+\titleline{What did the extra pairs actually fix?}{A new sealed comparison holding the entire target block out}
+
+Keep all 16 target pairs unseen. On 24 fresh finite worlds, use 32 diagonal pairs alone, or add ten entries from $S$ at each command knot. A deficient design observes two full rows and the first two cells of the third. The chosen design observes the square and corner. Train no model. Fit the full vector table at the knots and interpolate at two later commands.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Constructed tables & Pairs & Active bits per role & Worst & Support RMSE\\
+\midrule
+Diagonal only & 32 & 3 & 0.19284 & 0.06739\\
+Ten, deficient & 42 & 3 & 0.10846 & 0.02012\\
+Ten, square and corner & 42 & 3 & $<10^{-13}$ & $<10^{-13}$\\
+Same, fixed deletion & 42 & 2 & 0.99077 & 0.48565\\
+Same, independent diameters & 42 & 2 & 0.98376 & 0.48939\\
+Same, squared-error grouping & 42 & 2 & 0.97969 & 0.48960\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\figtext{The three-bit rows use all original signs. Worst is the mean of per-world maximum vector interaction errors. The last three rows compress the same recovered table. Pair selection solves identification within the family. The memory loss remains substantial.}
+
+\secmark{Existing predictors violate the algebra}
+\includegraphics[width=\linewidth]{partial/shift.pdf}
+\figtext{Figure 16. Uncompressed forecasts of previously exposed networks. Lower is better. Each group uses its own outputs and normalization. Compare the designs within each row only.}
+
+The chosen design improves all six unquantized predictive embedding fits against the specified deficient pattern. The mean maximum falls from 0.95544 to 0.71189. Fixed-teacher and direct controls also improve. The quantized pilot reverses. A batch-dependent tie in its input quantizer required fixing eight codewords per role after exposure. The original result and the corrected replay are both retained.
+
+\lead{Sensitivity.} Of 16 equally stable patterns, only 12 beat this same control on average across the six predictive fits. Their errors range from 0.615 to 1.318. The chosen pattern ranks second. Observing all 48 permitted pairs gives 0.885. Conditioning controls observation noise under a specified model. It cannot control an omitted interaction confined to $T$.
+
+\lead{Scope.} These are synthetic inputs to frozen networks. No physical targets were observed. Better geometry alone gives no evidence that a learned target is necessary.
+\newpage
+\titleline{When the interaction loss stops teaching}{A direct training signal for two colliding capsules}
+
+For the opening on page 1 a scalar interaction is $\widehat d=(u_i-u_{i'})^\top K(v_j-v_{j'})$. If the body codes coincide, the derivative with respect to the support features vanishes. If both pairs collide, the derivatives with respect to both writers and the interaction kernel vanish, even when the target is wrong. Straight-through bit gradients cannot repair this product of two zeros. Other loss terms may still supply a gradient.
+
+\secmark{Proposition 21 \quad Which pairs must be separated?}
+Let $\tilde d$ be a vector interaction of future embeddings with target error bounded by $r$. It can come from an observed training rectangle, or conditionally from page 34. In the latter case one must budget both model mismatch and amplified measurement error. To achieve Euclidean error at most $\epsilon$, a query with
+\[
+                        \|\tilde d\|_2-r>\epsilon
+\]
+requires different packets on \emph{both} roles. Indeed a collision on either side forces a zero prediction. The reverse triangle inequality gives the lower bound. If the bound is unavailable, disable this term for inferred targets.
+
+\lead{A training term.} Choose one qualifying rectangle with the largest lower bound, with teacher values detached. For each of its two pairs of pre-threshold logit vectors $a,b$, add
+\begin{equation}
+ \boxed{\quad \min_{k,\,s\in\{-1,1\}}
+ \tfrac12\big[(m-sa_k)_+^2+(m+sb_k)_+^2\big],\qquad m>0 .\quad}
+\end{equation}
+Zero cost means that some bit separates the two objects by the specified margins. Take one minimizing branch at ties. When $a=b$, the absolute difference of the two derivatives on that bit is $(m-sa_k)_++(m+sa_k)_+\ge2m$. Averaging opposite branches can cancel this signal. This is a logit-level property. It cannot make indistinguishable histories separable.
+
+\secmark{A narrow implementation check}
+On 64 random initializations at five bits, 21 have a collision on the largest observed teacher interaction. For these 21 the squared loss on that interaction gives one role a near-zero head weight gradient. Adding (22) leaves zero such cases. At 16 bits none of the 64 initializations exhibit the failure. No optimizer step was taken.
+
+\lead{A remaining blind spot.} With independent sign vectors $x,y$, the teacher $z=(x,y)$ has identity covariance yet every interaction is zero. It supplies no witness. An independent physical test is still necessary. The current module cannot establish that the teacher encodes the right interaction.
+
+\figtext{Compare \href{https://proceedings.mlr.press/v306/nam26c.html}{C-JEPA} on object-level masking, \arx{2608.05720}{PhyLatent} on dynamics-relevant collapse and \arx{2604.03266}{discrete physical communication}. Here the condition concerns a particular bilinear error and two independently written packets. Priority remains open.}
+\newpage
+\titleline{What does one extra bit buy?}{A sharp limit when the same capsule must serve two possible contexts}
+
+Page 35 leaves a loophole. Each role has just four objects in $T$. Two bits per role can name them exactly if the reader serves only $T$. We now require the same reader to serve either $S$ or $T$, with no context input. The two blocks use disjoint objects on both sides. Each query is wholly within one block. The test concerns interaction capacity. Ten cells of $S$ were used in fitting.
+
+\secmark{Theorem 22 \quad The price of reusing messages}
+Consider two $n\times n$ vector tables $A,B$ at each command. For any table $Z$ let $\|Z\|_\times$ be the maximum Euclidean norm of a double change over all commands and choices within that table. Set it to zero when either axis has fewer than two elements.
+
+Each role uses $m_a$ distinct messages at most, with $n\le m_a\le 2n$, and is injective \emph{within} each context. Write $k_a=2n-m_a$. Match $k_B$ body indices of the first context to distinct bodies of the second, and similarly match $k_S$ supports. For each match, denote the aligned submatrices by $A_o,B_o$. The least worst interaction error using a common vector reader is
+\begin{equation}
+ \boxed{\quad R_{\rm inj}=\tfrac12\min_{\rm matches}\|A_o-B_o\|_\times .\quad}
+\end{equation}
+
+\lead{Proof.} At least $k_a$ messages must be shared on each side by counting. Select that many. Their shared packet pairs give identical predictions. Subtract the two errors on any rectangle of these pairs and apply the triangle inequality.
+
+For the converse, reuse only the matched messages. Set the shared predictions to the midpoint. Extend the resulting residual in each context by copying its first matched row to all unmatched rows, then its first matched column to all unmatched columns. Every double change of the extended residual is either zero or a double change on the overlap. Adding each residual to its own table defines a single reader since both predictions agree on the overlap. Empty overlap permits independent tables. \hfill$\square$
+
+\lead{Removing injectivity.} Let $\sigma$ be the smallest distance from page 30 over all within-context pairs in both roles, using the vector norm of the double change. A collision costs at least $\sigma$. Thus if $R_{\rm inj}\le\sigma$, (23) is optimal over \emph{all} deterministic writers.
+
+\secmark{A retrospective check on the 24 recovered tables}
+At two bits each, enumerate all $24^2$ alignments of $S,T$ across the three knots. Convexity covers the interpolated commands. Every optimum is below $0.304$ and every $\sigma$ exceeds $0.978$. The exact optimum averages $0.27638$. A reader dedicated to $T$ achieves error below $10^{-13}$ there, yet reaches $0.607$ on $S$ in the worst world.
+
+One more bit on \emph{either} role indicates its local group. It removes the overlap and recovers both tables to $10^{-13}$, doubling shared storage from 48 to 96 vectors. This finite construction assumes group membership is observable locally. It gives no guarantee on the diagonal blocks, unseen contexts or sensor data.

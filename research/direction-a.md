@@ -8,6 +8,12 @@ The first study found that a shared reference can affect a decision. A proposed 
 
 ## Current decision · 31 December 2026
 
+**Measure what the teacher tells the writer.** An object message should still predict how a change of support affects different bodies when the command and downstream question arrive later. The [latest tests](../capsule/architecture/partial/README.md) identify a cost of sharing a reader across contexts, even when every missing interaction is recoverable. The robust writer fails its test. The square-and-corner guarantee requires a structure that the frozen predictors violate. A local group bit and a larger table solve the two-block example without learning. They are essential controls.
+
+The [separation loss](../capsule/architecture/partial/latent.py) can restore a gradient at a packet collision. A teacher with full covariance can supply no interaction signal. Check that the target carries independently measurable effects, then compare the margin with direct and fixed targets at matched storage. Require better held interactions without sacrificing signed support accuracy. Discontinue the learning claim if routing a local group or a simple squared-error rule explains the gain. No sensor fitting or physical campaign follows. [Evidence](JOURNAL.md) · [Next test](../nextstep.md)
+
+## Earlier decision · 31 December 2026
+
 **Test the writer on incomplete interactions.** The [new results](../capsule/architecture/evidence/README.md) separate a conditional mean from a statement about every compatible prediction. The mean assumptions fail on every tested network. A fixed five-bit policy leads the conditional rule on the full synthetic population. [Theorem 17](../capsule/architecture/Capsule-JEPA.pdf) specifies what the writer should preserve on a complete table and bounds the cost of fitting on an approximate table if its interaction error is controlled. The next test must remove access to the missing entries during fitting. Use a stronger fixed rule and the same reader for every writer. Report the unrestricted complete-table solution as privileged. Keep sensor fitting, physical collection and the JEPA-specific claim on hold. [Plan](../nextstep.md) · [Log](JOURNAL.md)
 
 ## Earlier decision · 31 December 2026

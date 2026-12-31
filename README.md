@@ -12,7 +12,7 @@ MicroDuck has walked on soft ground without a load and carried a load on rigid g
 
 **[Architecture note (PDF)](capsule/architecture/Capsule-JEPA.pdf)** · [Prototype and proofs](capsule/architecture/README.md)
 
-Write a short message about each object once. Can the same bytes predict what happens with a different partner under a later command? [Choosing what to keep](capsule/architecture/reuse/README.md) changes the features needed to read the message. [Choosing the products](capsule/architecture/reuse/READING.md) helps on one design and loses on four alternatives. The [new opening](capsule/architecture/evidence/README.md) abstains when compatible states disagree. A fixed five-bit rule still leads on the full synthetic grid. The 16-bit sensor writers remain untrained.
+Write each object once. Can the same short message predict a new interaction before the partner, command or question is known? [Two contexts](capsule/architecture/partial/README.md) reveal a precise cost. On constructed tables, a reader dedicated to a single context needs two bits per object. Sharing the reader across both contexts requires an extra bit on either side for exact interactions. The prototype doubles its table size. The 16-bit sensor writers remain untrained.
 
 [Can four bytes preserve a physical prediction?](capsule/README.md) On controlled guides, the compressed model stayed within 1.4% of its original endpoint error. The [16-bit response curve](capsule/inertia/README.md) helps on a single-mass guide and fails to beat the original model on a coupled guide. [Run the example](capsule/README.md#open-a-capsule).
 

@@ -1,0 +1,700 @@
+{
+  "note": "Retrospective quantization repair. The original pilot is superseded.",
+  "frozen_hex": {
+    "body": "b4ac1674b42c2974b4d2d693b45229944badd6734b2d296c4bd3d68b4b53e993",
+    "support": "b42c0b92b4ac1492b4520b72b4d214724b2deb8d4badf48d4b53eb714bd3f471"
+  },
+  "changed_training_rows_zero_based": [
+    9
+  ],
+  "corrected": {
+    "name": "pilot_1801",
+    "archive": "c715bbad71e7fb348ad7b56f5883b8394e5b79a7a0472a8b07c1b95af6ca0eda",
+    "arms": [
+      {
+        "name": "diagonal",
+        "policies": {
+          "independent": [
+            15,
+            15
+          ],
+          "squared": [
+            15,
+            16
+          ],
+          "fixed": [
+            0,
+            16
+          ]
+        },
+        "validation": 0.08455079579396835,
+        "scale": 4.482090526477224,
+        "payload": "e095d2f391f6b21b7b04b099c025b18b0d1ddde8041d28b1255d1a033f00d20d"
+      },
+      {
+        "name": "deficient",
+        "policies": {
+          "independent": [
+            0,
+            15
+          ],
+          "squared": [
+            16,
+            15
+          ],
+          "fixed": [
+            0,
+            16
+          ]
+        },
+        "validation": 0.11563591766937548,
+        "scale": 4.482090526477224,
+        "payload": "50fac12112f1029ab79c0eacfb9cb5770de177790ed1601005d1a6ce500f6b53"
+      },
+      {
+        "name": "chosen",
+        "policies": {
+          "independent": [
+            0,
+            15
+          ],
+          "squared": [
+            16,
+            16
+          ],
+          "fixed": [
+            0,
+            16
+          ]
+        },
+        "validation": 0.11859909395231541,
+        "scale": 4.482090526477224,
+        "payload": "0a513095171c6f3e2b0c2538f2bb8af64694d784321394633f189047de303f3e"
+      },
+      {
+        "name": "complete",
+        "policies": {
+          "independent": [
+            15,
+            15
+          ],
+          "squared": [
+            15,
+            15
+          ],
+          "fixed": [
+            0,
+            16
+          ]
+        },
+        "validation": null,
+        "scale": 4.482090526477224,
+        "payload": "0be77b4e05a20e092bfc18f2b77e4fb73c8ac46f19d3bf7b1f38fd288f03be46"
+      }
+    ]
+  },
+  "original_scores": {
+    "name": "pilot_1801",
+    "family": "pilot",
+    "scores": {
+      "diagonal": {
+        "center": {
+          "knots": {
+            "worst": 0.6587601413807215,
+            "interaction": 0.08614455606820706,
+            "support": 0.03493424385878835,
+            "task_interaction": 5.884204845842964,
+            "task_support": 2.326146135825951,
+            "cell": 0.3106926138086811
+          },
+          "middle": {
+            "worst": 0.5638495667900968,
+            "interaction": 0.07909307309925971,
+            "support": 0.03184594234763121,
+            "task_interaction": 5.487777376569706,
+            "task_support": 2.166255353031958,
+            "cell": 0.2645921019189921
+          }
+        },
+        "independent": {
+          "knots": {
+            "worst": 0.49127294750828987,
+            "interaction": 0.0675335532732549,
+            "support": 0.052944910905020064,
+            "task_interaction": 4.948743328606122,
+            "task_support": 2.62053722752616,
+            "cell": 0.4027307470452231
+          },
+          "middle": {
+            "worst": 0.4351863705591752,
+            "interaction": 0.06302440321625188,
+            "support": 0.04918232842645229,
+            "task_interaction": 4.85335079922793,
+            "task_support": 2.459409949834152,
+            "cell": 0.3470052631716899
+          }
+        },
+        "squared": {
+          "knots": {
+            "worst": 0.5057230363345386,
+            "interaction": 0.07577560808772923,
+            "support": 0.10041962686526792,
+            "task_interaction": 6.831691118388111,
+            "task_support": 3.8618054194739226,
+            "cell": 0.5959269117644578
+          },
+          "middle": {
+            "worst": 0.4351863705591752,
+            "interaction": 0.0707910795200723,
+            "support": 0.09240831471856652,
+            "task_interaction": 6.855204266519865,
+            "task_support": 3.3797977816489078,
+            "cell": 0.4853776384777088
+          }
+        },
+        "fixed": {
+          "knots": {
+            "worst": 0.6226577723470469,
+            "interaction": 0.09831124122522743,
+            "support": 0.10887048929182974,
+            "task_interaction": 8.763648817688342,
+            "task_support": 4.586289556711511,
+            "cell": 0.4685570637982281
+          },
+          "middle": {
+            "worst": 0.548062993270212,
+            "interaction": 0.09335377239826784,
+            "support": 0.10086932454788984,
+            "task_interaction": 8.689578471496418,
+            "task_support": 4.06768810851512,
+            "cell": 0.4068070969165544
+          }
+        }
+      },
+      "deficient": {
+        "center": {
+          "knots": {
+            "worst": 0.8154848426507525,
+            "interaction": 0.07052149685400812,
+            "support": 0.029075596653463733,
+            "task_interaction": 6.700507549520944,
+            "task_support": 2.632259649705186,
+            "cell": 0.22870578594037555
+          },
+          "middle": {
+            "worst": 0.6951938426573543,
+            "interaction": 0.06643493920314904,
+            "support": 0.0270991421365897,
+            "task_interaction": 6.472327080563817,
+            "task_support": 2.535461492029745,
+            "cell": 0.20073348148420314
+          }
+        },
+        "independent": {
+          "knots": {
+            "worst": 0.634170756396614,
+            "interaction": 0.08996285111271148,
+            "support": 0.061355897594816376,
+            "task_interaction": 6.0451958776081876,
+            "task_support": 3.031706933401934,
+            "cell": 0.4724718557703961
+          },
+          "middle": {
+            "worst": 0.5519462951620019,
+            "interaction": 0.08557198402087944,
+            "support": 0.05763767122818771,
+            "task_interaction": 5.906922154677718,
+            "task_support": 2.8544992081278227,
+            "cell": 0.41013645156347434
+          }
+        },
+        "squared": {
+          "knots": {
+            "worst": 0.4786158856108144,
+            "interaction": 0.04705305387078475,
+            "support": 0.04526472362909385,
+            "task_interaction": 3.844049637501589,
+            "task_support": 2.2062770933619578,
+            "cell": 0.4268997128825212
+          },
+          "middle": {
+            "worst": 0.4105939693932639,
+            "interaction": 0.04301163365618107,
+            "support": 0.041677539841425824,
+            "task_interaction": 3.5797190206067193,
+            "task_support": 1.9817980328511975,
+            "cell": 0.3585692800614303
+          }
+        },
+        "fixed": {
+          "knots": {
+            "worst": 0.6237239117334509,
+            "interaction": 0.08846901303470726,
+            "support": 0.10517965372038475,
+            "task_interaction": 6.207769331633416,
+            "task_support": 3.6278347494409124,
+            "cell": 0.4724718557703961
+          },
+          "middle": {
+            "worst": 0.5396862678635141,
+            "interaction": 0.08359422867932395,
+            "support": 0.09720949565328596,
+            "task_interaction": 6.127604816128802,
+            "task_support": 3.106947987752258,
+            "cell": 0.41013645156347434
+          }
+        }
+      },
+      "chosen": {
+        "center": {
+          "knots": {
+            "worst": 1.4216862410015108,
+            "interaction": 0.16954747784470142,
+            "support": 0.06621033952497378,
+            "task_interaction": 12.953138452772825,
+            "task_support": 4.976996238424655,
+            "cell": 0.42457225127044623
+          },
+          "middle": {
+            "worst": 1.2226846568227792,
+            "interaction": 0.159060325850728,
+            "support": 0.061833662129431866,
+            "task_interaction": 12.569150279186045,
+            "task_support": 4.8217701915130915,
+            "cell": 0.3680478496686322
+          }
+        },
+        "independent": {
+          "knots": {
+            "worst": 0.7044034274984473,
+            "interaction": 0.09298419223299347,
+            "support": 0.062488900514922015,
+            "task_interaction": 5.446944858070235,
+            "task_support": 2.807362801075193,
+            "cell": 0.5040252265813464
+          },
+          "middle": {
+            "worst": 0.6115706466185039,
+            "interaction": 0.08824736411478842,
+            "support": 0.05864093876340348,
+            "task_interaction": 5.3129486509949215,
+            "task_support": 2.631759144246765,
+            "cell": 0.43708238977007013
+          }
+        },
+        "squared": {
+          "knots": {
+            "worst": 0.5437735512264149,
+            "interaction": 0.05761116472706816,
+            "support": 0.09360796060502004,
+            "task_interaction": 4.985170964028637,
+            "task_support": 3.169360361589121,
+            "cell": 0.5854923371951472
+          },
+          "middle": {
+            "worst": 0.4665884380975675,
+            "interaction": 0.05263226783090311,
+            "support": 0.08559876033512807,
+            "task_interaction": 4.771108518521263,
+            "task_support": 2.5982618761494316,
+            "cell": 0.47780823483921625
+          }
+        },
+        "fixed": {
+          "knots": {
+            "worst": 0.6956562432712802,
+            "interaction": 0.0963923379326871,
+            "support": 0.10815090055712714,
+            "task_interaction": 6.706762891403417,
+            "task_support": 3.814957334354667,
+            "cell": 0.5040252265813464
+          },
+          "middle": {
+            "worst": 0.5985550373277353,
+            "interaction": 0.09109695489834796,
+            "support": 0.1000230179854199,
+            "task_interaction": 6.627488876420912,
+            "task_support": 3.294404510361803,
+            "cell": 0.43708238977007013
+          }
+        }
+      },
+      "complete": {
+        "center": {
+          "knots": {
+            "worst": 0.9917555305120289,
+            "interaction": 0.0998403588477801,
+            "support": 0.0400701699011282,
+            "task_interaction": 9.560776381501807,
+            "task_support": 3.7048604616980145,
+            "cell": 0.30872798245193167
+          },
+          "middle": {
+            "worst": 0.8527523343863425,
+            "interaction": 0.09362351342601054,
+            "support": 0.03729485747016275,
+            "task_interaction": 9.506564228124118,
+            "task_support": 3.6733004223648607,
+            "cell": 0.2608997777512723
+          }
+        },
+        "independent": {
+          "knots": {
+            "worst": 0.527162986140396,
+            "interaction": 0.06046593132362951,
+            "support": 0.05219767698343219,
+            "task_interaction": 4.203608291022606,
+            "task_support": 2.349307707686667,
+            "cell": 0.4417754862126532
+          },
+          "middle": {
+            "worst": 0.45101271178648256,
+            "interaction": 0.05625695063441009,
+            "support": 0.04830716577543831,
+            "task_interaction": 4.161522630549511,
+            "task_support": 2.196535351230366,
+            "cell": 0.3713394111570656
+          }
+        },
+        "squared": {
+          "knots": {
+            "worst": 0.527162986140396,
+            "interaction": 0.06046593132362951,
+            "support": 0.05219767698343219,
+            "task_interaction": 4.203608291022606,
+            "task_support": 2.349307707686667,
+            "cell": 0.4417754862126532
+          },
+          "middle": {
+            "worst": 0.45101271178648256,
+            "interaction": 0.05625695063441009,
+            "support": 0.04830716577543831,
+            "task_interaction": 4.161522630549511,
+            "task_support": 2.196535351230366,
+            "cell": 0.3713394111570656
+          }
+        },
+        "fixed": {
+          "knots": {
+            "worst": 0.6247572218402009,
+            "interaction": 0.08436526765945206,
+            "support": 0.10542639993423782,
+            "task_interaction": 6.2895590610423024,
+            "task_support": 3.684228284988797,
+            "cell": 0.49303060524622017
+          },
+          "middle": {
+            "worst": 0.540529484368223,
+            "interaction": 0.07942463944401075,
+            "support": 0.09718439792704138,
+            "task_interaction": 6.230324233432522,
+            "task_support": 3.156864828368787,
+            "cell": 0.4278338128962376
+          }
+        }
+      }
+    }
+  },
+  "corrected_scores": {
+    "name": "pilot_1801",
+    "family": "pilot",
+    "scores": {
+      "diagonal": {
+        "center": {
+          "knots": {
+            "worst": 0.6587601413807215,
+            "interaction": 0.08614455606820706,
+            "support": 0.03493424385878835,
+            "task_interaction": 5.884204845842964,
+            "task_support": 2.326146135825951,
+            "cell": 0.3106926138086811
+          },
+          "middle": {
+            "worst": 0.5638495667900968,
+            "interaction": 0.07909307309925971,
+            "support": 0.03184594234763121,
+            "task_interaction": 5.487777376569706,
+            "task_support": 2.166255353031958,
+            "cell": 0.2645921019189921
+          }
+        },
+        "independent": {
+          "knots": {
+            "worst": 0.49127294750828987,
+            "interaction": 0.0675335532732549,
+            "support": 0.052944910905020064,
+            "task_interaction": 4.948743328606122,
+            "task_support": 2.62053722752616,
+            "cell": 0.4027307470452231
+          },
+          "middle": {
+            "worst": 0.4351863705591752,
+            "interaction": 0.06302440321625188,
+            "support": 0.04918232842645229,
+            "task_interaction": 4.85335079922793,
+            "task_support": 2.459409949834152,
+            "cell": 0.3470052631716899
+          }
+        },
+        "squared": {
+          "knots": {
+            "worst": 0.5057230363345386,
+            "interaction": 0.07577560808772923,
+            "support": 0.10041962686526792,
+            "task_interaction": 6.831691118388111,
+            "task_support": 3.8618054194739226,
+            "cell": 0.5959269117644578
+          },
+          "middle": {
+            "worst": 0.4351863705591752,
+            "interaction": 0.0707910795200723,
+            "support": 0.09240831471856652,
+            "task_interaction": 6.855204266519865,
+            "task_support": 3.3797977816489078,
+            "cell": 0.4853776384777088
+          }
+        },
+        "fixed": {
+          "knots": {
+            "worst": 0.6226577723470469,
+            "interaction": 0.09831124122522743,
+            "support": 0.10887048929182974,
+            "task_interaction": 8.763648817688342,
+            "task_support": 4.586289556711511,
+            "cell": 0.4685570637982281
+          },
+          "middle": {
+            "worst": 0.548062993270212,
+            "interaction": 0.09335377239826784,
+            "support": 0.10086932454788984,
+            "task_interaction": 8.689578471496418,
+            "task_support": 4.06768810851512,
+            "cell": 0.4068070969165544
+          }
+        }
+      },
+      "deficient": {
+        "center": {
+          "knots": {
+            "worst": 0.8154848426507525,
+            "interaction": 0.07052149685400812,
+            "support": 0.029075596653463733,
+            "task_interaction": 6.700507549520944,
+            "task_support": 2.632259649705186,
+            "cell": 0.22870578594037555
+          },
+          "middle": {
+            "worst": 0.6951938426573543,
+            "interaction": 0.06643493920314904,
+            "support": 0.0270991421365897,
+            "task_interaction": 6.472327080563817,
+            "task_support": 2.535461492029745,
+            "cell": 0.20073348148420314
+          }
+        },
+        "independent": {
+          "knots": {
+            "worst": 0.634170756396614,
+            "interaction": 0.08996285111271148,
+            "support": 0.061355897594816376,
+            "task_interaction": 6.0451958776081876,
+            "task_support": 3.031706933401934,
+            "cell": 0.4724718557703961
+          },
+          "middle": {
+            "worst": 0.5519462951620019,
+            "interaction": 0.08557198402087944,
+            "support": 0.05763767122818771,
+            "task_interaction": 5.906922154677718,
+            "task_support": 2.8544992081278227,
+            "cell": 0.41013645156347434
+          }
+        },
+        "squared": {
+          "knots": {
+            "worst": 0.4786158856108144,
+            "interaction": 0.04705305387078475,
+            "support": 0.04526472362909385,
+            "task_interaction": 3.844049637501589,
+            "task_support": 2.2062770933619578,
+            "cell": 0.4268997128825212
+          },
+          "middle": {
+            "worst": 0.4105939693932639,
+            "interaction": 0.04301163365618107,
+            "support": 0.041677539841425824,
+            "task_interaction": 3.5797190206067193,
+            "task_support": 1.9817980328511975,
+            "cell": 0.3585692800614303
+          }
+        },
+        "fixed": {
+          "knots": {
+            "worst": 0.6237239117334509,
+            "interaction": 0.08846901303470726,
+            "support": 0.10517965372038475,
+            "task_interaction": 6.207769331633416,
+            "task_support": 3.6278347494409124,
+            "cell": 0.4724718557703961
+          },
+          "middle": {
+            "worst": 0.5396862678635141,
+            "interaction": 0.08359422867932395,
+            "support": 0.09720949565328596,
+            "task_interaction": 6.127604816128802,
+            "task_support": 3.106947987752258,
+            "cell": 0.41013645156347434
+          }
+        }
+      },
+      "chosen": {
+        "center": {
+          "knots": {
+            "worst": 1.4612599304783151,
+            "interaction": 0.1779278493693074,
+            "support": 0.06935297884670102,
+            "task_interaction": 13.980436352849145,
+            "task_support": 5.362232950953272,
+            "cell": 0.4347049833647235
+          },
+          "middle": {
+            "worst": 1.2592936822810241,
+            "interaction": 0.16736186169361217,
+            "support": 0.06494673807051342,
+            "task_interaction": 13.589095978389409,
+            "task_support": 5.204249828714352,
+            "cell": 0.3774141028553967
+          }
+        },
+        "independent": {
+          "knots": {
+            "worst": 0.7044034274984473,
+            "interaction": 0.09280845857518444,
+            "support": 0.06242300039324365,
+            "task_interaction": 5.309467215288178,
+            "task_support": 2.7558086850319206,
+            "cell": 0.5040252265813464
+          },
+          "middle": {
+            "worst": 0.6115706466185038,
+            "interaction": 0.0880913353880534,
+            "support": 0.05858242799087785,
+            "task_interaction": 5.176988904258905,
+            "task_support": 2.5807742392207578,
+            "cell": 0.43708238977007013
+          }
+        },
+        "squared": {
+          "knots": {
+            "worst": 0.5437735512264149,
+            "interaction": 0.05816465126084834,
+            "support": 0.09381551805518762,
+            "task_interaction": 4.940700239816978,
+            "task_support": 3.152683840009751,
+            "cell": 0.5854923371951472
+          },
+          "middle": {
+            "worst": 0.4665884380975675,
+            "interaction": 0.05316656313118841,
+            "support": 0.08579912107273507,
+            "task_interaction": 4.716836051589896,
+            "task_support": 2.5779097010501677,
+            "cell": 0.47780823483921625
+          }
+        },
+        "fixed": {
+          "knots": {
+            "worst": 0.6956562432712802,
+            "interaction": 0.09632104243606683,
+            "support": 0.10812416474589455,
+            "task_interaction": 6.614630805636527,
+            "task_support": 3.780407802192081,
+            "cell": 0.5040252265813464
+          },
+          "middle": {
+            "worst": 0.5985550373277352,
+            "interaction": 0.09102455837453344,
+            "support": 0.09999586928898944,
+            "task_interaction": 6.530795987617972,
+            "task_support": 3.2581446770607,
+            "cell": 0.43708238977007013
+          }
+        }
+      },
+      "complete": {
+        "center": {
+          "knots": {
+            "worst": 0.9917555305120289,
+            "interaction": 0.0998403588477801,
+            "support": 0.0400701699011282,
+            "task_interaction": 9.560776381501807,
+            "task_support": 3.7048604616980145,
+            "cell": 0.30872798245193167
+          },
+          "middle": {
+            "worst": 0.8527523343863425,
+            "interaction": 0.09362351342601054,
+            "support": 0.03729485747016275,
+            "task_interaction": 9.506564228124118,
+            "task_support": 3.6733004223648607,
+            "cell": 0.2608997777512723
+          }
+        },
+        "independent": {
+          "knots": {
+            "worst": 0.527162986140396,
+            "interaction": 0.06046593132362951,
+            "support": 0.05219767698343219,
+            "task_interaction": 4.203608291022606,
+            "task_support": 2.349307707686667,
+            "cell": 0.4417754862126532
+          },
+          "middle": {
+            "worst": 0.45101271178648256,
+            "interaction": 0.05625695063441009,
+            "support": 0.04830716577543831,
+            "task_interaction": 4.161522630549511,
+            "task_support": 2.196535351230366,
+            "cell": 0.3713394111570656
+          }
+        },
+        "squared": {
+          "knots": {
+            "worst": 0.527162986140396,
+            "interaction": 0.06046593132362951,
+            "support": 0.05219767698343219,
+            "task_interaction": 4.203608291022606,
+            "task_support": 2.349307707686667,
+            "cell": 0.4417754862126532
+          },
+          "middle": {
+            "worst": 0.45101271178648256,
+            "interaction": 0.05625695063441009,
+            "support": 0.04830716577543831,
+            "task_interaction": 4.161522630549511,
+            "task_support": 2.196535351230366,
+            "cell": 0.3713394111570656
+          }
+        },
+        "fixed": {
+          "knots": {
+            "worst": 0.6247572218402009,
+            "interaction": 0.08436526765945206,
+            "support": 0.10542639993423782,
+            "task_interaction": 6.2895590610423024,
+            "task_support": 3.684228284988797,
+            "cell": 0.49303060524622017
+          },
+          "middle": {
+            "worst": 0.540529484368223,
+            "interaction": 0.07942463944401075,
+            "support": 0.09718439792704138,
+            "task_interaction": 6.230324233432522,
+            "task_support": 3.156864828368787,
+            "cell": 0.4278338128962376
+          }
+        }
+      }
+    }
+  }
+}
