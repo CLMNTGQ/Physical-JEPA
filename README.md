@@ -12,7 +12,7 @@ MicroDuck has walked on soft ground without a load and carried a load on rigid g
 
 **[Architecture note (PDF)](capsule/architecture/Capsule-JEPA.pdf)** · [Prototype and proofs](capsule/architecture/README.md)
 
-Write a short message about each object once. Can the same bytes predict what happens with a different partner under a later command? [A conditional bit changes the reader](capsule/architecture/reuse/README.md). With one switch, a 16-bit packet needs 150 features to represent all conditional means of quadratic responses under the stated assumptions. The adaptive five-bit rule improves fidelity to one frozen predictor and misses both transfer criteria on five other fits. The 16-bit sensor writers remain untrained.
+Write a short message about each object once. Can the same bytes predict what happens with a different partner under a later command? [A conditional bit changes the reader](capsule/architecture/reuse/README.md). With one switch, a 16-bit packet needs 150 features to represent all conditional means of quadratic responses under the stated assumptions. The adaptive five-bit rule improves fidelity to one frozen predictor and misses both transfer criteria on five other fits. [Choosing the products at reading time](capsule/architecture/reuse/READING.md) helps on five fits with a fixed design. Four alternative splits reverse that gain. The 16-bit sensor writers remain untrained.
 
 [Can four bytes preserve a physical prediction?](capsule/README.md) On controlled guides, the compressed model stayed within 1.4% of its original endpoint error. The [16-bit response curve](capsule/inertia/README.md) helps on a single-mass guide and fails to beat the original model on a coupled guide. [Run the example](capsule/README.md#open-a-capsule).
 

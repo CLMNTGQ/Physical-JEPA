@@ -1,0 +1,110 @@
+\titleline{Which pairs reveal the interaction?}{A sharp stability test using the two role feature spaces alone}
+
+Fix a command and the packets. Let $U,V$ have orthonormal columns spanning the respective role features, including any intercept. A scalar reader has table $T=UKV^\top$ with unrestricted $K$. Divide bodies and supports into two nonempty groups each, labeled by signs $b$ and $s$. Observe every pair with $b_i=s_j$. Predict the complement. This analysis restricts main effects to the specified feature spaces.
+
+\secmark{Theorem 11 \quad Exact spectrum of the two restrictions}
+Let $\mu_i$ and $\nu_j$ be the eigenvalues of the two small symmetric matrices
+\[
+  M_B=U^\top\operatorname{diag}(b)U,\qquad
+  M_S=V^\top\operatorname{diag}(s)V.
+\]
+Relative to full-table Frobenius norm, the observed design has squared singular values $f_{ij}=(1+\mu_i\nu_j)/2$, including zeros. The missing design has values $1-f_{ij}$ in the same coefficient basis. Every table is identifiable exactly when $f_*=\min_{ij} f_{ij}>0$. If it is, the sharp amplification from observed additive error to missing prediction error under least squares is
+\begin{equation}
+  \boxed{\quad \Gamma=\sqrt{(1-f_*)/f_*}\, .\quad}
+\end{equation}
+
+\lead{Proof.} Twice the entry mask is $1+b_i s_j$. The observed Gram operator on coefficient matrices is therefore $K\mapsto (K+M_B K M_S)/2$. The missing operator has a minus sign. Outer products of the two orthonormal eigenbases diagonalize both. Observed columns of positive squared norm $f$ are orthogonal. Their normalized perturbations yield missing norms $\sqrt{(1-f)/f}$ in orthogonal directions. A least-visible mode attains the largest ratio. A zero mode is invisible. \hfill$\square$
+
+\secmark{Design consequence}
+If either role has $M=0$, all energies split equally and $\Gamma=1$. On a complete sign cube let a group be one ordinary bit or a selector and its survivor. Theorem 7 spans all products using at most $p$ groups. If the split parity touches more than $2p$ groups on that role, multiplying any two basis functions by the parity leaves a nonconstant character. Hence $M=0$. Conversely a parity touching at most $2p$ groups splits into two allowed products, giving a nonzero entry before any projection.
+
+For $16$ bits with one switch, full parity touches 15 groups. At degree two the sufficient condition survives any fixed linear projection. The full cube is a mathematical design. A sparse sensor sample requires an audit on the actual rows.
+
+\secmark{When object effects are unrestricted}
+For double changes \emph{within} each rectangle, center the body features within each body group and the support features within each support group before computing $U,V$. Remove dependent columns. Observed rectangle means can be subtracted locally in both directions. This kills arbitrary additive effects and gives precisely the restricted table of centered features. The same proof now applies to the double-centered target. It gives no protection for contrasts across groups.
+
+\figtext{Related settings include \arx{1806.10976}{Ortiz-Jiménez et al., tensor sampling} and \href{https://proceedings.mlr.press/v162/zilber22a.html}{Zilber and Nadler, inductive matrix completion}. Here the two rectangles and role spaces are fixed. No low-rank prior on the command kernel is needed.}
+\newpage
+\titleline{The same budget can remove an ambiguity}{A five-bit design that separates identifiability from fidelity}
+
+Keep the packets on page 17. To fit a new reader, replace parity on the four prefix bits by parity on \emph{all five transmitted bits} on each role. This changes which 512 pairs are observed. It does not repair the original split retroactively. A reader can use this design after the writers are frozen. A writer selected using the same split would change the split itself.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Fixed features, including bias & Columns & Prefix rank & Full parity rank & $\Gamma$\\
+\midrule
+Quadratic on both & 256 & 238 & 256 & 1\\
+Quadratic plus support triples & 304 & 286 & 304 & 1\\
+Quadratic on one, other unrestricted & 512 & 416 & 512 & 1\\
+Cubic on both & 676 & 476 & 476 & $\infty$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\figtext{The last column concerns full parity only. The body retains five ordinary signs, so its quadratic features alone balance both halves. Cubics on both sides still leave 200 invisible directions.}
+
+\secmark{Proposition 12 \quad Two perfect fits can disagree everywhere}
+Use the full parity design above. Write $L$ for sign products of degree at most two on five bits and $H$ for the remaining products. Fit by least squares. The readers $L\otimes(L+H)$ and $(L+H)\otimes L$ both interpolate arbitrary observed packet means. On the missing half their average equals the $L\otimes L$ fit.
+
+\lead{Proof.} Each unrestricted-side design has 512 orthogonal columns on 512 observations. The common $L\otimes L$ terms have identical coefficients. Every additional $L\otimes H$ term has its ten-bit complement in $H\otimes L$. These have the same calibration coefficient and opposite missing values. They cancel in the average. For instance $x_1x_2x_3 y_4y_5$ and $x_4x_5 y_1y_2y_3$ agree on every observed pair and reverse on all others. Both involve the two objects. \hfill$\square$
+
+\secmark{A reader fit on the exposed pilot}
+In each setting fit scalar means at 200 ms, averaging four original completions per calibration pair. Score changes within each missing rectangle, pooling equally over settings. The unrestricted-side fits have calibration RMSE below $3\cdot10^{-14}$ model mm. Their held signed errors are 1.18939 and 1.33379, versus 0.91824 with quadratics. The compiled span gives 0.94924 and minimum-norm cubics give 0.90560. The unrestricted packet oracle using held responses reaches 0.15547.
+
+Capping \emph{total} degree at four gives 386 products, all distinguishable since two of them cannot differ in ten positions. Signed RMSE falls to 0.71074. This larger reader motivates a comparison at matched storage. The pilot has already informed the architecture. These fits are retrospective.
+
+\secmark{How much error can be attributed to the reader?}
+Let $Y$ denote the full response, $M$ the mean over the four completions of a packet pair and $R$ a prediction given the pair. For a support substitution within a held rectangle write $\delta$ for the difference between two values. Uniform sampling gives
+\[
+  \E[(\delta(Y-R))^2]=\E[(\delta(Y-M))^2]+\E[(\delta(M-R))^2].
+\]
+Conditional on the sampled packets, $\delta(Y-M)$ has mean zero. The same argument applies to double changes with a shared body and support for each index. With total degree four, the two signed RMSE components are 0.15547 and 0.69353. The reader accounts for 95.22\% of squared error relative to this particular frozen predictor.
+\newpage
+\titleline{Which products deserve a coefficient?}{One shared set of interactions across all nine settings}
+
+A product of order $(i,j)$ uses $i$ body and $j$ support signs. Keep the 156 quadratic-per-role products other than the 100 of order $(2,2)$. There are 230 other choices through total degree four. For each candidate $h$ and setting $r$, let $a_{hr}$ be the mean of the product times the scalar response on the observed half. Give body-only products zero score. Rank the rest by $\sum_r a_{hr}^2$ and retain the same 99 choices for every setting.
+
+\lead{Why this score?} On the full parity split distinct candidate columns are orthonormal under the empirical average. Centering within a support group removes exactly the body-only candidates. Each additional product therefore reduces signed calibration MSE by twice its mean squared coefficient. Selecting the largest scores is optimal within this fixed core and budget before rounding. This argument concerns calibration.
+
+\lead{Implementation.} Store $9\times255$ float32 coefficients and a 230-bit mask padded to 29 bytes. The total is 9,209 bytes, against 9,216 for nine ordinary quadratic readers. A query uses only two unchanged five-bit packets and the known setting. Fitting inspects all 386 candidates. The comparison covers serialized parameters. Runtime, working memory and sensor costs are separate.
+
+\includegraphics[width=\linewidth]{reuse/allocation.pdf}
+\figtext{Figure 9. Five additional fits on separate unquantized grids. Exchange replaces the 100 $(2,2)$ products with every $(1,3)$ and $(3,1)$ product. A fixed redistribution loses on all five fits.}
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Reader & Bytes & Signed RMSE & Reduction & Double RMSE\\
+\midrule
+Quadratic per role & 9,216 & 0.72033 & --- & 0.95342\\
+Exchange & 9,216 & 0.85495 & $-18.69\%$ & 1.15460\\
+Total degree four & 13,896 & 0.57385 & $20.34\%$ & 0.76883\\
+Select 100 & 9,245 & 0.57351 & $20.38\%$ & 0.76831\\
+Select 99 & 9,209 & 0.57349 & $20.39\%$ & 0.76829\\
+Copy 99 from pilot & 9,209 & 0.57646 & $19.97\%$ & 0.77272\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\figtext{Each target is its own network output in model mm. Copy transfers the mask from the unquantized pilot and refits the values. The packet writer is identical for every arm. Signed gains also reach 5.84\% and 8.52\% on the two direct trajectory controls. This evidence supports reader allocation on this design. It does not reverse the failed writer transfer on page 18 or show a JEPA-specific advantage.}
+\newpage
+\titleline{Why can the result reverse?}{A sharp sensitivity formula even when the design has full rank}
+
+Choose a parity character $\chi_G$ of degree nine or ten, with its sign oriented so the observed half has value $+1$. Every product $\chi_h$ of total degree at most four has a distinct higher-degree partner $\chi_h\chi_G$. On the full table of packet means, write $c_h,d_h$ for the coefficients of these two functions. The coefficient seen on calibration is $a_h=c_h+d_h$. The one needed on the missing half is $c_h-d_h=a_h-2d_h$.
+
+\secmark{Proposition 13 \quad Exact loss of a mistaken allocation}
+Let $u,v$ be two fitted coefficient arrays, padded with zeros, and $\Delta=u-v$. Omit products constant within each support group, including body-only terms. Use the inner product summed over products and averaged over settings. Write $G_+$ and $G_-$ for signed MSE of $v$ minus that of $u$ on observed and missing pairs. Then
+\begin{equation}
+ G_+=2\langle \Delta,2a-u-v\rangle,\qquad
+ \boxed{\quad G_-=G_+-8\langle\Delta,d\rangle .\quad}
+\end{equation}
+
+\lead{Proof.} The columns are orthogonal on each half. Support centering kills the omitted products and leaves the rest unchanged. Taking two independent supports doubles centered squared error. Expand the two losses and substitute $a-2d$ on the missing half. Within-packet variance cancels. For $G_+>0$, the smallest complementary norm that can remove the win with $a$ fixed is $G_+/(8\|\Delta\|)$. Cauchy--Schwarz gives the bound and $d$ proportional to $\Delta$ attains it by setting $c=a-d$. \hfill$\square$
+
+\includegraphics[width=\linewidth]{reuse/sensitivity.pdf}
+\figtext{Figure 10. Only the rule for grouping pairs changes. All packet bits remain available. Full parity uses all ten signs. Each other bar omits one from the split. Every candidate dictionary still has orthogonal columns.}
+
+\lead{Stress test.} Reverse full parity and try both orientations of each nine-sign parity. Of these 21 alternatives, 15 pass the 5\%, four-of-five and double-change criteria. Four reverse the signed gain. The median reduction is 15.16\%, ranging from $-7.80\%$ to $20.37\%$. Omitting body bit five in the displayed orientation gives mean $G_+=0.2912$ and correction $0.3986$ in squared model mm. The held gain turns negative. All splits reuse the same networks.
+
+\lead{Limit.} The missing coefficients $d$ are unknown at calibration. A full-rank reader cannot certify its own approximation error. A prospective claim requires independent information about those coefficients or a declared restriction on the response.
+
+\lead{Scaling question.} Two 16-bit packets admit 41,449 joint products through degree four. Before fitting a larger opening, bound the effect of unmodeled products on independent codes. Account for the cost of choosing the mask and compare against a nonlinear reader at matched compute.

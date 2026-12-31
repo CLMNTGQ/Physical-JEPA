@@ -1,0 +1,900 @@
+{
+  "protocol_sha256": "3b2f5a1d85a497930aa2292c336c3c32c512b39239d0cc14e8b580103f03ce6f",
+  "pairs_per_setting": 512,
+  "observed_completions_per_pair": 4,
+  "group_count_16_one_switch": 15,
+  "geometry": {
+    "prefix": {
+      "linear": {
+        "columns": 36,
+        "observed_rank": 36,
+        "missing": 0,
+        "smallest_fraction": 0.5,
+        "largest_fraction": 0.5,
+        "condition": 1.0,
+        "max_missing_gain": 1.0
+      },
+      "quadratic": {
+        "columns": 256,
+        "observed_rank": 238,
+        "missing": 18,
+        "smallest_fraction": 0.0,
+        "largest_fraction": 1.0,
+        "condition": null,
+        "max_missing_gain": null
+      },
+      "compiled": {
+        "columns": 304,
+        "observed_rank": 286,
+        "missing": 18,
+        "smallest_fraction": 0.0,
+        "largest_fraction": 1.0,
+        "condition": null,
+        "max_missing_gain": null
+      },
+      "cubic": {
+        "columns": 676,
+        "observed_rank": 476,
+        "missing": 200,
+        "smallest_fraction": 0.0,
+        "largest_fraction": 1.0,
+        "condition": null,
+        "max_missing_gain": null
+      },
+      "free_support": {
+        "columns": 512,
+        "observed_rank": 416,
+        "missing": 96,
+        "smallest_fraction": 0.0,
+        "largest_fraction": 1.0,
+        "condition": null,
+        "max_missing_gain": null
+      },
+      "free_body": {
+        "columns": 512,
+        "observed_rank": 416,
+        "missing": 96,
+        "smallest_fraction": 0.0,
+        "largest_fraction": 1.0,
+        "condition": null,
+        "max_missing_gain": null
+      }
+    },
+    "full": {
+      "linear": {
+        "columns": 36,
+        "observed_rank": 36,
+        "missing": 0,
+        "smallest_fraction": 0.5,
+        "largest_fraction": 0.5,
+        "condition": 1.0,
+        "max_missing_gain": 1.0
+      },
+      "quadratic": {
+        "columns": 256,
+        "observed_rank": 256,
+        "missing": 0,
+        "smallest_fraction": 0.5,
+        "largest_fraction": 0.5,
+        "condition": 1.0,
+        "max_missing_gain": 1.0
+      },
+      "compiled": {
+        "columns": 304,
+        "observed_rank": 304,
+        "missing": 0,
+        "smallest_fraction": 0.49999999999999967,
+        "largest_fraction": 0.5000000000000003,
+        "condition": 1.0000000000000007,
+        "max_missing_gain": 1.0000000000000007
+      },
+      "cubic": {
+        "columns": 676,
+        "observed_rank": 476,
+        "missing": 200,
+        "smallest_fraction": 0.0,
+        "largest_fraction": 1.0,
+        "condition": null,
+        "max_missing_gain": null
+      },
+      "free_support": {
+        "columns": 512,
+        "observed_rank": 512,
+        "missing": 0,
+        "smallest_fraction": 0.49999999999999967,
+        "largest_fraction": 0.5000000000000003,
+        "condition": 1.0000000000000007,
+        "max_missing_gain": 1.0000000000000007
+      },
+      "free_body": {
+        "columns": 512,
+        "observed_rank": 512,
+        "missing": 0,
+        "smallest_fraction": 0.49999999999999967,
+        "largest_fraction": 0.5000000000000003,
+        "condition": 1.0000000000000007,
+        "max_missing_gain": 1.0000000000000007
+      }
+    }
+  },
+  "total_four_terms": 386,
+  "max_average_identity_error": 1.5631940186722204e-13,
+  "pooled": {
+    "linear": {
+      "observed_mean": 2.351814336360907,
+      "held_scalar": 2.357789540287576,
+      "held_signed": 2.9406916509476813,
+      "held_double": 3.8264145190140364,
+      "reader_scalar": 2.3522541217100703,
+      "reader_signed": 2.9365789470519177,
+      "reader_double": 3.821865738362349
+    },
+    "quadratic": {
+      "observed_mean": 0.6268095097602706,
+      "held_scalar": 0.6720700536305955,
+      "held_signed": 0.9182430688831197,
+      "held_double": 1.2473296544263184,
+      "reader_scalar": 0.6523849276305722,
+      "reader_signed": 0.9049855578223567,
+      "reader_double": 1.2333048761591106
+    },
+    "compiled": {
+      "observed_mean": 0.6182548808607923,
+      "held_scalar": 0.6932670802200863,
+      "held_signed": 0.9492378567101051,
+      "held_double": 1.2932782327119472,
+      "reader_scalar": 0.6742011430792735,
+      "reader_signed": 0.936419262364218,
+      "reader_double": 1.2797571011536129
+    },
+    "cubic": {
+      "observed_mean": 0.1303879463083569,
+      "held_scalar": 0.6523108694091406,
+      "held_signed": 0.9055974745004348,
+      "held_double": 1.2738517645951815,
+      "reader_scalar": 0.6320106068428158,
+      "reader_signed": 0.8921520678318904,
+      "reader_double": 1.2601222039583377
+    },
+    "free_support": {
+      "observed_mean": 2.6143062368105745e-14,
+      "held_scalar": 0.8863519932531454,
+      "held_signed": 1.1893927137012952,
+      "held_double": 1.6779391075331322,
+      "reader_scalar": 0.8715203914747718,
+      "reader_signed": 1.17918766687957,
+      "reader_double": 1.667539894376037
+    },
+    "free_body": {
+      "observed_mean": 2.909536723776533e-14,
+      "held_scalar": 0.9505349972947119,
+      "held_signed": 1.333785005569361,
+      "held_double": 1.7541510812905232,
+      "reader_scalar": 0.9367201918900722,
+      "reader_signed": 1.3246927822694636,
+      "reader_double": 1.7442063142699813
+    },
+    "total_four": {
+      "observed_mean": 0.4427993926259139,
+      "held_scalar": 0.5163357376863867,
+      "held_signed": 0.710742541726588,
+      "held_double": 0.9982382055489376,
+      "reader_scalar": 0.49043912040605053,
+      "reader_signed": 0.6935297303902143,
+      "reader_double": 0.9806575170588984
+    },
+    "oracle": {
+      "observed_mean": 0.0,
+      "held_scalar": 0.16146845880073465,
+      "held_signed": 0.15547177777605695,
+      "held_double": 0.18652171255229047,
+      "reader_scalar": 0.0,
+      "reader_signed": 0.0,
+      "reader_double": 0.0
+    }
+  },
+  "cells": [
+    {
+      "radius": 0.5,
+      "speed": 0.24,
+      "scores": {
+        "linear": {
+          "observed_mean": 0.3138105227173008,
+          "held_scalar": 0.3255799624031064,
+          "held_signed": 0.4286161655920795,
+          "held_double": 0.10350013278348613,
+          "reader_scalar": 0.31381003483682324,
+          "reader_signed": 0.4275226888307098,
+          "reader_double": 0.10103641077823863
+        },
+        "quadratic": {
+          "observed_mean": 0.0150658512090681,
+          "held_scalar": 0.08805545891652462,
+          "held_signed": 0.03721149812167689,
+          "held_double": 0.03523354792538535,
+          "reader_scalar": 0.015105955477221824,
+          "reader_signed": 0.021178471395325645,
+          "reader_double": 0.02715661459313626
+        },
+        "compiled": {
+          "observed_mean": 0.014885342111143406,
+          "held_scalar": 0.0880384880465866,
+          "held_signed": 0.037131100946753356,
+          "held_double": 0.03518983863633415,
+          "reader_scalar": 0.015006712611662181,
+          "reader_signed": 0.021036889401740266,
+          "reader_double": 0.02709988118056888
+        },
+        "cubic": {
+          "observed_mean": 0.0016475920718816133,
+          "held_scalar": 0.0889403192085434,
+          "held_signed": 0.041284708895037873,
+          "held_double": 0.045127123510746554,
+          "reader_scalar": 0.01961648354822147,
+          "reader_signed": 0.027717489906755332,
+          "reader_double": 0.0391476192520553
+        },
+        "free_support": {
+          "observed_mean": 4.909642602604228e-15,
+          "held_scalar": 0.08830859572566584,
+          "held_signed": 0.038084135852669836,
+          "held_double": 0.03914568837184853,
+          "reader_scalar": 0.016517691270850673,
+          "reader_signed": 0.02267671629287792,
+          "reader_double": 0.03206967001475991
+        },
+        "free_body": {
+          "observed_mean": 5.155585132349789e-15,
+          "held_scalar": 0.09034976124079122,
+          "held_signed": 0.04702316661634466,
+          "held_double": 0.04914718230530019,
+          "reader_scalar": 0.025248869324150575,
+          "reader_signed": 0.035707285766515155,
+          "reader_double": 0.04372098289494564
+        },
+        "total_four": {
+          "observed_mean": 0.004701319959910613,
+          "held_scalar": 0.08688885471636186,
+          "held_signed": 0.03137459621960701,
+          "held_double": 0.024501279287078247,
+          "reader_scalar": 0.004909085434283079,
+          "reader_signed": 0.006942430851397923,
+          "reader_double": 0.009817917470274653
+        },
+        "oracle": {
+          "observed_mean": 0.0,
+          "held_scalar": 0.0867500660179573,
+          "held_signed": 0.03059686163345739,
+          "held_double": 0.022448188863475944,
+          "reader_scalar": 0.0,
+          "reader_signed": 0.0,
+          "reader_double": 0.0
+        }
+      }
+    },
+    {
+      "radius": 0.5,
+      "speed": 0.42,
+      "scores": {
+        "linear": {
+          "observed_mean": 0.37529512176882335,
+          "held_scalar": 0.396709094660436,
+          "held_signed": 0.49463950029169934,
+          "held_double": 0.17398160606751378,
+          "reader_scalar": 0.37529392022607705,
+          "reader_signed": 0.4931875674694307,
+          "reader_double": 0.1716682264426023
+        },
+        "quadratic": {
+          "observed_mean": 0.026583642242111797,
+          "held_scalar": 0.13130289631832723,
+          "held_signed": 0.05164830518410712,
+          "held_double": 0.05284929774791193,
+          "reader_scalar": 0.02660585187389523,
+          "reader_signed": 0.035118213023770065,
+          "reader_double": 0.044647833010847446
+        },
+        "compiled": {
+          "observed_mean": 0.02639772987835014,
+          "held_scalar": 0.13128227317080932,
+          "held_signed": 0.05154334838772002,
+          "held_double": 0.05276596250387754,
+          "reader_scalar": 0.026503886908324642,
+          "reader_signed": 0.03496367001059968,
+          "reader_double": 0.04454915845532529
+        },
+        "cubic": {
+          "observed_mean": 0.0029146908761334264,
+          "held_scalar": 0.13221414086062974,
+          "held_signed": 0.057654870676282534,
+          "held_double": 0.06760420974274978,
+          "reader_scalar": 0.030789605646527968,
+          "reader_signed": 0.04347212406003517,
+          "reader_double": 0.061406106333643774
+        },
+        "free_support": {
+          "observed_mean": 9.700445247713593e-15,
+          "held_scalar": 0.133727723750112,
+          "held_signed": 0.05835569734915537,
+          "held_double": 0.068861214952713,
+          "reader_scalar": 0.03674948804732575,
+          "reader_signed": 0.044397397116255,
+          "reader_double": 0.06278732073341568
+        },
+        "free_body": {
+          "observed_mean": 1.0013498657689506e-14,
+          "held_scalar": 0.13420572690272828,
+          "held_signed": 0.06626803417562287,
+          "held_double": 0.06943326534291652,
+          "reader_scalar": 0.038452540954323856,
+          "reader_signed": 0.054380086530767376,
+          "reader_double": 0.06341418655393226
+        },
+        "total_four": {
+          "observed_mean": 0.007664422849815316,
+          "held_scalar": 0.12881652825043677,
+          "held_signed": 0.03945242521659107,
+          "held_double": 0.032312223840100004,
+          "reader_scalar": 0.007817846432991873,
+          "reader_signed": 0.011056008007546891,
+          "reader_double": 0.015635233596265806
+        },
+        "oracle": {
+          "observed_mean": 0.0,
+          "held_scalar": 0.1285790777212441,
+          "held_signed": 0.03787160601833213,
+          "held_double": 0.028277540202127357,
+          "reader_scalar": 0.0,
+          "reader_signed": 0.0,
+          "reader_double": 0.0
+        }
+      }
+    },
+    {
+      "radius": 0.5,
+      "speed": 0.6,
+      "scores": {
+        "linear": {
+          "observed_mean": 0.47901469685634085,
+          "held_scalar": 0.5100127891567279,
+          "held_signed": 0.608778931786611,
+          "held_double": 0.2756819328291445,
+          "reader_scalar": 0.47901330992052715,
+          "reader_signed": 0.6063244364598613,
+          "reader_double": 0.2728859046793045
+        },
+        "quadratic": {
+          "observed_mean": 0.04048595714279745,
+          "held_scalar": 0.1797188664636683,
+          "held_signed": 0.07354706319645667,
+          "held_double": 0.07484379950853391,
+          "reader_scalar": 0.04049168977185212,
+          "reader_signed": 0.049261597273584375,
+          "reader_double": 0.06377917535609205
+        },
+        "compiled": {
+          "observed_mean": 0.04032460229629262,
+          "held_scalar": 0.1796957834008402,
+          "held_signed": 0.07343417271907715,
+          "held_double": 0.07472560135158533,
+          "reader_scalar": 0.04038911424673427,
+          "reader_signed": 0.04909289341703623,
+          "reader_double": 0.06364043040069395
+        },
+        "cubic": {
+          "observed_mean": 0.004048464103963279,
+          "held_scalar": 0.18006039532681745,
+          "held_signed": 0.08058573681164481,
+          "held_double": 0.09240780075101361,
+          "reader_scalar": 0.041981566703064695,
+          "reader_signed": 0.05925871614030224,
+          "reader_double": 0.08369821099562738
+        },
+        "free_support": {
+          "observed_mean": 1.5291250430334118e-14,
+          "held_scalar": 0.18630607745989022,
+          "held_signed": 0.08760016852408796,
+          "held_double": 0.10448178791607719,
+          "reader_scalar": 0.0636447992854459,
+          "reader_signed": 0.06849324044436672,
+          "reader_double": 0.09686399171193413
+        },
+        "free_body": {
+          "observed_mean": 1.5135110849703733e-14,
+          "held_scalar": 0.18211538342220837,
+          "held_signed": 0.08941978918709262,
+          "held_double": 0.09174836432589091,
+          "reader_scalar": 0.05006714348364644,
+          "reader_signed": 0.0708056011865256,
+          "reader_double": 0.08296958021290658
+        },
+        "total_four": {
+          "observed_mean": 0.00936617527835394,
+          "held_scalar": 0.17535319797064153,
+          "held_signed": 0.056225996760424,
+          "held_double": 0.04349241748453781,
+          "reader_scalar": 0.00945780186539517,
+          "reader_signed": 0.013375244776243666,
+          "reader_double": 0.01891505386930854
+        },
+        "oracle": {
+          "observed_mean": 0.0,
+          "held_scalar": 0.1750979555060707,
+          "held_signed": 0.054611954175608636,
+          "held_double": 0.03916390067103233,
+          "reader_scalar": 0.0,
+          "reader_signed": 0.0,
+          "reader_double": 0.0
+        }
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.24,
+      "scores": {
+        "linear": {
+          "observed_mean": 0.9457804869523364,
+          "held_scalar": 0.9533675817092429,
+          "held_signed": 1.3039387224107324,
+          "held_double": 1.3247006746278336,
+          "reader_scalar": 0.9458095618548222,
+          "reader_signed": 1.2982040322866366,
+          "reader_double": 1.3166648851182652
+        },
+        "quadratic": {
+          "observed_mean": 0.16992539249399607,
+          "held_scalar": 0.21291159427059994,
+          "held_signed": 0.2647187693724097,
+          "held_double": 0.3306338597764346,
+          "reader_scalar": 0.17600377387070273,
+          "reader_signed": 0.23484791781319345,
+          "reader_double": 0.29680514074847186
+        },
+        "compiled": {
+          "observed_mean": 0.16756318071978693,
+          "held_scalar": 0.2138110263252319,
+          "held_signed": 0.2661646912436808,
+          "held_double": 0.3339916068153558,
+          "reader_scalar": 0.17709075757963744,
+          "reader_signed": 0.2364765538229813,
+          "reader_double": 0.300541071680994
+        },
+        "cubic": {
+          "observed_mean": 0.013778743514372829,
+          "held_scalar": 0.27358293008123896,
+          "held_signed": 0.3686361108874959,
+          "held_double": 0.5126568987178977,
+          "reader_scalar": 0.2459544695136012,
+          "reader_signed": 0.3478075615816994,
+          "reader_double": 0.4915197230499605
+        },
+        "free_support": {
+          "observed_mean": 1.0530790278427051e-14,
+          "held_scalar": 0.2354030600918506,
+          "held_signed": 0.2642949098142949,
+          "held_double": 0.3620119641595587,
+          "reader_scalar": 0.20263410903026255,
+          "reader_signed": 0.23437004287428825,
+          "reader_double": 0.3314018776934114
+        },
+        "free_body": {
+          "observed_mean": 1.1609371127377774e-14,
+          "held_scalar": 0.3049547036488647,
+          "held_signed": 0.41497524317363854,
+          "held_double": 0.496990902822236,
+          "reader_scalar": 0.2804342217338101,
+          "reader_signed": 0.39658790966212,
+          "reader_double": 0.475157342184795
+        },
+        "total_four": {
+          "observed_mean": 0.0335324257273363,
+          "held_scalar": 0.13729597956977835,
+          "held_signed": 0.15463002010550647,
+          "held_double": 0.1979139957729815,
+          "reader_scalar": 0.06705346708340958,
+          "reader_signed": 0.09480485620989451,
+          "reader_double": 0.1339570530688284
+        },
+        "oracle": {
+          "observed_mean": 0.0,
+          "held_scalar": 0.1198082574705062,
+          "held_signed": 0.12215761276666538,
+          "held_double": 0.14568959350599767,
+          "reader_scalar": 0.0,
+          "reader_signed": 0.0,
+          "reader_double": 0.0
+        }
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.42,
+      "scores": {
+        "linear": {
+          "observed_mean": 1.2801021345040167,
+          "held_scalar": 1.2901704254014235,
+          "held_signed": 1.70588197445975,
+          "held_double": 1.9875227293570863,
+          "reader_scalar": 1.2802395682819354,
+          "reader_signed": 1.6989932705434372,
+          "reader_double": 1.9795934792540455
+        },
+        "quadratic": {
+          "observed_mean": 0.24209522746011355,
+          "held_scalar": 0.29998221156286853,
+          "held_signed": 0.36384435772456125,
+          "held_double": 0.4517964728933555,
+          "reader_scalar": 0.25389555503863376,
+          "reader_signed": 0.3300417234429428,
+          "reader_double": 0.4155283339472433
+        },
+        "compiled": {
+          "observed_mean": 0.23872591767488963,
+          "held_scalar": 0.3019155069170957,
+          "held_signed": 0.3670286211914719,
+          "held_double": 0.4583045529097506,
+          "reader_scalar": 0.25617688992419513,
+          "reader_signed": 0.33354884400774415,
+          "reader_double": 0.42259532251540793
+        },
+        "cubic": {
+          "observed_mean": 0.023181478703604146,
+          "held_scalar": 0.3564005272624552,
+          "held_signed": 0.4758455067424364,
+          "held_double": 0.6610137563887232,
+          "reader_scalar": 0.3185827387778289,
+          "reader_signed": 0.4505261022983636,
+          "reader_double": 0.6367754152990092
+        },
+        "free_support": {
+          "observed_mean": 1.8712622870382452e-14,
+          "held_scalar": 0.36855381680680405,
+          "held_signed": 0.40514257637825846,
+          "held_double": 0.5592468796553486,
+          "reader_scalar": 0.3321227807559872,
+          "reader_signed": 0.37508043105393063,
+          "reader_double": 0.5303779933201784
+        },
+        "free_body": {
+          "observed_mean": 1.9875812845659754e-14,
+          "held_scalar": 0.4017050372392211,
+          "held_signed": 0.5432536804981827,
+          "held_double": 0.6279074442620038,
+          "reader_scalar": 0.3685655471657522,
+          "reader_signed": 0.5212191323618225,
+          "reader_double": 0.6023383616819842
+        },
+        "total_four": {
+          "observed_mean": 0.06432959531180886,
+          "held_scalar": 0.19749365847626757,
+          "held_signed": 0.22449265505151872,
+          "held_double": 0.2920102093413486,
+          "reader_scalar": 0.11609207876753228,
+          "reader_signed": 0.16413949779766482,
+          "reader_double": 0.23197781306339085
+        },
+        "oracle": {
+          "observed_mean": 0.0,
+          "held_scalar": 0.1597697542896455,
+          "held_signed": 0.1531508323020497,
+          "held_double": 0.17735911762834386,
+          "reader_scalar": 0.0,
+          "reader_signed": 0.0,
+          "reader_double": 0.0
+        }
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.6,
+      "scores": {
+        "linear": {
+          "observed_mean": 1.7318022710878922,
+          "held_scalar": 1.7449366182795412,
+          "held_signed": 2.2762554397255323,
+          "held_double": 2.7576187799141154,
+          "reader_scalar": 1.7320498572826224,
+          "reader_signed": 2.2666318977389497,
+          "reader_double": 2.749451324317038
+        },
+        "quadratic": {
+          "observed_mean": 0.32268913428843304,
+          "held_scalar": 0.39936542263919156,
+          "held_signed": 0.47847262232359905,
+          "held_double": 0.5844391440861366,
+          "reader_scalar": 0.33865269392061764,
+          "reader_signed": 0.43036889209237467,
+          "reader_double": 0.5446011041063309
+        },
+        "compiled": {
+          "observed_mean": 0.318827976607912,
+          "held_scalar": 0.40210224791778826,
+          "held_signed": 0.48303519982992754,
+          "held_double": 0.593426877884997,
+          "reader_scalar": 0.34187588987884165,
+          "reader_signed": 0.4354358015165204,
+          "reader_double": 0.5542352468492363
+        },
+        "cubic": {
+          "observed_mean": 0.03423502125920225,
+          "held_scalar": 0.44210177243821025,
+          "held_signed": 0.5873153820173896,
+          "held_double": 0.8042370511099258,
+          "reader_scalar": 0.3881325591765248,
+          "reader_signed": 0.5488357595144734,
+          "reader_double": 0.7757696074426275
+        },
+        "free_support": {
+          "observed_mean": 2.7884479357091124e-14,
+          "held_scalar": 0.5286463064416034,
+          "held_signed": 0.5801589058335686,
+          "held_double": 0.7940926250761107,
+          "reader_scalar": 0.48441699352341167,
+          "reader_signed": 0.541170665304024,
+          "reader_double": 0.7652478988236212
+        },
+        "free_body": {
+          "observed_mean": 2.9004301439633304e-14,
+          "held_scalar": 0.49777014681562304,
+          "held_signed": 0.6705469034028649,
+          "held_double": 0.749616199056227,
+          "reader_scalar": 0.450519728048349,
+          "reader_signed": 0.6371141833539476,
+          "reader_double": 0.7189893569039835
+        },
+        "total_four": {
+          "observed_mean": 0.10495581866424541,
+          "held_scalar": 0.26920312225927934,
+          "held_signed": 0.3146754515070397,
+          "held_double": 0.394278663798309,
+          "reader_scalar": 0.1663226603143899,
+          "reader_signed": 0.23516371477920606,
+          "reader_double": 0.3323806766048211
+        },
+        "oracle": {
+          "observed_mean": 0.0,
+          "held_scalar": 0.21167686151322396,
+          "held_signed": 0.20909009309960985,
+          "held_double": 0.21208194299916558,
+          "reader_scalar": 0.0,
+          "reader_signed": 0.0,
+          "reader_double": 0.0
+        }
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.24,
+      "scores": {
+        "linear": {
+          "observed_mean": 3.050753711488696,
+          "held_scalar": 3.0549297459137086,
+          "held_signed": 3.7334846659750887,
+          "held_double": 5.005484992811202,
+          "reader_scalar": 3.051365254274746,
+          "reader_signed": 3.729205463960655,
+          "reader_double": 4.99959266981535
+        },
+        "quadratic": {
+          "observed_mean": 0.8880091087726761,
+          "held_scalar": 0.9307545111168237,
+          "held_signed": 1.2974017850477992,
+          "held_double": 1.7562359045849094,
+          "reader_scalar": 0.9189875529576583,
+          "reader_signed": 1.2850358100878354,
+          "reader_double": 1.7393709792239236
+        },
+        "compiled": {
+          "observed_mean": 0.8832908319444972,
+          "held_scalar": 0.9418255614758309,
+          "held_signed": 1.3132837653816898,
+          "held_double": 1.7802191377168597,
+          "reader_scalar": 0.9301986619943351,
+          "reader_signed": 1.3010687490590158,
+          "reader_double": 1.7635835758779839
+        },
+        "cubic": {
+          "observed_mean": 0.18249320155486395,
+          "held_scalar": 0.8761605287592451,
+          "held_signed": 1.2312051027427517,
+          "held_double": 1.735812448608914,
+          "reader_scalar": 0.8636500649467164,
+          "reader_signed": 1.2181673310275043,
+          "reader_double": 1.7187471331056499
+        },
+        "free_support": {
+          "observed_mean": 2.4427619853391623e-14,
+          "held_scalar": 1.1963553591264708,
+          "held_signed": 1.6432459435324602,
+          "held_double": 2.3227251815153576,
+          "reader_scalar": 1.1872237817014173,
+          "reader_signed": 1.6335001904801751,
+          "reader_double": 2.309999809449941
+        },
+        "free_body": {
+          "observed_mean": 2.7995050043476105e-14,
+          "held_scalar": 1.3705700015484392,
+          "held_signed": 1.9352394505069672,
+          "held_double": 2.525514138873237,
+          "reader_scalar": 1.36260643315349,
+          "reader_signed": 1.9269710356311514,
+          "reader_double": 2.513815529521179
+        },
+        "total_four": {
+          "observed_mean": 0.6557418155321711,
+          "held_scalar": 0.7197750560607253,
+          "held_signed": 1.0121197454604924,
+          "held_double": 1.4294441455600155,
+          "reader_scalar": 0.7044929338566908,
+          "reader_signed": 0.9962188617537292,
+          "reader_double": 1.4086722174051065
+        },
+        "oracle": {
+          "observed_mean": 0.0,
+          "held_scalar": 0.14753249632949558,
+          "held_signed": 0.17870187082713057,
+          "held_double": 0.24280269600394272,
+          "reader_scalar": 0.0,
+          "reader_signed": 0.0,
+          "reader_double": 0.0
+        }
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.42,
+      "scores": {
+        "linear": {
+          "observed_mean": 3.7611340762579437,
+          "held_scalar": 3.765963836581625,
+          "held_signed": 4.633780081726133,
+          "held_double": 6.168495905721799,
+          "reader_scalar": 3.7619115334957223,
+          "reader_signed": 4.629317314026027,
+          "reader_double": 6.1625541299643745
+        },
+        "quadratic": {
+          "observed_mean": 1.0668844580473846,
+          "held_scalar": 1.123438618893219,
+          "held_signed": 1.5595998798433108,
+          "held_double": 2.131185038639135,
+          "reader_scalar": 1.109778850865455,
+          "reader_signed": 1.5462899900557374,
+          "reader_double": 2.1139255745540466
+        },
+        "compiled": {
+          "observed_mean": 1.0538314308016903,
+          "held_scalar": 1.1573479694033577,
+          "held_signed": 1.6084252450549303,
+          "held_double": 2.202963201273071,
+          "reader_scalar": 1.1440931298148855,
+          "reader_signed": 1.5955227096689395,
+          "reader_double": 2.1862704617676343
+        },
+        "cubic": {
+          "observed_mean": 0.2256672888509384,
+          "held_scalar": 1.0680504367478123,
+          "held_signed": 1.5006566995015262,
+          "held_double": 2.117139402615175,
+          "reader_scalar": 1.0536728632952157,
+          "reader_signed": 1.4868192485632257,
+          "reader_double": 2.0997644905893864
+        },
+        "free_support": {
+          "observed_mean": 3.79774709298786e-14,
+          "held_scalar": 1.4810185562725826,
+          "held_signed": 2.0196495415043354,
+          "held_double": 2.854437106914962,
+          "reader_scalar": 1.4706837632309913,
+          "reader_signed": 2.0093892650847858,
+          "reader_double": 2.8415740115589854
+        },
+        "free_body": {
+          "observed_mean": 4.2648632376578644e-14,
+          "held_scalar": 1.6147128507768187,
+          "held_signed": 2.2791871738053,
+          "held_double": 3.021213534043376,
+          "reader_scalar": 1.6052390344965282,
+          "reader_signed": 2.2701002447860956,
+          "reader_double": 3.009063456313481
+        },
+        "total_four": {
+          "observed_mean": 0.7716010832016846,
+          "held_scalar": 0.8654189480776746,
+          "held_signed": 1.2157318835775746,
+          "held_double": 1.7163480654662877,
+          "reader_scalar": 0.8476111862755319,
+          "reader_signed": 1.1986095948583004,
+          "reader_double": 1.6948694190598383
+        },
+        "oracle": {
+          "observed_mean": 0.0,
+          "held_scalar": 0.17465747219187192,
+          "held_signed": 0.20332007244907743,
+          "held_double": 0.27068124088239737,
+          "reader_scalar": 0.0,
+          "reader_signed": 0.0,
+          "reader_double": 0.0
+        }
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.6,
+      "scores": {
+        "linear": {
+          "observed_mean": 4.508322131775947,
+          "held_scalar": 4.513947002196736,
+          "held_signed": 5.641592036543921,
+          "held_double": 7.432448363258105,
+          "reader_scalar": 4.50918451317612,
+          "reader_signed": 5.636553918217863,
+          "reader_double": 7.427038092601694
+        },
+        "quadratic": {
+          "observed_mean": 1.1895474061392393,
+          "held_scalar": 1.2588004695264126,
+          "held_signed": 1.7412850477648927,
+          "held_double": 2.3898793314815365,
+          "reader_scalar": 1.2416142949025577,
+          "reader_signed": 1.7248921658326755,
+          "reader_double": 2.3730000791194996
+        },
+        "compiled": {
+          "observed_mean": 1.1662440790664692,
+          "held_scalar": 1.3203229752020347,
+          "held_signed": 1.8301425876424102,
+          "held_double": 2.5194314512058806,
+          "reader_scalar": 1.3039479261354003,
+          "reader_signed": 1.814552632822705,
+          "reader_double": 2.503425851465125
+        },
+        "cubic": {
+          "observed_mean": 0.2585590523633686,
+          "held_scalar": 1.210809889083925,
+          "held_signed": 1.7012763087885834,
+          "held_double": 2.3973446252472335,
+          "reader_scalar": 1.1929325306696459,
+          "reader_signed": 1.684494121398665,
+          "reader_double": 2.3805183067265654
+        },
+        "free_support": {
+          "observed_mean": 5.02146485012751e-14,
+          "held_scalar": 1.707276103500933,
+          "held_signed": 2.3172284100426226,
+          "held_double": 3.2718297393774884,
+          "reader_scalar": 1.6946442484521014,
+          "reader_signed": 2.304935328917064,
+          "reader_double": 3.259520823669252
+        },
+        "free_body": {
+          "observed_mean": 5.735188010577592e-14,
+          "held_scalar": 1.756249302769877,
+          "held_signed": 2.477788403589466,
+          "held_double": 3.3118899305143725,
+          "reader_scalar": 1.7439722041093826,
+          "reader_signed": 2.4662957525697906,
+          "reader_double": 3.299730453885743
+        },
+        "total_four": {
+          "observed_mean": 0.850193591746909,
+          "held_scalar": 0.9732321880459766,
+          "held_signed": 1.3656405078773337,
+          "held_double": 1.9224262868491377,
+          "reader_scalar": 0.9508986944334388,
+          "reader_signed": 1.3446759323111335,
+          "reader_double": 1.901401847276656
+        },
+        "oracle": {
+          "observed_mean": 0.0,
+          "held_scalar": 0.20729825077298836,
+          "held_signed": 0.23837079061547378,
+          "held_double": 0.28353808128976854,
+          "reader_scalar": 0.0,
+          "reader_signed": 0.0,
+          "reader_double": 0.0
+        }
+      }
+    }
+  ]
+}

@@ -8,6 +8,10 @@ The first study found that a shared reference can affect a decision. A proposed 
 
 ## Current decision · 31 December 2026
 
+**Prioritize a test of when a reader can safely transfer an interaction.** A [shared set of packet products](../capsule/architecture/reuse/READING.md) improves fidelity to all five additional frozen fits on a specified design, reducing pooled signed RMSE by 20.39% with comparable storage. It regresses on four of 21 alternative splits. The [new proofs](../capsule/architecture/Capsule-JEPA.pdf) separate identification of a fixed model from error due to missing higher-order terms. Require an independent way to bound those terms before extending any guarantee to a new pair. Keep the five-bit writer transfer failure visible. No JEPA-specific gain, physical replication or sensor fitting follows. [Next test](../nextstep.md)
+
+## Earlier decision · 31 December 2026
+
 **Keep the conditional reader theorem and stop the transfer claim for this rule.** [Theorem 7](../capsule/architecture/Capsule-JEPA.pdf) gives the exact common dictionary size after disjoint conditional deletions under stated assumptions. One switch at 16 bits needs 14 extra products for the whole quadratic class. The [compiled opening](../capsule/architecture/reuse/README.md) can evaluate the conditional mean in one bilinear pass. On synthetic five-bit messages the writing rule improves signed fidelity on the pilot by 17.38%. Across five other fits only two qualify, with either recalibration or unchanged policies. The additional products barely improve the original nonlinear table. The [residual analysis](../capsule/architecture/reuse/residual.json) identifies mixed interactions as the dominant missing terms. Compare readers on identical packets and a common identifiable design. Test locality of hidden signs, rank, noise and the strongest simpler explanation before any sensor fitting. Keep the physical target, holds and [plan](../nextstep.md) intact.
 
 ## Earlier decision · 31 December 2026

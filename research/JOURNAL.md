@@ -2,6 +2,16 @@
 
 These development experiments explain specific forecasts, limits and negative results. The linked designs and evidence retain their original scope. See [the research direction](direction-a.md) for the current scientific position.
 
+## Reading the same five-bit packets on a different set of pairs · 31 December 2026
+
+[Proofs, pp. 21–24](../capsule/architecture/Capsule-JEPA.pdf) · [Reader and reproduction](../capsule/architecture/reuse/READING.md) · [All scores](../capsule/architecture/reuse/budget.csv) · [Stress test](../capsule/architecture/reuse/robustness.json)
+
+Two small role matrices give the exact singular spectrum and worst amplification of a fixed bilinear reader when the two matching rectangles are observed. Group centering covers within-rectangle double changes with unrestricted additive effects. Moving from four-sign prefix parity to full packet parity restores rank from 286 to 304 on the compiled pilot dictionary at 512 pairs per setting. The two designs observe different pairs. A counterexample shows that two identifiable feature spaces can each interpolate all observations while predicting opposite interactions everywhere else.
+
+With unchanged packets, select the same 99 optional products across nine settings in each fit. At 9,209 serialized bytes against 9,216 for the ordinary quadratic control, this reduces signed RMSE by 20.39% and double-change RMSE by 19.42% across five further fits. All five improve. Replacing a fixed 100 products instead raises signed RMSE by 18.69%. The selection also helps direct predictors. Its calibration considers more features. These are separate scalar readers per setting and all targets come from previously exposed models.
+
+Of 21 other splits, 15 meet the development rule and four reverse the gain. Theorem 11 still gives perfect conditioning for the full-parity quadratic space. Orthogonality of candidate columns also holds on every alternative. Proposition 13 quantifies exactly how higher-order interactions invisible separately on calibration can reverse a win. Those coefficients are unavailable to a reader. Keep the claim conditional on design. Before a larger study, test an independently justified bound or explicitly report the ambiguity. No new integrations, training or physical data in this follow-up.
+
 ## Capsule-JEPA · 31 December 2026
 
 [Theorem 7 and proofs, pp. 12–20](../capsule/architecture/Capsule-JEPA.pdf) · [Reproduction](../capsule/architecture/reuse/README.md) · [Protocol](../capsule/architecture/reuse/PROTOCOL.md) · [Transfer](../capsule/architecture/reuse/TRANSFER.md)

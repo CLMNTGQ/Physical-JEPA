@@ -1,0 +1,18 @@
+# Can the same number of observations identify more interactions?
+
+Development analysis following [79aed74](https://github.com/CLMNTGQ/Physical-JEPA/commit/79aed744d4ace72590187b9e7d9b4367ec14d2fb). Defined after the [prefix rank and capacity analysis](README.md), before the new reader fits. The entire pilot table and spectrum have already been exposed. This calculation cannot revise a previous comparison or establish generalization.
+
+## Target and alternative
+
+At a fixed command, freeze a matrix of features per role. A bilinear reader assigns a value to each packet pair. Compare two ways of choosing half of all pairs. Can the feature spaces themselves certify identification and the largest amplification from observed errors to errors on missing pairs? A full-rank design could still miss the nonlinear response, and two richer readers could fit the observed pairs perfectly with contradictory predictions on the rest.
+
+Use the same five-bit packets as the earlier one-sign pilot. Fit on matching parity of **all five transmitted signs** instead of the four prefix signs. Keep the opposite parity completely outside each reader fit. Both splits contain 512 packet pairs per setting. They contain different pairs. The retained signs and their old selection depend on the pilot. Restrict conclusions to fixed packets and mathematical properties of these designs.
+
+## Checks fixed before fitting
+
+1. Derive the exact spectrum of the two restrictions for arbitrary fixed role features. Check against a dense design, rank-deficient examples and perturbations attaining the bound. Compare prefix and full parity for the raw, quadratic, compiled and cubic dictionaries on the complete five-bit cube. Check a single conditional switch on a 16-bit packet by counting active groups.
+2. Keep the body deletion and support switch frozen. Score the observed pilot responses at 200 ms on all nine settings. Average four original responses per packet pair. Fit a separate scalar coefficient matrix per radius and command using only its 512 calibration averages. Fit raw signs, quadratic features, the compiled span, full cubics with minimum coefficient norm, quadratic body with unrestricted support, and the converse. Include a joint expansion capped at degree four in total as a simple nonlinear comparison. Include constants. No row centering before fitting. No sensor or neural training, new physical histories or hyperparameter search.
+3. Report fit errors and held signed and double-change RMSE in model mm. For each of two opposite-parity rectangles, sample supports and bodies independently with replacement within their respective sides. Pool squared errors equally across rectangles and settings. Separate the contribution of the four underlying completions from the reader gap to the packet averages. Report both contributions, including reversals. The best possible packet prediction is a diagnostic that uses the scored responses.
+4. Check the two unrestricted one-role fits for exact interpolation and equality of their average to the ordinary quadratic prediction on the missing half. Construct two pure interactions indistinguishable on calibration that reverse on every missing pair. A geometric certificate only concerns the specified model space. With unknown features, unrestricted object effects or noisy incomplete grids the same guarantee need not hold.
+
+The [original design](design.json) and its minimum counts remain unchanged. The new design concerns a reader fitted **after** writing is fixed. It cannot retroactively be used to select the writer because its split depends on the transmitted survivor.

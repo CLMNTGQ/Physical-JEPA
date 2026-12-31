@@ -73,13 +73,15 @@ The following five-bit diagnostics approximate the signed change of support at 2
 - [Transfer protocol](TRANSFER.md) · [Verification and axes](registry.json). The comparison across fits uses separate unquantized principal coordinates. The pilot gain there is 12.76%. Both transfer tests miss the requirement of four passing fits and at least 5% pooled improvement. Axis meanings can change across fits. All fits share the same development data. Thirty controls are included. No generalization or JEPA-specific gain follows.
 - [Coordinate sensitivity](axes.csv) · [Exploratory calibration](selection.json). On earlier complete-grid folds the one-sign rule improves in 43 of 225 layouts, ties in 181 and loses in one. Searching all 126 single-role partitions per side on calibration improves signed RMSE by 1.94% across six unquantized fits while worsening double-change RMSE by 1.70%. Keep the original decision.
 
-## What should change next?
+## What limits the original reader?
 
 On the [complete pilot tables](OPENING.md) adding the required triples closes the entire extra approximation gap for a degree-two projection. On the original network, [the same change](capacity.json) only lowers signed RMSE from 0.89140 to 0.89052 model mm. The best arbitrary packet reader reaches 0.15548. These projections use all responses and unrestricted feature coefficients. Their scores cannot be compared directly to held-pair scores.
 
 [Decomposing the remaining squared gap](residual.json) attributes 92.47% to terms involving both roles. Products of degree at most three on each side cover 94.69% of the gap on these exposed tables. The categories overlap. This suggests comparing a restricted interaction model with a nonlinear reader on identical packets, using independent data and a fixed computation budget.
 
 [The rank audit](design.json) shows why extra terms require a different experimental design. With equal prefix parity, 18 directions are invisible for either the quadratic or compiled dictionary. All cubics per role leave 200 directions invisible. The listed extra pairs are sufficient in the noiseless full-cube design per command and radius. No additional response was queried for the design. Remove calibration pairs from future scores and compare readers on the same remaining pairs. Recheck conditioning on actual codes before fitting.
+
+**[Follow-up at fixed observation count](READING.md).** Changing the choice of pairs after freezing the packets restores full rank for the compiled dictionary without extra pairs. Selecting which products to read helps at comparable storage on the full parity split. Four other designs reverse the result. Pages 21–24 derive the stability test and an exact sensitivity formula.
 
 ## Reproduce
 
