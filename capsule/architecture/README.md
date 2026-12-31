@@ -4,7 +4,7 @@
 
 [Architecture note and proofs (PDF)](Capsule-JEPA.pdf) · [Source](Capsule-JEPA.tex) · [PyTorch](model.py) · [Mathematics](graph.py) · [Results](transfer.json) · [Reproduce](#reproduce)
 
-The current contribution is an architecture proposal with falsifiable mathematical checks. The new 16-bit sensor writers have no fitted weights. The only pretrained model queried below is the [earlier 32-bit pilot](../README.md).
+The [adaptive writer](adaptive/README.md) now learns which of two signs to keep from a table of reference responses. Its balanced calibration optimum can be checked independently. The new 16-bit sensor writers have no fitted weights. The only pretrained model queried below is the [earlier 32-bit pilot](../README.md).
 
 ## One operation
 
@@ -57,6 +57,12 @@ For a deployable diagnostic, [selection.py](selection.py) stores five active bit
 
 For each of nine radius and speed cells, choose which axes to omit on the four cells sharing neither its speed nor its radius. Applying the completion rule on the scored cells lowers the median maximum error from 0.715 to 0.483 model mm relative to dropping the lowest-variance axes. Seven cells improve. The two regressions are radius 0.5 at 0.60 m/s and radius 2 at 0.24 m/s. Choosing by the simple completion rule's own calibration error gives **identical choices in all nine cells**. These folds reuse an exposed network and synthetic grids. [All selections and results](selection.json) include the additional RMS selector. Mask indices start at one in the JSON.
 
+### Can a writer adapt before knowing the partner?
+
+The [conditional writer](adaptive/README.md) preserves the first four signs and uses them to choose the fifth transmitted bit. Two shared 16-bit tables suffice. On the same exposed model, signed RMSE against its uncompressed six-sign grid falls from 0.19611 to 0.16715 model mm relative to a global RMS rule. The body rule stays constant and the support rule adapts. [Independent fitting](adaptive/writers.py) and joint scalar optimization yield the same partitions. The [certificate](adaptive/optimality.py) proves that they minimize the squared signed calibration loss among **all** partitions into pairs on the nine folds. It makes no prediction about unseen combinations.
+
+In a separate [follow-up](adaptive/STRESS.md), calibration excludes the scored pairs and command. With a fixed four-sign prefix for all methods, adaptive selection beats global selection on 16 of 18 cells. Gains from using embedding targets over full trajectories remain unproven. The [sensor implementation](adaptive/conditional.py) tests the packet interface only.
+
 ## How well does the opening approximate a frozen JEPA?
 
 We queried [one archived pilot](../shared.npz) on a controlled grid of synthetic messages. Each role varies the signs of its six standardized principal coordinates at a fixed radius before applying the old codec. Six bits index 64 choices **given this grid and radius**. This says nothing about reconstructing arbitrary 32-bit packets. The grid may include histories that cannot occur physically.
@@ -78,7 +84,7 @@ The shared projection adds 252 parameters. It beats the raw signs in every cell.
 
 ## Next decision
 
-First bound collisions under changes of reference rig. Then compare a small nonlinear opening, direct scalar prediction, the fixed teacher and the learned target using identical packets and calibrated resource costs. Select calibration objects by the rank and noise of their observed features. Freeze an independent protocol before collecting physical outcomes. Preserve the signed support effect, the original controls and all earlier stops. [Decision](../../AIDR/10-seal-messages-before-recombination.md) · [Active plan](../../nextstep.md)
+Check whether the selection method survives a change of frozen predictor and sign ordering. Compare it with the one-sign rule, global selection and direct trajectory profiles at matched evidence and reading cost. The [unknown-gain example](adaptive/rig.py) shows how a common reference can resolve a collision. Establish whether actual matched reference histories suffice before fitting the sensor writers. Compare the proposed opening with a small nonlinear network, direct scalar prediction, the fixed teacher and the learned target. Select calibration objects by the rank and noise of their observed features. Freeze an independent protocol before collecting physical outcomes. Preserve the signed support effect, the original controls and all earlier stops. [Decision](../../AIDR/10-seal-messages-before-recombination.md) · [Active plan](../../nextstep.md)
 
 ## Reproduce
 
@@ -95,4 +101,4 @@ python writer.py
 python selection.py
 ```
 
-The tests reproduce all four JSON files with tolerances for linear algebra and check the batched predictor against the original independent demo. The audit imports the training parameter generator but never calls the integrator, the training runner or an evaluation draw. The four audit commands print JSON. For the independent LP check, run `python check_lp.py` with SciPy 1.17.0. The PDF sources use ReportLab 4.4 for the checked-in figures and pdfLaTeX for the note. Run `python figures.py` and `pdflatex Capsule-JEPA.tex` from this directory. The note includes links to primary work on JEPA, interaction modeling, Boolean Fourier analysis, multidimensional SVD and graph estimation.
+The tests reproduce all four JSON files with tolerances for linear algebra and check the batched predictor against the original independent demo. The audit imports the training parameter generator but never calls the integrator, the training runner or an evaluation draw. The four audit commands print JSON. For the independent LP check, run `python check_lp.py` with SciPy 1.17.0. The PDF sources use ReportLab 4.4 for the checked-in figures and pdfLaTeX for the note. See the [adaptive reproduction instructions](adaptive/README.md#reproduce) for the additional tests and dependencies. To regenerate all figures and the note from this directory run `python figures.py`, `(cd adaptive && python plots.py)` and `pdflatex Capsule-JEPA.tex`. The note includes links to primary work on JEPA, interaction modeling, Boolean Fourier analysis, multidimensional SVD and graph estimation.

@@ -6,7 +6,11 @@
 
 The first study found that a shared reference can affect a decision. A proposed scalar loss failed against direct prediction. Wider controls limited the forecast substitution finding. A subsequent study identified a predictor–decoder compatibility issue. Keep that study as an auxiliary diagnostic. It did not establish the central capability. The scientific question stays fixed, and the current change is to the memory and the evaluation.
 
-## Current decision · 30 December 2026
+## Current decision · 31 December 2026
+
+**Keep the independent conditional writer as a candidate.** On the [synthetic six-sign grid](../capsule/architecture/adaptive/README.md), it reduces signed RMSE by 14.77% against global RMS selection. Separate fits reach the same [certified minimum](../capsule/architecture/adaptive/certificate.json) as joint fits among balanced scalar calibration partitions. A follow-up excluding the scored partners' combination and speed from selection retains an 8.00% reduction against a prefix-matched global control. The trajectory control leaves the benefit of a learned target unresolved. Check dependence on the frozen model and coordinate ordering next. The unknown-gain example illustrates an observability test. No matched rig data, new simulations or sensor training were added. [Plan](../nextstep.md) · [Research note](../capsule/architecture/Capsule-JEPA.pdf)
+
+## Earlier decision · 30 December 2026
 
 **Prioritize Capsule-JEPA architecture and mathematics.** [The prototype](../capsule/architecture/README.md) separates writing, opening and fitting errors. Its graph analysis finds no independent interaction cycle per command in the original training manifest. Fixed-code tests on a frozen network favor adding products of bits before projecting back to the original width. The scalar control stays competitive. Keep new simulations and sensor training on hold until the evidence boundary, anchor conditioning and comparison design are explicit. [Architecture note](../capsule/architecture/Capsule-JEPA.pdf) · [AIDR-10](../AIDR/10-seal-messages-before-recombination.md)
 

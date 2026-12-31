@@ -1,10 +1,10 @@
 # MicroDuck · Two studies and one shared MuJoCo simulator
 
-**30 December 2026 · Controlled development · No robot transfer or confirmation**
+**31 December 2026 · Controlled development · No robot transfer or confirmation**
 
 [Démiurge](https://github.com/CLMNTGQ/Demiurge) supplies simulation and engineering checks. [Physical-JEPA](https://github.com/CLMNTGQ/Physical-JEPA) owns the prediction study and [Probe-or-Step](https://github.com/CLMNTGQ/probe-or-step) owns the decision study. The software is independently runnable. The studies exchange versioned evidence, with separate access rules for model inputs, decisions and evaluation.
 
-## Active directive · 30 December 2026
+## Active directive · 31 December 2026
 
 **Prioritize the [Capsule-JEPA architecture](capsule/architecture/README.md) and its mathematics.** The current work covers finite memory, the interaction operator and what can be learned from the available pairs. Keep the earlier prediction and exploration claims closed. No new physical campaign, sensor training, confirmation draw, learned policy, robot transfer or change to the original manuscript. The [architecture note](capsule/architecture/Capsule-JEPA.pdf) is a separate research draft. The review dates below are proposals.
 
@@ -35,13 +35,16 @@ The [finite-memory pilot](capsule/README.md) reuses the fitted models and expose
 
 **Architecture progress.** [AIDR-10](AIDR/10-seal-messages-before-recombination.md) fixes the information boundary. The [working note](capsule/architecture/Capsule-JEPA.pdf) gives a decomposition, a contrast identifiability test and tight noise bounds for fixed features. The [frozen-model diagnostic](capsule/architecture/transfer.json) favors products projected to width six over six raw signs. Direct scalar features remain competitive. The old training graph has zero independent cycles per command, even with 2,304 pairs.
 
-**Writer diagnostic.** An [exact tolerance bound](capsule/architecture/writer.py) and an [independent linear program](capsule/architecture/check_lp.py) agree on 108 mask and radius combinations. In [five-bit tests](capsule/architecture/selection.json), prioritizing signed effects beats the lowest-variance rule in seven of nine cells. A direct calibration rule selects the same bits. Treat the bound as a diagnostic of information loss. No evidence yet supports replacing simple selection.
+**Writer diagnostic.** An [exact tolerance bound](capsule/architecture/writer.py) and an [independent linear program](capsule/architecture/check_lp.py) agree on 108 mask and radius combinations. In [five-bit tests](capsule/architecture/selection.json), prioritizing signed effects beats the lowest-variance rule in seven of nine cells. A direct calibration rule selects the same bits. Treat the bound as a diagnostic of information loss.
+
+**Adaptive writer.** [Selecting a bit from four known signs](capsule/architecture/adaptive/README.md) reduces signed RMSE by 14.77% against a single global RMS choice. Independent and joint scalar selection attain the same certified optimum on all nine balanced calibration grids. In a separate follow-up with the scored pairs and speed withheld from selection, the reduction is 8.00% against a prefix-matched global choice. Direct trajectory selection is competitive with the learned embedding target. This checks fidelity to one predictor only.
 
 **Order of work.** Complete the following checks before expanding physical coverage.
 
-1. Bound the unavoidable error when the same body is measured on different reference rigs. Specify the legal calibration and the matched resets. If indistinguishable histories affect the physical answer beyond tolerance, revisit the observation protocol before increasing the bit count.
-2. Compare candidate openings with a nonlinear network at matched parameters and compute. Separate packet collisions, feature span, fitting error and response differences caused by the teacher. Audit rank and worst-case noise amplification on actual candidate features. A 17 by 17 complete grid can identify a frozen width-16 interaction only at full centered rank. It cannot certify the writers or guarantee stability.
-3. Freeze a low-cost crossed development protocol only after an observable physical distinction survives simple controls. Include the ratio proxy, both curves, direct learning, a kernel, the existing JEPA, a fixed teacher and a separately ranked known-law calibration. Require improvement on actual partner changes while protecting the signed support effect. Preserve the earlier [mathematical motivation](capsule/inertia/THEORY.md).
+1. Test whether the writer depends on a particular ordering or a particular frozen network. Freeze the coordinate choices, the available archives and split rules before scoring. Separate repeating the method with new calibration from moving the same masks unchanged. Give the global, one-sign, independent scalar, trajectory and embedding rules identical information and reading cost. If the gain disappears outside the original grid, keep it as a compression example and stop the transfer claim.
+2. Apply the [reference ambiguity test](capsule/architecture/adaptive/rig.py) to matched measurements when available. The abstract example with one unknown gain is solved. Bound the unavoidable error when the same body is measured on different reference rigs. Specify the legal calibration and the matched resets. If indistinguishable histories affect the physical answer beyond tolerance, revisit the observation protocol before increasing the bit count.
+3. Compare candidate openings with a nonlinear network at matched parameters and compute. Separate packet collisions, feature span, fitting error and response differences caused by the teacher. Audit rank and worst-case noise amplification on actual candidate features. A 17 by 17 complete grid can identify a frozen width-16 interaction only at full centered rank. It cannot certify the writers or guarantee stability.
+4. Freeze a low-cost crossed development protocol only after an observable physical distinction survives simple controls. Include the ratio proxy, both curves, direct learning, a kernel, the existing JEPA, a fixed teacher and a separately ranked known-law calibration. Require improvement on actual partner changes while protecting the signed support effect. Preserve the earlier [mathematical motivation](capsule/inertia/THEORY.md).
 
 ### Pending designs
 

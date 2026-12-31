@@ -2,6 +2,14 @@
 
 These development experiments explain specific forecasts, limits and negative results. The linked designs and evidence retain their original scope. See [the research direction](direction-a.md) for the current scientific position.
 
+## Learning the last bit before choosing a partner · 31 December 2026
+
+[Design](../capsule/architecture/adaptive/DESIGN.md) · [Primary results](../capsule/architecture/adaptive/results.json) · [Proof data](../capsule/architecture/adaptive/certificate.json) · [Follow-ups](../capsule/architecture/adaptive/README.md)
+
+Each object keeps four signs and uses them to choose one of two more. On a single frozen model, independent scalar selection reaches 0.16715 model mm against 0.19611 for global RMS selection. It wins seven of nine cells. The body always keeps sign six. The support choice varies. Every scalar calibration optimum is unique up to labels among balanced pairings. Relaxing balance improves calibration on every fold and degrades signed trajectory fidelity on all nine scored cells.
+
+The embedding target wins only three of nine comparisons against scalar selection. Full trajectories come within 1% of its pooled error. An exploratory split excludes all scored combinations and their completions from policy fitting and withholds the scored speed. Independent selection wins 16 of 18 cells, with both reversals at radius 1 and 0.60 m/s. The shared network still supplies both the target and the reading operation. These folds overlap. Next isolate dependence on the chosen model and the order of the signs. The reference gain analysis uses a constructed example. No physical replication or sensor training occurred.
+
 ## Capsule opening under a change of partner · 30 December 2026
 
 [Note and derivations](../capsule/architecture/Capsule-JEPA.pdf) · [Implementation and reproduction](../capsule/architecture/README.md) · [All cases](../capsule/architecture/transfer.json)

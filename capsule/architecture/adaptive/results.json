@@ -1,0 +1,3225 @@
+{
+  "summary": {
+    "completion": {
+      "variance": {
+        "median": {
+          "signed": 0.22506620167699987,
+          "maximum": 0.7150660335356012,
+          "double_change": 0.25371028986960686,
+          "endpoint": 0.23775803414431285,
+          "trajectory": 0.29474255044629794
+        },
+        "pooled": {
+          "signed": 0.21612763872544113,
+          "double_change": 0.2586459834875973,
+          "endpoint": 0.24229257915988628,
+          "trajectory": 0.28689200279402916
+        },
+        "vs_global_rms": {
+          "wins": 2,
+          "gain": -0.10207017062029489,
+          "pass": false
+        },
+        "vs_independent": {
+          "wins": 0,
+          "gain": -0.2930125794232872,
+          "pass": false
+        },
+        "vs_joint_scalar": {
+          "wins": 0,
+          "gain": -0.2930125794232872,
+          "pass": false
+        },
+        "vs_matching": {
+          "wins": 0,
+          "gain": -0.2930125794232872,
+          "pass": false
+        }
+      },
+      "global_rms": {
+        "median": {
+          "signed": 0.21083328925977993,
+          "maximum": 0.6468681848957756,
+          "double_change": 0.20652586652141394,
+          "endpoint": 0.1859580670390189,
+          "trajectory": 0.2446723934820422
+        },
+        "pooled": {
+          "signed": 0.19611059666354524,
+          "double_change": 0.23107400243728043,
+          "endpoint": 0.18225207056544795,
+          "trajectory": 0.242591392887946
+        },
+        "vs_global_rms": {
+          "wins": 0,
+          "gain": 0.0,
+          "pass": false
+        },
+        "vs_independent": {
+          "wins": 2,
+          "gain": -0.17325794118492577,
+          "pass": false
+        },
+        "vs_joint_scalar": {
+          "wins": 2,
+          "gain": -0.17325794118492577,
+          "pass": false
+        },
+        "vs_matching": {
+          "wins": 2,
+          "gain": -0.17325794118492577,
+          "pass": false
+        }
+      },
+      "global_max": {
+        "median": {
+          "signed": 0.1561327936525765,
+          "maximum": 0.48285376900366117,
+          "double_change": 0.21213614831138042,
+          "endpoint": 0.17762556353391054,
+          "trajectory": 0.2446723934820422
+        },
+        "pooled": {
+          "signed": 0.18907263578912226,
+          "double_change": 0.23256401834677695,
+          "endpoint": 0.17849471971363803,
+          "trajectory": 0.23876734799962465
+        },
+        "vs_global_rms": {
+          "wins": 2,
+          "gain": 0.03588771333197038,
+          "pass": false
+        },
+        "vs_independent": {
+          "wins": 2,
+          "gain": -0.13115239652722344,
+          "pass": false
+        },
+        "vs_joint_scalar": {
+          "wins": 2,
+          "gain": -0.13115239652722344,
+          "pass": false
+        },
+        "vs_matching": {
+          "wins": 2,
+          "gain": -0.13115239652722344,
+          "pass": false
+        }
+      },
+      "independent": {
+        "median": {
+          "signed": 0.15315183251873413,
+          "maximum": 0.4918171296809639,
+          "double_change": 0.17736193175460715,
+          "endpoint": 0.1738357933485559,
+          "trajectory": 0.2347070296081815
+        },
+        "pooled": {
+          "signed": 0.16715045326306022,
+          "double_change": 0.20642356821234414,
+          "endpoint": 0.16719979418812217,
+          "trajectory": 0.22535490118352214
+        },
+        "vs_global_rms": {
+          "wins": 7,
+          "gain": 0.14767250670380705,
+          "pass": true
+        },
+        "vs_independent": {
+          "wins": 0,
+          "gain": 0.0,
+          "pass": false
+        },
+        "vs_joint_scalar": {
+          "wins": 0,
+          "gain": 0.0,
+          "pass": false
+        },
+        "vs_matching": {
+          "wins": 0,
+          "gain": 0.0,
+          "pass": false
+        }
+      },
+      "joint_scalar": {
+        "median": {
+          "signed": 0.15315183251873413,
+          "maximum": 0.4918171296809639,
+          "double_change": 0.17736193175460715,
+          "endpoint": 0.1738357933485559,
+          "trajectory": 0.2347070296081815
+        },
+        "pooled": {
+          "signed": 0.16715045326306022,
+          "double_change": 0.20642356821234414,
+          "endpoint": 0.16719979418812217,
+          "trajectory": 0.22535490118352214
+        },
+        "vs_global_rms": {
+          "wins": 7,
+          "gain": 0.14767250670380705,
+          "pass": true
+        },
+        "vs_independent": {
+          "wins": 0,
+          "gain": 0.0,
+          "pass": false
+        },
+        "vs_joint_scalar": {
+          "wins": 0,
+          "gain": 0.0,
+          "pass": false
+        },
+        "vs_matching": {
+          "wins": 0,
+          "gain": 0.0,
+          "pass": false
+        }
+      },
+      "joint_trajectory": {
+        "median": {
+          "signed": 0.15315183251873413,
+          "maximum": 0.4918171296809639,
+          "double_change": 0.17736193175460715,
+          "endpoint": 0.15977021922115361,
+          "trajectory": 0.2155830399430837
+        },
+        "pooled": {
+          "signed": 0.15747515773426568,
+          "double_change": 0.1900650288568315,
+          "endpoint": 0.1637403288662701,
+          "trajectory": 0.21899271370407314
+        },
+        "vs_global_rms": {
+          "wins": 7,
+          "gain": 0.1970084206901067,
+          "pass": true
+        },
+        "vs_independent": {
+          "wins": 3,
+          "gain": 0.05788375287004255,
+          "pass": false
+        },
+        "vs_joint_scalar": {
+          "wins": 3,
+          "gain": 0.05788375287004255,
+          "pass": false
+        },
+        "vs_matching": {
+          "wins": 3,
+          "gain": 0.05788375287004255,
+          "pass": false
+        }
+      },
+      "joint_embedding": {
+        "median": {
+          "signed": 0.15315183251873413,
+          "maximum": 0.4918171296809639,
+          "double_change": 0.17736193175460715,
+          "endpoint": 0.15977021922115361,
+          "trajectory": 0.2109881971816303
+        },
+        "pooled": {
+          "signed": 0.15636486117472742,
+          "double_change": 0.18799475066751883,
+          "endpoint": 0.16320743717923594,
+          "trajectory": 0.21810938578312355
+        },
+        "vs_global_rms": {
+          "wins": 7,
+          "gain": 0.2026700044006653,
+          "pass": true
+        },
+        "vs_independent": {
+          "wins": 3,
+          "gain": 0.06452625091813857,
+          "pass": false
+        },
+        "vs_joint_scalar": {
+          "wins": 3,
+          "gain": 0.06452625091813857,
+          "pass": false
+        },
+        "vs_matching": {
+          "wins": 3,
+          "gain": 0.06452625091813857,
+          "pass": false
+        }
+      },
+      "matching": {
+        "median": {
+          "signed": 0.15315183251873413,
+          "maximum": 0.4918171296809639,
+          "double_change": 0.17736193175460715,
+          "endpoint": 0.1738357933485559,
+          "trajectory": 0.2347070296081815
+        },
+        "pooled": {
+          "signed": 0.16715045326306022,
+          "double_change": 0.20642356821234414,
+          "endpoint": 0.16719979418812217,
+          "trajectory": 0.22535490118352214
+        },
+        "vs_global_rms": {
+          "wins": 7,
+          "gain": 0.14767250670380705,
+          "pass": true
+        },
+        "vs_independent": {
+          "wins": 0,
+          "gain": 0.0,
+          "pass": false
+        },
+        "vs_joint_scalar": {
+          "wins": 0,
+          "gain": 0.0,
+          "pass": false
+        },
+        "vs_matching": {
+          "wins": 0,
+          "gain": 0.0,
+          "pass": false
+        }
+      }
+    },
+    "single": {
+      "variance": {
+        "median": {
+          "signed": 0.2250919913807659,
+          "maximum": 0.7152506942636592,
+          "double_change": 0.25374462262410147,
+          "endpoint": 0.2377759027106032,
+          "trajectory": 0.2948151085301418
+        },
+        "pooled": {
+          "signed": 0.21615452145259997,
+          "double_change": 0.25868658914824194,
+          "endpoint": 0.2423077047491027,
+          "trajectory": 0.2869448021556081
+        },
+        "vs_global_rms": {
+          "wins": 2,
+          "gain": -0.10219062032875548,
+          "pass": false
+        },
+        "vs_independent": {
+          "wins": 0,
+          "gain": -0.2931453255722969,
+          "pass": false
+        },
+        "vs_joint_scalar": {
+          "wins": 0,
+          "gain": -0.2931453255722969,
+          "pass": false
+        },
+        "vs_matching": {
+          "wins": 0,
+          "gain": -0.2931453255722969,
+          "pass": false
+        }
+      },
+      "global_rms": {
+        "median": {
+          "signed": 0.21083652207292902,
+          "maximum": 0.646752050798229,
+          "double_change": 0.2065307399556978,
+          "endpoint": 0.18596226118426235,
+          "trajectory": 0.24467810614061627
+        },
+        "pooled": {
+          "signed": 0.196113555555505,
+          "double_change": 0.2310778083650588,
+          "endpoint": 0.18225506548404727,
+          "trajectory": 0.24259899063629473
+        },
+        "vs_global_rms": {
+          "wins": 0,
+          "gain": 0.0,
+          "pass": false
+        },
+        "vs_independent": {
+          "wins": 2,
+          "gain": -0.17325016355753808,
+          "pass": false
+        },
+        "vs_joint_scalar": {
+          "wins": 2,
+          "gain": -0.17325016355753808,
+          "pass": false
+        },
+        "vs_matching": {
+          "wins": 2,
+          "gain": -0.17325016355753808,
+          "pass": false
+        }
+      },
+      "global_max": {
+        "median": {
+          "signed": 0.15613908744415197,
+          "maximum": 0.48250922932025064,
+          "double_change": 0.2121429127093743,
+          "endpoint": 0.17762572610829516,
+          "trajectory": 0.24467810614061627
+        },
+        "pooled": {
+          "signed": 0.18907634081292268,
+          "double_change": 0.2325685380248532,
+          "endpoint": 0.17849817852791083,
+          "trajectory": 0.23877501059095937
+        },
+        "vs_global_rms": {
+          "wins": 2,
+          "gain": 0.035883367279986866,
+          "pass": false
+        },
+        "vs_independent": {
+          "wins": 2,
+          "gain": -0.13114999702729824,
+          "pass": false
+        },
+        "vs_joint_scalar": {
+          "wins": 2,
+          "gain": -0.13114999702729824,
+          "pass": false
+        },
+        "vs_matching": {
+          "wins": 2,
+          "gain": -0.13114999702729824,
+          "pass": false
+        }
+      },
+      "independent": {
+        "median": {
+          "signed": 0.15315674197026902,
+          "maximum": 0.4908373889264297,
+          "double_change": 0.17736625188686858,
+          "endpoint": 0.17383968876385322,
+          "trajectory": 0.23471301982753473
+        },
+        "pooled": {
+          "signed": 0.16715408328676298,
+          "double_change": 0.2064272583898174,
+          "endpoint": 0.16720292588133315,
+          "trajectory": 0.22536337073806784
+        },
+        "vs_global_rms": {
+          "wins": 7,
+          "gain": 0.14766685651439215,
+          "pass": true
+        },
+        "vs_independent": {
+          "wins": 0,
+          "gain": 0.0,
+          "pass": false
+        },
+        "vs_joint_scalar": {
+          "wins": 0,
+          "gain": 0.0,
+          "pass": false
+        },
+        "vs_matching": {
+          "wins": 0,
+          "gain": 0.0,
+          "pass": false
+        }
+      },
+      "joint_scalar": {
+        "median": {
+          "signed": 0.15315674197026902,
+          "maximum": 0.4908373889264297,
+          "double_change": 0.17736625188686858,
+          "endpoint": 0.17383968876385322,
+          "trajectory": 0.23471301982753473
+        },
+        "pooled": {
+          "signed": 0.16715408328676298,
+          "double_change": 0.2064272583898174,
+          "endpoint": 0.16720292588133315,
+          "trajectory": 0.22536337073806784
+        },
+        "vs_global_rms": {
+          "wins": 7,
+          "gain": 0.14766685651439215,
+          "pass": true
+        },
+        "vs_independent": {
+          "wins": 0,
+          "gain": 0.0,
+          "pass": false
+        },
+        "vs_joint_scalar": {
+          "wins": 0,
+          "gain": 0.0,
+          "pass": false
+        },
+        "vs_matching": {
+          "wins": 0,
+          "gain": 0.0,
+          "pass": false
+        }
+      },
+      "joint_trajectory": {
+        "median": {
+          "signed": 0.15315674197026902,
+          "maximum": 0.4908373889264297,
+          "double_change": 0.17736625188686858,
+          "endpoint": 0.15977560825955375,
+          "trajectory": 0.21559117241484957
+        },
+        "pooled": {
+          "signed": 0.15748009198449656,
+          "double_change": 0.190070100653101,
+          "endpoint": 0.16374398374414428,
+          "trajectory": 0.21900193872736962
+        },
+        "vs_global_rms": {
+          "wins": 7,
+          "gain": 0.19699537577388015,
+          "pass": true
+        },
+        "vs_independent": {
+          "wins": 3,
+          "gain": 0.05787469328924555,
+          "pass": false
+        },
+        "vs_joint_scalar": {
+          "wins": 3,
+          "gain": 0.05787469328924555,
+          "pass": false
+        },
+        "vs_matching": {
+          "wins": 3,
+          "gain": 0.05787469328924555,
+          "pass": false
+        }
+      },
+      "joint_embedding": {
+        "median": {
+          "signed": 0.15315674197026902,
+          "maximum": 0.4908373889264297,
+          "double_change": 0.17736625188686858,
+          "endpoint": 0.15977560825955375,
+          "trajectory": 0.21099646767300134
+        },
+        "pooled": {
+          "signed": 0.15636990341547252,
+          "double_change": 0.18799993735917328,
+          "endpoint": 0.16321111827714752,
+          "trajectory": 0.21811866467754137
+        },
+        "vs_global_rms": {
+          "wins": 7,
+          "gain": 0.2026563234114842,
+          "pass": true
+        },
+        "vs_independent": {
+          "wins": 3,
+          "gain": 0.06451640103095513,
+          "pass": false
+        },
+        "vs_joint_scalar": {
+          "wins": 3,
+          "gain": 0.06451640103095513,
+          "pass": false
+        },
+        "vs_matching": {
+          "wins": 3,
+          "gain": 0.06451640103095513,
+          "pass": false
+        }
+      },
+      "matching": {
+        "median": {
+          "signed": 0.15315674197026902,
+          "maximum": 0.4908373889264297,
+          "double_change": 0.17736625188686858,
+          "endpoint": 0.17383968876385322,
+          "trajectory": 0.23471301982753473
+        },
+        "pooled": {
+          "signed": 0.16715408328676298,
+          "double_change": 0.2064272583898174,
+          "endpoint": 0.16720292588133315,
+          "trajectory": 0.22536337073806784
+        },
+        "vs_global_rms": {
+          "wins": 7,
+          "gain": 0.14766685651439215,
+          "pass": true
+        },
+        "vs_independent": {
+          "wins": 0,
+          "gain": 0.0,
+          "pass": false
+        },
+        "vs_joint_scalar": {
+          "wins": 0,
+          "gain": 0.0,
+          "pass": false
+        },
+        "vs_matching": {
+          "wins": 0,
+          "gain": 0.0,
+          "pass": false
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "radius": 0.5,
+      "speed": 0.24,
+      "calibration": {
+        "global_rms_drop": [
+          5,
+          5
+        ],
+        "global_max_drop": [
+          5,
+          5
+        ],
+        "masks": {
+          "joint_scalar": [
+            65535,
+            767
+          ],
+          "independent": [
+            65535,
+            767
+          ],
+          "joint_trajectory": [
+            65535,
+            255
+          ],
+          "joint_embedding": [
+            65535,
+            255
+          ]
+        },
+        "joint_scalar_sse": 333.47388622356095,
+        "certificate": {
+          "strict": [
+            16,
+            16
+          ],
+          "regret_bound": 0.0
+        },
+        "independent_sse": 333.473886223561,
+        "matching_mates": [
+          [
+            2,
+            3,
+            0,
+            1,
+            6,
+            7,
+            4,
+            5,
+            10,
+            11,
+            8,
+            9,
+            14,
+            15,
+            12,
+            13,
+            18,
+            19,
+            16,
+            17,
+            22,
+            23,
+            20,
+            21,
+            26,
+            27,
+            24,
+            25,
+            30,
+            31,
+            28,
+            29,
+            34,
+            35,
+            32,
+            33,
+            38,
+            39,
+            36,
+            37,
+            42,
+            43,
+            40,
+            41,
+            46,
+            47,
+            44,
+            45,
+            50,
+            51,
+            48,
+            49,
+            54,
+            55,
+            52,
+            53,
+            58,
+            59,
+            56,
+            57,
+            62,
+            63,
+            60,
+            61
+          ],
+          [
+            2,
+            3,
+            0,
+            1,
+            6,
+            7,
+            4,
+            5,
+            10,
+            11,
+            8,
+            9,
+            14,
+            15,
+            12,
+            13,
+            18,
+            19,
+            16,
+            17,
+            22,
+            23,
+            20,
+            21,
+            26,
+            27,
+            24,
+            25,
+            30,
+            31,
+            28,
+            29,
+            33,
+            32,
+            35,
+            34,
+            38,
+            39,
+            36,
+            37,
+            41,
+            40,
+            43,
+            42,
+            45,
+            44,
+            47,
+            46,
+            49,
+            48,
+            51,
+            50,
+            53,
+            52,
+            55,
+            54,
+            57,
+            56,
+            59,
+            58,
+            61,
+            60,
+            63,
+            62
+          ]
+        ],
+        "balanced_sse_lower": 307.41741886470004,
+        "matching_sse": 333.473886223561
+      },
+      "scores": {
+        "completion": {
+          "variance": {
+            "signed": 0.03938935674030038,
+            "maximum": 0.10577904298678886,
+            "double_change": 0.02648444567264823,
+            "endpoint": 0.050749350219693144,
+            "trajectory": 0.05545632444431659
+          },
+          "global_rms": {
+            "signed": 0.026175057522540502,
+            "maximum": 0.07676503209385233,
+            "double_change": 0.025150983742688936,
+            "endpoint": 0.08602354368520714,
+            "trajectory": 0.059940795600350906
+          },
+          "global_max": {
+            "signed": 0.026175057522540502,
+            "maximum": 0.07676503209385233,
+            "double_change": 0.025150983742688936,
+            "endpoint": 0.08602354368520714,
+            "trajectory": 0.059940795600350906
+          },
+          "independent": {
+            "signed": 0.02975336385619729,
+            "maximum": 0.07896730469939717,
+            "double_change": 0.022583026752942437,
+            "endpoint": 0.08660320190608556,
+            "trajectory": 0.058514568690043074
+          },
+          "joint_scalar": {
+            "signed": 0.02975336385619729,
+            "maximum": 0.07896730469939717,
+            "double_change": 0.022583026752942437,
+            "endpoint": 0.08660320190608556,
+            "trajectory": 0.058514568690043074
+          },
+          "joint_trajectory": {
+            "signed": 0.030596859656759588,
+            "maximum": 0.08153124547266455,
+            "double_change": 0.02244826488472114,
+            "endpoint": 0.08675002686128869,
+            "trajectory": 0.058572063857432605
+          },
+          "joint_embedding": {
+            "signed": 0.030596859656759588,
+            "maximum": 0.08153124547266455,
+            "double_change": 0.02244826488472114,
+            "endpoint": 0.08675002686128869,
+            "trajectory": 0.058572063857432605
+          },
+          "matching": {
+            "signed": 0.02975336385619729,
+            "maximum": 0.07896730469939717,
+            "double_change": 0.022583026752942437,
+            "endpoint": 0.08660320190608556,
+            "trajectory": 0.058514568690043074
+          }
+        },
+        "single": {
+          "variance": {
+            "signed": 0.03938943854829591,
+            "maximum": 0.10598256221141522,
+            "double_change": 0.026484514100857687,
+            "endpoint": 0.05074944340577821,
+            "trajectory": 0.0554564277941157
+          },
+          "global_rms": {
+            "signed": 0.02617545060558528,
+            "maximum": 0.07701852950754651,
+            "double_change": 0.02515133354428399,
+            "endpoint": 0.08602393188872366,
+            "trajectory": 0.05994117587487673
+          },
+          "global_max": {
+            "signed": 0.02617545060558528,
+            "maximum": 0.07701852950754651,
+            "double_change": 0.02515133354428399,
+            "endpoint": 0.08602393188872366,
+            "trajectory": 0.05994117587487673
+          },
+          "independent": {
+            "signed": 0.029753531676349865,
+            "maximum": 0.07893688271651111,
+            "double_change": 0.022583265270753543,
+            "endpoint": 0.08660359031601098,
+            "trajectory": 0.05851519390623383
+          },
+          "joint_scalar": {
+            "signed": 0.029753531676349865,
+            "maximum": 0.07893688271651111,
+            "double_change": 0.022583265270753543,
+            "endpoint": 0.08660359031601098,
+            "trajectory": 0.05851519390623383
+          },
+          "joint_trajectory": {
+            "signed": 0.030597002062783204,
+            "maximum": 0.08147019476254846,
+            "double_change": 0.02244847261947087,
+            "endpoint": 0.08675041279837262,
+            "trajectory": 0.058572665859069575
+          },
+          "joint_embedding": {
+            "signed": 0.030597002062783204,
+            "maximum": 0.08147019476254846,
+            "double_change": 0.02244847261947087,
+            "endpoint": 0.08675041279837262,
+            "trajectory": 0.058572665859069575
+          },
+          "matching": {
+            "signed": 0.029753531676349865,
+            "maximum": 0.07893688271651111,
+            "double_change": 0.022583265270753543,
+            "endpoint": 0.08660359031601098,
+            "trajectory": 0.05851519390623383
+          }
+        }
+      }
+    },
+    {
+      "radius": 0.5,
+      "speed": 0.42,
+      "calibration": {
+        "global_rms_drop": [
+          5,
+          5
+        ],
+        "global_max_drop": [
+          5,
+          5
+        ],
+        "masks": {
+          "joint_scalar": [
+            65535,
+            767
+          ],
+          "independent": [
+            65535,
+            767
+          ],
+          "joint_trajectory": [
+            65535,
+            255
+          ],
+          "joint_embedding": [
+            65535,
+            255
+          ]
+        },
+        "joint_scalar_sse": 299.35112662377225,
+        "certificate": {
+          "strict": [
+            16,
+            16
+          ],
+          "regret_bound": 0.0
+        },
+        "independent_sse": 299.35112662377236,
+        "matching_mates": [
+          [
+            2,
+            3,
+            0,
+            1,
+            6,
+            7,
+            4,
+            5,
+            10,
+            11,
+            8,
+            9,
+            14,
+            15,
+            12,
+            13,
+            18,
+            19,
+            16,
+            17,
+            22,
+            23,
+            20,
+            21,
+            26,
+            27,
+            24,
+            25,
+            30,
+            31,
+            28,
+            29,
+            34,
+            35,
+            32,
+            33,
+            38,
+            39,
+            36,
+            37,
+            42,
+            43,
+            40,
+            41,
+            46,
+            47,
+            44,
+            45,
+            50,
+            51,
+            48,
+            49,
+            54,
+            55,
+            52,
+            53,
+            58,
+            59,
+            56,
+            57,
+            62,
+            63,
+            60,
+            61
+          ],
+          [
+            2,
+            3,
+            0,
+            1,
+            6,
+            7,
+            4,
+            5,
+            10,
+            11,
+            8,
+            9,
+            14,
+            15,
+            12,
+            13,
+            18,
+            19,
+            16,
+            17,
+            22,
+            23,
+            20,
+            21,
+            26,
+            27,
+            24,
+            25,
+            30,
+            31,
+            28,
+            29,
+            33,
+            32,
+            35,
+            34,
+            38,
+            39,
+            36,
+            37,
+            41,
+            40,
+            43,
+            42,
+            45,
+            44,
+            47,
+            46,
+            49,
+            48,
+            51,
+            50,
+            53,
+            52,
+            55,
+            54,
+            57,
+            56,
+            59,
+            58,
+            61,
+            60,
+            63,
+            62
+          ]
+        ],
+        "balanced_sse_lower": 277.4889282028,
+        "matching_sse": 299.35112662377236
+      },
+      "scores": {
+        "completion": {
+          "variance": {
+            "signed": 0.053207186333665134,
+            "maximum": 0.15053968774430393,
+            "double_change": 0.030751267650396468,
+            "endpoint": 0.06653826710473819,
+            "trajectory": 0.07712860067475813
+          },
+          "global_rms": {
+            "signed": 0.024157449422135203,
+            "maximum": 0.07870043558570916,
+            "double_change": 0.03168290654486181,
+            "endpoint": 0.12691424021039469,
+            "trajectory": 0.0839554192864141
+          },
+          "global_max": {
+            "signed": 0.024157449422135203,
+            "maximum": 0.07870043558570916,
+            "double_change": 0.03168290654486181,
+            "endpoint": 0.12691424021039469,
+            "trajectory": 0.0839554192864141
+          },
+          "independent": {
+            "signed": 0.03605580213666579,
+            "maximum": 0.10541560322052701,
+            "double_change": 0.028525569303509787,
+            "endpoint": 0.12831774476178054,
+            "trajectory": 0.08357689794570586
+          },
+          "joint_scalar": {
+            "signed": 0.03605580213666579,
+            "maximum": 0.10541560322052701,
+            "double_change": 0.028525569303509787,
+            "endpoint": 0.12831774476178054,
+            "trajectory": 0.08357689794570586
+          },
+          "joint_trajectory": {
+            "signed": 0.03787170349832453,
+            "maximum": 0.10639911847876238,
+            "double_change": 0.028277527553725677,
+            "endpoint": 0.12857902686605913,
+            "trajectory": 0.08380569095098843
+          },
+          "joint_embedding": {
+            "signed": 0.03787170349832453,
+            "maximum": 0.10639911847876238,
+            "double_change": 0.028277527553725677,
+            "endpoint": 0.12857902686605913,
+            "trajectory": 0.08380569095098843
+          },
+          "matching": {
+            "signed": 0.03605580213666579,
+            "maximum": 0.10541560322052701,
+            "double_change": 0.028525569303509787,
+            "endpoint": 0.12831774476178054,
+            "trajectory": 0.08357689794570586
+          }
+        },
+        "single": {
+          "variance": {
+            "signed": 0.05320739489762171,
+            "maximum": 0.15091874511571346,
+            "double_change": 0.030751426207096765,
+            "endpoint": 0.06653839798153413,
+            "trajectory": 0.07712882485363068
+          },
+          "global_rms": {
+            "signed": 0.02415781875548594,
+            "maximum": 0.07886688524410701,
+            "double_change": 0.03168324177980822,
+            "endpoint": 0.12691452723144864,
+            "trajectory": 0.08395597650276915
+          },
+          "global_max": {
+            "signed": 0.02415781875548594,
+            "maximum": 0.07886688524410701,
+            "double_change": 0.03168324177980822,
+            "endpoint": 0.12691452723144864,
+            "trajectory": 0.08395597650276915
+          },
+          "independent": {
+            "signed": 0.036055976706768925,
+            "maximum": 0.10546835881652683,
+            "double_change": 0.028525818393724412,
+            "endpoint": 0.12831804328290677,
+            "trajectory": 0.08357775917569886
+          },
+          "joint_scalar": {
+            "signed": 0.036055976706768925,
+            "maximum": 0.10546835881652683,
+            "double_change": 0.028525818393724412,
+            "endpoint": 0.12831804328290677,
+            "trajectory": 0.08357775917569886
+          },
+          "joint_trajectory": {
+            "signed": 0.03787185906488577,
+            "maximum": 0.10644420504747565,
+            "double_change": 0.028277751130621104,
+            "endpoint": 0.1285793227945386,
+            "trajectory": 0.08380653560783227
+          },
+          "joint_embedding": {
+            "signed": 0.03787185906488577,
+            "maximum": 0.10644420504747565,
+            "double_change": 0.028277751130621104,
+            "endpoint": 0.1285793227945386,
+            "trajectory": 0.08380653560783227
+          },
+          "matching": {
+            "signed": 0.036055976706768925,
+            "maximum": 0.10546835881652683,
+            "double_change": 0.028525818393724412,
+            "endpoint": 0.12831804328290677,
+            "trajectory": 0.08357775917569886
+          }
+        }
+      }
+    },
+    {
+      "radius": 0.5,
+      "speed": 0.6,
+      "calibration": {
+        "global_rms_drop": [
+          5,
+          6
+        ],
+        "global_max_drop": [
+          5,
+          6
+        ],
+        "masks": {
+          "joint_scalar": [
+            65535,
+            255
+          ],
+          "independent": [
+            65535,
+            255
+          ],
+          "joint_trajectory": [
+            65535,
+            255
+          ],
+          "joint_embedding": [
+            65535,
+            255
+          ]
+        },
+        "joint_scalar_sse": 228.6793198206234,
+        "certificate": {
+          "strict": [
+            16,
+            16
+          ],
+          "regret_bound": 0.0
+        },
+        "independent_sse": 228.67931982062342,
+        "matching_mates": [
+          [
+            2,
+            3,
+            0,
+            1,
+            6,
+            7,
+            4,
+            5,
+            10,
+            11,
+            8,
+            9,
+            14,
+            15,
+            12,
+            13,
+            18,
+            19,
+            16,
+            17,
+            22,
+            23,
+            20,
+            21,
+            26,
+            27,
+            24,
+            25,
+            30,
+            31,
+            28,
+            29,
+            34,
+            35,
+            32,
+            33,
+            38,
+            39,
+            36,
+            37,
+            42,
+            43,
+            40,
+            41,
+            46,
+            47,
+            44,
+            45,
+            50,
+            51,
+            48,
+            49,
+            54,
+            55,
+            52,
+            53,
+            58,
+            59,
+            56,
+            57,
+            62,
+            63,
+            60,
+            61
+          ],
+          [
+            2,
+            3,
+            0,
+            1,
+            6,
+            7,
+            4,
+            5,
+            10,
+            11,
+            8,
+            9,
+            14,
+            15,
+            12,
+            13,
+            18,
+            19,
+            16,
+            17,
+            22,
+            23,
+            20,
+            21,
+            26,
+            27,
+            24,
+            25,
+            30,
+            31,
+            28,
+            29,
+            33,
+            32,
+            35,
+            34,
+            37,
+            36,
+            39,
+            38,
+            41,
+            40,
+            43,
+            42,
+            45,
+            44,
+            47,
+            46,
+            49,
+            48,
+            51,
+            50,
+            53,
+            52,
+            55,
+            54,
+            57,
+            56,
+            59,
+            58,
+            61,
+            60,
+            63,
+            62
+          ]
+        ],
+        "balanced_sse_lower": 213.4158765665,
+        "matching_sse": 228.67931982062342
+      },
+      "scores": {
+        "completion": {
+          "variance": {
+            "signed": 0.0681112920855968,
+            "maximum": 0.19891813844505712,
+            "double_change": 0.035902166846915086,
+            "endpoint": 0.08378040539771965,
+            "trajectory": 0.09389861271141356
+          },
+          "global_rms": {
+            "signed": 0.06903342808060961,
+            "maximum": 0.2098982946861332,
+            "double_change": 0.03926700587371245,
+            "endpoint": 0.17762556353391054,
+            "trajectory": 0.10858825049916691
+          },
+          "global_max": {
+            "signed": 0.06903342808060961,
+            "maximum": 0.2098982946861332,
+            "double_change": 0.03926700587371245,
+            "endpoint": 0.17762556353391054,
+            "trajectory": 0.10858825049916691
+          },
+          "independent": {
+            "signed": 0.05461182334161132,
+            "maximum": 0.1416736152760043,
+            "double_change": 0.039163864359999585,
+            "endpoint": 0.1750978564940377,
+            "trajectory": 0.10610899114188702
+          },
+          "joint_scalar": {
+            "signed": 0.05461182334161132,
+            "maximum": 0.1416736152760043,
+            "double_change": 0.039163864359999585,
+            "endpoint": 0.1750978564940377,
+            "trajectory": 0.10610899114188702
+          },
+          "joint_trajectory": {
+            "signed": 0.05461182334161132,
+            "maximum": 0.1416736152760043,
+            "double_change": 0.039163864359999585,
+            "endpoint": 0.1750978564940377,
+            "trajectory": 0.10610899114188702
+          },
+          "joint_embedding": {
+            "signed": 0.05461182334161132,
+            "maximum": 0.1416736152760043,
+            "double_change": 0.039163864359999585,
+            "endpoint": 0.1750978564940377,
+            "trajectory": 0.10610899114188702
+          },
+          "matching": {
+            "signed": 0.05461182334161132,
+            "maximum": 0.1416736152760043,
+            "double_change": 0.039163864359999585,
+            "endpoint": 0.1750978564940377,
+            "trajectory": 0.10610899114188702
+          }
+        },
+        "single": {
+          "variance": {
+            "signed": 0.06811164869549122,
+            "maximum": 0.19941417866132571,
+            "double_change": 0.035902393682854666,
+            "endpoint": 0.08378059281874177,
+            "trajectory": 0.09389901379548853
+          },
+          "global_rms": {
+            "signed": 0.06903369442059946,
+            "maximum": 0.21043218616489678,
+            "double_change": 0.039267218338866976,
+            "endpoint": 0.17762572610829516,
+            "trajectory": 0.10858902641599776
+          },
+          "global_max": {
+            "signed": 0.06903369442059946,
+            "maximum": 0.21043218616489678,
+            "double_change": 0.039267218338866976,
+            "endpoint": 0.17762572610829516,
+            "trajectory": 0.10858902641599776
+          },
+          "independent": {
+            "signed": 0.05461201870034859,
+            "maximum": 0.142075583018328,
+            "double_change": 0.039164033560592906,
+            "endpoint": 0.17509802841616515,
+            "trajectory": 0.10611015445812515
+          },
+          "joint_scalar": {
+            "signed": 0.05461201870034859,
+            "maximum": 0.142075583018328,
+            "double_change": 0.039164033560592906,
+            "endpoint": 0.17509802841616515,
+            "trajectory": 0.10611015445812515
+          },
+          "joint_trajectory": {
+            "signed": 0.05461201870034859,
+            "maximum": 0.142075583018328,
+            "double_change": 0.039164033560592906,
+            "endpoint": 0.17509802841616515,
+            "trajectory": 0.10611015445812515
+          },
+          "joint_embedding": {
+            "signed": 0.05461201870034859,
+            "maximum": 0.142075583018328,
+            "double_change": 0.039164033560592906,
+            "endpoint": 0.17509802841616515,
+            "trajectory": 0.10611015445812515
+          },
+          "matching": {
+            "signed": 0.05461201870034859,
+            "maximum": 0.142075583018328,
+            "double_change": 0.039164033560592906,
+            "endpoint": 0.17509802841616515,
+            "trajectory": 0.10611015445812515
+          }
+        }
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.24,
+      "calibration": {
+        "global_rms_drop": [
+          5,
+          6
+        ],
+        "global_max_drop": [
+          5,
+          5
+        ],
+        "masks": {
+          "joint_scalar": [
+            65535,
+            767
+          ],
+          "independent": [
+            65535,
+            767
+          ],
+          "joint_trajectory": [
+            65535,
+            255
+          ],
+          "joint_embedding": [
+            65535,
+            255
+          ]
+        },
+        "joint_scalar_sse": 210.00309345538471,
+        "certificate": {
+          "strict": [
+            16,
+            16
+          ],
+          "regret_bound": 0.0
+        },
+        "independent_sse": 210.00309345538477,
+        "matching_mates": [
+          [
+            2,
+            3,
+            0,
+            1,
+            6,
+            7,
+            4,
+            5,
+            10,
+            11,
+            8,
+            9,
+            14,
+            15,
+            12,
+            13,
+            18,
+            19,
+            16,
+            17,
+            22,
+            23,
+            20,
+            21,
+            26,
+            27,
+            24,
+            25,
+            30,
+            31,
+            28,
+            29,
+            34,
+            35,
+            32,
+            33,
+            38,
+            39,
+            36,
+            37,
+            42,
+            43,
+            40,
+            41,
+            46,
+            47,
+            44,
+            45,
+            50,
+            51,
+            48,
+            49,
+            54,
+            55,
+            52,
+            53,
+            58,
+            59,
+            56,
+            57,
+            62,
+            63,
+            60,
+            61
+          ],
+          [
+            2,
+            3,
+            0,
+            1,
+            6,
+            7,
+            4,
+            5,
+            10,
+            11,
+            8,
+            9,
+            14,
+            15,
+            12,
+            13,
+            18,
+            19,
+            16,
+            17,
+            22,
+            23,
+            20,
+            21,
+            26,
+            27,
+            24,
+            25,
+            30,
+            31,
+            28,
+            29,
+            33,
+            32,
+            35,
+            34,
+            38,
+            39,
+            36,
+            37,
+            41,
+            40,
+            43,
+            42,
+            45,
+            44,
+            47,
+            46,
+            49,
+            48,
+            51,
+            50,
+            53,
+            52,
+            55,
+            54,
+            57,
+            56,
+            59,
+            58,
+            61,
+            60,
+            63,
+            62
+          ]
+        ],
+        "balanced_sse_lower": 194.7482359881,
+        "matching_sse": 210.00309345538477
+      },
+      "scores": {
+        "completion": {
+          "variance": {
+            "signed": 0.16713640460084309,
+            "maximum": 0.5351674626695964,
+            "double_change": 0.1911838453940145,
+            "endpoint": 0.19255618677211492,
+            "trajectory": 0.22117763331923376
+          },
+          "global_rms": {
+            "signed": 0.15332575214137406,
+            "maximum": 0.46175650893555353,
+            "double_change": 0.16643220780030873,
+            "endpoint": 0.1365545640135077,
+            "trajectory": 0.2062787862174971
+          },
+          "global_max": {
+            "signed": 0.13850585619636172,
+            "maximum": 0.4487616240944152,
+            "double_change": 0.17767475949121073,
+            "endpoint": 0.12839272533287763,
+            "trajectory": 0.19728380051625466
+          },
+          "independent": {
+            "signed": 0.12176629149086723,
+            "maximum": 0.38154534008069474,
+            "double_change": 0.14741546952569784,
+            "endpoint": 0.11960882362844123,
+            "trajectory": 0.18450644637107713
+          },
+          "joint_scalar": {
+            "signed": 0.12176629149086723,
+            "maximum": 0.38154534008069474,
+            "double_change": 0.14741546952569784,
+            "endpoint": 0.11960882362844123,
+            "trajectory": 0.18450644637107713
+          },
+          "joint_trajectory": {
+            "signed": 0.12215784938546487,
+            "maximum": 0.3944740769050603,
+            "double_change": 0.14569071692249336,
+            "endpoint": 0.11980828811606106,
+            "trajectory": 0.18377968673157816
+          },
+          "joint_embedding": {
+            "signed": 0.12215784938546487,
+            "maximum": 0.3944740769050603,
+            "double_change": 0.14569071692249336,
+            "endpoint": 0.11980828811606106,
+            "trajectory": 0.18377968673157816
+          },
+          "matching": {
+            "signed": 0.12176629149086723,
+            "maximum": 0.38154534008069474,
+            "double_change": 0.14741546952569784,
+            "endpoint": 0.11960882362844123,
+            "trajectory": 0.18450644637107713
+          }
+        },
+        "single": {
+          "variance": {
+            "signed": 0.16714747654948345,
+            "maximum": 0.5377405818394481,
+            "double_change": 0.19120064408203152,
+            "endpoint": 0.19256495664024142,
+            "trajectory": 0.22120788071202527
+          },
+          "global_rms": {
+            "signed": 0.1533274130438751,
+            "maximum": 0.45997689340521797,
+            "double_change": 0.16643438623775114,
+            "endpoint": 0.13655878110560218,
+            "trajectory": 0.20628418386341663
+          },
+          "global_max": {
+            "signed": 0.13851333454178483,
+            "maximum": 0.44870204946294834,
+            "double_change": 0.1776830838828967,
+            "endpoint": 0.12840117028193954,
+            "trajectory": 0.19728917023053932
+          },
+          "independent": {
+            "signed": 0.12177166149813029,
+            "maximum": 0.3823015139608099,
+            "double_change": 0.1474206396878149,
+            "endpoint": 0.1196148140750061,
+            "trajectory": 0.18451526279719552
+          },
+          "joint_scalar": {
+            "signed": 0.12177166149813029,
+            "maximum": 0.3823015139608099,
+            "double_change": 0.1474206396878149,
+            "endpoint": 0.1196148140750061,
+            "trajectory": 0.18451526279719552
+          },
+          "joint_trajectory": {
+            "signed": 0.12216244436424882,
+            "maximum": 0.3946262472461033,
+            "double_change": 0.14569490414498457,
+            "endpoint": 0.11981386242504971,
+            "trajectory": 0.18378821257273878
+          },
+          "joint_embedding": {
+            "signed": 0.12216244436424882,
+            "maximum": 0.3946262472461033,
+            "double_change": 0.14569490414498457,
+            "endpoint": 0.11981386242504971,
+            "trajectory": 0.18378821257273878
+          },
+          "matching": {
+            "signed": 0.12177166149813029,
+            "maximum": 0.3823015139608099,
+            "double_change": 0.1474206396878149,
+            "endpoint": 0.1196148140750061,
+            "trajectory": 0.18451526279719552
+          }
+        }
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.42,
+      "calibration": {
+        "global_rms_drop": [
+          5,
+          6
+        ],
+        "global_max_drop": [
+          5,
+          5
+        ],
+        "masks": {
+          "joint_scalar": [
+            65535,
+            255
+          ],
+          "independent": [
+            65535,
+            255
+          ],
+          "joint_trajectory": [
+            65535,
+            255
+          ],
+          "joint_embedding": [
+            65535,
+            255
+          ]
+        },
+        "joint_scalar_sse": 189.81592575483722,
+        "certificate": {
+          "strict": [
+            16,
+            16
+          ],
+          "regret_bound": 0.0
+        },
+        "independent_sse": 189.81592575483722,
+        "matching_mates": [
+          [
+            2,
+            3,
+            0,
+            1,
+            6,
+            7,
+            4,
+            5,
+            10,
+            11,
+            8,
+            9,
+            14,
+            15,
+            12,
+            13,
+            18,
+            19,
+            16,
+            17,
+            22,
+            23,
+            20,
+            21,
+            26,
+            27,
+            24,
+            25,
+            30,
+            31,
+            28,
+            29,
+            34,
+            35,
+            32,
+            33,
+            38,
+            39,
+            36,
+            37,
+            42,
+            43,
+            40,
+            41,
+            46,
+            47,
+            44,
+            45,
+            50,
+            51,
+            48,
+            49,
+            54,
+            55,
+            52,
+            53,
+            58,
+            59,
+            56,
+            57,
+            62,
+            63,
+            60,
+            61
+          ],
+          [
+            2,
+            3,
+            0,
+            1,
+            6,
+            7,
+            4,
+            5,
+            10,
+            11,
+            8,
+            9,
+            14,
+            15,
+            12,
+            13,
+            18,
+            19,
+            16,
+            17,
+            22,
+            23,
+            20,
+            21,
+            26,
+            27,
+            24,
+            25,
+            30,
+            31,
+            28,
+            29,
+            33,
+            32,
+            35,
+            34,
+            37,
+            36,
+            39,
+            38,
+            41,
+            40,
+            43,
+            42,
+            45,
+            44,
+            47,
+            46,
+            49,
+            48,
+            51,
+            50,
+            53,
+            52,
+            55,
+            54,
+            57,
+            56,
+            59,
+            58,
+            61,
+            60,
+            63,
+            62
+          ]
+        ],
+        "balanced_sse_lower": 176.6873866029,
+        "matching_sse": 189.81592575483722
+      },
+      "scores": {
+        "completion": {
+          "variance": {
+            "signed": 0.23517794259187563,
+            "maximum": 0.7947908092292923,
+            "double_change": 0.25371028986960686,
+            "endpoint": 0.26835188734167464,
+            "trajectory": 0.3136041489101276
+          },
+          "global_rms": {
+            "signed": 0.21083328925977993,
+            "maximum": 0.6468681848957756,
+            "double_change": 0.20652586652141394,
+            "endpoint": 0.18980020805600112,
+            "trajectory": 0.2895145888845453
+          },
+          "global_max": {
+            "signed": 0.1561327936525765,
+            "maximum": 0.48285376900366117,
+            "double_change": 0.21213614831138042,
+            "endpoint": 0.1612064070529807,
+            "trajectory": 0.26623692452654735
+          },
+          "independent": {
+            "signed": 0.15315183251873413,
+            "maximum": 0.4918171296809639,
+            "double_change": 0.17736193175460715,
+            "endpoint": 0.15977021922115361,
+            "trajectory": 0.2592304725159367
+          },
+          "joint_scalar": {
+            "signed": 0.15315183251873413,
+            "maximum": 0.4918171296809639,
+            "double_change": 0.17736193175460715,
+            "endpoint": 0.15977021922115361,
+            "trajectory": 0.2592304725159367
+          },
+          "joint_trajectory": {
+            "signed": 0.15315183251873413,
+            "maximum": 0.4918171296809639,
+            "double_change": 0.17736193175460715,
+            "endpoint": 0.15977021922115361,
+            "trajectory": 0.2592304725159367
+          },
+          "joint_embedding": {
+            "signed": 0.15315183251873413,
+            "maximum": 0.4918171296809639,
+            "double_change": 0.17736193175460715,
+            "endpoint": 0.15977021922115361,
+            "trajectory": 0.2592304725159367
+          },
+          "matching": {
+            "signed": 0.15315183251873413,
+            "maximum": 0.4918171296809639,
+            "double_change": 0.17736193175460715,
+            "endpoint": 0.15977021922115361,
+            "trajectory": 0.2592304725159367
+          }
+        },
+        "single": {
+          "variance": {
+            "signed": 0.23520030313740287,
+            "maximum": 0.7959183930136113,
+            "double_change": 0.25374462262410147,
+            "endpoint": 0.26836416158159226,
+            "trajectory": 0.3136489649543082
+          },
+          "global_rms": {
+            "signed": 0.21083652207292902,
+            "maximum": 0.646752050798229,
+            "double_change": 0.2065307399556978,
+            "endpoint": 0.18980470362388488,
+            "trajectory": 0.28952410745231
+          },
+          "global_max": {
+            "signed": 0.15613908744415197,
+            "maximum": 0.48250922932025064,
+            "double_change": 0.2121429127093743,
+            "endpoint": 0.1612125406837665,
+            "trajectory": 0.2662470195939694
+          },
+          "independent": {
+            "signed": 0.15315674197026902,
+            "maximum": 0.4908373889264297,
+            "double_change": 0.17736625188686858,
+            "endpoint": 0.15977560825955375,
+            "trajectory": 0.25924302915150416
+          },
+          "joint_scalar": {
+            "signed": 0.15315674197026902,
+            "maximum": 0.4908373889264297,
+            "double_change": 0.17736625188686858,
+            "endpoint": 0.15977560825955375,
+            "trajectory": 0.25924302915150416
+          },
+          "joint_trajectory": {
+            "signed": 0.15315674197026902,
+            "maximum": 0.4908373889264297,
+            "double_change": 0.17736625188686858,
+            "endpoint": 0.15977560825955375,
+            "trajectory": 0.25924302915150416
+          },
+          "joint_embedding": {
+            "signed": 0.15315674197026902,
+            "maximum": 0.4908373889264297,
+            "double_change": 0.17736625188686858,
+            "endpoint": 0.15977560825955375,
+            "trajectory": 0.25924302915150416
+          },
+          "matching": {
+            "signed": 0.15315674197026902,
+            "maximum": 0.4908373889264297,
+            "double_change": 0.17736625188686858,
+            "endpoint": 0.15977560825955375,
+            "trajectory": 0.25924302915150416
+          }
+        }
+      }
+    },
+    {
+      "radius": 1.0,
+      "speed": 0.6,
+      "calibration": {
+        "global_rms_drop": [
+          5,
+          6
+        ],
+        "global_max_drop": [
+          5,
+          6
+        ],
+        "masks": {
+          "joint_scalar": [
+            65535,
+            255
+          ],
+          "independent": [
+            65535,
+            255
+          ],
+          "joint_trajectory": [
+            65535,
+            255
+          ],
+          "joint_embedding": [
+            65535,
+            255
+          ]
+        },
+        "joint_scalar_sse": 154.9357750426745,
+        "certificate": {
+          "strict": [
+            16,
+            16
+          ],
+          "regret_bound": 0.0
+        },
+        "independent_sse": 154.93577504267455,
+        "matching_mates": [
+          [
+            2,
+            3,
+            0,
+            1,
+            6,
+            7,
+            4,
+            5,
+            10,
+            11,
+            8,
+            9,
+            14,
+            15,
+            12,
+            13,
+            18,
+            19,
+            16,
+            17,
+            22,
+            23,
+            20,
+            21,
+            26,
+            27,
+            24,
+            25,
+            30,
+            31,
+            28,
+            29,
+            34,
+            35,
+            32,
+            33,
+            38,
+            39,
+            36,
+            37,
+            42,
+            43,
+            40,
+            41,
+            46,
+            47,
+            44,
+            45,
+            50,
+            51,
+            48,
+            49,
+            54,
+            55,
+            52,
+            53,
+            58,
+            59,
+            56,
+            57,
+            62,
+            63,
+            60,
+            61
+          ],
+          [
+            2,
+            3,
+            0,
+            1,
+            6,
+            7,
+            4,
+            5,
+            10,
+            11,
+            8,
+            9,
+            14,
+            15,
+            12,
+            13,
+            18,
+            19,
+            16,
+            17,
+            22,
+            23,
+            20,
+            21,
+            26,
+            27,
+            24,
+            25,
+            30,
+            31,
+            28,
+            29,
+            33,
+            32,
+            35,
+            34,
+            37,
+            36,
+            39,
+            38,
+            41,
+            40,
+            43,
+            42,
+            45,
+            44,
+            47,
+            46,
+            49,
+            48,
+            51,
+            50,
+            53,
+            52,
+            55,
+            54,
+            57,
+            56,
+            59,
+            58,
+            61,
+            60,
+            63,
+            62
+          ]
+        ],
+        "balanced_sse_lower": 144.9534958322,
+        "matching_sse": 154.93577504267455
+      },
+      "scores": {
+        "completion": {
+          "variance": {
+            "signed": 0.31226465151794297,
+            "maximum": 1.0420041809405216,
+            "double_change": 0.3201972807953022,
+            "endpoint": 0.35146641390645283,
+            "trajectory": 0.3983888008831933
+          },
+          "global_rms": {
+            "signed": 0.2750935323185741,
+            "maximum": 0.82380978091998,
+            "double_change": 0.2426123997253264,
+            "endpoint": 0.2465482428446418,
+            "trajectory": 0.3606805160278721
+          },
+          "global_max": {
+            "signed": 0.2750935323185741,
+            "maximum": 0.82380978091998,
+            "double_change": 0.2426123997253264,
+            "endpoint": 0.2465482428446418,
+            "trajectory": 0.3606805160278721
+          },
+          "independent": {
+            "signed": 0.20909194793201347,
+            "maximum": 0.5722298198352949,
+            "double_change": 0.21208637533214036,
+            "endpoint": 0.2116778959481297,
+            "trajectory": 0.32703223157092337
+          },
+          "joint_scalar": {
+            "signed": 0.20909194793201347,
+            "maximum": 0.5722298198352949,
+            "double_change": 0.21208637533214036,
+            "endpoint": 0.2116778959481297,
+            "trajectory": 0.32703223157092337
+          },
+          "joint_trajectory": {
+            "signed": 0.20909194793201347,
+            "maximum": 0.5722298198352949,
+            "double_change": 0.21208637533214036,
+            "endpoint": 0.2116778959481297,
+            "trajectory": 0.32703223157092337
+          },
+          "joint_embedding": {
+            "signed": 0.20909194793201347,
+            "maximum": 0.5722298198352949,
+            "double_change": 0.21208637533214036,
+            "endpoint": 0.2116778959481297,
+            "trajectory": 0.32703223157092337
+          },
+          "matching": {
+            "signed": 0.20909194793201347,
+            "maximum": 0.5722298198352949,
+            "double_change": 0.21208637533214036,
+            "endpoint": 0.2116778959481297,
+            "trajectory": 0.32703223157092337
+          }
+        },
+        "single": {
+          "variance": {
+            "signed": 0.31229852603907515,
+            "maximum": 1.0495995136448215,
+            "double_change": 0.3202480435330725,
+            "endpoint": 0.351483326996345,
+            "trajectory": 0.39845172926902017
+          },
+          "global_rms": {
+            "signed": 0.2750987130139764,
+            "maximum": 0.823412100113476,
+            "double_change": 0.2426208561609342,
+            "endpoint": 0.2465531306798445,
+            "trajectory": 0.36069584910369096
+          },
+          "global_max": {
+            "signed": 0.2750987130139764,
+            "maximum": 0.823412100113476,
+            "double_change": 0.2426208561609342,
+            "endpoint": 0.2465531306798445,
+            "trajectory": 0.36069584910369096
+          },
+          "independent": {
+            "signed": 0.209096228077822,
+            "maximum": 0.5727404582175435,
+            "double_change": 0.21209101899326502,
+            "endpoint": 0.2116821427267367,
+            "trajectory": 0.3270481863405239
+          },
+          "joint_scalar": {
+            "signed": 0.209096228077822,
+            "maximum": 0.5727404582175435,
+            "double_change": 0.21209101899326502,
+            "endpoint": 0.2116821427267367,
+            "trajectory": 0.3270481863405239
+          },
+          "joint_trajectory": {
+            "signed": 0.209096228077822,
+            "maximum": 0.5727404582175435,
+            "double_change": 0.21209101899326502,
+            "endpoint": 0.2116821427267367,
+            "trajectory": 0.3270481863405239
+          },
+          "joint_embedding": {
+            "signed": 0.209096228077822,
+            "maximum": 0.5727404582175435,
+            "double_change": 0.21209101899326502,
+            "endpoint": 0.2116821427267367,
+            "trajectory": 0.3270481863405239
+          },
+          "matching": {
+            "signed": 0.209096228077822,
+            "maximum": 0.5727404582175435,
+            "double_change": 0.21209101899326502,
+            "endpoint": 0.2116821427267367,
+            "trajectory": 0.3270481863405239
+          }
+        }
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.24,
+      "calibration": {
+        "global_rms_drop": [
+          5,
+          5
+        ],
+        "global_max_drop": [
+          5,
+          5
+        ],
+        "masks": {
+          "joint_scalar": [
+            65535,
+            16383
+          ],
+          "independent": [
+            65535,
+            16383
+          ],
+          "joint_trajectory": [
+            65527,
+            1023
+          ],
+          "joint_embedding": [
+            65527,
+            767
+          ]
+        },
+        "joint_scalar_sse": 125.34796773665525,
+        "certificate": {
+          "strict": [
+            16,
+            16
+          ],
+          "regret_bound": 0.0
+        },
+        "independent_sse": 125.3479677366553,
+        "matching_mates": [
+          [
+            2,
+            3,
+            0,
+            1,
+            6,
+            7,
+            4,
+            5,
+            10,
+            11,
+            8,
+            9,
+            14,
+            15,
+            12,
+            13,
+            18,
+            19,
+            16,
+            17,
+            22,
+            23,
+            20,
+            21,
+            26,
+            27,
+            24,
+            25,
+            30,
+            31,
+            28,
+            29,
+            34,
+            35,
+            32,
+            33,
+            38,
+            39,
+            36,
+            37,
+            42,
+            43,
+            40,
+            41,
+            46,
+            47,
+            44,
+            45,
+            50,
+            51,
+            48,
+            49,
+            54,
+            55,
+            52,
+            53,
+            58,
+            59,
+            56,
+            57,
+            62,
+            63,
+            60,
+            61
+          ],
+          [
+            2,
+            3,
+            0,
+            1,
+            6,
+            7,
+            4,
+            5,
+            10,
+            11,
+            8,
+            9,
+            14,
+            15,
+            12,
+            13,
+            18,
+            19,
+            16,
+            17,
+            22,
+            23,
+            20,
+            21,
+            26,
+            27,
+            24,
+            25,
+            30,
+            31,
+            28,
+            29,
+            34,
+            35,
+            32,
+            33,
+            38,
+            39,
+            36,
+            37,
+            42,
+            43,
+            40,
+            41,
+            46,
+            47,
+            44,
+            45,
+            50,
+            51,
+            48,
+            49,
+            54,
+            55,
+            52,
+            53,
+            57,
+            56,
+            59,
+            58,
+            61,
+            60,
+            63,
+            62
+          ]
+        ],
+        "balanced_sse_lower": 112.1244450239,
+        "matching_sse": 125.3479677366553
+      },
+      "scores": {
+        "completion": {
+          "variance": {
+            "signed": 0.22506620167699987,
+            "maximum": 0.7150660335356012,
+            "double_change": 0.30831903189918614,
+            "endpoint": 0.23775803414431285,
+            "trajectory": 0.29474255044629794
+          },
+          "global_rms": {
+            "signed": 0.23992481354137857,
+            "maximum": 0.7389277949022528,
+            "double_change": 0.31917363229348517,
+            "endpoint": 0.1859580670390189,
+            "trajectory": 0.2446723934820422
+          },
+          "global_max": {
+            "signed": 0.23992481354137857,
+            "maximum": 0.7389277949022528,
+            "double_change": 0.31917363229348517,
+            "endpoint": 0.1859580670390189,
+            "trajectory": 0.2446723934820422
+          },
+          "independent": {
+            "signed": 0.2209997213965041,
+            "maximum": 0.7054802124762247,
+            "double_change": 0.29597190796287254,
+            "endpoint": 0.1738357933485559,
+            "trajectory": 0.2347070296081815
+          },
+          "joint_scalar": {
+            "signed": 0.2209997213965041,
+            "maximum": 0.7054802124762247,
+            "double_change": 0.29597190796287254,
+            "endpoint": 0.1738357933485559,
+            "trajectory": 0.2347070296081815
+          },
+          "joint_trajectory": {
+            "signed": 0.1901247492257074,
+            "maximum": 0.5905789234257988,
+            "double_change": 0.2583922028951787,
+            "endpoint": 0.15924972323781258,
+            "trajectory": 0.2155830399430837
+          },
+          "joint_embedding": {
+            "signed": 0.1845526723380003,
+            "maximum": 0.5857852320407098,
+            "double_change": 0.25129653270277263,
+            "endpoint": 0.15593783585390525,
+            "trajectory": 0.2109881971816303
+          },
+          "matching": {
+            "signed": 0.2209997213965041,
+            "maximum": 0.7054802124762247,
+            "double_change": 0.29597190796287254,
+            "endpoint": 0.1738357933485559,
+            "trajectory": 0.2347070296081815
+          }
+        },
+        "single": {
+          "variance": {
+            "signed": 0.2250919913807659,
+            "maximum": 0.7152506942636592,
+            "double_change": 0.30835460668686715,
+            "endpoint": 0.2377759027106032,
+            "trajectory": 0.2948151085301418
+          },
+          "global_rms": {
+            "signed": 0.23992828140323838,
+            "maximum": 0.7388571316748553,
+            "double_change": 0.31917782046302556,
+            "endpoint": 0.18596226118426235,
+            "trajectory": 0.24467810614061627
+          },
+          "global_max": {
+            "signed": 0.23992828140323838,
+            "maximum": 0.7388571316748553,
+            "double_change": 0.31917782046302556,
+            "endpoint": 0.18596226118426235,
+            "trajectory": 0.24467810614061627
+          },
+          "independent": {
+            "signed": 0.2210034350871712,
+            "maximum": 0.7054901926667831,
+            "double_change": 0.29597573749242684,
+            "endpoint": 0.17383968876385322,
+            "trajectory": 0.23471301982753473
+          },
+          "joint_scalar": {
+            "signed": 0.2210034350871712,
+            "maximum": 0.7054901926667831,
+            "double_change": 0.29597573749242684,
+            "endpoint": 0.17383968876385322,
+            "trajectory": 0.23471301982753473
+          },
+          "joint_trajectory": {
+            "signed": 0.19013174511587064,
+            "maximum": 0.597496737391289,
+            "double_change": 0.25839848687095496,
+            "endpoint": 0.15925499495300613,
+            "trajectory": 0.21559117241484957
+          },
+          "joint_embedding": {
+            "signed": 0.184559961847174,
+            "maximum": 0.5936205396632381,
+            "double_change": 0.25130283621605104,
+            "endpoint": 0.1559430863454636,
+            "trajectory": 0.21099646767300134
+          },
+          "matching": {
+            "signed": 0.2210034350871712,
+            "maximum": 0.7054901926667831,
+            "double_change": 0.29597573749242684,
+            "endpoint": 0.17383968876385322,
+            "trajectory": 0.23471301982753473
+          }
+        }
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.42,
+      "calibration": {
+        "global_rms_drop": [
+          5,
+          5
+        ],
+        "global_max_drop": [
+          5,
+          5
+        ],
+        "masks": {
+          "joint_scalar": [
+            65535,
+            16383
+          ],
+          "independent": [
+            65535,
+            16383
+          ],
+          "joint_trajectory": [
+            65527,
+            767
+          ],
+          "joint_embedding": [
+            65527,
+            255
+          ]
+        },
+        "joint_scalar_sse": 113.95685741822551,
+        "certificate": {
+          "strict": [
+            16,
+            16
+          ],
+          "regret_bound": 0.0
+        },
+        "independent_sse": 113.95685741822551,
+        "matching_mates": [
+          [
+            2,
+            3,
+            0,
+            1,
+            6,
+            7,
+            4,
+            5,
+            10,
+            11,
+            8,
+            9,
+            14,
+            15,
+            12,
+            13,
+            18,
+            19,
+            16,
+            17,
+            22,
+            23,
+            20,
+            21,
+            26,
+            27,
+            24,
+            25,
+            30,
+            31,
+            28,
+            29,
+            34,
+            35,
+            32,
+            33,
+            38,
+            39,
+            36,
+            37,
+            42,
+            43,
+            40,
+            41,
+            46,
+            47,
+            44,
+            45,
+            50,
+            51,
+            48,
+            49,
+            54,
+            55,
+            52,
+            53,
+            58,
+            59,
+            56,
+            57,
+            62,
+            63,
+            60,
+            61
+          ],
+          [
+            2,
+            3,
+            0,
+            1,
+            6,
+            7,
+            4,
+            5,
+            10,
+            11,
+            8,
+            9,
+            14,
+            15,
+            12,
+            13,
+            18,
+            19,
+            16,
+            17,
+            22,
+            23,
+            20,
+            21,
+            26,
+            27,
+            24,
+            25,
+            30,
+            31,
+            28,
+            29,
+            34,
+            35,
+            32,
+            33,
+            38,
+            39,
+            36,
+            37,
+            42,
+            43,
+            40,
+            41,
+            46,
+            47,
+            44,
+            45,
+            50,
+            51,
+            48,
+            49,
+            54,
+            55,
+            52,
+            53,
+            57,
+            56,
+            59,
+            58,
+            61,
+            60,
+            63,
+            62
+          ]
+        ],
+        "balanced_sse_lower": 103.1545427822,
+        "matching_sse": 113.95685741822551
+      },
+      "scores": {
+        "completion": {
+          "variance": {
+            "signed": 0.2744557254554871,
+            "maximum": 0.9369501686350592,
+            "double_change": 0.3665383064140787,
+            "endpoint": 0.3016179402450417,
+            "trajectory": 0.36828458907978445
+          },
+          "global_rms": {
+            "signed": 0.2591368694580667,
+            "maximum": 0.7588956230561834,
+            "double_change": 0.3479382872933334,
+            "endpoint": 0.20835330071747277,
+            "trajectory": 0.2884106546669543
+          },
+          "global_max": {
+            "signed": 0.2591368694580667,
+            "maximum": 0.7588956230561834,
+            "double_change": 0.3479382872933334,
+            "endpoint": 0.20835330071747277,
+            "trajectory": 0.2884106546669543
+          },
+          "independent": {
+            "signed": 0.24025115672800218,
+            "maximum": 0.7396944026724341,
+            "double_change": 0.32423294165359295,
+            "endpoint": 0.19671158714771642,
+            "trajectory": 0.2788354402368803
+          },
+          "joint_scalar": {
+            "signed": 0.24025115672800218,
+            "maximum": 0.7396944026724341,
+            "double_change": 0.32423294165359295,
+            "endpoint": 0.19671158714771642,
+            "trajectory": 0.2788354402368803
+          },
+          "joint_trajectory": {
+            "signed": 0.20678746971957518,
+            "maximum": 0.5748780299974463,
+            "double_change": 0.27828831733546844,
+            "endpoint": 0.18318647581423594,
+            "trajectory": 0.25815424727238456
+          },
+          "joint_embedding": {
+            "signed": 0.20423684681003176,
+            "maximum": 0.6519543707579771,
+            "double_change": 0.27206023320533884,
+            "endpoint": 0.18175010564558067,
+            "trajectory": 0.2552032577121102
+          },
+          "matching": {
+            "signed": 0.24025115672800218,
+            "maximum": 0.7396944026724341,
+            "double_change": 0.32423294165359295,
+            "endpoint": 0.19671158714771642,
+            "trajectory": 0.2788354402368803
+          }
+        },
+        "single": {
+          "variance": {
+            "signed": 0.27449734214891175,
+            "maximum": 0.9488599037583683,
+            "double_change": 0.3665979592415066,
+            "endpoint": 0.30164253552768094,
+            "trajectory": 0.3683685333997739
+          },
+          "global_rms": {
+            "signed": 0.2591401350525082,
+            "maximum": 0.7588193970435881,
+            "double_change": 0.3479419229996716,
+            "endpoint": 0.20835648189079709,
+            "trajectory": 0.2884184343070363
+          },
+          "global_max": {
+            "signed": 0.2591401350525082,
+            "maximum": 0.7588193970435881,
+            "double_change": 0.3479419229996716,
+            "endpoint": 0.20835648189079709,
+            "trajectory": 0.2884184343070363
+          },
+          "independent": {
+            "signed": 0.2402549596415529,
+            "maximum": 0.7396944026724341,
+            "double_change": 0.3242366146046613,
+            "endpoint": 0.1967148824454017,
+            "trajectory": 0.27884347577729807
+          },
+          "joint_scalar": {
+            "signed": 0.2402549596415529,
+            "maximum": 0.7396944026724341,
+            "double_change": 0.3242366146046613,
+            "endpoint": 0.1967148824454017,
+            "trajectory": 0.27884347577729807
+          },
+          "joint_trajectory": {
+            "signed": 0.20679634742562625,
+            "maximum": 0.5748230763924784,
+            "double_change": 0.27829652082507267,
+            "endpoint": 0.183192366381932,
+            "trajectory": 0.2581654191299922
+          },
+          "joint_embedding": {
+            "signed": 0.20424626360554232,
+            "maximum": 0.6517270474012111,
+            "double_change": 0.2720691375243908,
+            "endpoint": 0.1817562724942811,
+            "trajectory": 0.25521471806421087
+          },
+          "matching": {
+            "signed": 0.2402549596415529,
+            "maximum": 0.7396944026724341,
+            "double_change": 0.3242366146046613,
+            "endpoint": 0.1967148824454017,
+            "trajectory": 0.27884347577729807
+          }
+        }
+      }
+    },
+    {
+      "radius": 2.0,
+      "speed": 0.6,
+      "calibration": {
+        "global_rms_drop": [
+          5,
+          5
+        ],
+        "global_max_drop": [
+          5,
+          5
+        ],
+        "masks": {
+          "joint_scalar": [
+            65535,
+            9215
+          ],
+          "independent": [
+            65535,
+            9215
+          ],
+          "joint_trajectory": [
+            65535,
+            255
+          ],
+          "joint_embedding": [
+            65535,
+            255
+          ]
+        },
+        "joint_scalar_sse": 79.93933050036435,
+        "certificate": {
+          "strict": [
+            16,
+            16
+          ],
+          "regret_bound": 0.0
+        },
+        "independent_sse": 79.93933050036435,
+        "matching_mates": [
+          [
+            2,
+            3,
+            0,
+            1,
+            6,
+            7,
+            4,
+            5,
+            10,
+            11,
+            8,
+            9,
+            14,
+            15,
+            12,
+            13,
+            18,
+            19,
+            16,
+            17,
+            22,
+            23,
+            20,
+            21,
+            26,
+            27,
+            24,
+            25,
+            30,
+            31,
+            28,
+            29,
+            34,
+            35,
+            32,
+            33,
+            38,
+            39,
+            36,
+            37,
+            42,
+            43,
+            40,
+            41,
+            46,
+            47,
+            44,
+            45,
+            50,
+            51,
+            48,
+            49,
+            54,
+            55,
+            52,
+            53,
+            58,
+            59,
+            56,
+            57,
+            62,
+            63,
+            60,
+            61
+          ],
+          [
+            2,
+            3,
+            0,
+            1,
+            6,
+            7,
+            4,
+            5,
+            10,
+            11,
+            8,
+            9,
+            14,
+            15,
+            12,
+            13,
+            18,
+            19,
+            16,
+            17,
+            22,
+            23,
+            20,
+            21,
+            26,
+            27,
+            24,
+            25,
+            30,
+            31,
+            28,
+            29,
+            34,
+            35,
+            32,
+            33,
+            38,
+            39,
+            36,
+            37,
+            41,
+            40,
+            43,
+            42,
+            45,
+            44,
+            47,
+            46,
+            49,
+            48,
+            51,
+            50,
+            54,
+            55,
+            52,
+            53,
+            57,
+            56,
+            59,
+            58,
+            61,
+            60,
+            63,
+            62
+          ]
+        ],
+        "balanced_sse_lower": 73.7715416766,
+        "matching_sse": 79.93933050036435
+      },
+      "scores": {
+        "completion": {
+          "variance": {
+            "signed": 0.3234896233156599,
+            "maximum": 1.187753651711919,
+            "double_change": 0.40778210236004775,
+            "endpoint": 0.3663437266990807,
+            "trajectory": 0.44094734721021944
+          },
+          "global_rms": {
+            "signed": 0.26785857836443216,
+            "maximum": 0.7289276063666605,
+            "double_change": 0.3538816553151551,
+            "endpoint": 0.22457834974436117,
+            "trajectory": 0.3282028035505758
+          },
+          "global_max": {
+            "signed": 0.26785857836443216,
+            "maximum": 0.7289276063666605,
+            "double_change": 0.3538816553151551,
+            "endpoint": 0.22457834974436117,
+            "trajectory": 0.3282028035505758
+          },
+          "independent": {
+            "signed": 0.24025461505136747,
+            "maximum": 0.6874290325763681,
+            "double_change": 0.29957155956359754,
+            "endpoint": 0.2083805801866711,
+            "trajectory": 0.3071897999077929
+          },
+          "joint_scalar": {
+            "signed": 0.24025461505136747,
+            "maximum": 0.6874290325763681,
+            "double_change": 0.29957155956359754,
+            "endpoint": 0.2083805801866711,
+            "trajectory": 0.3071897999077929
+          },
+          "joint_trajectory": {
+            "signed": 0.23838413993799257,
+            "maximum": 0.8172522735978216,
+            "double_change": 0.2835674466499421,
+            "endpoint": 0.2073037029557878,
+            "trajectory": 0.29809717422294163
+          },
+          "joint_embedding": {
+            "signed": 0.23838413993799257,
+            "maximum": 0.8172522735978216,
+            "double_change": 0.2835674466499421,
+            "endpoint": 0.2073037029557878,
+            "trajectory": 0.29809717422294163
+          },
+          "matching": {
+            "signed": 0.24025461505136747,
+            "maximum": 0.6874290325763681,
+            "double_change": 0.29957155956359754,
+            "endpoint": 0.2083805801866711,
+            "trajectory": 0.3071897999077929
+          }
+        },
+        "single": {
+          "variance": {
+            "signed": 0.32354322209114855,
+            "maximum": 1.1861859565765798,
+            "double_change": 0.4078642478735201,
+            "endpoint": 0.3663720074308636,
+            "trajectory": 0.4410338702164628
+          },
+          "global_rms": {
+            "signed": 0.267862853569114,
+            "maximum": 0.7283382186603493,
+            "double_change": 0.35388692498437574,
+            "endpoint": 0.224581630598692,
+            "trajectory": 0.3282131431926582
+          },
+          "global_max": {
+            "signed": 0.267862853569114,
+            "maximum": 0.7283382186603493,
+            "double_change": 0.35388692498437574,
+            "endpoint": 0.224581630598692,
+            "trajectory": 0.3282131431926582
+          },
+          "independent": {
+            "signed": 0.24026045792200593,
+            "maximum": 0.6881733521937754,
+            "double_change": 0.2995782322875479,
+            "endpoint": 0.2083844608203523,
+            "trajectory": 0.30720021645574214
+          },
+          "joint_scalar": {
+            "signed": 0.24026045792200593,
+            "maximum": 0.6881733521937754,
+            "double_change": 0.2995782322875479,
+            "endpoint": 0.2083844608203523,
+            "trajectory": 0.30720021645574214
+          },
+          "joint_trajectory": {
+            "signed": 0.238390844376345,
+            "maximum": 0.8170087187685962,
+            "double_change": 0.2835758761662897,
+            "endpoint": 0.2073082277528058,
+            "trajectory": 0.29810816213387537
+          },
+          "joint_embedding": {
+            "signed": 0.238390844376345,
+            "maximum": 0.8170087187685962,
+            "double_change": 0.2835758761662897,
+            "endpoint": 0.2073082277528058,
+            "trajectory": 0.29810816213387537
+          },
+          "matching": {
+            "signed": 0.24026045792200593,
+            "maximum": 0.6881733521937754,
+            "double_change": 0.2995782322875479,
+            "endpoint": 0.2083844608203523,
+            "trajectory": 0.30720021645574214
+          }
+        }
+      }
+    }
+  ]
+}
