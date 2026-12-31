@@ -8,6 +8,10 @@ The first study found that a shared reference can affect a decision. A proposed 
 
 ## Current decision · 31 December 2026
 
+**Test the writer on incomplete interactions.** The [new results](../capsule/architecture/evidence/README.md) separate a conditional mean from a statement about every compatible prediction. The mean assumptions fail on every tested network. A fixed five-bit policy leads the conditional rule on the full synthetic population. [Theorem 17](../capsule/architecture/Capsule-JEPA.pdf) specifies what the writer should preserve on a complete table and bounds the cost of fitting on an approximate table if its interaction error is controlled. The next test must remove access to the missing entries during fitting. Use a stronger fixed rule and the same reader for every writer. Report the unrestricted complete-table solution as privileged. Keep sensor fitting, physical collection and the JEPA-specific claim on hold. [Plan](../nextstep.md) · [Log](JOURNAL.md)
+
+## Earlier decision · 31 December 2026
+
 **Prioritize a test of when a reader can safely transfer an interaction.** A [shared set of packet products](../capsule/architecture/reuse/READING.md) improves fidelity to all five additional frozen fits on a specified design, reducing pooled signed RMSE by 20.39% with comparable storage. It regresses on four of 21 alternative splits. The [new proofs](../capsule/architecture/Capsule-JEPA.pdf) separate identification of a fixed model from error due to missing higher-order terms. Require an independent way to bound those terms before extending any guarantee to a new pair. Keep the five-bit writer transfer failure visible. No JEPA-specific gain, physical replication or sensor fitting follows. [Next test](../nextstep.md)
 
 ## Earlier decision · 31 December 2026

@@ -1,0 +1,2721 @@
+{
+  "protocol": "3a0c4d5036e239432a121355506cd3af07534ed0627ab6ea0ded23693796450d",
+  "separation": 0.9841269841269842,
+  "ceiling": 0.9685059208868734,
+  "pilot": {
+    "pooled": {
+      "switch": {
+        "signed": {
+          "n": 774144,
+          "decided": 734576,
+          "collisions": 12288,
+          "other_abstentions": 27280,
+          "coverage": 0.9488880621693122,
+          "ceiling": 0.9841269841269842,
+          "conditional": 0.9641927083333334
+        },
+        "double": {
+          "n": 24385536,
+          "decided": 22054144,
+          "collisions": 768000,
+          "other_abstentions": 1563392,
+          "coverage": 0.9043944738389182,
+          "ceiling": 0.9685059208868733,
+          "conditional": 0.9338037634408602
+        }
+      },
+      "five": {
+        "signed": {
+          "n": 774144,
+          "decided": 720296,
+          "collisions": 12288,
+          "other_abstentions": 41560,
+          "coverage": 0.9304418816137566,
+          "ceiling": 0.9841269841269842,
+          "conditional": 0.9454490087365591
+        },
+        "double": {
+          "n": 24385536,
+          "decided": 21933776,
+          "collisions": 768000,
+          "other_abstentions": 1683760,
+          "coverage": 0.8994584330645838,
+          "ceiling": 0.9685059208868733,
+          "conditional": 0.9287072114550815
+        }
+      },
+      "six": {
+        "signed": {
+          "n": 774144,
+          "decided": 733104,
+          "collisions": 12288,
+          "other_abstentions": 28752,
+          "coverage": 0.9469866071428571,
+          "ceiling": 0.9841269841269842,
+          "conditional": 0.9622605846774194
+        },
+        "double": {
+          "n": 24385536,
+          "decided": 21616272,
+          "collisions": 768000,
+          "other_abstentions": 2001264,
+          "coverage": 0.8864382558578987,
+          "ceiling": 0.9685059208868733,
+          "conditional": 0.9152636413891779
+        }
+      }
+    },
+    "cells": [
+      {
+        "radius": 0.5,
+        "command": -0.5,
+        "switch": {
+          "signed": {
+            "n": 129024,
+            "decided": 124200,
+            "collisions": 2048,
+            "other_abstentions": 2776,
+            "coverage": 0.9626116071428571
+          },
+          "double": {
+            "n": 4064256,
+            "decided": 3622896,
+            "collisions": 128000,
+            "other_abstentions": 313360,
+            "coverage": 0.8914044784580499
+          }
+        },
+        "five": {
+          "signed": {
+            "n": 129024,
+            "decided": 121784,
+            "collisions": 2048,
+            "other_abstentions": 5192,
+            "coverage": 0.9438864087301587
+          },
+          "double": {
+            "n": 4064256,
+            "decided": 3617024,
+            "collisions": 128000,
+            "other_abstentions": 319232,
+            "coverage": 0.8899596875787352
+          }
+        },
+        "six": {
+          "signed": {
+            "n": 129024,
+            "decided": 125408,
+            "collisions": 2048,
+            "other_abstentions": 1568,
+            "coverage": 0.9719742063492064
+          },
+          "double": {
+            "n": 4064256,
+            "decided": 3567984,
+            "collisions": 128000,
+            "other_abstentions": 368272,
+            "coverage": 0.8778935185185185
+          }
+        }
+      },
+      {
+        "radius": 0.5,
+        "command": 0.5,
+        "switch": {
+          "signed": {
+            "n": 129024,
+            "decided": 124104,
+            "collisions": 2048,
+            "other_abstentions": 2872,
+            "coverage": 0.9618675595238095
+          },
+          "double": {
+            "n": 4064256,
+            "decided": 3574320,
+            "collisions": 128000,
+            "other_abstentions": 361936,
+            "coverage": 0.8794524754346182
+          }
+        },
+        "five": {
+          "signed": {
+            "n": 129024,
+            "decided": 121728,
+            "collisions": 2048,
+            "other_abstentions": 5248,
+            "coverage": 0.9434523809523809
+          },
+          "double": {
+            "n": 4064256,
+            "decided": 3591360,
+            "collisions": 128000,
+            "other_abstentions": 344896,
+            "coverage": 0.8836451247165533
+          }
+        },
+        "six": {
+          "signed": {
+            "n": 129024,
+            "decided": 125704,
+            "collisions": 2048,
+            "other_abstentions": 1272,
+            "coverage": 0.9742683531746031
+          },
+          "double": {
+            "n": 4064256,
+            "decided": 3513392,
+            "collisions": 128000,
+            "other_abstentions": 422864,
+            "coverage": 0.86446129377677
+          }
+        }
+      },
+      {
+        "radius": 1.0,
+        "command": -0.5,
+        "switch": {
+          "signed": {
+            "n": 129024,
+            "decided": 121152,
+            "collisions": 2048,
+            "other_abstentions": 5824,
+            "coverage": 0.9389880952380952
+          },
+          "double": {
+            "n": 4064256,
+            "decided": 3649488,
+            "collisions": 128000,
+            "other_abstentions": 286768,
+            "coverage": 0.8979473733938019
+          }
+        },
+        "five": {
+          "signed": {
+            "n": 129024,
+            "decided": 117672,
+            "collisions": 2048,
+            "other_abstentions": 9304,
+            "coverage": 0.9120163690476191
+          },
+          "double": {
+            "n": 4064256,
+            "decided": 3620960,
+            "collisions": 128000,
+            "other_abstentions": 315296,
+            "coverage": 0.8909281305114638
+          }
+        },
+        "six": {
+          "signed": {
+            "n": 129024,
+            "decided": 120136,
+            "collisions": 2048,
+            "other_abstentions": 6840,
+            "coverage": 0.9311135912698413
+          },
+          "double": {
+            "n": 4064256,
+            "decided": 3576608,
+            "collisions": 128000,
+            "other_abstentions": 359648,
+            "coverage": 0.8800154320987654
+          }
+        }
+      },
+      {
+        "radius": 1.0,
+        "command": 0.5,
+        "switch": {
+          "signed": {
+            "n": 129024,
+            "decided": 121368,
+            "collisions": 2048,
+            "other_abstentions": 5608,
+            "coverage": 0.9406622023809523
+          },
+          "double": {
+            "n": 4064256,
+            "decided": 3658512,
+            "collisions": 128000,
+            "other_abstentions": 277744,
+            "coverage": 0.9001677059712774
+          }
+        },
+        "five": {
+          "signed": {
+            "n": 129024,
+            "decided": 118600,
+            "collisions": 2048,
+            "other_abstentions": 8376,
+            "coverage": 0.9192088293650794
+          },
+          "double": {
+            "n": 4064256,
+            "decided": 3636384,
+            "collisions": 128000,
+            "other_abstentions": 299872,
+            "coverage": 0.8947231670445956
+          }
+        },
+        "six": {
+          "signed": {
+            "n": 129024,
+            "decided": 120136,
+            "collisions": 2048,
+            "other_abstentions": 6840,
+            "coverage": 0.9311135912698413
+          },
+          "double": {
+            "n": 4064256,
+            "decided": 3579856,
+            "collisions": 128000,
+            "other_abstentions": 356400,
+            "coverage": 0.880814594356261
+          }
+        }
+      },
+      {
+        "radius": 2.0,
+        "command": -0.5,
+        "switch": {
+          "signed": {
+            "n": 129024,
+            "decided": 121888,
+            "collisions": 2048,
+            "other_abstentions": 5088,
+            "coverage": 0.9446924603174603
+          },
+          "double": {
+            "n": 4064256,
+            "decided": 3767200,
+            "collisions": 128000,
+            "other_abstentions": 169056,
+            "coverage": 0.9269101158982112
+          }
+        },
+        "five": {
+          "signed": {
+            "n": 129024,
+            "decided": 120136,
+            "collisions": 2048,
+            "other_abstentions": 6840,
+            "coverage": 0.9311135912698413
+          },
+          "double": {
+            "n": 4064256,
+            "decided": 3726656,
+            "collisions": 128000,
+            "other_abstentions": 209600,
+            "coverage": 0.9169343663391283
+          }
+        },
+        "six": {
+          "signed": {
+            "n": 129024,
+            "decided": 121192,
+            "collisions": 2048,
+            "other_abstentions": 5784,
+            "coverage": 0.9392981150793651
+          },
+          "double": {
+            "n": 4064256,
+            "decided": 3675168,
+            "collisions": 128000,
+            "other_abstentions": 261088,
+            "coverage": 0.904265873015873
+          }
+        }
+      },
+      {
+        "radius": 2.0,
+        "command": 0.5,
+        "switch": {
+          "signed": {
+            "n": 129024,
+            "decided": 121864,
+            "collisions": 2048,
+            "other_abstentions": 5112,
+            "coverage": 0.9445064484126984
+          },
+          "double": {
+            "n": 4064256,
+            "decided": 3781728,
+            "collisions": 128000,
+            "other_abstentions": 154528,
+            "coverage": 0.9304846938775511
+          }
+        },
+        "five": {
+          "signed": {
+            "n": 129024,
+            "decided": 120376,
+            "collisions": 2048,
+            "other_abstentions": 6600,
+            "coverage": 0.9329737103174603
+          },
+          "double": {
+            "n": 4064256,
+            "decided": 3741392,
+            "collisions": 128000,
+            "other_abstentions": 194864,
+            "coverage": 0.920560122197027
+          }
+        },
+        "six": {
+          "signed": {
+            "n": 129024,
+            "decided": 120528,
+            "collisions": 2048,
+            "other_abstentions": 6448,
+            "coverage": 0.9341517857142857
+          },
+          "double": {
+            "n": 4064256,
+            "decided": 3703264,
+            "collisions": 128000,
+            "other_abstentions": 232992,
+            "coverage": 0.9111788233812044
+          }
+        }
+      }
+    ]
+  },
+  "fits": [
+    {
+      "seed": 1801,
+      "pooled": {
+        "switch": {
+          "signed": {
+            "n": 774144,
+            "decided": 732960,
+            "collisions": 12288,
+            "other_abstentions": 28896,
+            "coverage": 0.9468005952380952,
+            "ceiling": 0.9841269841269842,
+            "conditional": 0.9620715725806451
+          },
+          "double": {
+            "n": 24385536,
+            "decided": 21975312,
+            "collisions": 768000,
+            "other_abstentions": 1642224,
+            "coverage": 0.9011617378432855,
+            "ceiling": 0.9685059208868733,
+            "conditional": 0.9304659046566077
+          }
+        },
+        "five": {
+          "signed": {
+            "n": 774144,
+            "decided": 719072,
+            "collisions": 12288,
+            "other_abstentions": 42784,
+            "coverage": 0.9288607804232805,
+            "ceiling": 0.9841269841269842,
+            "conditional": 0.9438424059139785
+          },
+          "double": {
+            "n": 24385536,
+            "decided": 21854416,
+            "collisions": 768000,
+            "other_abstentions": 1763120,
+            "coverage": 0.8962040448895607,
+            "ceiling": 0.9685059208868733,
+            "conditional": 0.9253469964013181
+          }
+        },
+        "six": {
+          "signed": {
+            "n": 774144,
+            "decided": 732432,
+            "collisions": 12288,
+            "other_abstentions": 29424,
+            "coverage": 0.9461185515873016,
+            "ceiling": 0.9841269841269842,
+            "conditional": 0.9613785282258065
+          },
+          "double": {
+            "n": 24385536,
+            "decided": 21508608,
+            "collisions": 768000,
+            "other_abstentions": 2108928,
+            "coverage": 0.8820231796422272,
+            "ceiling": 0.9685059208868733,
+            "conditional": 0.9107049947970863
+          }
+        }
+      },
+      "cells": [
+        {
+          "radius": 0.5,
+          "command": -0.5,
+          "switch": {
+            "signed": {
+              "n": 129024,
+              "decided": 123952,
+              "collisions": 2048,
+              "other_abstentions": 3024,
+              "coverage": 0.9606894841269841
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3654400,
+              "collisions": 128000,
+              "other_abstentions": 281856,
+              "coverage": 0.8991559586797682
+            }
+          },
+          "five": {
+            "signed": {
+              "n": 129024,
+              "decided": 121296,
+              "collisions": 2048,
+              "other_abstentions": 5680,
+              "coverage": 0.9401041666666666
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3651280,
+              "collisions": 128000,
+              "other_abstentions": 284976,
+              "coverage": 0.8983882905013857
+            }
+          },
+          "six": {
+            "signed": {
+              "n": 129024,
+              "decided": 125392,
+              "collisions": 2048,
+              "other_abstentions": 1584,
+              "coverage": 0.9718501984126984
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3589968,
+              "collisions": 128000,
+              "other_abstentions": 346288,
+              "coverage": 0.8833026266061981
+            }
+          }
+        },
+        {
+          "radius": 0.5,
+          "command": 0.5,
+          "switch": {
+            "signed": {
+              "n": 129024,
+              "decided": 123856,
+              "collisions": 2048,
+              "other_abstentions": 3120,
+              "coverage": 0.9599454365079365
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3620944,
+              "collisions": 128000,
+              "other_abstentions": 315312,
+              "coverage": 0.8909241937515747
+            }
+          },
+          "five": {
+            "signed": {
+              "n": 129024,
+              "decided": 121432,
+              "collisions": 2048,
+              "other_abstentions": 5544,
+              "coverage": 0.9411582341269841
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3643200,
+              "collisions": 128000,
+              "other_abstentions": 293056,
+              "coverage": 0.8964002267573696
+            }
+          },
+          "six": {
+            "signed": {
+              "n": 129024,
+              "decided": 125632,
+              "collisions": 2048,
+              "other_abstentions": 1344,
+              "coverage": 0.9737103174603174
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3546576,
+              "collisions": 128000,
+              "other_abstentions": 389680,
+              "coverage": 0.8726261337868481
+            }
+          }
+        },
+        {
+          "radius": 1.0,
+          "command": -0.5,
+          "switch": {
+            "signed": {
+              "n": 129024,
+              "decided": 122336,
+              "collisions": 2048,
+              "other_abstentions": 4640,
+              "coverage": 0.9481646825396826
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3664752,
+              "collisions": 128000,
+              "other_abstentions": 271504,
+              "coverage": 0.9017030423280423
+            }
+          },
+          "five": {
+            "signed": {
+              "n": 129024,
+              "decided": 119496,
+              "collisions": 2048,
+              "other_abstentions": 7480,
+              "coverage": 0.9261532738095238
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3638448,
+              "collisions": 128000,
+              "other_abstentions": 297808,
+              "coverage": 0.8952310090702947
+            }
+          },
+          "six": {
+            "signed": {
+              "n": 129024,
+              "decided": 121576,
+              "collisions": 2048,
+              "other_abstentions": 5400,
+              "coverage": 0.9422743055555556
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3600944,
+              "collisions": 128000,
+              "other_abstentions": 335312,
+              "coverage": 0.8860032438901486
+            }
+          }
+        },
+        {
+          "radius": 1.0,
+          "command": 0.5,
+          "switch": {
+            "signed": {
+              "n": 129024,
+              "decided": 122416,
+              "collisions": 2048,
+              "other_abstentions": 4560,
+              "coverage": 0.9487847222222222
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3680064,
+              "collisions": 128000,
+              "other_abstentions": 256192,
+              "coverage": 0.9054705215419501
+            }
+          },
+          "five": {
+            "signed": {
+              "n": 129024,
+              "decided": 120464,
+              "collisions": 2048,
+              "other_abstentions": 6512,
+              "coverage": 0.933655753968254
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3658256,
+              "collisions": 128000,
+              "other_abstentions": 278000,
+              "coverage": 0.9001047178130511
+            }
+          },
+          "six": {
+            "signed": {
+              "n": 129024,
+              "decided": 121640,
+              "collisions": 2048,
+              "other_abstentions": 5336,
+              "coverage": 0.9427703373015873
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3616384,
+              "collisions": 128000,
+              "other_abstentions": 319872,
+              "coverage": 0.8898022171831695
+            }
+          }
+        },
+        {
+          "radius": 2.0,
+          "command": -0.5,
+          "switch": {
+            "signed": {
+              "n": 129024,
+              "decided": 120176,
+              "collisions": 2048,
+              "other_abstentions": 6800,
+              "coverage": 0.9314236111111112
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3667296,
+              "collisions": 128000,
+              "other_abstentions": 268960,
+              "coverage": 0.9023289871504158
+            }
+          },
+          "five": {
+            "signed": {
+              "n": 129024,
+              "decided": 118072,
+              "collisions": 2048,
+              "other_abstentions": 8904,
+              "coverage": 0.9151165674603174
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3621440,
+              "collisions": 128000,
+              "other_abstentions": 314816,
+              "coverage": 0.891046233308138
+            }
+          },
+          "six": {
+            "signed": {
+              "n": 129024,
+              "decided": 119352,
+              "collisions": 2048,
+              "other_abstentions": 7624,
+              "coverage": 0.9250372023809523
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3557120,
+              "collisions": 128000,
+              "other_abstentions": 379136,
+              "coverage": 0.8752204585537919
+            }
+          }
+        },
+        {
+          "radius": 2.0,
+          "command": 0.5,
+          "switch": {
+            "signed": {
+              "n": 129024,
+              "decided": 120224,
+              "collisions": 2048,
+              "other_abstentions": 6752,
+              "coverage": 0.9317956349206349
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3687856,
+              "collisions": 128000,
+              "other_abstentions": 248400,
+              "coverage": 0.9073877236079617
+            }
+          },
+          "five": {
+            "signed": {
+              "n": 129024,
+              "decided": 118312,
+              "collisions": 2048,
+              "other_abstentions": 8664,
+              "coverage": 0.9169766865079365
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3641792,
+              "collisions": 128000,
+              "other_abstentions": 294464,
+              "coverage": 0.8960537918871252
+            }
+          },
+          "six": {
+            "signed": {
+              "n": 129024,
+              "decided": 118840,
+              "collisions": 2048,
+              "other_abstentions": 8136,
+              "coverage": 0.9210689484126984
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3597616,
+              "collisions": 128000,
+              "other_abstentions": 338640,
+              "coverage": 0.8851843978332073
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1802,
+      "pooled": {
+        "switch": {
+          "signed": {
+            "n": 774144,
+            "decided": 729632,
+            "collisions": 12288,
+            "other_abstentions": 32224,
+            "coverage": 0.9425016534391535,
+            "ceiling": 0.9841269841269842,
+            "conditional": 0.9577032930107527
+          },
+          "double": {
+            "n": 24385536,
+            "decided": 20372768,
+            "collisions": 768000,
+            "other_abstentions": 3244768,
+            "coverage": 0.8354447488872092,
+            "ceiling": 0.9685059208868733,
+            "conditional": 0.8626119168400971
+          }
+        },
+        "five": {
+          "signed": {
+            "n": 774144,
+            "decided": 715112,
+            "collisions": 12288,
+            "other_abstentions": 46744,
+            "coverage": 0.923745453042328,
+            "ceiling": 0.9841269841269842,
+            "conditional": 0.9386445732526881
+          },
+          "double": {
+            "n": 24385536,
+            "decided": 20302144,
+            "collisions": 768000,
+            "other_abstentions": 3315392,
+            "coverage": 0.8325486058620979,
+            "ceiling": 0.9685059208868733,
+            "conditional": 0.8596215964273326
+          }
+        },
+        "six": {
+          "signed": {
+            "n": 774144,
+            "decided": 728408,
+            "collisions": 12288,
+            "other_abstentions": 33448,
+            "coverage": 0.9409205522486772,
+            "ceiling": 0.9841269841269842,
+            "conditional": 0.956096690188172
+          },
+          "double": {
+            "n": 24385536,
+            "decided": 20272896,
+            "collisions": 768000,
+            "other_abstentions": 3344640,
+            "coverage": 0.8313492063492064,
+            "ceiling": 0.9685059208868733,
+            "conditional": 0.8583831945889698
+          }
+        }
+      },
+      "cells": [
+        {
+          "radius": 0.5,
+          "command": -0.5,
+          "switch": {
+            "signed": {
+              "n": 129024,
+              "decided": 123008,
+              "collisions": 2048,
+              "other_abstentions": 3968,
+              "coverage": 0.9533730158730159
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3453968,
+              "collisions": 128000,
+              "other_abstentions": 482288,
+              "coverage": 0.8498401675485009
+            }
+          },
+          "five": {
+            "signed": {
+              "n": 129024,
+              "decided": 120056,
+              "collisions": 2048,
+              "other_abstentions": 6920,
+              "coverage": 0.9304935515873016
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3418784,
+              "collisions": 128000,
+              "other_abstentions": 517472,
+              "coverage": 0.8411832325522802
+            }
+          },
+          "six": {
+            "signed": {
+              "n": 129024,
+              "decided": 125328,
+              "collisions": 2048,
+              "other_abstentions": 1648,
+              "coverage": 0.9713541666666666
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3435584,
+              "collisions": 128000,
+              "other_abstentions": 500672,
+              "coverage": 0.845316830435878
+            }
+          }
+        },
+        {
+          "radius": 0.5,
+          "command": 0.5,
+          "switch": {
+            "signed": {
+              "n": 129024,
+              "decided": 123632,
+              "collisions": 2048,
+              "other_abstentions": 3344,
+              "coverage": 0.9582093253968254
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3355184,
+              "collisions": 128000,
+              "other_abstentions": 581072,
+              "coverage": 0.8255346119929453
+            }
+          },
+          "five": {
+            "signed": {
+              "n": 129024,
+              "decided": 121584,
+              "collisions": 2048,
+              "other_abstentions": 5392,
+              "coverage": 0.9423363095238095
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3382576,
+              "collisions": 128000,
+              "other_abstentions": 553680,
+              "coverage": 0.8322743449231544
+            }
+          },
+          "six": {
+            "signed": {
+              "n": 129024,
+              "decided": 125648,
+              "collisions": 2048,
+              "other_abstentions": 1328,
+              "coverage": 0.9738343253968254
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3305312,
+              "collisions": 128000,
+              "other_abstentions": 630944,
+              "coverage": 0.8132637314184933
+            }
+          }
+        },
+        {
+          "radius": 1.0,
+          "command": -0.5,
+          "switch": {
+            "signed": {
+              "n": 129024,
+              "decided": 122040,
+              "collisions": 2048,
+              "other_abstentions": 4936,
+              "coverage": 0.9458705357142857
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3412656,
+              "collisions": 128000,
+              "other_abstentions": 523600,
+              "coverage": 0.8396754535147393
+            }
+          },
+          "five": {
+            "signed": {
+              "n": 129024,
+              "decided": 119224,
+              "collisions": 2048,
+              "other_abstentions": 7752,
+              "coverage": 0.9240451388888888
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3413248,
+              "collisions": 128000,
+              "other_abstentions": 523008,
+              "coverage": 0.8398211136306375
+            }
+          },
+          "six": {
+            "signed": {
+              "n": 129024,
+              "decided": 122568,
+              "collisions": 2048,
+              "other_abstentions": 4408,
+              "coverage": 0.9499627976190477
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3398128,
+              "collisions": 128000,
+              "other_abstentions": 538128,
+              "coverage": 0.8361008755353994
+            }
+          }
+        },
+        {
+          "radius": 1.0,
+          "command": 0.5,
+          "switch": {
+            "signed": {
+              "n": 129024,
+              "decided": 120824,
+              "collisions": 2048,
+              "other_abstentions": 6152,
+              "coverage": 0.9364459325396826
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3390848,
+              "collisions": 128000,
+              "other_abstentions": 545408,
+              "coverage": 0.8343096497858402
+            }
+          },
+          "five": {
+            "signed": {
+              "n": 129024,
+              "decided": 119480,
+              "collisions": 2048,
+              "other_abstentions": 7496,
+              "coverage": 0.9260292658730159
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3394096,
+              "collisions": 128000,
+              "other_abstentions": 542160,
+              "coverage": 0.8351088120433359
+            }
+          },
+          "six": {
+            "signed": {
+              "n": 129024,
+              "decided": 120872,
+              "collisions": 2048,
+              "other_abstentions": 6104,
+              "coverage": 0.9368179563492064
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3378304,
+              "collisions": 128000,
+              "other_abstentions": 557952,
+              "coverage": 0.8312232300327539
+            }
+          }
+        },
+        {
+          "radius": 2.0,
+          "command": -0.5,
+          "switch": {
+            "signed": {
+              "n": 129024,
+              "decided": 120728,
+              "collisions": 2048,
+              "other_abstentions": 6248,
+              "coverage": 0.9357018849206349
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3392592,
+              "collisions": 128000,
+              "other_abstentions": 543664,
+              "coverage": 0.8347387566137566
+            }
+          },
+          "five": {
+            "signed": {
+              "n": 129024,
+              "decided": 117640,
+              "collisions": 2048,
+              "other_abstentions": 9336,
+              "coverage": 0.9117683531746031
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3365072,
+              "collisions": 128000,
+              "other_abstentions": 571184,
+              "coverage": 0.8279675296044343
+            }
+          },
+          "six": {
+            "signed": {
+              "n": 129024,
+              "decided": 118016,
+              "collisions": 2048,
+              "other_abstentions": 8960,
+              "coverage": 0.9146825396825397
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3386448,
+              "collisions": 128000,
+              "other_abstentions": 549808,
+              "coverage": 0.8332270408163265
+            }
+          }
+        },
+        {
+          "radius": 2.0,
+          "command": 0.5,
+          "switch": {
+            "signed": {
+              "n": 129024,
+              "decided": 119400,
+              "collisions": 2048,
+              "other_abstentions": 7576,
+              "coverage": 0.9254092261904762
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3367520,
+              "collisions": 128000,
+              "other_abstentions": 568736,
+              "coverage": 0.828569853867473
+            }
+          },
+          "five": {
+            "signed": {
+              "n": 129024,
+              "decided": 117128,
+              "collisions": 2048,
+              "other_abstentions": 9848,
+              "coverage": 0.9078000992063492
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3328368,
+              "collisions": 128000,
+              "other_abstentions": 607888,
+              "coverage": 0.8189366024187453
+            }
+          },
+          "six": {
+            "signed": {
+              "n": 129024,
+              "decided": 115976,
+              "collisions": 2048,
+              "other_abstentions": 11000,
+              "coverage": 0.8988715277777778
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3369120,
+              "collisions": 128000,
+              "other_abstentions": 567136,
+              "coverage": 0.828963529856387
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1803,
+      "pooled": {
+        "switch": {
+          "signed": {
+            "n": 774144,
+            "decided": 700952,
+            "collisions": 12288,
+            "other_abstentions": 60904,
+            "coverage": 0.9054542824074074,
+            "ceiling": 0.9841269841269842,
+            "conditional": 0.9200583837365591
+          },
+          "double": {
+            "n": 24385536,
+            "decided": 18700464,
+            "collisions": 768000,
+            "other_abstentions": 4917072,
+            "coverage": 0.7668670477450239,
+            "ceiling": 0.9685059208868733,
+            "conditional": 0.7918041915972945
+          }
+        },
+        "five": {
+          "signed": {
+            "n": 774144,
+            "decided": 722104,
+            "collisions": 12288,
+            "other_abstentions": 39752,
+            "coverage": 0.9327773644179894,
+            "ceiling": 0.9841269841269842,
+            "conditional": 0.9478221606182796
+          },
+          "double": {
+            "n": 24385536,
+            "decided": 19328224,
+            "collisions": 768000,
+            "other_abstentions": 4289312,
+            "coverage": 0.792610176786764,
+            "ceiling": 0.9685059208868733,
+            "conditional": 0.8183844411203607
+          }
+        },
+        "six": {
+          "signed": {
+            "n": 774144,
+            "decided": 692616,
+            "collisions": 12288,
+            "other_abstentions": 69240,
+            "coverage": 0.8946862599206349,
+            "ceiling": 0.9841269841269842,
+            "conditional": 0.9091166834677419
+          },
+          "double": {
+            "n": 24385536,
+            "decided": 18807968,
+            "collisions": 768000,
+            "other_abstentions": 4809568,
+            "coverage": 0.7712755626942135,
+            "ceiling": 0.9685059208868733,
+            "conditional": 0.7963560635622615
+          }
+        }
+      },
+      "cells": [
+        {
+          "radius": 0.5,
+          "command": -0.5,
+          "switch": {
+            "signed": {
+              "n": 129024,
+              "decided": 120992,
+              "collisions": 2048,
+              "other_abstentions": 5984,
+              "coverage": 0.9377480158730159
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3167808,
+              "collisions": 128000,
+              "other_abstentions": 768448,
+              "coverage": 0.779431216931217
+            }
+          },
+          "five": {
+            "signed": {
+              "n": 129024,
+              "decided": 123464,
+              "collisions": 2048,
+              "other_abstentions": 3512,
+              "coverage": 0.9569072420634921
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3158576,
+              "collisions": 128000,
+              "other_abstentions": 777680,
+              "coverage": 0.7771597064751826
+            }
+          },
+          "six": {
+            "signed": {
+              "n": 129024,
+              "decided": 119952,
+              "collisions": 2048,
+              "other_abstentions": 7024,
+              "coverage": 0.9296875
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3279008,
+              "collisions": 128000,
+              "other_abstentions": 657248,
+              "coverage": 0.8067916981607458
+            }
+          }
+        },
+        {
+          "radius": 0.5,
+          "command": 0.5,
+          "switch": {
+            "signed": {
+              "n": 129024,
+              "decided": 122752,
+              "collisions": 2048,
+              "other_abstentions": 4224,
+              "coverage": 0.9513888888888888
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3091792,
+              "collisions": 128000,
+              "other_abstentions": 844464,
+              "coverage": 0.7607276706979088
+            }
+          },
+          "five": {
+            "signed": {
+              "n": 129024,
+              "decided": 124944,
+              "collisions": 2048,
+              "other_abstentions": 2032,
+              "coverage": 0.9683779761904762
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3204224,
+              "collisions": 128000,
+              "other_abstentions": 732032,
+              "coverage": 0.7883912824389014
+            }
+          },
+          "six": {
+            "signed": {
+              "n": 129024,
+              "decided": 120048,
+              "collisions": 2048,
+              "other_abstentions": 6928,
+              "coverage": 0.9304315476190477
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3174352,
+              "collisions": 128000,
+              "other_abstentions": 761904,
+              "coverage": 0.7810413517258755
+            }
+          }
+        },
+        {
+          "radius": 1.0,
+          "command": -0.5,
+          "switch": {
+            "signed": {
+              "n": 129024,
+              "decided": 119808,
+              "collisions": 2048,
+              "other_abstentions": 7168,
+              "coverage": 0.9285714285714286
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3148864,
+              "collisions": 128000,
+              "other_abstentions": 787392,
+              "coverage": 0.7747700932224741
+            }
+          },
+          "five": {
+            "signed": {
+              "n": 129024,
+              "decided": 121656,
+              "collisions": 2048,
+              "other_abstentions": 5320,
+              "coverage": 0.9428943452380952
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3238480,
+              "collisions": 128000,
+              "other_abstentions": 697776,
+              "coverage": 0.796819885361552
+            }
+          },
+          "six": {
+            "signed": {
+              "n": 129024,
+              "decided": 118712,
+              "collisions": 2048,
+              "other_abstentions": 8264,
+              "coverage": 0.9200768849206349
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3214688,
+              "collisions": 128000,
+              "other_abstentions": 721568,
+              "coverage": 0.7909659234063996
+            }
+          }
+        },
+        {
+          "radius": 1.0,
+          "command": 0.5,
+          "switch": {
+            "signed": {
+              "n": 129024,
+              "decided": 118672,
+              "collisions": 2048,
+              "other_abstentions": 8304,
+              "coverage": 0.9197668650793651
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3127744,
+              "collisions": 128000,
+              "other_abstentions": 808512,
+              "coverage": 0.7695735701688082
+            }
+          },
+          "five": {
+            "signed": {
+              "n": 129024,
+              "decided": 121984,
+              "collisions": 2048,
+              "other_abstentions": 4992,
+              "coverage": 0.9454365079365079
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3266304,
+              "collisions": 128000,
+              "other_abstentions": 669952,
+              "coverage": 0.8036659108087679
+            }
+          },
+          "six": {
+            "signed": {
+              "n": 129024,
+              "decided": 117904,
+              "collisions": 2048,
+              "other_abstentions": 9072,
+              "coverage": 0.9138144841269841
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3122960,
+              "collisions": 128000,
+              "other_abstentions": 813296,
+              "coverage": 0.7683964789619552
+            }
+          }
+        },
+        {
+          "radius": 2.0,
+          "command": -0.5,
+          "switch": {
+            "signed": {
+              "n": 129024,
+              "decided": 110208,
+              "collisions": 2048,
+              "other_abstentions": 16768,
+              "coverage": 0.8541666666666666
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3067504,
+              "collisions": 128000,
+              "other_abstentions": 868752,
+              "coverage": 0.754751669186193
+            }
+          },
+          "five": {
+            "signed": {
+              "n": 129024,
+              "decided": 115352,
+              "collisions": 2048,
+              "other_abstentions": 11624,
+              "coverage": 0.8940352182539683
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3198032,
+              "collisions": 128000,
+              "other_abstentions": 738224,
+              "coverage": 0.786867756361804
+            }
+          },
+          "six": {
+            "signed": {
+              "n": 129024,
+              "decided": 109184,
+              "collisions": 2048,
+              "other_abstentions": 17792,
+              "coverage": 0.8462301587301587
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3004528,
+              "collisions": 128000,
+              "other_abstentions": 931728,
+              "coverage": 0.7392565822625347
+            }
+          }
+        },
+        {
+          "radius": 2.0,
+          "command": 0.5,
+          "switch": {
+            "signed": {
+              "n": 129024,
+              "decided": 108520,
+              "collisions": 2048,
+              "other_abstentions": 18456,
+              "coverage": 0.8410838293650794
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3096752,
+              "collisions": 128000,
+              "other_abstentions": 839504,
+              "coverage": 0.7619480662635425
+            }
+          },
+          "five": {
+            "signed": {
+              "n": 129024,
+              "decided": 114704,
+              "collisions": 2048,
+              "other_abstentions": 12272,
+              "coverage": 0.8890128968253969
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3262608,
+              "collisions": 128000,
+              "other_abstentions": 673648,
+              "coverage": 0.8027565192743764
+            }
+          },
+          "six": {
+            "signed": {
+              "n": 129024,
+              "decided": 106816,
+              "collisions": 2048,
+              "other_abstentions": 20160,
+              "coverage": 0.8278769841269841
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3012432,
+              "collisions": 128000,
+              "other_abstentions": 923824,
+              "coverage": 0.7412013416477702
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1804,
+      "pooled": {
+        "switch": {
+          "signed": {
+            "n": 774144,
+            "decided": 719176,
+            "collisions": 12288,
+            "other_abstentions": 42680,
+            "coverage": 0.9289951223544973,
+            "ceiling": 0.9841269841269842,
+            "conditional": 0.9439789146505376
+          },
+          "double": {
+            "n": 24385536,
+            "decided": 21457520,
+            "collisions": 768000,
+            "other_abstentions": 2160016,
+            "coverage": 0.8799281672545561,
+            "ceiling": 0.9685059208868733,
+            "conditional": 0.9085418563562262
+          }
+        },
+        "five": {
+          "signed": {
+            "n": 774144,
+            "decided": 721520,
+            "collisions": 12288,
+            "other_abstentions": 40336,
+            "coverage": 0.9320229828042328,
+            "ceiling": 0.9841269841269842,
+            "conditional": 0.9470556115591398
+          },
+          "double": {
+            "n": 24385536,
+            "decided": 21045808,
+            "collisions": 768000,
+            "other_abstentions": 2571728,
+            "coverage": 0.8630447163433275,
+            "ceiling": 0.9685059208868733,
+            "conditional": 0.8911093858394034
+          }
+        },
+        "six": {
+          "signed": {
+            "n": 774144,
+            "decided": 728848,
+            "collisions": 12288,
+            "other_abstentions": 33008,
+            "coverage": 0.941488921957672,
+            "ceiling": 0.9841269841269842,
+            "conditional": 0.9566742271505376
+          },
+          "double": {
+            "n": 24385536,
+            "decided": 21667296,
+            "collisions": 768000,
+            "other_abstentions": 1950240,
+            "coverage": 0.888530643738977,
+            "ceiling": 0.9685059208868733,
+            "conditional": 0.9174240699791884
+          }
+        }
+      },
+      "cells": [
+        {
+          "radius": 0.5,
+          "command": -0.5,
+          "switch": {
+            "signed": {
+              "n": 129024,
+              "decided": 123600,
+              "collisions": 2048,
+              "other_abstentions": 3376,
+              "coverage": 0.9579613095238095
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3504480,
+              "collisions": 128000,
+              "other_abstentions": 431776,
+              "coverage": 0.8622685185185185
+            }
+          },
+          "five": {
+            "signed": {
+              "n": 129024,
+              "decided": 124128,
+              "collisions": 2048,
+              "other_abstentions": 2848,
+              "coverage": 0.9620535714285714
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3421328,
+              "collisions": 128000,
+              "other_abstentions": 514928,
+              "coverage": 0.8418091773746535
+            }
+          },
+          "six": {
+            "signed": {
+              "n": 129024,
+              "decided": 124848,
+              "collisions": 2048,
+              "other_abstentions": 2128,
+              "coverage": 0.9676339285714286
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3575952,
+              "collisions": 128000,
+              "other_abstentions": 360304,
+              "coverage": 0.8798540249433107
+            }
+          }
+        },
+        {
+          "radius": 0.5,
+          "command": 0.5,
+          "switch": {
+            "signed": {
+              "n": 129024,
+              "decided": 123224,
+              "collisions": 2048,
+              "other_abstentions": 3752,
+              "coverage": 0.955047123015873
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3497440,
+              "collisions": 128000,
+              "other_abstentions": 438816,
+              "coverage": 0.8605363441672965
+            }
+          },
+          "five": {
+            "signed": {
+              "n": 129024,
+              "decided": 123872,
+              "collisions": 2048,
+              "other_abstentions": 3104,
+              "coverage": 0.9600694444444444
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3378816,
+              "collisions": 128000,
+              "other_abstentions": 557440,
+              "coverage": 0.8313492063492064
+            }
+          },
+          "six": {
+            "signed": {
+              "n": 129024,
+              "decided": 123984,
+              "collisions": 2048,
+              "other_abstentions": 2992,
+              "coverage": 0.9609375
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3604944,
+              "collisions": 128000,
+              "other_abstentions": 331312,
+              "coverage": 0.8869874338624338
+            }
+          }
+        },
+        {
+          "radius": 1.0,
+          "command": -0.5,
+          "switch": {
+            "signed": {
+              "n": 129024,
+              "decided": 120176,
+              "collisions": 2048,
+              "other_abstentions": 6800,
+              "coverage": 0.9314236111111112
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3582496,
+              "collisions": 128000,
+              "other_abstentions": 353760,
+              "coverage": 0.8814641597379692
+            }
+          },
+          "five": {
+            "signed": {
+              "n": 129024,
+              "decided": 119496,
+              "collisions": 2048,
+              "other_abstentions": 7480,
+              "coverage": 0.9261532738095238
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3506976,
+              "collisions": 128000,
+              "other_abstentions": 429280,
+              "coverage": 0.8628826530612245
+            }
+          },
+          "six": {
+            "signed": {
+              "n": 129024,
+              "decided": 122144,
+              "collisions": 2048,
+              "other_abstentions": 4832,
+              "coverage": 0.9466765873015873
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3590448,
+              "collisions": 128000,
+              "other_abstentions": 345808,
+              "coverage": 0.8834207294028723
+            }
+          }
+        },
+        {
+          "radius": 1.0,
+          "command": 0.5,
+          "switch": {
+            "signed": {
+              "n": 129024,
+              "decided": 119648,
+              "collisions": 2048,
+              "other_abstentions": 7328,
+              "coverage": 0.9273313492063492
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3564048,
+              "collisions": 128000,
+              "other_abstentions": 372208,
+              "coverage": 0.8769250755857899
+            }
+          },
+          "five": {
+            "signed": {
+              "n": 129024,
+              "decided": 119544,
+              "collisions": 2048,
+              "other_abstentions": 7432,
+              "coverage": 0.9265252976190477
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3502400,
+              "collisions": 128000,
+              "other_abstentions": 433856,
+              "coverage": 0.8617567397329302
+            }
+          },
+          "six": {
+            "signed": {
+              "n": 129024,
+              "decided": 121496,
+              "collisions": 2048,
+              "other_abstentions": 5480,
+              "coverage": 0.9416542658730159
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3638144,
+              "collisions": 128000,
+              "other_abstentions": 298112,
+              "coverage": 0.8951562106324011
+            }
+          }
+        },
+        {
+          "radius": 2.0,
+          "command": -0.5,
+          "switch": {
+            "signed": {
+              "n": 129024,
+              "decided": 115864,
+              "collisions": 2048,
+              "other_abstentions": 11112,
+              "coverage": 0.8980034722222222
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3654000,
+              "collisions": 128000,
+              "other_abstentions": 282256,
+              "coverage": 0.8990575396825397
+            }
+          },
+          "five": {
+            "signed": {
+              "n": 129024,
+              "decided": 116416,
+              "collisions": 2048,
+              "other_abstentions": 10560,
+              "coverage": 0.902281746031746
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3622848,
+              "collisions": 128000,
+              "other_abstentions": 313408,
+              "coverage": 0.8913926681783825
+            }
+          },
+          "six": {
+            "signed": {
+              "n": 129024,
+              "decided": 117416,
+              "collisions": 2048,
+              "other_abstentions": 9560,
+              "coverage": 0.9100322420634921
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3607872,
+              "collisions": 128000,
+              "other_abstentions": 328384,
+              "coverage": 0.8877078609221466
+            }
+          }
+        },
+        {
+          "radius": 2.0,
+          "command": 0.5,
+          "switch": {
+            "signed": {
+              "n": 129024,
+              "decided": 116664,
+              "collisions": 2048,
+              "other_abstentions": 10312,
+              "coverage": 0.9042038690476191
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3655056,
+              "collisions": 128000,
+              "other_abstentions": 281200,
+              "coverage": 0.8993173658352229
+            }
+          },
+          "five": {
+            "signed": {
+              "n": 129024,
+              "decided": 118064,
+              "collisions": 2048,
+              "other_abstentions": 8912,
+              "coverage": 0.9150545634920635
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3613440,
+              "collisions": 128000,
+              "other_abstentions": 322816,
+              "coverage": 0.8890778533635676
+            }
+          },
+          "six": {
+            "signed": {
+              "n": 129024,
+              "decided": 118960,
+              "collisions": 2048,
+              "other_abstentions": 8016,
+              "coverage": 0.9219990079365079
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3649936,
+              "collisions": 128000,
+              "other_abstentions": 286320,
+              "coverage": 0.8980576026706979
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1805,
+      "pooled": {
+        "switch": {
+          "signed": {
+            "n": 774144,
+            "decided": 716040,
+            "collisions": 12288,
+            "other_abstentions": 45816,
+            "coverage": 0.9249441964285714,
+            "ceiling": 0.9841269841269842,
+            "conditional": 0.9398626512096774
+          },
+          "double": {
+            "n": 24385536,
+            "decided": 21183888,
+            "collisions": 768000,
+            "other_abstentions": 2433648,
+            "coverage": 0.8687070893172084,
+            "ceiling": 0.9685059208868733,
+            "conditional": 0.8969558890478668
+          }
+        },
+        "five": {
+          "signed": {
+            "n": 774144,
+            "decided": 706216,
+            "collisions": 12288,
+            "other_abstentions": 55640,
+            "coverage": 0.9122540509259259,
+            "ceiling": 0.9841269841269842,
+            "conditional": 0.9269678259408602
+          },
+          "double": {
+            "n": 24385536,
+            "decided": 20964608,
+            "collisions": 768000,
+            "other_abstentions": 2652928,
+            "coverage": 0.8597148736037625,
+            "ceiling": 0.9685059208868733,
+            "conditional": 0.887671262573708
+          }
+        },
+        "six": {
+          "signed": {
+            "n": 774144,
+            "decided": 731120,
+            "collisions": 12288,
+            "other_abstentions": 30736,
+            "coverage": 0.9444237764550265,
+            "ceiling": 0.9841269841269842,
+            "conditional": 0.9596564180107527
+          },
+          "double": {
+            "n": 24385536,
+            "decided": 21493984,
+            "collisions": 768000,
+            "other_abstentions": 2123552,
+            "coverage": 0.8814234798857815,
+            "ceiling": 0.9685059208868733,
+            "conditional": 0.910085793877905
+          }
+        }
+      },
+      "cells": [
+        {
+          "radius": 0.5,
+          "command": -0.5,
+          "switch": {
+            "signed": {
+              "n": 129024,
+              "decided": 122120,
+              "collisions": 2048,
+              "other_abstentions": 4856,
+              "coverage": 0.9464905753968254
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3517248,
+              "collisions": 128000,
+              "other_abstentions": 419008,
+              "coverage": 0.8654100529100529
+            }
+          },
+          "five": {
+            "signed": {
+              "n": 129024,
+              "decided": 120480,
+              "collisions": 2048,
+              "other_abstentions": 6496,
+              "coverage": 0.9337797619047619
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3465616,
+              "collisions": 128000,
+              "other_abstentions": 470640,
+              "coverage": 0.8527061287477954
+            }
+          },
+          "six": {
+            "signed": {
+              "n": 129024,
+              "decided": 124744,
+              "collisions": 2048,
+              "other_abstentions": 2232,
+              "coverage": 0.966827876984127
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3565024,
+              "collisions": 128000,
+              "other_abstentions": 371232,
+              "coverage": 0.8771652179390275
+            }
+          }
+        },
+        {
+          "radius": 0.5,
+          "command": 0.5,
+          "switch": {
+            "signed": {
+              "n": 129024,
+              "decided": 122808,
+              "collisions": 2048,
+              "other_abstentions": 4168,
+              "coverage": 0.9518229166666666
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3442432,
+              "collisions": 128000,
+              "other_abstentions": 493824,
+              "coverage": 0.8470017636684304
+            }
+          },
+          "five": {
+            "signed": {
+              "n": 129024,
+              "decided": 120304,
+              "collisions": 2048,
+              "other_abstentions": 6672,
+              "coverage": 0.9324156746031746
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3439600,
+              "collisions": 128000,
+              "other_abstentions": 496656,
+              "coverage": 0.8463049571680524
+            }
+          },
+          "six": {
+            "signed": {
+              "n": 129024,
+              "decided": 125952,
+              "collisions": 2048,
+              "other_abstentions": 1024,
+              "coverage": 0.9761904761904762
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3486912,
+              "collisions": 128000,
+              "other_abstentions": 449344,
+              "coverage": 0.8579459561602418
+            }
+          }
+        },
+        {
+          "radius": 1.0,
+          "command": -0.5,
+          "switch": {
+            "signed": {
+              "n": 129024,
+              "decided": 119424,
+              "collisions": 2048,
+              "other_abstentions": 7552,
+              "coverage": 0.9255952380952381
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3582464,
+              "collisions": 128000,
+              "other_abstentions": 353792,
+              "coverage": 0.8814562862181909
+            }
+          },
+          "five": {
+            "signed": {
+              "n": 129024,
+              "decided": 117528,
+              "collisions": 2048,
+              "other_abstentions": 9448,
+              "coverage": 0.9109002976190477
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3536640,
+              "collisions": 128000,
+              "other_abstentions": 399616,
+              "coverage": 0.8701814058956916
+            }
+          },
+          "six": {
+            "signed": {
+              "n": 129024,
+              "decided": 120696,
+              "collisions": 2048,
+              "other_abstentions": 6280,
+              "coverage": 0.9354538690476191
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3629984,
+              "collisions": 128000,
+              "other_abstentions": 306272,
+              "coverage": 0.8931484630889392
+            }
+          }
+        },
+        {
+          "radius": 1.0,
+          "command": 0.5,
+          "switch": {
+            "signed": {
+              "n": 129024,
+              "decided": 119160,
+              "collisions": 2048,
+              "other_abstentions": 7816,
+              "coverage": 0.9235491071428571
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3537008,
+              "collisions": 128000,
+              "other_abstentions": 399248,
+              "coverage": 0.8702719513731418
+            }
+          },
+          "five": {
+            "signed": {
+              "n": 129024,
+              "decided": 117072,
+              "collisions": 2048,
+              "other_abstentions": 9904,
+              "coverage": 0.9073660714285714
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3493664,
+              "collisions": 128000,
+              "other_abstentions": 442592,
+              "coverage": 0.8596072688334593
+            }
+          },
+          "six": {
+            "signed": {
+              "n": 129024,
+              "decided": 122600,
+              "collisions": 2048,
+              "other_abstentions": 4376,
+              "coverage": 0.9502108134920635
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3593120,
+              "collisions": 128000,
+              "other_abstentions": 343136,
+              "coverage": 0.8840781683043588
+            }
+          }
+        },
+        {
+          "radius": 2.0,
+          "command": -0.5,
+          "switch": {
+            "signed": {
+              "n": 129024,
+              "decided": 115800,
+              "collisions": 2048,
+              "other_abstentions": 11176,
+              "coverage": 0.8975074404761905
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3556896,
+              "collisions": 128000,
+              "other_abstentions": 379360,
+              "coverage": 0.875165343915344
+            }
+          },
+          "five": {
+            "signed": {
+              "n": 129024,
+              "decided": 114672,
+              "collisions": 2048,
+              "other_abstentions": 12304,
+              "coverage": 0.8887648809523809
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3524480,
+              "collisions": 128000,
+              "other_abstentions": 411776,
+              "coverage": 0.8671894683799446
+            }
+          },
+          "six": {
+            "signed": {
+              "n": 129024,
+              "decided": 117864,
+              "collisions": 2048,
+              "other_abstentions": 9112,
+              "coverage": 0.9135044642857143
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3597040,
+              "collisions": 128000,
+              "other_abstentions": 339216,
+              "coverage": 0.8850426744771983
+            }
+          }
+        },
+        {
+          "radius": 2.0,
+          "command": 0.5,
+          "switch": {
+            "signed": {
+              "n": 129024,
+              "decided": 116728,
+              "collisions": 2048,
+              "other_abstentions": 10248,
+              "coverage": 0.9046999007936508
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3547840,
+              "collisions": 128000,
+              "other_abstentions": 388416,
+              "coverage": 0.8729371378180902
+            }
+          },
+          "five": {
+            "signed": {
+              "n": 129024,
+              "decided": 116160,
+              "collisions": 2048,
+              "other_abstentions": 10816,
+              "coverage": 0.9002976190476191
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3504608,
+              "collisions": 128000,
+              "other_abstentions": 431648,
+              "coverage": 0.8623000125976317
+            }
+          },
+          "six": {
+            "signed": {
+              "n": 129024,
+              "decided": 119264,
+              "collisions": 2048,
+              "other_abstentions": 7712,
+              "coverage": 0.9243551587301587
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3621904,
+              "collisions": 128000,
+              "other_abstentions": 314352,
+              "coverage": 0.8911603993449232
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1806,
+      "pooled": {
+        "switch": {
+          "signed": {
+            "n": 774144,
+            "decided": 722608,
+            "collisions": 12288,
+            "other_abstentions": 39248,
+            "coverage": 0.933428406084656,
+            "ceiling": 0.9841269841269842,
+            "conditional": 0.9484837029569892
+          },
+          "double": {
+            "n": 24385536,
+            "decided": 19737952,
+            "collisions": 768000,
+            "other_abstentions": 3879584,
+            "coverage": 0.8094122679936172,
+            "ceiling": 0.9685059208868733,
+            "conditional": 0.8357329062608394
+          }
+        },
+        "five": {
+          "signed": {
+            "n": 774144,
+            "decided": 725896,
+            "collisions": 12288,
+            "other_abstentions": 35960,
+            "coverage": 0.9376756779100529,
+            "ceiling": 0.9841269841269842,
+            "conditional": 0.9527994791666666
+          },
+          "double": {
+            "n": 24385536,
+            "decided": 19730720,
+            "collisions": 768000,
+            "other_abstentions": 3886816,
+            "coverage": 0.8091156987486352,
+            "ceiling": 0.9685059208868733,
+            "conditional": 0.835426693114811
+          }
+        },
+        "six": {
+          "signed": {
+            "n": 774144,
+            "decided": 727432,
+            "collisions": 12288,
+            "other_abstentions": 34424,
+            "coverage": 0.9396598048941799,
+            "ceiling": 0.9841269841269842,
+            "conditional": 0.9548156081989247
+          },
+          "double": {
+            "n": 24385536,
+            "decided": 20079504,
+            "collisions": 768000,
+            "other_abstentions": 3538032,
+            "coverage": 0.8234186035525322,
+            "ceiling": 0.9685059208868733,
+            "conditional": 0.8501947027835588
+          }
+        }
+      },
+      "cells": [
+        {
+          "radius": 0.5,
+          "command": -0.5,
+          "switch": {
+            "signed": {
+              "n": 129024,
+              "decided": 121712,
+              "collisions": 2048,
+              "other_abstentions": 5264,
+              "coverage": 0.943328373015873
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3129200,
+              "collisions": 128000,
+              "other_abstentions": 807056,
+              "coverage": 0.7699318153187201
+            }
+          },
+          "five": {
+            "signed": {
+              "n": 129024,
+              "decided": 123640,
+              "collisions": 2048,
+              "other_abstentions": 3336,
+              "coverage": 0.9582713293650794
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3099936,
+              "collisions": 128000,
+              "other_abstentions": 836320,
+              "coverage": 0.7627314814814815
+            }
+          },
+          "six": {
+            "signed": {
+              "n": 129024,
+              "decided": 123160,
+              "collisions": 2048,
+              "other_abstentions": 3816,
+              "coverage": 0.9545510912698413
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3246816,
+              "collisions": 128000,
+              "other_abstentions": 689440,
+              "coverage": 0.7988709372637944
+            }
+          }
+        },
+        {
+          "radius": 0.5,
+          "command": 0.5,
+          "switch": {
+            "signed": {
+              "n": 129024,
+              "decided": 124912,
+              "collisions": 2048,
+              "other_abstentions": 2064,
+              "coverage": 0.9681299603174603
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3241744,
+              "collisions": 128000,
+              "other_abstentions": 694512,
+              "coverage": 0.7976229843789368
+            }
+          },
+          "five": {
+            "signed": {
+              "n": 129024,
+              "decided": 122408,
+              "collisions": 2048,
+              "other_abstentions": 4568,
+              "coverage": 0.9487227182539683
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3203136,
+              "collisions": 128000,
+              "other_abstentions": 733120,
+              "coverage": 0.7881235827664399
+            }
+          },
+          "six": {
+            "signed": {
+              "n": 129024,
+              "decided": 126080,
+              "collisions": 2048,
+              "other_abstentions": 896,
+              "coverage": 0.9771825396825397
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3310096,
+              "collisions": 128000,
+              "other_abstentions": 626160,
+              "coverage": 0.8144408226253465
+            }
+          }
+        },
+        {
+          "radius": 1.0,
+          "command": -0.5,
+          "switch": {
+            "signed": {
+              "n": 129024,
+              "decided": 120528,
+              "collisions": 2048,
+              "other_abstentions": 6448,
+              "coverage": 0.9341517857142857
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3275392,
+              "collisions": 128000,
+              "other_abstentions": 660864,
+              "coverage": 0.8059019904257999
+            }
+          },
+          "five": {
+            "signed": {
+              "n": 129024,
+              "decided": 121616,
+              "collisions": 2048,
+              "other_abstentions": 5360,
+              "coverage": 0.9425843253968254
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3268080,
+              "collisions": 128000,
+              "other_abstentions": 668176,
+              "coverage": 0.8041028911564626
+            }
+          },
+          "six": {
+            "signed": {
+              "n": 129024,
+              "decided": 122360,
+              "collisions": 2048,
+              "other_abstentions": 4616,
+              "coverage": 0.9483506944444444
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3379536,
+              "collisions": 128000,
+              "other_abstentions": 556720,
+              "coverage": 0.8315263605442177
+            }
+          }
+        },
+        {
+          "radius": 1.0,
+          "command": 0.5,
+          "switch": {
+            "signed": {
+              "n": 129024,
+              "decided": 122728,
+              "collisions": 2048,
+              "other_abstentions": 4248,
+              "coverage": 0.951202876984127
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3354288,
+              "collisions": 128000,
+              "other_abstentions": 581968,
+              "coverage": 0.8253141534391535
+            }
+          },
+          "five": {
+            "signed": {
+              "n": 129024,
+              "decided": 121968,
+              "collisions": 2048,
+              "other_abstentions": 5008,
+              "coverage": 0.9453125
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3371248,
+              "collisions": 128000,
+              "other_abstentions": 565008,
+              "coverage": 0.8294871189216427
+            }
+          },
+          "six": {
+            "signed": {
+              "n": 129024,
+              "decided": 122368,
+              "collisions": 2048,
+              "other_abstentions": 4608,
+              "coverage": 0.9484126984126984
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3380480,
+              "collisions": 128000,
+              "other_abstentions": 555776,
+              "coverage": 0.831758629377677
+            }
+          }
+        },
+        {
+          "radius": 2.0,
+          "command": -0.5,
+          "switch": {
+            "signed": {
+              "n": 129024,
+              "decided": 116072,
+              "collisions": 2048,
+              "other_abstentions": 10904,
+              "coverage": 0.8996155753968254
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3364144,
+              "collisions": 128000,
+              "other_abstentions": 572112,
+              "coverage": 0.8277391975308642
+            }
+          },
+          "five": {
+            "signed": {
+              "n": 129024,
+              "decided": 118160,
+              "collisions": 2048,
+              "other_abstentions": 8816,
+              "coverage": 0.9157986111111112
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3379824,
+              "collisions": 128000,
+              "other_abstentions": 556432,
+              "coverage": 0.8315972222222222
+            }
+          },
+          "six": {
+            "signed": {
+              "n": 129024,
+              "decided": 117664,
+              "collisions": 2048,
+              "other_abstentions": 9312,
+              "coverage": 0.9119543650793651
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3402064,
+              "collisions": 128000,
+              "other_abstentions": 534192,
+              "coverage": 0.837069318468128
+            }
+          }
+        },
+        {
+          "radius": 2.0,
+          "command": 0.5,
+          "switch": {
+            "signed": {
+              "n": 129024,
+              "decided": 116656,
+              "collisions": 2048,
+              "other_abstentions": 10320,
+              "coverage": 0.9041418650793651
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3373184,
+              "collisions": 128000,
+              "other_abstentions": 563072,
+              "coverage": 0.8299634668682287
+            }
+          },
+          "five": {
+            "signed": {
+              "n": 129024,
+              "decided": 118104,
+              "collisions": 2048,
+              "other_abstentions": 8872,
+              "coverage": 0.9153645833333334
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3408496,
+              "collisions": 128000,
+              "other_abstentions": 527760,
+              "coverage": 0.8386518959435626
+            }
+          },
+          "six": {
+            "signed": {
+              "n": 129024,
+              "decided": 115800,
+              "collisions": 2048,
+              "other_abstentions": 11176,
+              "coverage": 0.8975074404761905
+            },
+            "double": {
+              "n": 4064256,
+              "decided": 3360512,
+              "collisions": 128000,
+              "other_abstentions": 575744,
+              "coverage": 0.8268455530360292
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "transfer": {
+    "switch": {
+      "signed": {
+        "n": 3870720,
+        "decided": 3588408,
+        "collisions": 61440,
+        "other_abstentions": 220872,
+        "coverage": 0.9270647321428571,
+        "ceiling": 0.9841269841269842,
+        "conditional": 0.9420173891129032
+      },
+      "double": {
+        "n": 121927680,
+        "decided": 101452592,
+        "collisions": 3840000,
+        "other_abstentions": 16635088,
+        "coverage": 0.832071864239523,
+        "ceiling": 0.9685059208868733,
+        "conditional": 0.8591293520204648
+      }
+    },
+    "five": {
+      "signed": {
+        "n": 3870720,
+        "decided": 3590848,
+        "collisions": 61440,
+        "other_abstentions": 218432,
+        "coverage": 0.9276951058201058,
+        "ceiling": 0.9841269841269842,
+        "conditional": 0.9426579301075269
+      },
+      "double": {
+        "n": 121927680,
+        "decided": 101371504,
+        "collisions": 3840000,
+        "other_abstentions": 16716176,
+        "coverage": 0.8314068142689175,
+        "ceiling": 0.9685059208868733,
+        "conditional": 0.8584426758151231
+      }
+    },
+    "six": {
+      "signed": {
+        "n": 3870720,
+        "decided": 3608424,
+        "collisions": 61440,
+        "other_abstentions": 200856,
+        "coverage": 0.9322358630952381,
+        "ceiling": 0.9841269841269842,
+        "conditional": 0.9472719254032258
+      },
+      "double": {
+        "n": 121927680,
+        "decided": 102321648,
+        "collisions": 3840000,
+        "other_abstentions": 15766032,
+        "coverage": 0.839199499244142,
+        "ceiling": 0.9685059208868733,
+        "conditional": 0.8664887649583767
+      }
+    }
+  }
+}

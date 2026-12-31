@@ -11,7 +11,7 @@
 \fancyhead[L]{\sffamily\small\bfseries\color{navy}PHYSICAL-JEPA \quad \textcolor{teal}{/}\quad CAPSULE-JEPA}
 \fancyhead[R]{\sffamily\small\color{muted}Architecture note \enspace / \enspace 31 December 2026}
 \fancyfoot[L]{\sffamily\small\color{muted}Research draft \quad \textcolor{teal}{/}\quad Algebra and frozen-model diagnostics}
-\fancyfoot[R]{\sffamily\small\bfseries\color{navy}\thepage\quad/\quad 25}
+\fancyfoot[R]{\sffamily\small\bfseries\color{navy}\thepage\quad/\quad 31}
 \renewcommand{\headrulewidth}{0.3pt}
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
 \setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
@@ -53,7 +53,7 @@ The leading ones allow a command bias and separate effects. The lower-right $r\t
 \lead{A testable prediction.} If a different partner changes the effect of replacing a support, that change must pass through the mixed block. For feature differences $\delta_B,\delta_S$ between the chosen objects, it equals $\delta_B^\top K_{\ell,\times}(q)\delta_S$. This identity makes the behavior of the opening directly testable without knowing the sensor encoder.
 
 \secmark{What this note establishes}
-Pages 2--11 locate writing and reading errors. \lead{Main result, pages 12--14.} Conditional storage changes the features required at reading. We derive the exact dimension and compile the mean over compatible inputs. Pages 15--20 show why the pilot writer fails to transfer. Pages 21--24 derive when a fixed reader is identifiable and why its gain can reverse even then. Page 25 sets conditions for sensor learning. \lead{The new sensor writers remain untrained.}
+Pages 2--11 locate writing and reading errors. \lead{Main result, pages 12--14.} Conditional storage changes the features required at reading. We derive the exact dimension and compile the mean over compatible inputs. Pages 15--20 show why the pilot writer fails to transfer. Pages 21--24 derive when a fixed reader is identifiable and why its gain can reverse even then. Pages 25--30 give two abstention tests, a memory limit and a sharp bound for pairing objects. Page 31 covers sensor learning. \lead{The new sensor writers remain untrained.}
 \newpage
 \titleline{Where does the information disappear?}{A diagnostic for complete grids of partners}
 
@@ -337,6 +337,8 @@ Necessity follows by the triangle inequality. The midpoint realizes sufficiency.
 \input{reuse/reader.tex}
 \newpage
 \input{reuse/crossing.tex}
+\newpage
+\input{evidence/evidence.tex}
 \newpage
 \titleline{What would justify learning the sensor writers?}{A falsifiable architecture proposal for a physical world model}
 

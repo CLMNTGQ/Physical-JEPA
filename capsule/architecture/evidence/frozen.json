@@ -1,0 +1,4163 @@
+{
+  "protocol": "72b2997cd26d2afe54b105e3f8029079cf95657e31d359bb6ed815945fa2a8e1",
+  "pilot": {
+    "degree_checks": [
+      {
+        "radius": 0.5,
+        "rmse": 0.007495950409640405,
+        "maximum": 0.04152648571620965,
+        "admissible": false
+      },
+      {
+        "radius": 1.0,
+        "rmse": 0.07366245153462961,
+        "maximum": 0.5916750433615467,
+        "admissible": false
+      },
+      {
+        "radius": 2.0,
+        "rmse": 0.7633687353615469,
+        "maximum": 4.030704211935266,
+        "admissible": false
+      }
+    ],
+    "pooled": {
+      "signed": {
+        "separate": {
+          "n": 5376,
+          "positive": 3349,
+          "negative": 1838,
+          "abstentions": 189,
+          "wrong_assignments": 0,
+          "coverage": 0.96484375,
+          "width": 0.7486907268760318
+        },
+        "shared": {
+          "n": 5376,
+          "positive": 3425,
+          "negative": 1867,
+          "abstentions": 84,
+          "wrong_assignments": 0,
+          "coverage": 0.984375,
+          "width": 0.3560251017572347
+        },
+        "reveal_body": {
+          "n": 10752,
+          "positive": 6862,
+          "negative": 3745,
+          "abstentions": 145,
+          "wrong_assignments": 0,
+          "coverage": 0.9865141369047619,
+          "width": 0.2972997957875617
+        },
+        "reveal_support": {
+          "n": 21504,
+          "positive": 13851,
+          "negative": 7597,
+          "abstentions": 56,
+          "wrong_assignments": 0,
+          "coverage": 0.9973958333333334,
+          "width": 0.05871182773337642
+        }
+      },
+      "double": {
+        "separate": {
+          "n": 40320,
+          "positive": 17638,
+          "negative": 10557,
+          "abstentions": 12125,
+          "wrong_assignments": 0,
+          "coverage": 0.699280753968254,
+          "width": 1.4973814537520636
+        },
+        "shared": {
+          "n": 40320,
+          "positive": 22906,
+          "negative": 15668,
+          "abstentions": 1746,
+          "wrong_assignments": 0,
+          "coverage": 0.9566964285714286,
+          "width": 0.436369811318968
+        },
+        "reveal_body": {
+          "n": 161280,
+          "positive": 92925,
+          "negative": 64013,
+          "abstentions": 4342,
+          "wrong_assignments": 0,
+          "coverage": 0.973077876984127,
+          "width": 0.31891099266144823
+        },
+        "reveal_support": {
+          "n": 161280,
+          "positive": 93837,
+          "negative": 64866,
+          "abstentions": 2577,
+          "wrong_assignments": 0,
+          "coverage": 0.9840215773809524,
+          "width": 0.11742365546675283
+        }
+      }
+    },
+    "cells": [
+      {
+        "radius": 0.5,
+        "command": -0.5,
+        "signed": {
+          "separate": {
+            "n": 896,
+            "positive": 605,
+            "negative": 251,
+            "abstentions": 40,
+            "coverage": 0.9553571428571429,
+            "width": 0.4891057213774358,
+            "wrong_assignments": 0
+          },
+          "shared": {
+            "n": 896,
+            "positive": 630,
+            "negative": 259,
+            "abstentions": 7,
+            "coverage": 0.9921875,
+            "width": 0.09209933930994285,
+            "wrong_assignments": 0
+          },
+          "reveal_body": {
+            "n": 1792,
+            "positive": 1261,
+            "negative": 519,
+            "abstentions": 12,
+            "coverage": 0.9933035714285714,
+            "width": 0.07386012638400984,
+            "wrong_assignments": 0
+          },
+          "reveal_support": {
+            "n": 3584,
+            "positive": 2534,
+            "negative": 1047,
+            "abstentions": 3,
+            "coverage": 0.9991629464285714,
+            "width": 0.018241471776039214,
+            "wrong_assignments": 0
+          }
+        },
+        "double": {
+          "separate": {
+            "n": 6720,
+            "positive": 2219,
+            "negative": 1403,
+            "abstentions": 3098,
+            "coverage": 0.5389880952380952,
+            "width": 0.9782114427548716,
+            "wrong_assignments": 0
+          },
+          "shared": {
+            "n": 6720,
+            "positive": 3587,
+            "negative": 2790,
+            "abstentions": 343,
+            "coverage": 0.9489583333333333,
+            "width": 0.08146993049579015,
+            "wrong_assignments": 0
+          },
+          "reveal_body": {
+            "n": 26880,
+            "positive": 14728,
+            "negative": 11525,
+            "abstentions": 627,
+            "coverage": 0.9766741071428572,
+            "width": 0.04496796305109784,
+            "wrong_assignments": 0
+          },
+          "reveal_support": {
+            "n": 26880,
+            "positive": 14673,
+            "negative": 11481,
+            "abstentions": 726,
+            "coverage": 0.9729910714285714,
+            "width": 0.036482943552078435,
+            "wrong_assignments": 0
+          }
+        }
+      },
+      {
+        "radius": 0.5,
+        "command": 0.5,
+        "signed": {
+          "separate": {
+            "n": 896,
+            "positive": 608,
+            "negative": 254,
+            "abstentions": 34,
+            "coverage": 0.9620535714285714,
+            "width": 0.6886167626634015,
+            "wrong_assignments": 0
+          },
+          "shared": {
+            "n": 896,
+            "positive": 628,
+            "negative": 261,
+            "abstentions": 7,
+            "coverage": 0.9921875,
+            "width": 0.12519340923959293,
+            "wrong_assignments": 0
+          },
+          "reveal_body": {
+            "n": 1792,
+            "positive": 1257,
+            "negative": 523,
+            "abstentions": 12,
+            "coverage": 0.9933035714285714,
+            "width": 0.09473558311470834,
+            "wrong_assignments": 0
+          },
+          "reveal_support": {
+            "n": 3584,
+            "positive": 2526,
+            "negative": 1052,
+            "abstentions": 6,
+            "coverage": 0.9983258928571429,
+            "width": 0.030451408729263035,
+            "wrong_assignments": 0
+          }
+        },
+        "double": {
+          "separate": {
+            "n": 6720,
+            "positive": 1911,
+            "negative": 1050,
+            "abstentions": 3759,
+            "coverage": 0.440625,
+            "width": 1.3772335253268033,
+            "wrong_assignments": 0
+          },
+          "shared": {
+            "n": 6720,
+            "positive": 3648,
+            "negative": 2683,
+            "abstentions": 389,
+            "coverage": 0.9421130952380953,
+            "width": 0.1154385332537313,
+            "wrong_assignments": 0
+          },
+          "reveal_body": {
+            "n": 26880,
+            "positive": 15006,
+            "negative": 11156,
+            "abstentions": 718,
+            "coverage": 0.9732886904761905,
+            "width": 0.05450500787695239,
+            "wrong_assignments": 0
+          },
+          "reveal_support": {
+            "n": 26880,
+            "positive": 14943,
+            "negative": 11103,
+            "abstentions": 834,
+            "coverage": 0.9689732142857143,
+            "width": 0.06090281745852606,
+            "wrong_assignments": 0
+          }
+        }
+      },
+      {
+        "radius": 1.0,
+        "command": -0.5,
+        "signed": {
+          "separate": {
+            "n": 896,
+            "positive": 571,
+            "negative": 282,
+            "abstentions": 43,
+            "coverage": 0.9520089285714286,
+            "width": 0.6806009685321429,
+            "wrong_assignments": 0
+          },
+          "shared": {
+            "n": 896,
+            "positive": 583,
+            "negative": 285,
+            "abstentions": 28,
+            "coverage": 0.96875,
+            "width": 0.3355316704405014,
+            "wrong_assignments": 0
+          },
+          "reveal_body": {
+            "n": 1792,
+            "positive": 1167,
+            "negative": 576,
+            "abstentions": 49,
+            "coverage": 0.97265625,
+            "width": 0.28235174894321086,
+            "wrong_assignments": 0
+          },
+          "reveal_support": {
+            "n": 3584,
+            "positive": 2379,
+            "negative": 1191,
+            "abstentions": 14,
+            "coverage": 0.99609375,
+            "width": 0.05317761239759346,
+            "wrong_assignments": 0
+          }
+        },
+        "double": {
+          "separate": {
+            "n": 6720,
+            "positive": 3090,
+            "negative": 1896,
+            "abstentions": 1734,
+            "coverage": 0.7419642857142857,
+            "width": 1.3612019370642863,
+            "wrong_assignments": 0
+          },
+          "shared": {
+            "n": 6720,
+            "positive": 3807,
+            "negative": 2595,
+            "abstentions": 318,
+            "coverage": 0.9526785714285714,
+            "width": 0.42608076881444645,
+            "wrong_assignments": 0
+          },
+          "reveal_body": {
+            "n": 26880,
+            "positive": 15410,
+            "negative": 10566,
+            "abstentions": 904,
+            "coverage": 0.9663690476190476,
+            "width": 0.3197023688610172,
+            "wrong_assignments": 0
+          },
+          "reveal_support": {
+            "n": 26880,
+            "positive": 15668,
+            "negative": 10852,
+            "abstentions": 360,
+            "coverage": 0.9866071428571429,
+            "width": 0.10635522479518691,
+            "wrong_assignments": 0
+          }
+        }
+      },
+      {
+        "radius": 1.0,
+        "command": 0.5,
+        "signed": {
+          "separate": {
+            "n": 896,
+            "positive": 585,
+            "negative": 279,
+            "abstentions": 32,
+            "coverage": 0.9642857142857143,
+            "width": 0.919833079899014,
+            "wrong_assignments": 0
+          },
+          "shared": {
+            "n": 896,
+            "positive": 599,
+            "negative": 283,
+            "abstentions": 14,
+            "coverage": 0.984375,
+            "width": 0.4570044859310561,
+            "wrong_assignments": 0
+          },
+          "reveal_body": {
+            "n": 1792,
+            "positive": 1202,
+            "negative": 567,
+            "abstentions": 23,
+            "coverage": 0.9871651785714286,
+            "width": 0.37997441219679956,
+            "wrong_assignments": 0
+          },
+          "reveal_support": {
+            "n": 3584,
+            "positive": 2422,
+            "negative": 1148,
+            "abstentions": 14,
+            "coverage": 0.99609375,
+            "width": 0.07699610548346454,
+            "wrong_assignments": 0
+          }
+        },
+        "double": {
+          "separate": {
+            "n": 6720,
+            "positive": 3037,
+            "negative": 1895,
+            "abstentions": 1788,
+            "coverage": 0.7339285714285714,
+            "width": 1.8396661597980277,
+            "wrong_assignments": 0
+          },
+          "shared": {
+            "n": 6720,
+            "positive": 3768,
+            "negative": 2615,
+            "abstentions": 337,
+            "coverage": 0.9498511904761905,
+            "width": 0.5541340254932264,
+            "wrong_assignments": 0
+          },
+          "reveal_body": {
+            "n": 26880,
+            "positive": 15229,
+            "negative": 10662,
+            "abstentions": 989,
+            "coverage": 0.9632068452380952,
+            "width": 0.4000939015743811,
+            "wrong_assignments": 0
+          },
+          "reveal_support": {
+            "n": 26880,
+            "positive": 15597,
+            "negative": 10985,
+            "abstentions": 298,
+            "coverage": 0.9889136904761905,
+            "width": 0.15399221096692906,
+            "wrong_assignments": 0
+          }
+        }
+      },
+      {
+        "radius": 2.0,
+        "command": -0.5,
+        "signed": {
+          "separate": {
+            "n": 896,
+            "positive": 487,
+            "negative": 387,
+            "abstentions": 22,
+            "coverage": 0.9754464285714286,
+            "width": 0.7943203758021833,
+            "wrong_assignments": 0
+          },
+          "shared": {
+            "n": 896,
+            "positive": 490,
+            "negative": 391,
+            "abstentions": 15,
+            "coverage": 0.9832589285714286,
+            "width": 0.5343127429952125,
+            "wrong_assignments": 0
+          },
+          "reveal_body": {
+            "n": 1792,
+            "positive": 982,
+            "negative": 783,
+            "abstentions": 27,
+            "coverage": 0.9849330357142857,
+            "width": 0.4563558466249816,
+            "wrong_assignments": 0
+          },
+          "reveal_support": {
+            "n": 3584,
+            "positive": 1985,
+            "negative": 1591,
+            "abstentions": 8,
+            "coverage": 0.9977678571428571,
+            "width": 0.07793975510488106,
+            "wrong_assignments": 0
+          }
+        },
+        "double": {
+          "separate": {
+            "n": 6720,
+            "positive": 3716,
+            "negative": 2142,
+            "abstentions": 862,
+            "coverage": 0.8717261904761905,
+            "width": 1.5886407516043666,
+            "wrong_assignments": 0
+          },
+          "shared": {
+            "n": 6720,
+            "positive": 4054,
+            "negative": 2488,
+            "abstentions": 178,
+            "coverage": 0.9735119047619047,
+            "width": 0.6680396904029826,
+            "wrong_assignments": 0
+          },
+          "reveal_body": {
+            "n": 26880,
+            "positive": 16312,
+            "negative": 10038,
+            "abstentions": 530,
+            "coverage": 0.9802827380952381,
+            "width": 0.5121266425584636,
+            "wrong_assignments": 0
+          },
+          "reveal_support": {
+            "n": 26880,
+            "positive": 16519,
+            "negative": 10190,
+            "abstentions": 171,
+            "coverage": 0.9936383928571428,
+            "width": 0.15587951020976212,
+            "wrong_assignments": 0
+          }
+        }
+      },
+      {
+        "radius": 2.0,
+        "command": 0.5,
+        "signed": {
+          "separate": {
+            "n": 896,
+            "positive": 493,
+            "negative": 385,
+            "abstentions": 18,
+            "coverage": 0.9799107142857143,
+            "width": 0.919667452982013,
+            "wrong_assignments": 0
+          },
+          "shared": {
+            "n": 896,
+            "positive": 495,
+            "negative": 388,
+            "abstentions": 13,
+            "coverage": 0.9854910714285714,
+            "width": 0.5920089626271022,
+            "wrong_assignments": 0
+          },
+          "reveal_body": {
+            "n": 1792,
+            "positive": 993,
+            "negative": 777,
+            "abstentions": 22,
+            "coverage": 0.9877232142857143,
+            "width": 0.49652105746166036,
+            "wrong_assignments": 0
+          },
+          "reveal_support": {
+            "n": 3584,
+            "positive": 2005,
+            "negative": 1568,
+            "abstentions": 11,
+            "coverage": 0.9969308035714286,
+            "width": 0.09546461290901721,
+            "wrong_assignments": 0
+          }
+        },
+        "double": {
+          "separate": {
+            "n": 6720,
+            "positive": 3665,
+            "negative": 2171,
+            "abstentions": 884,
+            "coverage": 0.868452380952381,
+            "width": 1.8393349059640258,
+            "wrong_assignments": 0
+          },
+          "shared": {
+            "n": 6720,
+            "positive": 4042,
+            "negative": 2497,
+            "abstentions": 181,
+            "coverage": 0.9730654761904762,
+            "width": 0.7730559194536313,
+            "wrong_assignments": 0
+          },
+          "reveal_body": {
+            "n": 26880,
+            "positive": 16240,
+            "negative": 10066,
+            "abstentions": 574,
+            "coverage": 0.9786458333333333,
+            "width": 0.5820700720467774,
+            "wrong_assignments": 0
+          },
+          "reveal_support": {
+            "n": 26880,
+            "positive": 16437,
+            "negative": 10255,
+            "abstentions": 188,
+            "coverage": 0.9930059523809524,
+            "width": 0.1909292258180344,
+            "wrong_assignments": 0
+          }
+        }
+      }
+    ]
+  },
+  "fits": [
+    {
+      "seed": 1801,
+      "degree_checks": [
+        {
+          "radius": 0.5,
+          "rmse": 0.006680419917022536,
+          "maximum": 0.041356184246900796,
+          "admissible": false
+        },
+        {
+          "radius": 1.0,
+          "rmse": 0.0739297833358679,
+          "maximum": 0.7226758289516955,
+          "admissible": false
+        },
+        {
+          "radius": 2.0,
+          "rmse": 0.7854593668981003,
+          "maximum": 4.790691688241534,
+          "admissible": false
+        }
+      ],
+      "pooled": {
+        "signed": {
+          "separate": {
+            "n": 5376,
+            "positive": 3031,
+            "negative": 2015,
+            "abstentions": 330,
+            "wrong_assignments": 0,
+            "coverage": 0.9386160714285714,
+            "width": 0.9396617497104847
+          },
+          "shared": {
+            "n": 5376,
+            "positive": 3137,
+            "negative": 2130,
+            "abstentions": 109,
+            "wrong_assignments": 0,
+            "coverage": 0.9797247023809523,
+            "width": 0.43730480741780864
+          },
+          "reveal_body": {
+            "n": 10752,
+            "positive": 6296,
+            "negative": 4283,
+            "abstentions": 173,
+            "wrong_assignments": 0,
+            "coverage": 0.9839099702380952,
+            "width": 0.3385393557241204
+          },
+          "reveal_support": {
+            "n": 21504,
+            "positive": 12711,
+            "negative": 8701,
+            "abstentions": 92,
+            "wrong_assignments": 0,
+            "coverage": 0.9957217261904762,
+            "width": 0.09873071643076749
+          }
+        },
+        "double": {
+          "separate": {
+            "n": 40320,
+            "positive": 11020,
+            "negative": 16580,
+            "abstentions": 12720,
+            "wrong_assignments": 0,
+            "coverage": 0.6845238095238095,
+            "width": 1.8793234994209695
+          },
+          "shared": {
+            "n": 40320,
+            "positive": 16411,
+            "negative": 22038,
+            "abstentions": 1871,
+            "wrong_assignments": 0,
+            "coverage": 0.9535962301587302,
+            "width": 0.5636945757507951
+          },
+          "reveal_body": {
+            "n": 161280,
+            "positive": 66983,
+            "negative": 89397,
+            "abstentions": 4900,
+            "wrong_assignments": 0,
+            "coverage": 0.9696180555555556,
+            "width": 0.3661223272145264
+          },
+          "reveal_support": {
+            "n": 161280,
+            "positive": 68118,
+            "negative": 90487,
+            "abstentions": 2675,
+            "wrong_assignments": 0,
+            "coverage": 0.9834139384920635,
+            "width": 0.19746143286153495
+          }
+        }
+      },
+      "cells": [
+        {
+          "radius": 0.5,
+          "command": -0.5,
+          "signed": {
+            "separate": {
+              "n": 896,
+              "positive": 542,
+              "negative": 316,
+              "abstentions": 38,
+              "coverage": 0.9575892857142857,
+              "width": 0.348926107990973,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 896,
+              "positive": 561,
+              "negative": 325,
+              "abstentions": 10,
+              "coverage": 0.9888392857142857,
+              "width": 0.10513971976672594,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 1792,
+              "positive": 1123,
+              "negative": 650,
+              "abstentions": 19,
+              "coverage": 0.9893973214285714,
+              "width": 0.09570705919122033,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 3584,
+              "positive": 2267,
+              "negative": 1314,
+              "abstentions": 3,
+              "coverage": 0.9991629464285714,
+              "width": 0.009434089497994827,
+              "wrong_assignments": 0
+            }
+          },
+          "double": {
+            "separate": {
+              "n": 6720,
+              "positive": 1562,
+              "negative": 2313,
+              "abstentions": 2845,
+              "coverage": 0.5766369047619048,
+              "width": 0.697852215981946,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 6720,
+              "positive": 2778,
+              "negative": 3669,
+              "abstentions": 273,
+              "coverage": 0.959375,
+              "width": 0.07559078017960712,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 26880,
+              "positive": 11315,
+              "negative": 14856,
+              "abstentions": 709,
+              "coverage": 0.9736235119047619,
+              "width": 0.05671362687065299,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 26880,
+              "positive": 11466,
+              "negative": 15007,
+              "abstentions": 407,
+              "coverage": 0.9848586309523809,
+              "width": 0.018868178995989658,
+              "wrong_assignments": 0
+            }
+          }
+        },
+        {
+          "radius": 0.5,
+          "command": 0.5,
+          "signed": {
+            "separate": {
+              "n": 896,
+              "positive": 535,
+              "negative": 319,
+              "abstentions": 42,
+              "coverage": 0.953125,
+              "width": 0.4848025546618119,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 896,
+              "positive": 561,
+              "negative": 333,
+              "abstentions": 2,
+              "coverage": 0.9977678571428571,
+              "width": 0.1390659264935325,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 1792,
+              "positive": 1122,
+              "negative": 666,
+              "abstentions": 4,
+              "coverage": 0.9977678571428571,
+              "width": 0.1227938534528964,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 3584,
+              "positive": 2249,
+              "negative": 1335,
+              "abstentions": 0,
+              "coverage": 1.0,
+              "width": 0.016265457894546437,
+              "wrong_assignments": 0
+            }
+          },
+          "double": {
+            "separate": {
+              "n": 6720,
+              "positive": 1288,
+              "negative": 1986,
+              "abstentions": 3446,
+              "coverage": 0.48720238095238094,
+              "width": 0.9696051093236238,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 6720,
+              "positive": 2673,
+              "negative": 3633,
+              "abstentions": 414,
+              "coverage": 0.9383928571428571,
+              "width": 0.1011607882010705,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 26880,
+              "positive": 10939,
+              "negative": 14794,
+              "abstentions": 1147,
+              "coverage": 0.957328869047619,
+              "width": 0.06861640411766966,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 26880,
+              "positive": 11262,
+              "negative": 15072,
+              "abstentions": 546,
+              "coverage": 0.9796875,
+              "width": 0.032530915789092875,
+              "wrong_assignments": 0
+            }
+          }
+        },
+        {
+          "radius": 1.0,
+          "command": -0.5,
+          "signed": {
+            "separate": {
+              "n": 896,
+              "positive": 532,
+              "negative": 309,
+              "abstentions": 55,
+              "coverage": 0.9386160714285714,
+              "width": 0.6872978339088601,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 896,
+              "positive": 555,
+              "negative": 322,
+              "abstentions": 19,
+              "coverage": 0.9787946428571429,
+              "width": 0.2663645737565671,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 1792,
+              "positive": 1115,
+              "negative": 648,
+              "abstentions": 29,
+              "coverage": 0.9838169642857143,
+              "width": 0.20300070494576175,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 3584,
+              "positive": 2252,
+              "negative": 1313,
+              "abstentions": 19,
+              "coverage": 0.9946986607142857,
+              "width": 0.06335849018723659,
+              "wrong_assignments": 0
+            }
+          },
+          "double": {
+            "separate": {
+              "n": 6720,
+              "positive": 1847,
+              "negative": 2968,
+              "abstentions": 1905,
+              "coverage": 0.7165178571428571,
+              "width": 1.3745956678177202,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 6720,
+              "positive": 2670,
+              "negative": 3759,
+              "abstentions": 291,
+              "coverage": 0.9566964285714286,
+              "width": 0.3574297239071781,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 26880,
+              "positive": 10912,
+              "negative": 15260,
+              "abstentions": 708,
+              "coverage": 0.9736607142857143,
+              "width": 0.2306608777762698,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 26880,
+              "positive": 11029,
+              "negative": 15410,
+              "abstentions": 441,
+              "coverage": 0.98359375,
+              "width": 0.12671698037447318,
+              "wrong_assignments": 0
+            }
+          }
+        },
+        {
+          "radius": 1.0,
+          "command": 0.5,
+          "signed": {
+            "separate": {
+              "n": 896,
+              "positive": 500,
+              "negative": 304,
+              "abstentions": 92,
+              "coverage": 0.8973214285714286,
+              "width": 0.9330922842933429,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 896,
+              "positive": 525,
+              "negative": 346,
+              "abstentions": 25,
+              "coverage": 0.9720982142857143,
+              "width": 0.3697850422950279,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 1792,
+              "positive": 1055,
+              "negative": 698,
+              "abstentions": 39,
+              "coverage": 0.9782366071428571,
+              "width": 0.2775161735930429,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 3584,
+              "positive": 2135,
+              "negative": 1428,
+              "abstentions": 21,
+              "coverage": 0.994140625,
+              "width": 0.09223986614758832,
+              "wrong_assignments": 0
+            }
+          },
+          "double": {
+            "separate": {
+              "n": 6720,
+              "positive": 1921,
+              "negative": 2906,
+              "abstentions": 1893,
+              "coverage": 0.7183035714285714,
+              "width": 1.866184568586686,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 6720,
+              "positive": 2750,
+              "negative": 3636,
+              "abstentions": 334,
+              "coverage": 0.950297619047619,
+              "width": 0.47496487150929273,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 26880,
+              "positive": 11187,
+              "negative": 14737,
+              "abstentions": 956,
+              "coverage": 0.9644345238095238,
+              "width": 0.29043690711741643,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 26880,
+              "positive": 11478,
+              "negative": 14989,
+              "abstentions": 413,
+              "coverage": 0.9846354166666667,
+              "width": 0.18447973229517667,
+              "wrong_assignments": 0
+            }
+          }
+        },
+        {
+          "radius": 2.0,
+          "command": -0.5,
+          "signed": {
+            "separate": {
+              "n": 896,
+              "positive": 468,
+              "negative": 377,
+              "abstentions": 51,
+              "coverage": 0.9430803571428571,
+              "width": 1.455844788018414,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 896,
+              "positive": 475,
+              "negative": 391,
+              "abstentions": 30,
+              "coverage": 0.9665178571428571,
+              "width": 0.8208997049731428,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 1792,
+              "positive": 955,
+              "negative": 788,
+              "abstentions": 49,
+              "coverage": 0.97265625,
+              "width": 0.6377253521800351,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 3584,
+              "positive": 1938,
+              "negative": 1622,
+              "abstentions": 24,
+              "coverage": 0.9933035714285714,
+              "width": 0.18312784094521523,
+              "wrong_assignments": 0
+            }
+          },
+          "double": {
+            "separate": {
+              "n": 6720,
+              "positive": 2160,
+              "negative": 3238,
+              "abstentions": 1322,
+              "coverage": 0.8032738095238096,
+              "width": 2.911689576036828,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 6720,
+              "positive": 2729,
+              "negative": 3709,
+              "abstentions": 282,
+              "coverage": 0.9580357142857143,
+              "width": 1.0926160887076672,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 26880,
+              "positive": 11181,
+              "negative": 15040,
+              "abstentions": 659,
+              "coverage": 0.975483630952381,
+              "width": 0.7261435845797828,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 26880,
+              "positive": 11272,
+              "negative": 15145,
+              "abstentions": 463,
+              "coverage": 0.9827752976190476,
+              "width": 0.3662556818904304,
+              "wrong_assignments": 0
+            }
+          }
+        },
+        {
+          "radius": 2.0,
+          "command": 0.5,
+          "signed": {
+            "separate": {
+              "n": 896,
+              "positive": 454,
+              "negative": 390,
+              "abstentions": 52,
+              "coverage": 0.9419642857142857,
+              "width": 1.7280069293895066,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 896,
+              "positive": 460,
+              "negative": 413,
+              "abstentions": 23,
+              "coverage": 0.9743303571428571,
+              "width": 0.9225738772218554,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 1792,
+              "positive": 926,
+              "negative": 833,
+              "abstentions": 33,
+              "coverage": 0.9815848214285714,
+              "width": 0.6944929909817658,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 3584,
+              "positive": 1870,
+              "negative": 1689,
+              "abstentions": 25,
+              "coverage": 0.9930245535714286,
+              "width": 0.22795855391202352,
+              "wrong_assignments": 0
+            }
+          },
+          "double": {
+            "separate": {
+              "n": 6720,
+              "positive": 2242,
+              "negative": 3169,
+              "abstentions": 1309,
+              "coverage": 0.8052083333333333,
+              "width": 3.456013858779013,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 6720,
+              "positive": 2811,
+              "negative": 3632,
+              "abstentions": 277,
+              "coverage": 0.9587797619047619,
+              "width": 1.2804052019999548,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 26880,
+              "positive": 11449,
+              "negative": 14710,
+              "abstentions": 721,
+              "coverage": 0.9731770833333333,
+              "width": 0.8241625628253669,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 26880,
+              "positive": 11611,
+              "negative": 14864,
+              "abstentions": 405,
+              "coverage": 0.9849330357142857,
+              "width": 0.45591710782404704,
+              "wrong_assignments": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1802,
+      "degree_checks": [
+        {
+          "radius": 0.5,
+          "rmse": 0.004572832545930546,
+          "maximum": 0.0230142945859253,
+          "admissible": false
+        },
+        {
+          "radius": 1.0,
+          "rmse": 0.0588836910801206,
+          "maximum": 0.24331596815785161,
+          "admissible": false
+        },
+        {
+          "radius": 2.0,
+          "rmse": 0.4343385518318415,
+          "maximum": 2.007919788987948,
+          "admissible": false
+        }
+      ],
+      "pooled": {
+        "signed": {
+          "separate": {
+            "n": 5376,
+            "positive": 3030,
+            "negative": 1743,
+            "abstentions": 603,
+            "wrong_assignments": 0,
+            "coverage": 0.8878348214285714,
+            "width": 1.8180696991265752
+          },
+          "shared": {
+            "n": 5376,
+            "positive": 3221,
+            "negative": 1962,
+            "abstentions": 193,
+            "wrong_assignments": 0,
+            "coverage": 0.9640997023809523,
+            "width": 0.8140826799627936
+          },
+          "reveal_body": {
+            "n": 10752,
+            "positive": 6505,
+            "negative": 3997,
+            "abstentions": 250,
+            "wrong_assignments": 0,
+            "coverage": 0.9767485119047619,
+            "width": 0.43682667217596627
+          },
+          "reveal_support": {
+            "n": 21504,
+            "positive": 13116,
+            "negative": 8104,
+            "abstentions": 284,
+            "wrong_assignments": 0,
+            "coverage": 0.9867931547619048,
+            "width": 0.37723844486886093
+          }
+        },
+        "double": {
+          "separate": {
+            "n": 40320,
+            "positive": 7772,
+            "negative": 13527,
+            "abstentions": 19021,
+            "wrong_assignments": 0,
+            "coverage": 0.5282490079365079,
+            "width": 3.63613939825315
+          },
+          "shared": {
+            "n": 40320,
+            "positive": 15602,
+            "negative": 20865,
+            "abstentions": 3853,
+            "wrong_assignments": 0,
+            "coverage": 0.9044394841269842,
+            "width": 0.8811449838344387
+          },
+          "reveal_body": {
+            "n": 161280,
+            "positive": 69091,
+            "negative": 90174,
+            "abstentions": 2015,
+            "wrong_assignments": 0,
+            "coverage": 0.9875062003968254,
+            "width": 0.12640816868110785
+          },
+          "reveal_support": {
+            "n": 161280,
+            "positive": 63308,
+            "negative": 84476,
+            "abstentions": 13496,
+            "wrong_assignments": 0,
+            "coverage": 0.9163194444444445,
+            "width": 0.7544768897377219
+          }
+        }
+      },
+      "cells": [
+        {
+          "radius": 0.5,
+          "command": -0.5,
+          "signed": {
+            "separate": {
+              "n": 896,
+              "positive": 517,
+              "negative": 268,
+              "abstentions": 111,
+              "coverage": 0.8761160714285714,
+              "width": 0.9791758021402825,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 896,
+              "positive": 571,
+              "negative": 316,
+              "abstentions": 9,
+              "coverage": 0.9899553571428571,
+              "width": 0.26826517788950194,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 1792,
+              "positive": 1143,
+              "negative": 632,
+              "abstentions": 17,
+              "coverage": 0.9905133928571429,
+              "width": 0.21804129576766323,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 3584,
+              "positive": 2299,
+              "negative": 1282,
+              "abstentions": 3,
+              "coverage": 0.9991629464285714,
+              "width": 0.050221931888515946,
+              "wrong_assignments": 0
+            }
+          },
+          "double": {
+            "separate": {
+              "n": 6720,
+              "positive": 738,
+              "negative": 1394,
+              "abstentions": 4588,
+              "coverage": 0.31726190476190474,
+              "width": 1.958351604280565,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 6720,
+              "positive": 2745,
+              "negative": 3409,
+              "abstentions": 566,
+              "coverage": 0.9157738095238095,
+              "width": 0.11390740904777179,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 26880,
+              "positive": 11932,
+              "negative": 14685,
+              "abstentions": 263,
+              "coverage": 0.9902157738095239,
+              "width": 0.013437801944548265,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 26880,
+              "positive": 11095,
+              "negative": 13773,
+              "abstentions": 2012,
+              "coverage": 0.9251488095238095,
+              "width": 0.10044386377703189,
+              "wrong_assignments": 0
+            }
+          }
+        },
+        {
+          "radius": 0.5,
+          "command": 0.5,
+          "signed": {
+            "separate": {
+              "n": 896,
+              "positive": 532,
+              "negative": 296,
+              "abstentions": 68,
+              "coverage": 0.9241071428571429,
+              "width": 1.4007939843361754,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 896,
+              "positive": 560,
+              "negative": 330,
+              "abstentions": 6,
+              "coverage": 0.9933035714285714,
+              "width": 0.4035727853725875,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 1792,
+              "positive": 1120,
+              "negative": 660,
+              "abstentions": 12,
+              "coverage": 0.9933035714285714,
+              "width": 0.31517332163313,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 3584,
+              "positive": 2246,
+              "negative": 1338,
+              "abstentions": 0,
+              "coverage": 1.0,
+              "width": 0.08839472247671425,
+              "wrong_assignments": 0
+            }
+          },
+          "double": {
+            "separate": {
+              "n": 6720,
+              "positive": 699,
+              "negative": 1444,
+              "abstentions": 4577,
+              "coverage": 0.3188988095238095,
+              "width": 2.8015879686723513,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 6720,
+              "positive": 2653,
+              "negative": 3364,
+              "abstentions": 703,
+              "coverage": 0.8953869047619047,
+              "width": 0.19786840600128852,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 26880,
+              "positive": 11800,
+              "negative": 14764,
+              "abstentions": 316,
+              "coverage": 0.9882440476190476,
+              "width": 0.021042892096223082,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 26880,
+              "positive": 10733,
+              "negative": 13628,
+              "abstentions": 2519,
+              "coverage": 0.9062872023809524,
+              "width": 0.17678944495342852,
+              "wrong_assignments": 0
+            }
+          }
+        },
+        {
+          "radius": 1.0,
+          "command": -0.5,
+          "signed": {
+            "separate": {
+              "n": 896,
+              "positive": 522,
+              "negative": 258,
+              "abstentions": 116,
+              "coverage": 0.8705357142857143,
+              "width": 1.5600270494781139,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 896,
+              "positive": 560,
+              "negative": 300,
+              "abstentions": 36,
+              "coverage": 0.9598214285714286,
+              "width": 0.589750197992611,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 1792,
+              "positive": 1128,
+              "negative": 613,
+              "abstentions": 51,
+              "coverage": 0.9715401785714286,
+              "width": 0.36378287295153783,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 3584,
+              "positive": 2277,
+              "negative": 1252,
+              "abstentions": 55,
+              "coverage": 0.9846540178571429,
+              "width": 0.22595445481083537,
+              "wrong_assignments": 0
+            }
+          },
+          "double": {
+            "separate": {
+              "n": 6720,
+              "positive": 1338,
+              "negative": 2438,
+              "abstentions": 2944,
+              "coverage": 0.5619047619047619,
+              "width": 3.1200540989562278,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 6720,
+              "positive": 2544,
+              "negative": 3570,
+              "abstentions": 606,
+              "coverage": 0.9098214285714286,
+              "width": 0.5082285025397645,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 26880,
+              "positive": 11229,
+              "negative": 15307,
+              "abstentions": 344,
+              "coverage": 0.987202380952381,
+              "width": 0.05617514754468866,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 26880,
+              "positive": 10327,
+              "negative": 14445,
+              "abstentions": 2108,
+              "coverage": 0.921577380952381,
+              "width": 0.45190890962167074,
+              "wrong_assignments": 0
+            }
+          }
+        },
+        {
+          "radius": 1.0,
+          "command": 0.5,
+          "signed": {
+            "separate": {
+              "n": 896,
+              "positive": 522,
+              "negative": 276,
+              "abstentions": 98,
+              "coverage": 0.890625,
+              "width": 2.147902811095978,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 896,
+              "positive": 546,
+              "negative": 311,
+              "abstentions": 39,
+              "coverage": 0.9564732142857143,
+              "width": 0.9267427333841353,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 1792,
+              "positive": 1099,
+              "negative": 634,
+              "abstentions": 59,
+              "coverage": 0.9670758928571429,
+              "width": 0.536674532179661,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 3584,
+              "positive": 2239,
+              "negative": 1311,
+              "abstentions": 34,
+              "coverage": 0.9905133928571429,
+              "width": 0.3900605276266546,
+              "wrong_assignments": 0
+            }
+          },
+          "double": {
+            "separate": {
+              "n": 6720,
+              "positive": 1265,
+              "negative": 2467,
+              "abstentions": 2988,
+              "coverage": 0.5553571428571429,
+              "width": 4.295805622191957,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 6720,
+              "positive": 2563,
+              "negative": 3569,
+              "abstentions": 588,
+              "coverage": 0.9125,
+              "width": 0.8668941156434615,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 26880,
+              "positive": 11292,
+              "negative": 15264,
+              "abstentions": 324,
+              "coverage": 0.9879464285714286,
+              "width": 0.0865245838135614,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 26880,
+              "positive": 10409,
+              "negative": 14439,
+              "abstentions": 2032,
+              "coverage": 0.924404761904762,
+              "width": 0.7801210552533092,
+              "wrong_assignments": 0
+            }
+          }
+        },
+        {
+          "radius": 2.0,
+          "command": -0.5,
+          "signed": {
+            "separate": {
+              "n": 896,
+              "positive": 476,
+              "negative": 313,
+              "abstentions": 107,
+              "coverage": 0.8805803571428571,
+              "width": 2.087811371519343,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 896,
+              "positive": 491,
+              "negative": 346,
+              "abstentions": 59,
+              "coverage": 0.9341517857142857,
+              "width": 1.1702469776993287,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 1792,
+              "positive": 1013,
+              "negative": 721,
+              "abstentions": 58,
+              "coverage": 0.9676339285714286,
+              "width": 0.4968563328205987,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 3584,
+              "positive": 2034,
+              "negative": 1435,
+              "abstentions": 115,
+              "coverage": 0.9679129464285714,
+              "width": 0.6733417664671126,
+              "wrong_assignments": 0
+            }
+          },
+          "double": {
+            "separate": {
+              "n": 6720,
+              "positive": 1901,
+              "negative": 2963,
+              "abstentions": 1856,
+              "coverage": 0.7238095238095238,
+              "width": 4.175622743038686,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 6720,
+              "positive": 2518,
+              "negative": 3502,
+              "abstentions": 700,
+              "coverage": 0.8958333333333334,
+              "width": 1.5857236215577386,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 26880,
+              "positive": 11334,
+              "negative": 15177,
+              "abstentions": 369,
+              "coverage": 0.9862723214285715,
+              "width": 0.2385595528381251,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 26880,
+              "positive": 10251,
+              "negative": 14171,
+              "abstentions": 2458,
+              "coverage": 0.9085565476190476,
+              "width": 1.346683532934225,
+              "wrong_assignments": 0
+            }
+          }
+        },
+        {
+          "radius": 2.0,
+          "command": 0.5,
+          "signed": {
+            "separate": {
+              "n": 896,
+              "positive": 461,
+              "negative": 332,
+              "abstentions": 103,
+              "coverage": 0.8850446428571429,
+              "width": 2.7327071761895567,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 896,
+              "positive": 493,
+              "negative": 359,
+              "abstentions": 44,
+              "coverage": 0.9508928571428571,
+              "width": 1.525918207438598,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 1792,
+              "positive": 1002,
+              "negative": 737,
+              "abstentions": 53,
+              "coverage": 0.9704241071428571,
+              "width": 0.690431677703207,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 3584,
+              "positive": 2021,
+              "negative": 1486,
+              "abstentions": 77,
+              "coverage": 0.978515625,
+              "width": 0.8354572659433327,
+              "wrong_assignments": 0
+            }
+          },
+          "double": {
+            "separate": {
+              "n": 6720,
+              "positive": 1831,
+              "negative": 2821,
+              "abstentions": 2068,
+              "coverage": 0.6922619047619047,
+              "width": 5.465414352379113,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 6720,
+              "positive": 2579,
+              "negative": 3451,
+              "abstentions": 690,
+              "coverage": 0.8973214285714286,
+              "width": 2.014247848216607,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 26880,
+              "positive": 11504,
+              "negative": 14977,
+              "abstentions": 399,
+              "coverage": 0.98515625,
+              "width": 0.3427090338495005,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 26880,
+              "positive": 10493,
+              "negative": 14020,
+              "abstentions": 2367,
+              "coverage": 0.9119419642857143,
+              "width": 1.6709145318866656,
+              "wrong_assignments": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1803,
+      "degree_checks": [
+        {
+          "radius": 0.5,
+          "rmse": 0.001931843955174957,
+          "maximum": 0.005860308457311447,
+          "admissible": false
+        },
+        {
+          "radius": 1.0,
+          "rmse": 0.06619029108801096,
+          "maximum": 0.3374967167257301,
+          "admissible": false
+        },
+        {
+          "radius": 2.0,
+          "rmse": 0.5207891243155196,
+          "maximum": 1.9225935134094545,
+          "admissible": false
+        }
+      ],
+      "pooled": {
+        "signed": {
+          "separate": {
+            "n": 5376,
+            "positive": 2858,
+            "negative": 1703,
+            "abstentions": 815,
+            "wrong_assignments": 0,
+            "coverage": 0.8484002976190477,
+            "width": 2.253134373893324
+          },
+          "shared": {
+            "n": 5376,
+            "positive": 3101,
+            "negative": 1966,
+            "abstentions": 309,
+            "wrong_assignments": 0,
+            "coverage": 0.9425223214285714,
+            "width": 1.1934516233188734
+          },
+          "reveal_body": {
+            "n": 10752,
+            "positive": 6311,
+            "negative": 4013,
+            "abstentions": 428,
+            "wrong_assignments": 0,
+            "coverage": 0.9601934523809523,
+            "width": 0.6494092061698487
+          },
+          "reveal_support": {
+            "n": 21504,
+            "positive": 12906,
+            "negative": 8193,
+            "abstentions": 405,
+            "wrong_assignments": 0,
+            "coverage": 0.9811662946428571,
+            "width": 0.5438535924357168
+          }
+        },
+        "double": {
+          "separate": {
+            "n": 40320,
+            "positive": 6042,
+            "negative": 13878,
+            "abstentions": 20400,
+            "wrong_assignments": 0,
+            "coverage": 0.49404761904761907,
+            "width": 4.506268747786648
+          },
+          "shared": {
+            "n": 40320,
+            "positive": 12905,
+            "negative": 21292,
+            "abstentions": 6123,
+            "wrong_assignments": 0,
+            "coverage": 0.848139880952381,
+            "width": 1.7487837096810435
+          },
+          "reveal_body": {
+            "n": 161280,
+            "positive": 58988,
+            "negative": 92089,
+            "abstentions": 10203,
+            "wrong_assignments": 0,
+            "coverage": 0.9367373511904762,
+            "width": 0.6575336531619095
+          },
+          "reveal_support": {
+            "n": 161280,
+            "positive": 56395,
+            "negative": 90367,
+            "abstentions": 14518,
+            "wrong_assignments": 0,
+            "coverage": 0.9099826388888889,
+            "width": 1.0877071848714335
+          }
+        }
+      },
+      "cells": [
+        {
+          "radius": 0.5,
+          "command": -0.5,
+          "signed": {
+            "separate": {
+              "n": 896,
+              "positive": 528,
+              "negative": 251,
+              "abstentions": 117,
+              "coverage": 0.8694196428571429,
+              "width": 0.9294346925840253,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 896,
+              "positive": 574,
+              "negative": 292,
+              "abstentions": 30,
+              "coverage": 0.9665178571428571,
+              "width": 0.25641899447553784,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 1792,
+              "positive": 1152,
+              "negative": 586,
+              "abstentions": 54,
+              "coverage": 0.9698660714285714,
+              "width": 0.219825058601057,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 3584,
+              "positive": 2364,
+              "negative": 1208,
+              "abstentions": 12,
+              "coverage": 0.9966517857142857,
+              "width": 0.03650926738258077,
+              "wrong_assignments": 0
+            }
+          },
+          "double": {
+            "separate": {
+              "n": 6720,
+              "positive": 655,
+              "negative": 1456,
+              "abstentions": 4609,
+              "coverage": 0.31413690476190476,
+              "width": 1.858869385168051,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 6720,
+              "positive": 2333,
+              "negative": 3392,
+              "abstentions": 995,
+              "coverage": 0.8519345238095238,
+              "width": 0.1682289069899857,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 26880,
+              "positive": 10382,
+              "negative": 14678,
+              "abstentions": 1820,
+              "coverage": 0.9322916666666666,
+              "width": 0.09480990530076754,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 26880,
+              "positive": 10168,
+              "negative": 14523,
+              "abstentions": 2189,
+              "coverage": 0.9185639880952381,
+              "width": 0.07301853476516154,
+              "wrong_assignments": 0
+            }
+          }
+        },
+        {
+          "radius": 0.5,
+          "command": 0.5,
+          "signed": {
+            "separate": {
+              "n": 896,
+              "positive": 532,
+              "negative": 260,
+              "abstentions": 104,
+              "coverage": 0.8839285714285714,
+              "width": 1.2287900471615905,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 896,
+              "positive": 578,
+              "negative": 292,
+              "abstentions": 26,
+              "coverage": 0.9709821428571429,
+              "width": 0.33286870155457404,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 1792,
+              "positive": 1156,
+              "negative": 584,
+              "abstentions": 52,
+              "coverage": 0.9709821428571429,
+              "width": 0.2604157107490076,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 3584,
+              "positive": 2364,
+              "negative": 1214,
+              "abstentions": 6,
+              "coverage": 0.9983258928571429,
+              "width": 0.0723920751621722,
+              "wrong_assignments": 0
+            }
+          },
+          "double": {
+            "separate": {
+              "n": 6720,
+              "positive": 688,
+              "negative": 1597,
+              "abstentions": 4435,
+              "coverage": 0.3400297619047619,
+              "width": 2.457580094323181,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 6720,
+              "positive": 2193,
+              "negative": 3518,
+              "abstentions": 1009,
+              "coverage": 0.8498511904761905,
+              "width": 0.2963196715283119,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 26880,
+              "positive": 9855,
+              "negative": 15093,
+              "abstentions": 1932,
+              "coverage": 0.928125,
+              "width": 0.15104129073628864,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 26880,
+              "positive": 9685,
+              "negative": 15001,
+              "abstentions": 2194,
+              "coverage": 0.9183779761904762,
+              "width": 0.1447841503243444,
+              "wrong_assignments": 0
+            }
+          }
+        },
+        {
+          "radius": 1.0,
+          "command": -0.5,
+          "signed": {
+            "separate": {
+              "n": 896,
+              "positive": 517,
+              "negative": 245,
+              "abstentions": 134,
+              "coverage": 0.8504464285714286,
+              "width": 1.6282805644947536,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 896,
+              "positive": 546,
+              "negative": 306,
+              "abstentions": 44,
+              "coverage": 0.9508928571428571,
+              "width": 0.706466604399382,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 1792,
+              "positive": 1104,
+              "negative": 622,
+              "abstentions": 66,
+              "coverage": 0.9631696428571429,
+              "width": 0.4504300131801705,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 3584,
+              "positive": 2261,
+              "negative": 1267,
+              "abstentions": 56,
+              "coverage": 0.984375,
+              "width": 0.25595089612813193,
+              "wrong_assignments": 0
+            }
+          },
+          "double": {
+            "separate": {
+              "n": 6720,
+              "positive": 1073,
+              "negative": 2527,
+              "abstentions": 3120,
+              "coverage": 0.5357142857142857,
+              "width": 3.256561128989507,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 6720,
+              "positive": 2140,
+              "negative": 3622,
+              "abstentions": 958,
+              "coverage": 0.8574404761904761,
+              "width": 0.9657850098172363,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 26880,
+              "positive": 9662,
+              "negative": 15488,
+              "abstentions": 1730,
+              "coverage": 0.9356398809523809,
+              "width": 0.45211568827436055,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 26880,
+              "positive": 9333,
+              "negative": 15386,
+              "abstentions": 2161,
+              "coverage": 0.9196056547619048,
+              "width": 0.5119017922562639,
+              "wrong_assignments": 0
+            }
+          }
+        },
+        {
+          "radius": 1.0,
+          "command": 0.5,
+          "signed": {
+            "separate": {
+              "n": 896,
+              "positive": 506,
+              "negative": 282,
+              "abstentions": 108,
+              "coverage": 0.8794642857142857,
+              "width": 2.2222239679581346,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 896,
+              "positive": 542,
+              "negative": 312,
+              "abstentions": 42,
+              "coverage": 0.953125,
+              "width": 1.0565092389933881,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 1792,
+              "positive": 1099,
+              "negative": 634,
+              "abstentions": 59,
+              "coverage": 0.9670758928571429,
+              "width": 0.5848724703153104,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 3584,
+              "positive": 2234,
+              "negative": 1291,
+              "abstentions": 59,
+              "coverage": 0.9835379464285714,
+              "width": 0.47135008795508837,
+              "wrong_assignments": 0
+            }
+          },
+          "double": {
+            "separate": {
+              "n": 6720,
+              "positive": 1062,
+              "negative": 2582,
+              "abstentions": 3076,
+              "coverage": 0.5422619047619047,
+              "width": 4.444447935916269,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 6720,
+              "positive": 2133,
+              "negative": 3680,
+              "abstentions": 907,
+              "coverage": 0.8650297619047619,
+              "width": 1.6562153765458605,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 26880,
+              "positive": 9689,
+              "negative": 15773,
+              "abstentions": 1418,
+              "coverage": 0.9472470238095239,
+              "width": 0.7104841832366721,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 26880,
+              "positive": 9168,
+              "negative": 15508,
+              "abstentions": 2204,
+              "coverage": 0.9180059523809524,
+              "width": 0.9427001759101767,
+              "wrong_assignments": 0
+            }
+          }
+        },
+        {
+          "radius": 2.0,
+          "command": -0.5,
+          "signed": {
+            "separate": {
+              "n": 896,
+              "positive": 391,
+              "negative": 337,
+              "abstentions": 168,
+              "coverage": 0.8125,
+              "width": 3.3283265892595972,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 896,
+              "positive": 438,
+              "negative": 381,
+              "abstentions": 77,
+              "coverage": 0.9140625,
+              "width": 2.1503695102922764,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 1792,
+              "positive": 913,
+              "negative": 789,
+              "abstentions": 90,
+              "coverage": 0.9497767857142857,
+              "width": 1.060350854546918,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 3584,
+              "positive": 1868,
+              "negative": 1596,
+              "abstentions": 120,
+              "coverage": 0.9665178571428571,
+              "width": 1.0904339022555125,
+              "wrong_assignments": 0
+            }
+          },
+          "double": {
+            "separate": {
+              "n": 6720,
+              "positive": 1360,
+              "negative": 2864,
+              "abstentions": 2496,
+              "coverage": 0.6285714285714286,
+              "width": 6.6566531785191945,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 6720,
+              "positive": 2040,
+              "negative": 3518,
+              "abstentions": 1162,
+              "coverage": 0.8270833333333333,
+              "width": 3.3041469239934442,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 26880,
+              "positive": 9722,
+              "negative": 15537,
+              "abstentions": 1621,
+              "coverage": 0.9396949404761905,
+              "width": 1.1165737333482966,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 26880,
+              "positive": 8927,
+              "negative": 14864,
+              "abstentions": 3089,
+              "coverage": 0.8850818452380952,
+              "width": 2.180867804511025,
+              "wrong_assignments": 0
+            }
+          }
+        },
+        {
+          "radius": 2.0,
+          "command": 0.5,
+          "signed": {
+            "separate": {
+              "n": 896,
+              "positive": 384,
+              "negative": 328,
+              "abstentions": 184,
+              "coverage": 0.7946428571428571,
+              "width": 4.181750381901844,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 896,
+              "positive": 423,
+              "negative": 383,
+              "abstentions": 90,
+              "coverage": 0.8995535714285714,
+              "width": 2.6580766901980826,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 1792,
+              "positive": 887,
+              "negative": 798,
+              "abstentions": 107,
+              "coverage": 0.9402901785714286,
+              "width": 1.320561129626628,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 3584,
+              "positive": 1815,
+              "negative": 1617,
+              "abstentions": 152,
+              "coverage": 0.9575892857142857,
+              "width": 1.336485325730815,
+              "wrong_assignments": 0
+            }
+          },
+          "double": {
+            "separate": {
+              "n": 6720,
+              "positive": 1204,
+              "negative": 2852,
+              "abstentions": 2664,
+              "coverage": 0.6035714285714285,
+              "width": 8.363500763803687,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 6720,
+              "positive": 2066,
+              "negative": 3562,
+              "abstentions": 1092,
+              "coverage": 0.8375,
+              "width": 4.1020063692114235,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 26880,
+              "positive": 9678,
+              "negative": 15520,
+              "abstentions": 1682,
+              "coverage": 0.9374255952380952,
+              "width": 1.420177118075071,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 26880,
+              "positive": 9114,
+              "negative": 15085,
+              "abstentions": 2681,
+              "coverage": 0.9002604166666667,
+              "width": 2.67297065146163,
+              "wrong_assignments": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1804,
+      "degree_checks": [
+        {
+          "radius": 0.5,
+          "rmse": 0.008022473084499951,
+          "maximum": 0.04306322399431295,
+          "admissible": false
+        },
+        {
+          "radius": 1.0,
+          "rmse": 0.07809636114773322,
+          "maximum": 0.42227682418696766,
+          "admissible": false
+        },
+        {
+          "radius": 2.0,
+          "rmse": 0.4427138440680423,
+          "maximum": 1.9746916649832644,
+          "admissible": false
+        }
+      ],
+      "pooled": {
+        "signed": {
+          "separate": {
+            "n": 5376,
+            "positive": 3052,
+            "negative": 2023,
+            "abstentions": 301,
+            "wrong_assignments": 0,
+            "coverage": 0.9440104166666666,
+            "width": 1.1593561217483395
+          },
+          "shared": {
+            "n": 5376,
+            "positive": 3138,
+            "negative": 2060,
+            "abstentions": 178,
+            "wrong_assignments": 0,
+            "coverage": 0.9668898809523809,
+            "width": 0.7657562870027567
+          },
+          "reveal_body": {
+            "n": 10752,
+            "positive": 6325,
+            "negative": 4157,
+            "abstentions": 270,
+            "wrong_assignments": 0,
+            "coverage": 0.9748883928571429,
+            "width": 0.5530934160458616
+          },
+          "reveal_support": {
+            "n": 21504,
+            "positive": 12846,
+            "negative": 8479,
+            "abstentions": 179,
+            "wrong_assignments": 0,
+            "coverage": 0.9916759672619048,
+            "width": 0.21265422095127448
+          }
+        },
+        "double": {
+          "separate": {
+            "n": 40320,
+            "positive": 11680,
+            "negative": 16228,
+            "abstentions": 12412,
+            "wrong_assignments": 0,
+            "coverage": 0.6921626984126984,
+            "width": 2.3187122434966794
+          },
+          "shared": {
+            "n": 40320,
+            "positive": 16690,
+            "negative": 20978,
+            "abstentions": 2652,
+            "wrong_assignments": 0,
+            "coverage": 0.9342261904761905,
+            "width": 0.6948261789781257
+          },
+          "reveal_body": {
+            "n": 161280,
+            "positive": 69885,
+            "negative": 87002,
+            "abstentions": 4393,
+            "wrong_assignments": 0,
+            "coverage": 0.9727616567460318,
+            "width": 0.26941766025967984
+          },
+          "reveal_support": {
+            "n": 161280,
+            "positive": 69105,
+            "negative": 85991,
+            "abstentions": 6184,
+            "wrong_assignments": 0,
+            "coverage": 0.961656746031746,
+            "width": 0.42530844190254885
+          }
+        }
+      },
+      "cells": [
+        {
+          "radius": 0.5,
+          "command": -0.5,
+          "signed": {
+            "separate": {
+              "n": 896,
+              "positive": 547,
+              "negative": 336,
+              "abstentions": 13,
+              "coverage": 0.9854910714285714,
+              "width": 0.42265399053001523,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 896,
+              "positive": 558,
+              "negative": 336,
+              "abstentions": 2,
+              "coverage": 0.9977678571428571,
+              "width": 0.2179027192890928,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 1792,
+              "positive": 1117,
+              "negative": 672,
+              "abstentions": 3,
+              "coverage": 0.9983258928571429,
+              "width": 0.16589314466497046,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 3584,
+              "positive": 2236,
+              "negative": 1347,
+              "abstentions": 1,
+              "coverage": 0.9997209821428571,
+              "width": 0.05200661527674872,
+              "wrong_assignments": 0
+            }
+          },
+          "double": {
+            "separate": {
+              "n": 6720,
+              "positive": 1731,
+              "negative": 2122,
+              "abstentions": 2867,
+              "coverage": 0.5733630952380953,
+              "width": 0.8453079810600305,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 6720,
+              "positive": 2973,
+              "negative": 3214,
+              "abstentions": 533,
+              "coverage": 0.9206845238095238,
+              "width": 0.15050676802901353,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 26880,
+              "positive": 12591,
+              "negative": 13514,
+              "abstentions": 775,
+              "coverage": 0.9711681547619048,
+              "width": 0.04647387758082249,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 26880,
+              "positive": 12330,
+              "negative": 13173,
+              "abstentions": 1377,
+              "coverage": 0.9487723214285714,
+              "width": 0.10401323055349743,
+              "wrong_assignments": 0
+            }
+          }
+        },
+        {
+          "radius": 0.5,
+          "command": 0.5,
+          "signed": {
+            "separate": {
+              "n": 896,
+              "positive": 531,
+              "negative": 336,
+              "abstentions": 29,
+              "coverage": 0.9676339285714286,
+              "width": 0.6308742365622854,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 896,
+              "positive": 548,
+              "negative": 339,
+              "abstentions": 9,
+              "coverage": 0.9899553571428571,
+              "width": 0.3340462741326465,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 1792,
+              "positive": 1096,
+              "negative": 678,
+              "abstentions": 18,
+              "coverage": 0.9899553571428571,
+              "width": 0.26598745034160165,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 3584,
+              "positive": 2216,
+              "negative": 1367,
+              "abstentions": 1,
+              "coverage": 0.9997209821428571,
+              "width": 0.06805855906099277,
+              "wrong_assignments": 0
+            }
+          },
+          "double": {
+            "separate": {
+              "n": 6720,
+              "positive": 1407,
+              "negative": 2037,
+              "abstentions": 3276,
+              "coverage": 0.5125,
+              "width": 1.2617484731245705,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 6720,
+              "positive": 2752,
+              "negative": 3391,
+              "abstentions": 577,
+              "coverage": 0.9141369047619048,
+              "width": 0.19837553092566593,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 26880,
+              "positive": 11670,
+              "negative": 14300,
+              "abstentions": 910,
+              "coverage": 0.9661458333333334,
+              "width": 0.06223713852522616,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 26880,
+              "positive": 11456,
+              "negative": 14055,
+              "abstentions": 1369,
+              "coverage": 0.9490699404761904,
+              "width": 0.13611711812198554,
+              "wrong_assignments": 0
+            }
+          }
+        },
+        {
+          "radius": 1.0,
+          "command": -0.5,
+          "signed": {
+            "separate": {
+              "n": 896,
+              "positive": 532,
+              "negative": 314,
+              "abstentions": 50,
+              "coverage": 0.9441964285714286,
+              "width": 0.7998707447639856,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 896,
+              "positive": 541,
+              "negative": 322,
+              "abstentions": 33,
+              "coverage": 0.9631696428571429,
+              "width": 0.5022554715386066,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 1792,
+              "positive": 1094,
+              "negative": 653,
+              "abstentions": 45,
+              "coverage": 0.9748883928571429,
+              "width": 0.34432152825668083,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 3584,
+              "positive": 2217,
+              "negative": 1321,
+              "abstentions": 46,
+              "coverage": 0.9871651785714286,
+              "width": 0.15793203323999744,
+              "wrong_assignments": 0
+            }
+          },
+          "double": {
+            "separate": {
+              "n": 6720,
+              "positive": 2147,
+              "negative": 2702,
+              "abstentions": 1871,
+              "coverage": 0.721577380952381,
+              "width": 1.5997414895279711,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 6720,
+              "positive": 2899,
+              "negative": 3417,
+              "abstentions": 404,
+              "coverage": 0.9398809523809524,
+              "width": 0.45801607541130146,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 26880,
+              "positive": 12110,
+              "negative": 14136,
+              "abstentions": 634,
+              "coverage": 0.9764136904761904,
+              "width": 0.14209535031160006,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 26880,
+              "positive": 11961,
+              "negative": 13966,
+              "abstentions": 953,
+              "coverage": 0.964546130952381,
+              "width": 0.3158640664799949,
+              "wrong_assignments": 0
+            }
+          }
+        },
+        {
+          "radius": 1.0,
+          "command": 0.5,
+          "signed": {
+            "separate": {
+              "n": 896,
+              "positive": 501,
+              "negative": 325,
+              "abstentions": 70,
+              "coverage": 0.921875,
+              "width": 1.1899132358024076,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 896,
+              "positive": 524,
+              "negative": 337,
+              "abstentions": 35,
+              "coverage": 0.9609375,
+              "width": 0.7444891935623364,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 1792,
+              "positive": 1054,
+              "negative": 679,
+              "abstentions": 59,
+              "coverage": 0.9670758928571429,
+              "width": 0.5526148495074766,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 3584,
+              "positive": 2154,
+              "negative": 1409,
+              "abstentions": 21,
+              "coverage": 0.994140625,
+              "width": 0.19186015109150747,
+              "wrong_assignments": 0
+            }
+          },
+          "double": {
+            "separate": {
+              "n": 6720,
+              "positive": 1937,
+              "negative": 2784,
+              "abstentions": 1999,
+              "coverage": 0.7025297619047619,
+              "width": 2.379826471604815,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 6720,
+              "positive": 2765,
+              "negative": 3481,
+              "abstentions": 474,
+              "coverage": 0.9294642857142857,
+              "width": 0.592631377062642,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 26880,
+              "positive": 11512,
+              "negative": 14336,
+              "abstentions": 1032,
+              "coverage": 0.9616071428571429,
+              "width": 0.2088200983583867,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 26880,
+              "positive": 11656,
+              "negative": 14390,
+              "abstentions": 834,
+              "coverage": 0.9689732142857143,
+              "width": 0.38372030218301495,
+              "wrong_assignments": 0
+            }
+          }
+        },
+        {
+          "radius": 2.0,
+          "command": -0.5,
+          "signed": {
+            "separate": {
+              "n": 896,
+              "positive": 481,
+              "negative": 343,
+              "abstentions": 72,
+              "coverage": 0.9196428571428571,
+              "width": 1.6065819232834622,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 896,
+              "positive": 493,
+              "negative": 350,
+              "abstentions": 53,
+              "coverage": 0.9408482142857143,
+              "width": 1.1932443618070352,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 1792,
+              "positive": 1005,
+              "negative": 710,
+              "abstentions": 77,
+              "coverage": 0.95703125,
+              "width": 0.8230149784255517,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 3584,
+              "positive": 2052,
+              "negative": 1466,
+              "abstentions": 66,
+              "coverage": 0.9815848214285714,
+              "width": 0.37018589198473206,
+              "wrong_assignments": 0
+            }
+          },
+          "double": {
+            "separate": {
+              "n": 6720,
+              "positive": 2296,
+              "negative": 3288,
+              "abstentions": 1136,
+              "coverage": 0.830952380952381,
+              "width": 3.2131638465669248,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 6720,
+              "positive": 2658,
+              "negative": 3703,
+              "abstentions": 359,
+              "coverage": 0.946577380952381,
+              "width": 1.2557648809320894,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 26880,
+              "positive": 11048,
+              "negative": 15284,
+              "abstentions": 548,
+              "coverage": 0.9796130952380953,
+              "width": 0.5151624894225538,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 26880,
+              "positive": 10870,
+              "negative": 15105,
+              "abstentions": 905,
+              "coverage": 0.9663318452380952,
+              "width": 0.7403717839694639,
+              "wrong_assignments": 0
+            }
+          }
+        },
+        {
+          "radius": 2.0,
+          "command": 0.5,
+          "signed": {
+            "separate": {
+              "n": 896,
+              "positive": 460,
+              "negative": 369,
+              "abstentions": 67,
+              "coverage": 0.9252232142857143,
+              "width": 2.3062425995478817,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 896,
+              "positive": 474,
+              "negative": 376,
+              "abstentions": 46,
+              "coverage": 0.9486607142857143,
+              "width": 1.6025997016868228,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 1792,
+              "positive": 959,
+              "negative": 765,
+              "abstentions": 68,
+              "coverage": 0.9620535714285714,
+              "width": 1.1667285450788878,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 3584,
+              "positive": 1971,
+              "negative": 1569,
+              "abstentions": 44,
+              "coverage": 0.9877232142857143,
+              "width": 0.4358820750536684,
+              "wrong_assignments": 0
+            }
+          },
+          "double": {
+            "separate": {
+              "n": 6720,
+              "positive": 2162,
+              "negative": 3295,
+              "abstentions": 1263,
+              "coverage": 0.8120535714285714,
+              "width": 4.612485199095763,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 6720,
+              "positive": 2643,
+              "negative": 3772,
+              "abstentions": 305,
+              "coverage": 0.9546130952380952,
+              "width": 1.5136624415080422,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 26880,
+              "positive": 10954,
+              "negative": 15432,
+              "abstentions": 494,
+              "coverage": 0.9816220238095238,
+              "width": 0.6417170073594897,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 26880,
+              "positive": 10832,
+              "negative": 15302,
+              "abstentions": 746,
+              "coverage": 0.9722470238095238,
+              "width": 0.8717641501073368,
+              "wrong_assignments": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1805,
+      "degree_checks": [
+        {
+          "radius": 0.5,
+          "rmse": 0.008713779765253612,
+          "maximum": 0.04316424578182243,
+          "admissible": false
+        },
+        {
+          "radius": 1.0,
+          "rmse": 0.050676218811864945,
+          "maximum": 0.26562577197405446,
+          "admissible": false
+        },
+        {
+          "radius": 2.0,
+          "rmse": 0.5635685054501444,
+          "maximum": 2.5422599506485035,
+          "admissible": false
+        }
+      ],
+      "pooled": {
+        "signed": {
+          "separate": {
+            "n": 5376,
+            "positive": 2882,
+            "negative": 1892,
+            "abstentions": 602,
+            "wrong_assignments": 0,
+            "coverage": 0.8880208333333334,
+            "width": 1.3870399245243819
+          },
+          "shared": {
+            "n": 5376,
+            "positive": 3046,
+            "negative": 2026,
+            "abstentions": 304,
+            "wrong_assignments": 0,
+            "coverage": 0.9434523809523809,
+            "width": 0.6643985092107766
+          },
+          "reveal_body": {
+            "n": 10752,
+            "positive": 6163,
+            "negative": 4140,
+            "abstentions": 449,
+            "wrong_assignments": 0,
+            "coverage": 0.9582403273809523,
+            "width": 0.4315978649648053
+          },
+          "reveal_support": {
+            "n": 21504,
+            "positive": 12605,
+            "negative": 8576,
+            "abstentions": 323,
+            "wrong_assignments": 0,
+            "coverage": 0.9849795386904762,
+            "width": 0.23278181360367214
+          }
+        },
+        "double": {
+          "separate": {
+            "n": 40320,
+            "positive": 8872,
+            "negative": 14278,
+            "abstentions": 17170,
+            "wrong_assignments": 0,
+            "coverage": 0.574156746031746,
+            "width": 2.7740798490487637
+          },
+          "shared": {
+            "n": 40320,
+            "positive": 16824,
+            "negative": 20700,
+            "abstentions": 2796,
+            "wrong_assignments": 0,
+            "coverage": 0.9306547619047619,
+            "width": 0.7288447006618993
+          },
+          "reveal_body": {
+            "n": 161280,
+            "positive": 71179,
+            "negative": 86856,
+            "abstentions": 3245,
+            "wrong_assignments": 0,
+            "coverage": 0.9798797123015873,
+            "width": 0.2631402633005319
+          },
+          "reveal_support": {
+            "n": 161280,
+            "positive": 68961,
+            "negative": 84384,
+            "abstentions": 7935,
+            "wrong_assignments": 0,
+            "coverage": 0.9507998511904762,
+            "width": 0.4655636272073443
+          }
+        }
+      },
+      "cells": [
+        {
+          "radius": 0.5,
+          "command": -0.5,
+          "signed": {
+            "separate": {
+              "n": 896,
+              "positive": 514,
+              "negative": 293,
+              "abstentions": 89,
+              "coverage": 0.9006696428571429,
+              "width": 0.6713801137367474,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 896,
+              "positive": 552,
+              "negative": 324,
+              "abstentions": 20,
+              "coverage": 0.9776785714285714,
+              "width": 0.19475035481395553,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 1792,
+              "positive": 1109,
+              "negative": 651,
+              "abstentions": 32,
+              "coverage": 0.9821428571428571,
+              "width": 0.15481261306473573,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 3584,
+              "positive": 2242,
+              "negative": 1327,
+              "abstentions": 15,
+              "coverage": 0.9958147321428571,
+              "width": 0.0399330701208821,
+              "wrong_assignments": 0
+            }
+          },
+          "double": {
+            "separate": {
+              "n": 6720,
+              "positive": 862,
+              "negative": 1516,
+              "abstentions": 4342,
+              "coverage": 0.35386904761904764,
+              "width": 1.3427602274734949,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 6720,
+              "positive": 2958,
+              "negative": 3194,
+              "abstentions": 568,
+              "coverage": 0.9154761904761904,
+              "width": 0.12071237084163298,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 26880,
+              "positive": 12665,
+              "negative": 13680,
+              "abstentions": 535,
+              "coverage": 0.9800967261904762,
+              "width": 0.04082798762336505,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 26880,
+              "positive": 12114,
+              "negative": 13013,
+              "abstentions": 1753,
+              "coverage": 0.9347842261904762,
+              "width": 0.0798661402417642,
+              "wrong_assignments": 0
+            }
+          }
+        },
+        {
+          "radius": 0.5,
+          "command": 0.5,
+          "signed": {
+            "separate": {
+              "n": 896,
+              "positive": 520,
+              "negative": 318,
+              "abstentions": 58,
+              "coverage": 0.9352678571428571,
+              "width": 0.9544194579560615,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 896,
+              "positive": 546,
+              "negative": 338,
+              "abstentions": 12,
+              "coverage": 0.9866071428571429,
+              "width": 0.2952564865146042,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 1792,
+              "positive": 1094,
+              "negative": 677,
+              "abstentions": 21,
+              "coverage": 0.98828125,
+              "width": 0.23066274060946132,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 3584,
+              "positive": 2211,
+              "negative": 1370,
+              "abstentions": 3,
+              "coverage": 0.9991629464285714,
+              "width": 0.064590102890608,
+              "wrong_assignments": 0
+            }
+          },
+          "double": {
+            "separate": {
+              "n": 6720,
+              "positive": 789,
+              "negative": 1491,
+              "abstentions": 4440,
+              "coverage": 0.3392857142857143,
+              "width": 1.908838915912123,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 6720,
+              "positive": 2851,
+              "negative": 3267,
+              "abstentions": 602,
+              "coverage": 0.9104166666666667,
+              "width": 0.16846309155955522,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 26880,
+              "positive": 12375,
+              "negative": 14004,
+              "abstentions": 501,
+              "coverage": 0.9813616071428571,
+              "width": 0.03925263870030482,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 26880,
+              "positive": 11674,
+              "negative": 13283,
+              "abstentions": 1923,
+              "coverage": 0.9284598214285714,
+              "width": 0.12918020578121597,
+              "wrong_assignments": 0
+            }
+          }
+        },
+        {
+          "radius": 1.0,
+          "command": -0.5,
+          "signed": {
+            "separate": {
+              "n": 896,
+              "positive": 510,
+              "negative": 299,
+              "abstentions": 87,
+              "coverage": 0.9029017857142857,
+              "width": 1.0517288902886806,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 896,
+              "positive": 533,
+              "negative": 310,
+              "abstentions": 53,
+              "coverage": 0.9408482142857143,
+              "width": 0.4859666726447977,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 1792,
+              "positive": 1083,
+              "negative": 639,
+              "abstentions": 70,
+              "coverage": 0.9609375,
+              "width": 0.28825516708918447,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 3584,
+              "positive": 2198,
+              "negative": 1315,
+              "abstentions": 71,
+              "coverage": 0.9801897321428571,
+              "width": 0.19770602130442874,
+              "wrong_assignments": 0
+            }
+          },
+          "double": {
+            "separate": {
+              "n": 6720,
+              "positive": 1801,
+              "negative": 2712,
+              "abstentions": 2207,
+              "coverage": 0.671577380952381,
+              "width": 2.103457780577361,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 6720,
+              "positive": 2828,
+              "negative": 3539,
+              "abstentions": 353,
+              "coverage": 0.9474702380952381,
+              "width": 0.5414841525700628,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 26880,
+              "positive": 11824,
+              "negative": 14693,
+              "abstentions": 363,
+              "coverage": 0.9864955357142857,
+              "width": 0.1460195291239282,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 26880,
+              "positive": 11494,
+              "negative": 14336,
+              "abstentions": 1050,
+              "coverage": 0.9609375,
+              "width": 0.39541204260885743,
+              "wrong_assignments": 0
+            }
+          }
+        },
+        {
+          "radius": 1.0,
+          "command": 0.5,
+          "signed": {
+            "separate": {
+              "n": 896,
+              "positive": 483,
+              "negative": 308,
+              "abstentions": 105,
+              "coverage": 0.8828125,
+              "width": 1.51389436638302,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 896,
+              "positive": 507,
+              "negative": 324,
+              "abstentions": 65,
+              "coverage": 0.9274553571428571,
+              "width": 0.7210259470122493,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 1792,
+              "positive": 1026,
+              "negative": 665,
+              "abstentions": 101,
+              "coverage": 0.9436383928571429,
+              "width": 0.4360920430163006,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 3584,
+              "positive": 2117,
+              "negative": 1406,
+              "abstentions": 61,
+              "coverage": 0.9829799107142857,
+              "width": 0.284920782814693,
+              "wrong_assignments": 0
+            }
+          },
+          "double": {
+            "separate": {
+              "n": 6720,
+              "positive": 1524,
+              "negative": 2658,
+              "abstentions": 2538,
+              "coverage": 0.6223214285714286,
+              "width": 3.0277887327660395,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 6720,
+              "positive": 2841,
+              "negative": 3489,
+              "abstentions": 390,
+              "coverage": 0.9419642857142857,
+              "width": 0.7312727037120104,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 26880,
+              "positive": 11897,
+              "negative": 14561,
+              "abstentions": 422,
+              "coverage": 0.9843005952380952,
+              "width": 0.16134772413751425,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 26880,
+              "positive": 11548,
+              "negative": 14184,
+              "abstentions": 1148,
+              "coverage": 0.9572916666666667,
+              "width": 0.569841565629386,
+              "wrong_assignments": 0
+            }
+          }
+        },
+        {
+          "radius": 2.0,
+          "command": -0.5,
+          "signed": {
+            "separate": {
+              "n": 896,
+              "positive": 439,
+              "negative": 333,
+              "abstentions": 124,
+              "coverage": 0.8616071428571429,
+              "width": 1.8215239592820782,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 896,
+              "positive": 462,
+              "negative": 357,
+              "abstentions": 77,
+              "coverage": 0.9140625,
+              "width": 1.024432658843839,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 1792,
+              "positive": 941,
+              "negative": 738,
+              "abstentions": 113,
+              "coverage": 0.9369419642857143,
+              "width": 0.667486694092431,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 3584,
+              "positive": 1948,
+              "negative": 1552,
+              "abstentions": 84,
+              "coverage": 0.9765625,
+              "width": 0.3569502081303364,
+              "wrong_assignments": 0
+            }
+          },
+          "double": {
+            "separate": {
+              "n": 6720,
+              "positive": 1977,
+              "negative": 2949,
+              "abstentions": 1794,
+              "coverage": 0.7330357142857142,
+              "width": 3.643047918564156,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 6720,
+              "positive": 2683,
+              "negative": 3616,
+              "abstentions": 421,
+              "coverage": 0.9373511904761904,
+              "width": 1.2640907569116702,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 26880,
+              "positive": 11244,
+              "negative": 15002,
+              "abstentions": 634,
+              "coverage": 0.9764136904761904,
+              "width": 0.5498806403555105,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 26880,
+              "positive": 11071,
+              "negative": 14814,
+              "abstentions": 995,
+              "coverage": 0.9629836309523809,
+              "width": 0.7139004162606728,
+              "wrong_assignments": 0
+            }
+          }
+        },
+        {
+          "radius": 2.0,
+          "command": 0.5,
+          "signed": {
+            "separate": {
+              "n": 896,
+              "positive": 416,
+              "negative": 341,
+              "abstentions": 139,
+              "coverage": 0.8448660714285714,
+              "width": 2.309292759499703,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 896,
+              "positive": 446,
+              "negative": 373,
+              "abstentions": 77,
+              "coverage": 0.9140625,
+              "width": 1.2649589354352135,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 1792,
+              "positive": 910,
+              "negative": 770,
+              "abstentions": 112,
+              "coverage": 0.9375,
+              "width": 0.8122779319167188,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 3584,
+              "positive": 1889,
+              "negative": 1606,
+              "abstentions": 89,
+              "coverage": 0.9751674107142857,
+              "width": 0.4525906963610847,
+              "wrong_assignments": 0
+            }
+          },
+          "double": {
+            "separate": {
+              "n": 6720,
+              "positive": 1919,
+              "negative": 2952,
+              "abstentions": 1849,
+              "coverage": 0.7248511904761905,
+              "width": 4.6185855189994065,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 6720,
+              "positive": 2663,
+              "negative": 3595,
+              "abstentions": 462,
+              "coverage": 0.93125,
+              "width": 1.5470451283764646,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 26880,
+              "positive": 11174,
+              "negative": 14916,
+              "abstentions": 790,
+              "coverage": 0.9706101190476191,
+              "width": 0.6415130598625686,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 26880,
+              "positive": 11060,
+              "negative": 14754,
+              "abstentions": 1066,
+              "coverage": 0.9603422619047619,
+              "width": 0.9051813927221694,
+              "wrong_assignments": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1806,
+      "degree_checks": [
+        {
+          "radius": 0.5,
+          "rmse": 0.006173038451337661,
+          "maximum": 0.046221479731007875,
+          "admissible": false
+        },
+        {
+          "radius": 1.0,
+          "rmse": 0.07211770284783739,
+          "maximum": 0.4533430087923769,
+          "admissible": false
+        },
+        {
+          "radius": 2.0,
+          "rmse": 0.34153358573004544,
+          "maximum": 1.6424404408594242,
+          "admissible": false
+        }
+      ],
+      "pooled": {
+        "signed": {
+          "separate": {
+            "n": 5376,
+            "positive": 3018,
+            "negative": 1938,
+            "abstentions": 420,
+            "wrong_assignments": 0,
+            "coverage": 0.921875,
+            "width": 1.2840602624162845
+          },
+          "shared": {
+            "n": 5376,
+            "positive": 3141,
+            "negative": 2058,
+            "abstentions": 177,
+            "wrong_assignments": 0,
+            "coverage": 0.9670758928571429,
+            "width": 0.7254595039475249
+          },
+          "reveal_body": {
+            "n": 10752,
+            "positive": 6358,
+            "negative": 4191,
+            "abstentions": 203,
+            "wrong_assignments": 0,
+            "coverage": 0.9811197916666666,
+            "width": 0.2956540549432282
+          },
+          "reveal_support": {
+            "n": 21504,
+            "positive": 12772,
+            "negative": 8431,
+            "abstentions": 301,
+            "wrong_assignments": 0,
+            "coverage": 0.9860026041666666,
+            "width": 0.4297691443197261
+          }
+        },
+        "double": {
+          "separate": {
+            "n": 40320,
+            "positive": 8859,
+            "negative": 15561,
+            "abstentions": 15900,
+            "wrong_assignments": 0,
+            "coverage": 0.6056547619047619,
+            "width": 2.568120524832569
+          },
+          "shared": {
+            "n": 40320,
+            "positive": 14840,
+            "negative": 20635,
+            "abstentions": 4845,
+            "wrong_assignments": 0,
+            "coverage": 0.8798363095238095,
+            "width": 1.138468004444986
+          },
+          "reveal_body": {
+            "n": 161280,
+            "positive": 66817,
+            "negative": 89880,
+            "abstentions": 4583,
+            "wrong_assignments": 0,
+            "coverage": 0.9715835813492063,
+            "width": 0.27861466028388926
+          },
+          "reveal_support": {
+            "n": 161280,
+            "positive": 61807,
+            "negative": 84775,
+            "abstentions": 14698,
+            "wrong_assignments": 0,
+            "coverage": 0.9088665674603175,
+            "width": 0.8595382886394525
+          }
+        }
+      },
+      "cells": [
+        {
+          "radius": 0.5,
+          "command": -0.5,
+          "signed": {
+            "separate": {
+              "n": 896,
+              "positive": 552,
+              "negative": 310,
+              "abstentions": 34,
+              "coverage": 0.9620535714285714,
+              "width": 0.3758160563544661,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 896,
+              "positive": 567,
+              "negative": 320,
+              "abstentions": 9,
+              "coverage": 0.9899553571428571,
+              "width": 0.19881304812150874,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 1792,
+              "positive": 1135,
+              "negative": 641,
+              "abstentions": 16,
+              "coverage": 0.9910714285714286,
+              "width": 0.11280479995009982,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 3584,
+              "positive": 2290,
+              "negative": 1290,
+              "abstentions": 4,
+              "coverage": 0.9988839285714286,
+              "width": 0.08598964708439898,
+              "wrong_assignments": 0
+            }
+          },
+          "double": {
+            "separate": {
+              "n": 6720,
+              "positive": 1050,
+              "negative": 1941,
+              "abstentions": 3729,
+              "coverage": 0.4450892857142857,
+              "width": 0.7516321127089322,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 6720,
+              "positive": 2491,
+              "negative": 3235,
+              "abstentions": 994,
+              "coverage": 0.8520833333333333,
+              "width": 0.22213727224868407,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 26880,
+              "positive": 11541,
+              "negative": 14398,
+              "abstentions": 941,
+              "coverage": 0.9649925595238096,
+              "width": 0.05001705644275629,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 26880,
+              "positive": 10507,
+              "negative": 13396,
+              "abstentions": 2977,
+              "coverage": 0.889248511904762,
+              "width": 0.17197929416879798,
+              "wrong_assignments": 0
+            }
+          }
+        },
+        {
+          "radius": 0.5,
+          "command": 0.5,
+          "signed": {
+            "separate": {
+              "n": 896,
+              "positive": 550,
+              "negative": 320,
+              "abstentions": 26,
+              "coverage": 0.9709821428571429,
+              "width": 0.48741132504632617,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 896,
+              "positive": 565,
+              "negative": 330,
+              "abstentions": 1,
+              "coverage": 0.9988839285714286,
+              "width": 0.1682299478810223,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 1792,
+              "positive": 1131,
+              "negative": 660,
+              "abstentions": 1,
+              "coverage": 0.9994419642857143,
+              "width": 0.07655611749924851,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 3584,
+              "positive": 2263,
+              "negative": 1320,
+              "abstentions": 1,
+              "coverage": 0.9997209821428571,
+              "width": 0.09164923390540629,
+              "wrong_assignments": 0
+            }
+          },
+          "double": {
+            "separate": {
+              "n": 6720,
+              "positive": 989,
+              "negative": 2016,
+              "abstentions": 3715,
+              "coverage": 0.44717261904761907,
+              "width": 0.9748226500926523,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 6720,
+              "positive": 2413,
+              "negative": 3321,
+              "abstentions": 986,
+              "coverage": 0.8532738095238095,
+              "width": 0.22011051865239042,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 26880,
+              "positive": 11223,
+              "negative": 14898,
+              "abstentions": 759,
+              "coverage": 0.9717633928571429,
+              "width": 0.036664559980811695,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 26880,
+              "positive": 10047,
+              "negative": 13646,
+              "abstentions": 3187,
+              "coverage": 0.881436011904762,
+              "width": 0.1832984678108126,
+              "wrong_assignments": 0
+            }
+          }
+        },
+        {
+          "radius": 1.0,
+          "command": -0.5,
+          "signed": {
+            "separate": {
+              "n": 896,
+              "positive": 529,
+              "negative": 304,
+              "abstentions": 63,
+              "coverage": 0.9296875,
+              "width": 0.9180985350609384,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 896,
+              "positive": 553,
+              "negative": 319,
+              "abstentions": 24,
+              "coverage": 0.9732142857142857,
+              "width": 0.5631466382144457,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 1792,
+              "positive": 1112,
+              "negative": 646,
+              "abstentions": 34,
+              "coverage": 0.9810267857142857,
+              "width": 0.27553592958743156,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 3584,
+              "positive": 2240,
+              "negative": 1316,
+              "abstentions": 28,
+              "coverage": 0.9921875,
+              "width": 0.28756375818879115,
+              "wrong_assignments": 0
+            }
+          },
+          "double": {
+            "separate": {
+              "n": 6720,
+              "positive": 1582,
+              "negative": 2682,
+              "abstentions": 2456,
+              "coverage": 0.6345238095238095,
+              "width": 1.8361970701218768,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 6720,
+              "positive": 2475,
+              "negative": 3415,
+              "abstentions": 830,
+              "coverage": 0.8764880952380952,
+              "width": 0.7424181689109669,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 26880,
+              "positive": 11124,
+              "negative": 14963,
+              "abstentions": 793,
+              "coverage": 0.9704985119047619,
+              "width": 0.1669079301598994,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 26880,
+              "positive": 10354,
+              "negative": 14060,
+              "abstentions": 2466,
+              "coverage": 0.9082589285714285,
+              "width": 0.5751275163775822,
+              "wrong_assignments": 0
+            }
+          }
+        },
+        {
+          "radius": 1.0,
+          "command": 0.5,
+          "signed": {
+            "separate": {
+              "n": 896,
+              "positive": 525,
+              "negative": 322,
+              "abstentions": 49,
+              "coverage": 0.9453125,
+              "width": 1.243457584199971,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 896,
+              "positive": 542,
+              "negative": 341,
+              "abstentions": 13,
+              "coverage": 0.9854910714285714,
+              "width": 0.6179440401280584,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 1792,
+              "positive": 1090,
+              "negative": 688,
+              "abstentions": 14,
+              "coverage": 0.9921875,
+              "width": 0.20961271918326776,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 3584,
+              "positive": 2180,
+              "negative": 1377,
+              "abstentions": 27,
+              "coverage": 0.9924665178571429,
+              "width": 0.4082930466065567,
+              "wrong_assignments": 0
+            }
+          },
+          "double": {
+            "separate": {
+              "n": 6720,
+              "positive": 1545,
+              "negative": 2729,
+              "abstentions": 2446,
+              "coverage": 0.6360119047619047,
+              "width": 2.486915168399942,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 6720,
+              "positive": 2589,
+              "negative": 3459,
+              "abstentions": 672,
+              "coverage": 0.9,
+              "width": 1.0654842122099542,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 26880,
+              "positive": 11387,
+              "negative": 14840,
+              "abstentions": 653,
+              "coverage": 0.9757068452380953,
+              "width": 0.24855004399659572,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 26880,
+              "positive": 10708,
+              "negative": 14149,
+              "abstentions": 2023,
+              "coverage": 0.9247395833333333,
+              "width": 0.8165860932131133,
+              "wrong_assignments": 0
+            }
+          }
+        },
+        {
+          "radius": 2.0,
+          "command": -0.5,
+          "signed": {
+            "separate": {
+              "n": 896,
+              "positive": 437,
+              "negative": 331,
+              "abstentions": 128,
+              "coverage": 0.8571428571428571,
+              "width": 2.1112782365071676,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 896,
+              "positive": 461,
+              "negative": 370,
+              "abstentions": 65,
+              "coverage": 0.9274553571428571,
+              "width": 1.3837492090152996,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 1792,
+              "positive": 947,
+              "negative": 771,
+              "abstentions": 74,
+              "coverage": 0.9587053571428571,
+              "width": 0.5727799197822679,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 3584,
+              "positive": 1920,
+              "negative": 1557,
+              "abstentions": 107,
+              "coverage": 0.9701450892857143,
+              "width": 0.810909533495952,
+              "wrong_assignments": 0
+            }
+          },
+          "double": {
+            "separate": {
+              "n": 6720,
+              "positive": 1840,
+              "negative": 3129,
+              "abstentions": 1751,
+              "coverage": 0.7394345238095238,
+              "width": 4.222556473014335,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 6720,
+              "positive": 2401,
+              "negative": 3637,
+              "abstentions": 682,
+              "coverage": 0.8985119047619048,
+              "width": 2.1646225963993095,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 26880,
+              "positive": 10583,
+              "negative": 15524,
+              "abstentions": 773,
+              "coverage": 0.9712425595238096,
+              "width": 0.5422651726973925,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 26880,
+              "positive": 9948,
+              "negative": 14951,
+              "abstentions": 1981,
+              "coverage": 0.9263020833333333,
+              "width": 1.6218190669919041,
+              "wrong_assignments": 0
+            }
+          }
+        },
+        {
+          "radius": 2.0,
+          "command": 0.5,
+          "signed": {
+            "separate": {
+              "n": 896,
+              "positive": 425,
+              "negative": 351,
+              "abstentions": 120,
+              "coverage": 0.8660714285714286,
+              "width": 2.568299837328837,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 896,
+              "positive": 453,
+              "negative": 378,
+              "abstentions": 65,
+              "coverage": 0.9274553571428571,
+              "width": 1.4208741403248144,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 1792,
+              "positive": 943,
+              "negative": 785,
+              "abstentions": 64,
+              "coverage": 0.9642857142857143,
+              "width": 0.5266348436570537,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 3584,
+              "positive": 1879,
+              "negative": 1571,
+              "abstentions": 134,
+              "coverage": 0.9626116071428571,
+              "width": 0.8942096466372521,
+              "wrong_assignments": 0
+            }
+          },
+          "double": {
+            "separate": {
+              "n": 6720,
+              "positive": 1853,
+              "negative": 3064,
+              "abstentions": 1803,
+              "coverage": 0.7316964285714286,
+              "width": 5.136599674657675,
+              "wrong_assignments": 0
+            },
+            "shared": {
+              "n": 6720,
+              "positive": 2471,
+              "negative": 3568,
+              "abstentions": 681,
+              "coverage": 0.8986607142857143,
+              "width": 2.4160352582486113,
+              "wrong_assignments": 0
+            },
+            "reveal_body": {
+              "n": 26880,
+              "positive": 10959,
+              "negative": 15257,
+              "abstentions": 664,
+              "coverage": 0.975297619047619,
+              "width": 0.6272831984258798,
+              "wrong_assignments": 0
+            },
+            "reveal_support": {
+              "n": 26880,
+              "positive": 10243,
+              "negative": 14573,
+              "abstentions": 2064,
+              "coverage": 0.9232142857142858,
+              "width": 1.7884192932745044,
+              "wrong_assignments": 0
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "transfer": {
+    "signed": {
+      "separate": {
+        "n": 26880,
+        "positive": 14840,
+        "negative": 9299,
+        "abstentions": 2741,
+        "wrong_assignments": 0,
+        "coverage": 0.8980282738095238,
+        "width": 1.580332076341781
+      },
+      "shared": {
+        "n": 26880,
+        "positive": 15647,
+        "negative": 10072,
+        "abstentions": 1161,
+        "wrong_assignments": 0,
+        "coverage": 0.9568080357142857,
+        "width": 0.832629720688545
+      },
+      "reveal_body": {
+        "n": 53760,
+        "positive": 31662,
+        "negative": 20498,
+        "abstentions": 1600,
+        "wrong_assignments": 0,
+        "coverage": 0.9702380952380952,
+        "width": 0.473316242859942
+      },
+      "reveal_support": {
+        "n": 107520,
+        "positive": 64245,
+        "negative": 41783,
+        "abstentions": 1492,
+        "wrong_assignments": 0,
+        "coverage": 0.9861235119047619,
+        "width": 0.35925944323585013
+      }
+    },
+    "double": {
+      "separate": {
+        "n": 201600,
+        "positive": 43225,
+        "negative": 73472,
+        "abstentions": 84903,
+        "wrong_assignments": 0,
+        "coverage": 0.5788541666666667,
+        "width": 3.160664152683562
+      },
+      "shared": {
+        "n": 201600,
+        "positive": 76861,
+        "negative": 104470,
+        "abstentions": 20269,
+        "wrong_assignments": 0,
+        "coverage": 0.8994593253968254,
+        "width": 1.0384135155200986
+      },
+      "reveal_body": {
+        "n": 806400,
+        "positive": 335960,
+        "negative": 446001,
+        "abstentions": 24439,
+        "wrong_assignments": 0,
+        "coverage": 0.9696937003968253,
+        "width": 0.31902288113742366
+      },
+      "reveal_support": {
+        "n": 806400,
+        "positive": 319576,
+        "negative": 429993,
+        "abstentions": 56831,
+        "wrong_assignments": 0,
+        "coverage": 0.9295250496031746,
+        "width": 0.7185188864717003
+      }
+    }
+  }
+}

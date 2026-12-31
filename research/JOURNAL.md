@@ -2,6 +2,18 @@
 
 These development experiments explain specific forecasts, limits and negative results. The linked designs and evidence retain their original scope. See [the research direction](direction-a.md) for the current scientific position.
 
+## Which interactions survive compression? · 31 December 2026
+
+[Proofs, pages 25–30](../capsule/architecture/Capsule-JEPA.pdf) · [Code and replay](../capsule/architecture/evidence/README.md) · [Sealed predictions](../capsule/architecture/evidence/sealed.json) · [All constructed worlds](../capsule/architecture/evidence/results.json)
+
+**Conditional means.** The same fitting pairs admit different hidden laws. A nine-parameter prior fixed before scoring gives a sharp interval for each effect and for a fixed choice of readers. No signed MSE ranking was determined at zero extra pairs. Six independent directions establish 8 Select 99 wins and 4 losses with 36 abstentions. Nine establish 34 wins and 14 losses. Nine bodies on one support give only rank one. On 48 constructed worlds all in-family declarations hold. A held-only perturbation defeats every validation check. The full model beats the smaller heads. The 255-column comparisons match linear algebra after feature construction. Selection and certification cost extra.
+
+**Frozen predictors.** All 21 settings fail the degree restriction. We therefore ask a different question about every compatible output of a known predictor. Using the same hidden sign whenever the same object occurs raises the share of determined interaction signs from 57.89% to 89.95% on [restricted pairs](../capsule/architecture/evidence/frozen.json). The same network calls supply both methods. On the [entire population](../capsule/architecture/evidence/collisions.json) the conditional rule reaches 83.21%, versus 83.92% for always keeping sign six. Distinct messages still leave 13.64 percentage points unresolved for the conditional rule. The grid and fitted models are exposed. These counts describe the predictor only.
+
+**Implications for the encoder.** Requiring every interaction sign, including ties and both orientations, costs as many messages as exact interaction values. For a bounded absolute error, [independent pairings](../capsule/architecture/evidence/pairing.py) minimize each role's worst within-code change of partner effects. On a complete scalar table, two objects per code and a block-average reader give at most twice the optimal joint error. The [counterexample and exhaustive tests](../capsule/architecture/evidence/test_pairing.py) show the constant is sharp. A model with a uniform interaction error bound can supply a surrogate table at a quantified additional cost. No such bound has been established on new physical pairs.
+
+**Decision.** Keep both abstention tests with their respective scopes. Investigate whether a writer can preserve interactions using only observations on other pairs. No training, new physical integrations or release of the robot hold. No new claim of priority or JEPA superiority.
+
 ## Reading the same five-bit packets on a different set of pairs · 31 December 2026
 
 [Proofs, pp. 21–24](../capsule/architecture/Capsule-JEPA.pdf) · [Reader and reproduction](../capsule/architecture/reuse/READING.md) · [All scores](../capsule/architecture/reuse/budget.csv) · [Stress test](../capsule/architecture/reuse/robustness.json)

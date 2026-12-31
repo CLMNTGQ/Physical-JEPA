@@ -1,0 +1,180 @@
+\titleline{When is a predicted change determined?}{An exact interval for a conditional mean in a restricted model}
+
+On page 24, two systems can agree on the calibration table and favor different readers. Which additional pairs distinguish them? We first answer for a deliberately narrow family, then drop its assumptions by changing what we ask the opening to guarantee.
+
+\secmark{A hidden sign with nine unknown coefficients}
+Write $x,y\in\{-1,1\}^5$ for the two messages. The support retains selector $t$ and survivor $z$ in $y$. For its omitted sign $h$, assume
+\[
+ \E[h\mid x,y,q]=0.1tz+\sum_R\beta_R\chi_R(y),\qquad \|\beta\|_2\le B=0.28 .
+\]
+Here $R$ runs over the nine two-element subsets other than the selector and survivor pair, and $\chi_R$ multiplies the indicated signs. The absolute mean is at most $0.1+3B=0.94$. The bound is specified in advance. With $\gamma(q)=1+q/2$ and $|q|\le1$, take the full response
+\[
+ F=P(x,y,q)+\gamma(q)x_1x_2x_3x_4(h-0.1tz).
+\]
+Allow any $P$ through total packet degree four and command degree two. Set $G=\prod_i x_i\prod_j y_j$ and $v_R=x_5\chi_{R^c}(y)$. Since $Gv_R=x_1x_2x_3x_4\chi_R(y)$, the mean is
+\[
+ M=A+(G-1)\gamma(q)v^\top\beta,\qquad A=P+\gamma(q)v^\top\beta .
+\]
+The 512 pairs with $G=1$ at $q=-1,0,1$ identify $A$ by orthogonality and interpolation. Any admissible $\beta$ fits them by adjusting $P$. An extra pair with $G=-1$ at $q=0$ gives one row $v^\top$ of $D$ and one entry $(A-M)/2$ of $b$ in $D\beta=b$.
+
+\secmark{Theorem 14 \quad Sharp range from the fit and extra pairs}
+Let $\beta_0=D^\dagger b$ and let $N$ be an orthonormal basis of $\ker D$. Reject inconsistent equations or $\|\beta_0\|>B$. The range of any linear contrast $a+g^\top\beta$ is
+\begin{equation}
+ \boxed{\quad a+g^\top\beta_0\ \pm\ \sqrt{B^2-\|\beta_0\|_2^2}\ \|N^\top g\|_2 .\quad}
+\end{equation}
+
+\lead{Proof.} Write $\beta=\beta_0+Nu$. Orthogonality leaves a ball for $u$ of the displayed radius. Opposite directions along $N^\top g$ attain both endpoints. If this projection vanishes the answer is unique. Every choice defines valid sign probabilities and a compatible $P$. \hfill$\square$
+
+For fixed readers $u,v$ and target contrast $T$, the MSE gain of $u$ over $v$ is the average of $(u-v)(2T-u-v)$. It is affine in the \emph{same} $\beta$ and admits the same test. Proposition 13 allows unrestricted complementary coefficients. Here the prior and the extra pairs constrain their directions.
+
+\figtext{The ball intersection is a standard optimal recovery argument. See \arx{2111.02601}{Foucart and Liao}. The assumptions on the packet response are essential.}
+\newpage
+\titleline{Nine observations can still leave eight gaps}{A controlled test with identical calibration tables and different answers}
+
+Twelve independent coefficient draws each generate four laws with identical fitting means. Within each draw, vary $\beta$ between zero, two opposite vectors and an independent direction, each nonzero vector of norm 0.24. Adjust $P$ as on page 25. Within each draw, the 1,536 fitting values cannot distinguish the laws.
+
+\lead{Protocol.} Select extra pairs by pivoted QR on the known directions. Eight further values at $q=\pm0.25$ may veto a model but never narrow its interval. Reserve 256 other pairs at $q=\pm0.5$ for scoring. We recorded prediction digests for all 240 cases before scoring. A sign is declared only when its whole interval clears zero by $10^{-9}$.
+
+\includegraphics[width=\linewidth]{evidence/anchors.pdf}
+\figtext{Figure 11. Each design covers 86,016 support changes and 645,120 double changes within two missing rectangles. These contrasts share objects. The 48 worlds include four related laws per draw.}
+
+\lead{Why the support matters.} For a fixed support, changing the body can only reverse $v$. Nine bodies on one support give rank one. The scored support differences span nine directions, so an interior law requires rank nine to identify all their values. No declared sign or reader comparison was wrong in the family. No interval missed. Assuming $\beta=0$ without abstaining gave 10,042 incorrect support signs.
+
+\secmark{Which reader wins at equal evidence?}
+For raw Select 99 versus quadratic, no signed MSE ranking was determined without extra pairs. Six independent rows establish eight wins and four losses, with 36 abstentions. Nine establish 34 wins and 14 losses. All readers below receive the same optional correction from nine independent rows.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Raw RMSE}&\multicolumn{2}{c}{Corrected RMSE}\\
+Reader & Signed & Double & Signed & Double\\
+\midrule
+Fixed products, 255 & 0.70231 & 1.02334 & 0.32260 & 0.46583\\
+Select 99, 255 & 0.62871 & 0.91556 & 0.16191 & 0.22562\\
+Frozen ReLU bank, 255 & 1.25839 & 1.81511 & 1.09266 & 1.56951\\
+All products, 386 & 0.60858 & 0.88889 & $<6\times10^{-15}$ & $<6\times10^{-15}$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\figtext{The first three fits have equal design size after feature construction. Selection inspects all 386 terms. The certificate stores the full fit plus its uncertainty region. The complete model wins here.}
+
+\lead{A failed safeguard.} Swapping two held means outside the family reverses one effect from $-1.94660$ to $+1.94660$. Every check still passes and the declaration is wrong. The eight checks cannot establish the model class.
+\newpage
+\titleline{One object must keep the same hidden state}{A second guarantee for a known predictor, without sign probabilities}
+
+Suppose the full predictor is available. Given a packet, list the possible inputs that would produce it. Can the direction of an interaction be determined for \emph{every} such input? A mean can be positive even when some compatible inputs have a negative effect. We now ask for a common strict sign.
+
+\secmark{A cancellation that separate intervals lose}
+Let a body's hidden sign be $h$. On one support the predictor returns $10h+1$ and on another it returns $10h$. Taking the two cell ranges separately gives a difference anywhere from $-19$ to $21$. The true difference is always one. In a double change, each of four objects appears twice. Assigning a fresh hidden value at each appearance creates impossible interactions.
+
+\secmark{Proposition 15 \quad An exact opening for bilinear responses}
+Fix a command and a scalar linear projection of the future embedding on page 1. Absorb the projection into $K$. Write $U_B,V_S$ for the finite sets of possible augmented features given the two messages. Assume the feasible assignments factor over distinct objects. Define
+\[
+ \mathcal A=U_B\quad\text{for a support change},\qquad
+ \mathcal A=\{u-u':u\in U_B,\,u'\in U_{B'}\}\quad\text{for a double change}.
+\]
+Let $h_S(w)=\max_{v\in V_S} w^\top v$. The exact upper endpoint for replacing $S'$ by $S$ is
+\begin{equation}
+ \boxed{\quad H(K)=\max_{d\in\mathcal A}
+       \left[h_S(K^\top d)+h_{S'}(-K^\top d)\right] .\quad}
+\end{equation}
+The lower endpoint is $-H(-K)$. Declare a positive answer when the lower endpoint exceeds the margin, a negative answer when the upper falls below its negative, and abstain otherwise.
+
+\lead{Proof.} Holding $d$ fixed, the contrast is $d^\top K(v-v')$. The two supports can vary independently and enter with opposite signs. Maximize the two terms separately and then maximize over the feasible body choices. Every maximizing assignment is compatible with the packets. Reversing $K$ gives the minimum. \hfill$\square$
+
+\secmark{Cost and implementation}
+With $m$ completions per object, a double change needs at most $m^2$ transformed body differences and $2m^3$ feature dot products after expansion. Full enumeration has $m^4$ assignments. Both grow exponentially in omitted bits. We make no runtime claim.
+
+The PyTorch opening uses one batched command kernel. We compressed 17 or 18 signs into 16 with one or two switches and used random width-16 weights. For each layout, 128 support and 128 double changes matched direct enumeration to $7.11\times10^{-15}$ in float64. This is an implementation test. No sensor writer was trained.
+
+\figtext{Related ideas include shared uncertainties in \href{https://tema.sbmac.org.br/tema/article/view/352}{de Figueiredo and Stolfi} and certain predictions over incomplete inputs in \href{https://www.microsoft.com/en-us/research/publication/nearest-neighbor-classifiers-over-incomplete-information-from-certain-answers-to-certain-predictions/}{Karlas et al.} The formula above exploits this particular bilinear opening.}
+\newpage
+\titleline{What survives in the frozen predictors?}{A failed model check and a test of shared hidden states}
+
+\lead{First check the mean model.} The restriction to $G=1$ must fit the 386 products on page 25. On 18 combinations of six unquantized fits and three radii the maximum residual ranges from 0.00586 to 4.79069 model mm, above $10^{-8}$ throughout. All three radii of the quantized pilot also fail. We withhold the mean guarantee for every network.
+
+\lead{What we can still ask.} Call each frozen nonlinear predictor on all four completions per cell of the two five-bit packets. Compare separate intervals with exact enumeration sharing one sign per object. Both use the same responses. A support change takes eight cell evaluations before caching, a double change sixteen. The networks here do not require a bilinear form.
+
+\includegraphics[width=\linewidth]{evidence/joint.pdf}
+\figtext{Figure 12. Fraction of interaction signs determined across the restricted packet pairs. Both methods pay for all compatible cell responses. Each column represents one previously inspected fit, pooled over radii 0.5, 1 and 2 and normalized commands $-0.5$ and $0.5$.}
+
+\secmark{What does one more bit buy?}
+Keep the 256 pairs on page 26 and the same five-bit rules on both roles. Two alternative schedules always send the missing sign of each body or of each support. Average uniformly over the disclosed signs. The schedules are fixed before the partner and command arrive.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Support change}&\multicolumn{2}{c}{Double change}\\
+Opening & Extra bits & Decided & Extra bits & Decided\\
+\midrule
+Separate cell intervals & 0 & 89.80\% & 0 & 57.89\%\\
+Shared hidden states & 0 & 95.68\% & 0 & 89.95\%\\
+Reveal body signs & 1 & 97.02\% & 2 & 96.97\%\\
+Reveal support signs & 2 & 98.61\% & 2 & 92.95\%\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Of 201,600 double changes, shared states decide 181,331 versus 116,697, adding 64,634 answers at the same packet size. For 26,880 support changes they decide 25,719. No declared sign disagreed with a compatible network response. A separate enumeration on 256 pilot queries matched the endpoints within $3.56\times10^{-15}$.
+
+\lead{Boundary.} This coverage measures certainty about a fixed network on a synthetic grid. It cannot establish physical accuracy or out-of-sample learning. The restricted queries never compare two objects with identical messages. The next page restores those comparisons.
+\newpage
+\titleline{How many messages does a sign require?}{A memory limit for all pairs, including collisions}
+
+Let $F_q(i,j)$ be a finite table for each command. Each object sends a deterministic message before its partners and command are known. Allow any decoder, with no identity information outside the messages. Require both orientations of each distinct pair and exact answers including ties.
+
+\secmark{Theorem 16 \quad Exact signs of all double changes}
+Two bodies can share a message exactly when their rows differ by a constant across supports for each command. Two supports can share a message exactly when their columns differ by a constant across bodies for each command. These are also the minimal partitions for recovering the \emph{values} of all double changes.
+
+\lead{Proof.} Swapping two bodies with identical messages leaves the input unchanged and reverses the interaction. Its sign must be zero for every support pair, so the two rows differ by a constant. Swap supports to obtain the column condition. Conversely, replacing any object by its class representative adds a constant that cancels in the double difference. This preserves even its value. \hfill$\square$
+
+For a single support change, merging bodies requires only identical weak orderings of the supports for every command. Merging supports requires identical columns by the same swap argument. Thus asking only for the sign can save body bits in this simpler problem.
+
+\secmark{A sharp ceiling when abstention is allowed}
+For $n\ge2$ objects and $m$ available messages, write $n=am+r$, $0\le r<m$. At most the following fraction of uniform distinct pairs avoid a collision,
+\begin{equation}
+ D(n,m)=1-\frac{(m-r)\binom{a}{2}+r\binom{a+1}{2}}{\binom{n}{2}} .
+\end{equation}
+Moving one member from a larger group to a smaller one reduces collisions whenever their sizes differ by at least two. Balanced groups attain the bound. A collision forces abstention on a strict sign. With independent body and support pairs, double coverage is at most $D_BD_S$. Ordered balanced bins attain it for $F(i,j)=ij$.
+
+\includegraphics[width=\linewidth]{evidence/ceiling.pdf}
+\figtext{Figure 13. All 64 inputs per role, 32 messages, switch on supports. The single and double ceilings are 98.41\% and 96.85\%. Most abstentions occur between different messages.}
+
+\lead{Full grid.} Across the five fits and six settings, multiplicities give 3,870,720 support changes and 121,927,680 double changes. These are dependent queries. Keeping body sign six and always keeping support sign five gives 92.77\% and 83.14\%. Always keeping support sign six gives 93.22\% and 83.92\%, ahead of the switch on both. The switch has no demonstrated advantage. The query population differs from page 28.
+\newpage
+\titleline{Which objects should share one code?}{A sharp factor of two for independent writers that discard one bit}
+
+For a complete scalar table, define the distance between two bodies by the largest change they induce in any support comparison. Writing $\operatorname{osc}_j f=\max_j f-\min_j f$, set
+\[
+ d_B(i,i')=\max_q \operatorname{osc}_j\big(F_q(i,j)-F_q(i',j)\big).
+\]
+Transpose each table for $d_S$. These pseudometrics ignore arbitrary additive body and support effects. Distance zero gives exactly the classes on page 29. Pair objects within each role, two per message. Let $\rho_B,\rho_S$ denote the largest distances within the chosen pairs.
+
+\secmark{Theorem 17 \quad Worst absolute interaction error}
+For fixed pairings, let $R$ be the least possible worst absolute error on double changes over all readers of the four messages and command. Let $W$ be the worst error using a single table of responses, with each packet pair assigned the average over its four completions. Then
+\begin{equation}
+ \boxed{\quad \max(\rho_B,\rho_S)\ \le\ R\ \le\ W\ \le\ \rho_B+\rho_S .\quad}
+\end{equation}
+
+\lead{Proof.} Choose two bodies with a common message attaining $\rho_B$ and a command and supports that realize this distance. Swapping the bodies presents the same input with opposite targets of magnitude $\rho_B$. This proves the lower bound on both roles by symmetry.
+
+The contrast of block averages is the expectation of the contrast obtained by independently replacing each of the four objects by a uniform member of its pair. Replace one object at a time. Changing a body changes the contrast by at most $\rho_B$ for any current supports. The object stays unchanged with probability one half. Summing the four expected absolute changes gives $\rho_B+\rho_S$. The optimal reader can always use these averages. \hfill$\square$
+
+\lead{Writer.} Minimize each diameter independently by finding the smallest distance threshold admitting a perfect matching. Each minimum is at most the joint optimum $R_*$ over balanced pairings and all readers. Thus $W_{\rm independent}\le2R_*$. At inference each writer uses only its local index. The fitting table contains every partner.
+
+\secmark{A strict example approaching the limit}
+Take body $(a,r)$ and support $(b,s)$ on two signs each, with
+\[
+ F=rb+as+\epsilon ab,\qquad 0<\epsilon<1/2.
+\]
+The three body pairings retain $a$, $r$ or $ar$, with diameters $4$, $4(1+\epsilon)$ and $4(2+\epsilon)$ respectively. The support choices are symmetric. Independent fitting uniquely keeps $a,b$. At opposite retained signs, the hidden terms can give either $+8$ or $-8$ around the same known contribution. Hence $R=W=8$.
+
+Keeping $a,s$ instead leaves residual $(r+\epsilon a)b$ with worst contrast $4(1+\epsilon)$. Every alternative to $a,b$ costs at least this much by the lower bound. Thus $R_*=4(1+\epsilon)$ and the ratio approaches two.
+
+\lead{If only a predicted table is available.} Suppose an independent argument bounds every double-change error of $\widetilde F$ relative to $F$ by $\tau$. Fit both writers and the block reader on $\widetilde F$ alone. The same optimal decoder for $F$ incurs at most $R_*(F)+\tau$ on $\widetilde F$. Applying Theorem 17 there and transferring the resulting reader back gives
+\[
+  W_{F\leftarrow\widetilde F}\ \le\ \tau+2R_*(\widetilde F)\ \le\ 2R_*(F)+3\tau .
+\]
+This needs control of interactions only. Arbitrary additive errors disappear. Without an independently justified $\tau$, the inequality cannot certify performance on unseen pairs.
+
+\figtext{Related work includes \arx{2204.02586}{functional coding under maximal distortion} and \href{https://doi.org/10.1016/0196-6774(88)90031-4}{bottleneck matching}. The guarantee concerns a complete table. It gives no transfer guarantee to missing pairs.}
