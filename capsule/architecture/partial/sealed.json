@@ -1,0 +1,4507 @@
+{
+  "protocol": "e003c1b70a356ea897e335d9e700cc9f1b8d46366ffc0cf96c477a1671e362b2",
+  "records": [
+    {
+      "name": "equal_12001",
+      "archive": null,
+      "digest": "588b4f77188268c7bae3865e95ad0b0f7c2fd2b933c51fc56547b4798db6b980",
+      "scale": 1.0,
+      "high_norm": [
+        0.011552539610750175,
+        0.01918086191313905,
+        0.018910778154320046
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -0.9932734383897723,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          52,
+          16
+        ],
+        "squared": [
+          52,
+          16
+        ],
+        "joint": [
+          52,
+          15
+        ],
+        "specialist": [
+          11,
+          51
+        ],
+        "robust": [
+          52,
+          49
+        ],
+        "fixed": [
+          0,
+          16
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            52,
+            15
+          ],
+          "value": 2.359178225705212,
+          "cuts": 22,
+          "checked": 23
+        },
+        "specialist": {
+          "best": [
+            11,
+            51
+          ],
+          "value": 3.1249496691452965,
+          "cuts": 9,
+          "checked": 10
+        },
+        "robust": {
+          "best": [
+            52,
+            49
+          ],
+          "value": 3.9904712468856296,
+          "cuts": 7,
+          "checked": 8
+        }
+      }
+    },
+    {
+      "name": "equal_12002",
+      "archive": null,
+      "digest": "dcb01f3b12fe48a6dffca66f38b5771ce894099a730b2fabca42a11495452064",
+      "scale": 1.0,
+      "high_norm": [
+        0.010812313330673323,
+        0.018636707390193977,
+        0.019381253936098825
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -1.1545688805617271,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          16,
+          52
+        ],
+        "squared": [
+          16,
+          52
+        ],
+        "joint": [
+          15,
+          1
+        ],
+        "specialist": [
+          37,
+          47
+        ],
+        "robust": [
+          51,
+          51
+        ],
+        "fixed": [
+          0,
+          16
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            15,
+            1
+          ],
+          "value": 2.6292521021933766,
+          "cuts": 20,
+          "checked": 21
+        },
+        "specialist": {
+          "best": [
+            37,
+            47
+          ],
+          "value": 3.4654755943088995,
+          "cuts": 5,
+          "checked": 6
+        },
+        "robust": {
+          "best": [
+            51,
+            51
+          ],
+          "value": 4.266407080404256,
+          "cuts": 10,
+          "checked": 11
+        }
+      }
+    },
+    {
+      "name": "equal_12003",
+      "archive": null,
+      "digest": "36c72de74a2827f2fdd8ea25c7f014c92c67d0c46095bac823aa627abc03cbac",
+      "scale": 1.0,
+      "high_norm": [
+        0.02131265040148104,
+        0.014806854238095244,
+        0.017513221850256156
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -1.1318235186534928,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          52,
+          16
+        ],
+        "squared": [
+          52,
+          16
+        ],
+        "joint": [
+          52,
+          15
+        ],
+        "specialist": [
+          11,
+          49
+        ],
+        "robust": [
+          11,
+          1
+        ],
+        "fixed": [
+          52,
+          16
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            52,
+            15
+          ],
+          "value": 2.4878324962683216,
+          "cuts": 14,
+          "checked": 15
+        },
+        "specialist": {
+          "best": [
+            11,
+            49
+          ],
+          "value": 3.0558975903668886,
+          "cuts": 9,
+          "checked": 10
+        },
+        "robust": {
+          "best": [
+            11,
+            1
+          ],
+          "value": 4.384457164723521,
+          "cuts": 10,
+          "checked": 11
+        }
+      }
+    },
+    {
+      "name": "equal_12004",
+      "archive": null,
+      "digest": "02a5a35a1cdc9e4ce7159b8270d3eaf0c9ffcc6923e41c86371c3de33fd8d010",
+      "scale": 1.0,
+      "high_norm": [
+        0.02503503028482005,
+        0.01426843502182671,
+        0.01483887209165933
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -1.0727023898869157,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          52,
+          0
+        ],
+        "squared": [
+          16,
+          0
+        ],
+        "joint": [
+          23,
+          11
+        ],
+        "specialist": [
+          1,
+          21
+        ],
+        "robust": [
+          49,
+          49
+        ],
+        "fixed": [
+          52,
+          52
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            23,
+            11
+          ],
+          "value": 2.5158878014823665,
+          "cuts": 12,
+          "checked": 13
+        },
+        "specialist": {
+          "best": [
+            1,
+            21
+          ],
+          "value": 3.6118261684086552,
+          "cuts": 11,
+          "checked": 12
+        },
+        "robust": {
+          "best": [
+            49,
+            49
+          ],
+          "value": 4.436798296944188,
+          "cuts": 10,
+          "checked": 11
+        }
+      }
+    },
+    {
+      "name": "equal_12005",
+      "archive": null,
+      "digest": "e9bd4c438641e3a9d1593c3a7345f1dbf6c39d429591296999c5eeaab662d6a2",
+      "scale": 1.0,
+      "high_norm": [
+        0.02407135827820995,
+        0.015587074743834178,
+        0.015291510758325416
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -1.1184094609533055,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          16,
+          16
+        ],
+        "squared": [
+          16,
+          16
+        ],
+        "joint": [
+          16,
+          15
+        ],
+        "specialist": [
+          49,
+          16
+        ],
+        "robust": [
+          23,
+          1
+        ],
+        "fixed": [
+          16,
+          16
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            16,
+            15
+          ],
+          "value": 2.459033334421997,
+          "cuts": 3,
+          "checked": 4
+        },
+        "specialist": {
+          "best": [
+            49,
+            16
+          ],
+          "value": 3.2169615448775906,
+          "cuts": 7,
+          "checked": 8
+        },
+        "robust": {
+          "best": [
+            23,
+            1
+          ],
+          "value": 4.245369906892325,
+          "cuts": 4,
+          "checked": 5
+        }
+      }
+    },
+    {
+      "name": "equal_12006",
+      "archive": null,
+      "digest": "45cba8cbd23fd062b362f8075f348e559be13549a9e0fb8010fd8d5abfd9050b",
+      "scale": 1.0,
+      "high_norm": [
+        0.02215554668234772,
+        0.01892944928396289,
+        0.020433705224762965
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -1.1038144222440613,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          0,
+          23
+        ],
+        "squared": [
+          0,
+          52
+        ],
+        "joint": [
+          11,
+          23
+        ],
+        "specialist": [
+          23,
+          16
+        ],
+        "robust": [
+          15,
+          49
+        ],
+        "fixed": [
+          52,
+          16
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            11,
+            23
+          ],
+          "value": 2.5220804455377293,
+          "cuts": 14,
+          "checked": 15
+        },
+        "specialist": {
+          "best": [
+            23,
+            16
+          ],
+          "value": 3.2672472896856597,
+          "cuts": 9,
+          "checked": 10
+        },
+        "robust": {
+          "best": [
+            15,
+            49
+          ],
+          "value": 4.177086699886604,
+          "cuts": 11,
+          "checked": 12
+        }
+      }
+    },
+    {
+      "name": "equal_12007",
+      "archive": null,
+      "digest": "0d73db3d953396495201c2d5f94cdef28e7a79cc6b25fe271e24ebf40e681956",
+      "scale": 1.0,
+      "high_norm": [
+        0.01766187324599498,
+        0.017698932094228202,
+        0.020473375357693398
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -1.0794924675036133,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          52,
+          0
+        ],
+        "squared": [
+          52,
+          16
+        ],
+        "joint": [
+          15,
+          11
+        ],
+        "specialist": [
+          37,
+          11
+        ],
+        "robust": [
+          11,
+          11
+        ],
+        "fixed": [
+          52,
+          52
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            15,
+            11
+          ],
+          "value": 2.884996623189601,
+          "cuts": 12,
+          "checked": 13
+        },
+        "specialist": {
+          "best": [
+            37,
+            11
+          ],
+          "value": 3.8278386100445974,
+          "cuts": 7,
+          "checked": 8
+        },
+        "robust": {
+          "best": [
+            11,
+            11
+          ],
+          "value": 4.306928121368405,
+          "cuts": 8,
+          "checked": 9
+        }
+      }
+    },
+    {
+      "name": "equal_12008",
+      "archive": null,
+      "digest": "1600a579220e227c49565924455314223da6b4d34766aa3acf892f14049fb59a",
+      "scale": 1.0,
+      "high_norm": [
+        0.013173312810074443,
+        0.018988799860094652,
+        0.021581302682359478
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -1.0578617387696432,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          52,
+          0
+        ],
+        "squared": [
+          0,
+          52
+        ],
+        "joint": [
+          49,
+          51
+        ],
+        "specialist": [
+          52,
+          15
+        ],
+        "robust": [
+          11,
+          23
+        ],
+        "fixed": [
+          52,
+          16
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            49,
+            51
+          ],
+          "value": 2.3192379292714884,
+          "cuts": 24,
+          "checked": 25
+        },
+        "specialist": {
+          "best": [
+            52,
+            15
+          ],
+          "value": 3.128043997851825,
+          "cuts": 15,
+          "checked": 16
+        },
+        "robust": {
+          "best": [
+            11,
+            23
+          ],
+          "value": 4.031813584613808,
+          "cuts": 12,
+          "checked": 13
+        }
+      }
+    },
+    {
+      "name": "equal_12009",
+      "archive": null,
+      "digest": "e1a7e9912e099a4bf2c0bedd11babea7de2995b611cd4b8c5359ba5b2c851412",
+      "scale": 1.0,
+      "high_norm": [
+        0.017096406815504513,
+        0.023385799915936943,
+        0.016245565015814704
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -1.0471257517635786,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          16,
+          52
+        ],
+        "squared": [
+          16,
+          52
+        ],
+        "joint": [
+          23,
+          11
+        ],
+        "specialist": [
+          16,
+          14
+        ],
+        "robust": [
+          23,
+          1
+        ],
+        "fixed": [
+          16,
+          52
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            23,
+            11
+          ],
+          "value": 2.5830958847921144,
+          "cuts": 17,
+          "checked": 18
+        },
+        "specialist": {
+          "best": [
+            16,
+            14
+          ],
+          "value": 3.387356021098325,
+          "cuts": 6,
+          "checked": 7
+        },
+        "robust": {
+          "best": [
+            23,
+            1
+          ],
+          "value": 4.29836059193391,
+          "cuts": 14,
+          "checked": 15
+        }
+      }
+    },
+    {
+      "name": "equal_12010",
+      "archive": null,
+      "digest": "7022312a4cdd068543b66592d44a2ab66e95b4a91d95cfe39ce22226c2983b7f",
+      "scale": 1.0,
+      "high_norm": [
+        0.024818759495936395,
+        0.018856043538120457,
+        0.023971249696395146
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -1.0239384864121204,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          16,
+          16
+        ],
+        "squared": [
+          16,
+          16
+        ],
+        "joint": [
+          1,
+          15
+        ],
+        "specialist": [
+          0,
+          16
+        ],
+        "robust": [
+          1,
+          15
+        ],
+        "fixed": [
+          16,
+          16
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            1,
+            15
+          ],
+          "value": 2.5574527888202723,
+          "cuts": 11,
+          "checked": 12
+        },
+        "specialist": {
+          "best": [
+            0,
+            16
+          ],
+          "value": 3.441193194750727,
+          "cuts": 10,
+          "checked": 11
+        },
+        "robust": {
+          "best": [
+            1,
+            15
+          ],
+          "value": 4.232520743628407,
+          "cuts": 9,
+          "checked": 10
+        }
+      }
+    },
+    {
+      "name": "equal_12011",
+      "archive": null,
+      "digest": "c92085ed0431da59c8a7521468ca86ea6f844432577de6ba3844510a83748bca",
+      "scale": 1.0,
+      "high_norm": [
+        0.014359866883264304,
+        0.01888048633135153,
+        0.01905899325687214
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -1.0811709567013708,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          52,
+          52
+        ],
+        "squared": [
+          52,
+          52
+        ],
+        "joint": [
+          11,
+          49
+        ],
+        "specialist": [
+          11,
+          57
+        ],
+        "robust": [
+          23,
+          49
+        ],
+        "fixed": [
+          16,
+          52
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            11,
+            49
+          ],
+          "value": 2.4986900939541736,
+          "cuts": 22,
+          "checked": 23
+        },
+        "specialist": {
+          "best": [
+            11,
+            57
+          ],
+          "value": 3.4646647596523406,
+          "cuts": 14,
+          "checked": 15
+        },
+        "robust": {
+          "best": [
+            23,
+            49
+          ],
+          "value": 4.119491604368566,
+          "cuts": 11,
+          "checked": 12
+        }
+      }
+    },
+    {
+      "name": "equal_12012",
+      "archive": null,
+      "digest": "aa303ca984f1529d830040fef8c1d10ce37584806c1ca6d91e326b0cd8c6b437",
+      "scale": 1.0,
+      "high_norm": [
+        0.022484477371778833,
+        0.014373024643389045,
+        0.021903969899499262
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -0.9683703807106661,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          52,
+          0
+        ],
+        "squared": [
+          52,
+          52
+        ],
+        "joint": [
+          23,
+          51
+        ],
+        "specialist": [
+          0,
+          44
+        ],
+        "robust": [
+          11,
+          0
+        ],
+        "fixed": [
+          0,
+          0
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            23,
+            51
+          ],
+          "value": 2.599074276396045,
+          "cuts": 13,
+          "checked": 14
+        },
+        "specialist": {
+          "best": [
+            0,
+            44
+          ],
+          "value": 3.0996207846379615,
+          "cuts": 10,
+          "checked": 11
+        },
+        "robust": {
+          "best": [
+            11,
+            0
+          ],
+          "value": 4.304058739790486,
+          "cuts": 13,
+          "checked": 14
+        }
+      }
+    },
+    {
+      "name": "scaled_12101",
+      "archive": null,
+      "digest": "5075f66e20ae5fc4eb0f85c2108f57f6f3e46df4b18d2aac8ac8963a4d2a9c72",
+      "scale": 1.0,
+      "high_norm": [
+        0.021217643305394735,
+        0.01973831216354246,
+        0.022771628105887672
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -1.0296227493014163,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          16,
+          52
+        ],
+        "squared": [
+          16,
+          52
+        ],
+        "joint": [
+          16,
+          52
+        ],
+        "specialist": [
+          16,
+          52
+        ],
+        "robust": [
+          16,
+          52
+        ],
+        "fixed": [
+          16,
+          52
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            16,
+            52
+          ],
+          "value": 0.843193782126821,
+          "cuts": 3,
+          "checked": 4
+        },
+        "specialist": {
+          "best": [
+            16,
+            52
+          ],
+          "value": 2.5738110908868532,
+          "cuts": 6,
+          "checked": 7
+        },
+        "robust": {
+          "best": [
+            16,
+            52
+          ],
+          "value": 2.805958328849645,
+          "cuts": 3,
+          "checked": 4
+        }
+      }
+    },
+    {
+      "name": "scaled_12102",
+      "archive": null,
+      "digest": "17a03d648f73c478817ab7988f0a9effffc2c980b784ceade07ad46e85e9a077",
+      "scale": 1.0,
+      "high_norm": [
+        0.01114562784258866,
+        0.012832805121740114,
+        0.024071716585436297
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -1.0096320253950237,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          52,
+          52
+        ],
+        "squared": [
+          52,
+          52
+        ],
+        "joint": [
+          52,
+          52
+        ],
+        "specialist": [
+          52,
+          49
+        ],
+        "robust": [
+          52,
+          52
+        ],
+        "fixed": [
+          52,
+          52
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            52,
+            52
+          ],
+          "value": 1.1032449066201533,
+          "cuts": 4,
+          "checked": 5
+        },
+        "specialist": {
+          "best": [
+            52,
+            49
+          ],
+          "value": 2.7177889038593905,
+          "cuts": 10,
+          "checked": 11
+        },
+        "robust": {
+          "best": [
+            52,
+            52
+          ],
+          "value": 3.0581115980038653,
+          "cuts": 4,
+          "checked": 5
+        }
+      }
+    },
+    {
+      "name": "scaled_12103",
+      "archive": null,
+      "digest": "153fa808fe44f08cf8e38f790ac1804d468e16d17fc572b63a6725d19dea66f9",
+      "scale": 1.0,
+      "high_norm": [
+        0.01846716691358388,
+        0.014021800772919955,
+        0.020477310756078178
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -1.0230693824729125,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          52,
+          52
+        ],
+        "squared": [
+          52,
+          52
+        ],
+        "joint": [
+          52,
+          52
+        ],
+        "specialist": [
+          51,
+          52
+        ],
+        "robust": [
+          52,
+          52
+        ],
+        "fixed": [
+          52,
+          52
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            52,
+            52
+          ],
+          "value": 1.0339277735557988,
+          "cuts": 5,
+          "checked": 6
+        },
+        "specialist": {
+          "best": [
+            51,
+            52
+          ],
+          "value": 2.4823296445748397,
+          "cuts": 10,
+          "checked": 11
+        },
+        "robust": {
+          "best": [
+            52,
+            52
+          ],
+          "value": 3.1489244779957994,
+          "cuts": 10,
+          "checked": 11
+        }
+      }
+    },
+    {
+      "name": "scaled_12104",
+      "archive": null,
+      "digest": "fef3086c322ea73c7062a42254af7e95a3420cb29c3a25fe82f331d41b2d9b4a",
+      "scale": 1.0,
+      "high_norm": [
+        0.007421007163257515,
+        0.018438269804820738,
+        0.019606611036131875
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -1.0147388985033414,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          0,
+          16
+        ],
+        "squared": [
+          0,
+          16
+        ],
+        "joint": [
+          0,
+          16
+        ],
+        "specialist": [
+          0,
+          16
+        ],
+        "robust": [
+          0,
+          16
+        ],
+        "fixed": [
+          0,
+          16
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            0,
+            16
+          ],
+          "value": 1.2192750459283799,
+          "cuts": 2,
+          "checked": 3
+        },
+        "specialist": {
+          "best": [
+            0,
+            16
+          ],
+          "value": 2.509796708094504,
+          "cuts": 5,
+          "checked": 6
+        },
+        "robust": {
+          "best": [
+            0,
+            16
+          ],
+          "value": 3.1270095859466953,
+          "cuts": 2,
+          "checked": 3
+        }
+      }
+    },
+    {
+      "name": "scaled_12105",
+      "archive": null,
+      "digest": "5dd4717e21d88a0e1c789f36f15ae7c39bc0c9b27a3cdb6ff5f72b246e1d6970",
+      "scale": 1.0,
+      "high_norm": [
+        0.017780372426025384,
+        0.014547599632807742,
+        0.020780680295590378
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -0.9693691160688189,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          0,
+          0
+        ],
+        "squared": [
+          0,
+          0
+        ],
+        "joint": [
+          0,
+          0
+        ],
+        "specialist": [
+          0,
+          0
+        ],
+        "robust": [
+          0,
+          0
+        ],
+        "fixed": [
+          0,
+          0
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            0,
+            0
+          ],
+          "value": 0.8636460684939956,
+          "cuts": 4,
+          "checked": 5
+        },
+        "specialist": {
+          "best": [
+            0,
+            0
+          ],
+          "value": 2.5809631504055943,
+          "cuts": 7,
+          "checked": 8
+        },
+        "robust": {
+          "best": [
+            0,
+            0
+          ],
+          "value": 3.0584131089369855,
+          "cuts": 6,
+          "checked": 7
+        }
+      }
+    },
+    {
+      "name": "scaled_12106",
+      "archive": null,
+      "digest": "c095283c0ef1aa02142c2fd81cdaf1686b8918aac390fbdb709a14b7ec869bc4",
+      "scale": 1.0,
+      "high_norm": [
+        0.014251324163053768,
+        0.020425769662396856,
+        0.012374855948457678
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -0.9967498438285416,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          0,
+          0
+        ],
+        "squared": [
+          0,
+          0
+        ],
+        "joint": [
+          0,
+          0
+        ],
+        "specialist": [
+          0,
+          0
+        ],
+        "robust": [
+          0,
+          0
+        ],
+        "fixed": [
+          0,
+          0
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            0,
+            0
+          ],
+          "value": 1.0740920920169363,
+          "cuts": 1,
+          "checked": 2
+        },
+        "specialist": {
+          "best": [
+            0,
+            0
+          ],
+          "value": 2.8852740352600046,
+          "cuts": 10,
+          "checked": 11
+        },
+        "robust": {
+          "best": [
+            0,
+            0
+          ],
+          "value": 3.206500065975293,
+          "cuts": 4,
+          "checked": 5
+        }
+      }
+    },
+    {
+      "name": "scaled_12107",
+      "archive": null,
+      "digest": "ac754e906dfee42b5445351d9c3cffe165de1c6afefae6051137d477fee15c40",
+      "scale": 1.0,
+      "high_norm": [
+        0.018852104841390733,
+        0.02087812708807568,
+        0.02047678348427597
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -1.0477721901549295,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          16,
+          52
+        ],
+        "squared": [
+          16,
+          52
+        ],
+        "joint": [
+          16,
+          52
+        ],
+        "specialist": [
+          16,
+          52
+        ],
+        "robust": [
+          16,
+          52
+        ],
+        "fixed": [
+          16,
+          52
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            16,
+            52
+          ],
+          "value": 0.9821202063678987,
+          "cuts": 3,
+          "checked": 4
+        },
+        "specialist": {
+          "best": [
+            16,
+            52
+          ],
+          "value": 2.7731999263238567,
+          "cuts": 2,
+          "checked": 3
+        },
+        "robust": {
+          "best": [
+            16,
+            52
+          ],
+          "value": 3.005221438064229,
+          "cuts": 3,
+          "checked": 4
+        }
+      }
+    },
+    {
+      "name": "scaled_12108",
+      "archive": null,
+      "digest": "1bdd9ca965a602cdb6478d84c7d21b8b58e0b5f904472a189d8a5a02c4fe0167",
+      "scale": 1.0,
+      "high_norm": [
+        0.024542341041805582,
+        0.024595082980037153,
+        0.01719778438097638
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -1.0479013268841126,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          0,
+          52
+        ],
+        "squared": [
+          0,
+          52
+        ],
+        "joint": [
+          0,
+          52
+        ],
+        "specialist": [
+          0,
+          11
+        ],
+        "robust": [
+          0,
+          51
+        ],
+        "fixed": [
+          0,
+          52
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            0,
+            52
+          ],
+          "value": 1.1741344711938904,
+          "cuts": 5,
+          "checked": 6
+        },
+        "specialist": {
+          "best": [
+            0,
+            11
+          ],
+          "value": 2.5539340729338944,
+          "cuts": 8,
+          "checked": 9
+        },
+        "robust": {
+          "best": [
+            0,
+            51
+          ],
+          "value": 3.320642651873432,
+          "cuts": 8,
+          "checked": 9
+        }
+      }
+    },
+    {
+      "name": "scaled_12109",
+      "archive": null,
+      "digest": "f949c2b01b8dcf5f3c7e538c3609d422e85e363d98782672bd887a96bb62d1d2",
+      "scale": 1.0,
+      "high_norm": [
+        0.01057666292975975,
+        0.016629569186487343,
+        0.008940977619046147
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -1.0711454789400563,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          0,
+          16
+        ],
+        "squared": [
+          0,
+          16
+        ],
+        "joint": [
+          0,
+          16
+        ],
+        "specialist": [
+          0,
+          65
+        ],
+        "robust": [
+          0,
+          16
+        ],
+        "fixed": [
+          0,
+          16
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            0,
+            16
+          ],
+          "value": 0.9158954610376986,
+          "cuts": 6,
+          "checked": 7
+        },
+        "specialist": {
+          "best": [
+            0,
+            65
+          ],
+          "value": 2.62530290028267,
+          "cuts": 5,
+          "checked": 6
+        },
+        "robust": {
+          "best": [
+            0,
+            16
+          ],
+          "value": 2.928246927759663,
+          "cuts": 4,
+          "checked": 5
+        }
+      }
+    },
+    {
+      "name": "scaled_12110",
+      "archive": null,
+      "digest": "79bbff91d1a978c0bb0c500213b99a9675a6bedbd8564668df621ccb6979c3b6",
+      "scale": 1.0,
+      "high_norm": [
+        0.027087335293624237,
+        0.02223328001814175,
+        0.023743839997840483
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -1.0796907767552937,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          16,
+          16
+        ],
+        "squared": [
+          16,
+          16
+        ],
+        "joint": [
+          16,
+          16
+        ],
+        "specialist": [
+          16,
+          16
+        ],
+        "robust": [
+          16,
+          16
+        ],
+        "fixed": [
+          16,
+          16
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            16,
+            16
+          ],
+          "value": 0.9202931147993492,
+          "cuts": 2,
+          "checked": 3
+        },
+        "specialist": {
+          "best": [
+            16,
+            16
+          ],
+          "value": 2.3760154682845833,
+          "cuts": 5,
+          "checked": 6
+        },
+        "robust": {
+          "best": [
+            16,
+            16
+          ],
+          "value": 3.0778327083123824,
+          "cuts": 4,
+          "checked": 5
+        }
+      }
+    },
+    {
+      "name": "scaled_12111",
+      "archive": null,
+      "digest": "df1585c1d59057159cccbf782aa99c9547a25b3b2e204241ce9bf2624da6f244",
+      "scale": 1.0,
+      "high_norm": [
+        0.023496761752404165,
+        0.02464387436877509,
+        0.015085185142500984
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -0.9756763993410397,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          0,
+          52
+        ],
+        "squared": [
+          0,
+          52
+        ],
+        "joint": [
+          0,
+          52
+        ],
+        "specialist": [
+          0,
+          52
+        ],
+        "robust": [
+          0,
+          52
+        ],
+        "fixed": [
+          0,
+          52
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            0,
+            52
+          ],
+          "value": 0.8555715197430279,
+          "cuts": 3,
+          "checked": 4
+        },
+        "specialist": {
+          "best": [
+            0,
+            52
+          ],
+          "value": 2.486167781620598,
+          "cuts": 5,
+          "checked": 6
+        },
+        "robust": {
+          "best": [
+            0,
+            52
+          ],
+          "value": 2.9140321291522087,
+          "cuts": 3,
+          "checked": 4
+        }
+      }
+    },
+    {
+      "name": "scaled_12112",
+      "archive": null,
+      "digest": "7f2d9236840695036594334d1ec10c8f0ce3ef136e297a1785e3c8f066665140",
+      "scale": 1.0,
+      "high_norm": [
+        0.017719464887496154,
+        0.022134691219147108,
+        0.012971224238268788
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -1.0545874217501994,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          0,
+          16
+        ],
+        "squared": [
+          0,
+          16
+        ],
+        "joint": [
+          0,
+          16
+        ],
+        "specialist": [
+          0,
+          16
+        ],
+        "robust": [
+          0,
+          16
+        ],
+        "fixed": [
+          0,
+          16
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            0,
+            16
+          ],
+          "value": 0.8225556681344448,
+          "cuts": 4,
+          "checked": 5
+        },
+        "specialist": {
+          "best": [
+            0,
+            16
+          ],
+          "value": 2.438406442699056,
+          "cuts": 2,
+          "checked": 3
+        },
+        "robust": {
+          "best": [
+            0,
+            16
+          ],
+          "value": 2.845202519986632,
+          "cuts": 3,
+          "checked": 4
+        }
+      }
+    },
+    {
+      "name": "pilot_1801",
+      "archive": "c715bbad71e7fb348ad7b56f5883b8394e5b79a7a0472a8b07c1b95af6ca0eda",
+      "digest": "21efa1ea2b05b8005340e1ed8222804b17ebe6c3575432ab3d284d22e543129c",
+      "scale": 4.4021059468256265,
+      "high_norm": [
+        0.015392493587569753,
+        0.02163923202728686,
+        0.028628532621649574
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -0.643148389488376,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          0,
+          15
+        ],
+        "squared": [
+          0,
+          16
+        ],
+        "joint": [
+          0,
+          16
+        ],
+        "specialist": [
+          0,
+          0
+        ],
+        "robust": [
+          0,
+          16
+        ],
+        "fixed": [
+          0,
+          16
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            0,
+            16
+          ],
+          "value": 0.9030914098482772,
+          "cuts": 1,
+          "checked": 2
+        },
+        "specialist": {
+          "best": [
+            0,
+            0
+          ],
+          "value": 2.217947011761409,
+          "cuts": 1,
+          "checked": 2
+        },
+        "robust": {
+          "best": [
+            0,
+            16
+          ],
+          "value": 2.692203347093261,
+          "cuts": 1,
+          "checked": 2
+        }
+      }
+    },
+    {
+      "name": "interventions_1801",
+      "archive": "6cf7d4d609bda104093baa47ac5be3f3535beb86e4103e3eb44f7d00bbe6600e",
+      "digest": "be9cbbc99e67ab29e05a4cb24a895808b33157148d3ed2668f75aeee1791bd34",
+      "scale": 4.354900619233097,
+      "high_norm": [
+        0.027729388729235412,
+        0.04010366034022883,
+        0.0545652831331933
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -0.5372204621496282,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          16,
+          16
+        ],
+        "squared": [
+          16,
+          16
+        ],
+        "joint": [
+          1,
+          16
+        ],
+        "specialist": [
+          31,
+          15
+        ],
+        "robust": [
+          1,
+          15
+        ],
+        "fixed": [
+          16,
+          16
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            1,
+            16
+          ],
+          "value": 0.6470355052519731,
+          "cuts": 5,
+          "checked": 6
+        },
+        "specialist": {
+          "best": [
+            31,
+            15
+          ],
+          "value": 2.1193443297632424,
+          "cuts": 1,
+          "checked": 2
+        },
+        "robust": {
+          "best": [
+            1,
+            15
+          ],
+          "value": 2.2493789877986647,
+          "cuts": 4,
+          "checked": 5
+        }
+      }
+    },
+    {
+      "name": "interventions_1802",
+      "archive": "c307ac2bd7e742b7626dd0a700865338c13ee1390700294790acdd618d306133",
+      "digest": "b1c8f554ad202753841a36275c2fcc6073b0877ff4374f7dafa2ee2242c29e74",
+      "scale": 4.60836799525444,
+      "high_norm": [
+        0.028112167386291718,
+        0.0447048118479575,
+        0.06212542567097021
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -0.2228464274228319,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          1,
+          0
+        ],
+        "squared": [
+          1,
+          0
+        ],
+        "joint": [
+          1,
+          1
+        ],
+        "specialist": [
+          32,
+          99
+        ],
+        "robust": [
+          1,
+          0
+        ],
+        "fixed": [
+          0,
+          0
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            1,
+            1
+          ],
+          "value": 0.6424133075093905,
+          "cuts": 5,
+          "checked": 6
+        },
+        "specialist": {
+          "best": [
+            32,
+            99
+          ],
+          "value": 2.115258970857445,
+          "cuts": 2,
+          "checked": 3
+        },
+        "robust": {
+          "best": [
+            1,
+            0
+          ],
+          "value": 2.268955870361823,
+          "cuts": 3,
+          "checked": 4
+        }
+      }
+    },
+    {
+      "name": "interventions_1803",
+      "archive": "6969ea84f6d7568e2ef95672ea64f9cd987d23f4caa738a10945fd796611daa8",
+      "digest": "3a5e7e84dc013c7d65eda12977f5f663535d5af820f4381413b1743d2884fef5",
+      "scale": 4.422755108208863,
+      "high_norm": [
+        0.023816448537644103,
+        0.040433560569140874,
+        0.05903555449969332
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -0.3505889514127216,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          16,
+          15
+        ],
+        "squared": [
+          16,
+          16
+        ],
+        "joint": [
+          15,
+          16
+        ],
+        "specialist": [
+          0,
+          15
+        ],
+        "robust": [
+          0,
+          0
+        ],
+        "fixed": [
+          0,
+          0
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            15,
+            16
+          ],
+          "value": 0.8260752632151426,
+          "cuts": 5,
+          "checked": 6
+        },
+        "specialist": {
+          "best": [
+            0,
+            15
+          ],
+          "value": 2.1649999403110245,
+          "cuts": 1,
+          "checked": 2
+        },
+        "robust": {
+          "best": [
+            0,
+            0
+          ],
+          "value": 2.2901485639036183,
+          "cuts": 4,
+          "checked": 5
+        }
+      }
+    },
+    {
+      "name": "interventions_1804",
+      "archive": "8ec1b59e22ed91f22aab83dd03f819af7f8144d962f208ec96ead0e42d3cfe2e",
+      "digest": "ebe1d5a7e390a9d01c90fa05232782611a1d4086b4e90aff83c06f4a28b5d990",
+      "scale": 4.922889027547004,
+      "high_norm": [
+        0.03050807975429174,
+        0.04879500736540312,
+        0.06688343443158641
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -0.1522318359751228,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          16,
+          0
+        ],
+        "squared": [
+          16,
+          0
+        ],
+        "joint": [
+          1,
+          15
+        ],
+        "specialist": [
+          78,
+          32
+        ],
+        "robust": [
+          16,
+          0
+        ],
+        "fixed": [
+          16,
+          0
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            1,
+            15
+          ],
+          "value": 0.7795427225534605,
+          "cuts": 8,
+          "checked": 9
+        },
+        "specialist": {
+          "best": [
+            78,
+            32
+          ],
+          "value": 2.088684496252343,
+          "cuts": 1,
+          "checked": 2
+        },
+        "robust": {
+          "best": [
+            16,
+            0
+          ],
+          "value": 2.20657297178,
+          "cuts": 2,
+          "checked": 3
+        }
+      }
+    },
+    {
+      "name": "interventions_1805",
+      "archive": "485ac54f025f9d39689a0e2f8af1bae3b6203d7d6e52d49add64955145a9c066",
+      "digest": "c7bef9ad2c940ea6261295d09a14ba73adf497423c40f289487d2b4fde37a016",
+      "scale": 5.024418052682616,
+      "high_norm": [
+        0.020764112183936947,
+        0.03705942338698545,
+        0.053510365210592485
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -0.4973656703986221,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          16,
+          0
+        ],
+        "squared": [
+          16,
+          15
+        ],
+        "joint": [
+          1,
+          15
+        ],
+        "specialist": [
+          2,
+          0
+        ],
+        "robust": [
+          15,
+          0
+        ],
+        "fixed": [
+          16,
+          0
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            1,
+            15
+          ],
+          "value": 0.7595994700769302,
+          "cuts": 8,
+          "checked": 9
+        },
+        "specialist": {
+          "best": [
+            2,
+            0
+          ],
+          "value": 2.181924374629819,
+          "cuts": 1,
+          "checked": 2
+        },
+        "robust": {
+          "best": [
+            15,
+            0
+          ],
+          "value": 2.3592238607553417,
+          "cuts": 1,
+          "checked": 2
+        }
+      }
+    },
+    {
+      "name": "interventions_1806",
+      "archive": "bc4f861259b276dc7701ea3b96fe805c2113a8d14c062e094964f71fbba4a7f9",
+      "digest": "1bf73c262970b9da3530b5c009b4075524cf5160f397ac170c0ef22a84fe6ea6",
+      "scale": 4.619805477215876,
+      "high_norm": [
+        0.023388415633487702,
+        0.03512424958210463,
+        0.048544815923585595
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -0.5596838433583023,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          16,
+          16
+        ],
+        "squared": [
+          16,
+          16
+        ],
+        "joint": [
+          16,
+          16
+        ],
+        "specialist": [
+          16,
+          16
+        ],
+        "robust": [
+          15,
+          0
+        ],
+        "fixed": [
+          16,
+          0
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            16,
+            16
+          ],
+          "value": 0.5928438626339435,
+          "cuts": 7,
+          "checked": 8
+        },
+        "specialist": {
+          "best": [
+            16,
+            16
+          ],
+          "value": 2.162892689741425,
+          "cuts": 1,
+          "checked": 2
+        },
+        "robust": {
+          "best": [
+            15,
+            0
+          ],
+          "value": 2.324271286011217,
+          "cuts": 1,
+          "checked": 2
+        }
+      }
+    },
+    {
+      "name": "fixed_1801",
+      "archive": "429e7e7c060d5cf2391b95c13b5eaa4f101821e394b1eed185332b31f9e0e7a5",
+      "digest": "15821375175aab88ccbc8f05a89b681a4220214a0a7ff170ca4a78cd787346e9",
+      "scale": 0.5214070582472965,
+      "high_norm": [
+        0.04258840172440606,
+        0.05474025109334911,
+        0.06778279299032527
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -0.24903968162979095,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          16,
+          16
+        ],
+        "squared": [
+          16,
+          0
+        ],
+        "joint": [
+          15,
+          15
+        ],
+        "specialist": [
+          32,
+          16
+        ],
+        "robust": [
+          15,
+          15
+        ],
+        "fixed": [
+          16,
+          16
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            15,
+            15
+          ],
+          "value": 1.2548776689246288,
+          "cuts": 8,
+          "checked": 9
+        },
+        "specialist": {
+          "best": [
+            32,
+            16
+          ],
+          "value": 1.9164302079649551,
+          "cuts": 2,
+          "checked": 3
+        },
+        "robust": {
+          "best": [
+            15,
+            15
+          ],
+          "value": 2.4412525854172964,
+          "cuts": 8,
+          "checked": 9
+        }
+      }
+    },
+    {
+      "name": "fixed_1802",
+      "archive": "4d67db27d00e536ea6a63c050ab32019901607c505f854aa6d9cec8fda4b1b60",
+      "digest": "09a2fde5d88d19d42a0e2de72e3b974d130bb8904fb13105e645c157d728bcd9",
+      "scale": 0.5858596607188211,
+      "high_norm": [
+        0.031238985458533042,
+        0.043421049371463884,
+        0.05835383351999594
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -0.29599692648431075,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          1,
+          0
+        ],
+        "squared": [
+          16,
+          0
+        ],
+        "joint": [
+          1,
+          0
+        ],
+        "specialist": [
+          30,
+          2
+        ],
+        "robust": [
+          1,
+          1
+        ],
+        "fixed": [
+          16,
+          16
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            1,
+            0
+          ],
+          "value": 0.784650785627744,
+          "cuts": 7,
+          "checked": 8
+        },
+        "specialist": {
+          "best": [
+            30,
+            2
+          ],
+          "value": 2.0811424359605537,
+          "cuts": 2,
+          "checked": 3
+        },
+        "robust": {
+          "best": [
+            1,
+            1
+          ],
+          "value": 2.445142350746484,
+          "cuts": 10,
+          "checked": 11
+        }
+      }
+    },
+    {
+      "name": "fixed_1803",
+      "archive": "377780acf386e0f4773ffb6307ef58455baa8bdf0f9666291bebef5073200f3c",
+      "digest": "7392c7289962060a3659367fcce73196188e4c3c55a66a174a58144afd574eec",
+      "scale": 0.5582634825970015,
+      "high_norm": [
+        0.03180521870566634,
+        0.04088250674696221,
+        0.05123143569605134
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -0.4304182958141535,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          1,
+          15
+        ],
+        "squared": [
+          16,
+          0
+        ],
+        "joint": [
+          15,
+          15
+        ],
+        "specialist": [
+          31,
+          3
+        ],
+        "robust": [
+          1,
+          15
+        ],
+        "fixed": [
+          0,
+          16
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            15,
+            15
+          ],
+          "value": 0.700323706441915,
+          "cuts": 10,
+          "checked": 11
+        },
+        "specialist": {
+          "best": [
+            31,
+            3
+          ],
+          "value": 2.0754599637930835,
+          "cuts": 2,
+          "checked": 3
+        },
+        "robust": {
+          "best": [
+            1,
+            15
+          ],
+          "value": 2.3626847167284795,
+          "cuts": 4,
+          "checked": 5
+        }
+      }
+    },
+    {
+      "name": "fixed_1804",
+      "archive": "3ed70f0ee3ac9bd10fbe917cd14ceb6dc02fc35ccef65ddc9ec91eac1c74e584",
+      "digest": "3b2e2ef7994823c8e832976b68ce6d29c0fbb4c541220ae55a49db5686845dda",
+      "scale": 0.510941556446025,
+      "high_norm": [
+        0.04328185898821909,
+        0.049507489368796925,
+        0.05492371316689993
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -0.5588894129514665,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          0,
+          0
+        ],
+        "squared": [
+          15,
+          0
+        ],
+        "joint": [
+          15,
+          1
+        ],
+        "specialist": [
+          16,
+          0
+        ],
+        "robust": [
+          16,
+          0
+        ],
+        "fixed": [
+          16,
+          0
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            15,
+            1
+          ],
+          "value": 1.087892556238578,
+          "cuts": 8,
+          "checked": 9
+        },
+        "specialist": {
+          "best": [
+            16,
+            0
+          ],
+          "value": 1.9299363583366174,
+          "cuts": 2,
+          "checked": 3
+        },
+        "robust": {
+          "best": [
+            16,
+            0
+          ],
+          "value": 2.44224304928656,
+          "cuts": 4,
+          "checked": 5
+        }
+      }
+    },
+    {
+      "name": "fixed_1805",
+      "archive": "9e638305b43241be57fca3de880af6ebe905377d57c438aebd5d233cc9415a85",
+      "digest": "d815b1295099405e1608800a770e95f6bd507785da34848b5cddb093a309f627",
+      "scale": 0.5979932274287245,
+      "high_norm": [
+        0.052031589446628085,
+        0.06333775747693163,
+        0.07351167303882895
+      ],
+      "consistent": true,
+      "accepted": false,
+      "max_excess": 0.054715256748818164,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          1,
+          0
+        ],
+        "squared": [
+          16,
+          0
+        ],
+        "joint": [
+          1,
+          1
+        ],
+        "specialist": [
+          0,
+          0
+        ],
+        "fixed": [
+          0,
+          0
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            1,
+            1
+          ],
+          "value": 1.1855328539510634,
+          "cuts": 8,
+          "checked": 9
+        },
+        "specialist": {
+          "best": [
+            0,
+            0
+          ],
+          "value": 0.11315535018681164,
+          "cuts": 4,
+          "checked": 5
+        }
+      }
+    },
+    {
+      "name": "fixed_1806",
+      "archive": "c9df1f0f23952fad7a858ae84ed102a8657b775df2f59859b30eaeb67a2a5d74",
+      "digest": "dfdeda7d7f786d98012cdc2a1bf83353212a3368b347ffad7fbee38e64ee0020",
+      "scale": 0.5762780927473603,
+      "high_norm": [
+        0.028146633424593764,
+        0.03531499793603265,
+        0.04269785931911642
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -0.7692384367535127,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          1,
+          0
+        ],
+        "squared": [
+          16,
+          0
+        ],
+        "joint": [
+          15,
+          0
+        ],
+        "specialist": [
+          16,
+          2
+        ],
+        "robust": [
+          1,
+          1
+        ],
+        "fixed": [
+          0,
+          0
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            15,
+            0
+          ],
+          "value": 0.9860633626772333,
+          "cuts": 10,
+          "checked": 11
+        },
+        "specialist": {
+          "best": [
+            16,
+            2
+          ],
+          "value": 2.123008627583676,
+          "cuts": 2,
+          "checked": 3
+        },
+        "robust": {
+          "best": [
+            1,
+            1
+          ],
+          "value": 2.711994742592676,
+          "cuts": 9,
+          "checked": 10
+        }
+      }
+    },
+    {
+      "name": "direct_both_1801",
+      "archive": "7c42068fd947b98c81f691e03e04e7c810cdc1058733103985dbdabae39e19e6",
+      "digest": "acec499bdb4e3822159f2e90a35272d9e7a32dca971ccd3341ed48e49ce7c9a8",
+      "scale": 2.3301901886525944,
+      "high_norm": [
+        0.04385668878598417,
+        0.056808186535162335,
+        0.06979358225279117
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -0.1408204083635819,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          16,
+          16
+        ],
+        "squared": [
+          16,
+          16
+        ],
+        "joint": [
+          16,
+          16
+        ],
+        "specialist": [
+          1,
+          16
+        ],
+        "robust": [
+          16,
+          16
+        ],
+        "fixed": [
+          16,
+          16
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            16,
+            16
+          ],
+          "value": 0.9941035572247175,
+          "cuts": 5,
+          "checked": 6
+        },
+        "specialist": {
+          "best": [
+            1,
+            16
+          ],
+          "value": 1.9010427182711198,
+          "cuts": 1,
+          "checked": 2
+        },
+        "robust": {
+          "best": [
+            16,
+            16
+          ],
+          "value": 2.187971868780568,
+          "cuts": 3,
+          "checked": 4
+        }
+      }
+    },
+    {
+      "name": "direct_both_1802",
+      "archive": "1053719fc1603cde82f54a3e76d900132e602c31e33c615dc3290ee935698d84",
+      "digest": "d15018ff323e39a28a80cee55913ef5515a32c840dddd522715002b357237a72",
+      "scale": 2.2635657675412757,
+      "high_norm": [
+        0.04398741673193627,
+        0.0591801144362678,
+        0.07385739493457041
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -0.0839381670124969,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          16,
+          16
+        ],
+        "squared": [
+          16,
+          16
+        ],
+        "joint": [
+          15,
+          16
+        ],
+        "specialist": [
+          31,
+          0
+        ],
+        "robust": [
+          1,
+          16
+        ],
+        "fixed": [
+          16,
+          16
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            15,
+            16
+          ],
+          "value": 0.9951486421086397,
+          "cuts": 8,
+          "checked": 9
+        },
+        "specialist": {
+          "best": [
+            31,
+            0
+          ],
+          "value": 1.8886581083211698,
+          "cuts": 2,
+          "checked": 3
+        },
+        "robust": {
+          "best": [
+            1,
+            16
+          ],
+          "value": 2.218878937258147,
+          "cuts": 4,
+          "checked": 5
+        }
+      }
+    },
+    {
+      "name": "direct_both_1803",
+      "archive": "b5c42133778172c8fbc158039cb56c663773b31e1181f5c5a52f624d5b93abf7",
+      "digest": "17fd49c7e97f6cc1ae31e20ee13846977e60f3ba610884a887301992fef89706",
+      "scale": 2.2761628400283382,
+      "high_norm": [
+        0.03863237567072646,
+        0.047700724143911424,
+        0.054504523916158246
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -0.35929525756303105,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          16,
+          16
+        ],
+        "squared": [
+          16,
+          16
+        ],
+        "joint": [
+          15,
+          16
+        ],
+        "specialist": [
+          16,
+          16
+        ],
+        "robust": [
+          1,
+          16
+        ],
+        "fixed": [
+          16,
+          16
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            15,
+            16
+          ],
+          "value": 0.9381285377634196,
+          "cuts": 9,
+          "checked": 10
+        },
+        "specialist": {
+          "best": [
+            16,
+            16
+          ],
+          "value": 2.009432934754285,
+          "cuts": 1,
+          "checked": 2
+        },
+        "robust": {
+          "best": [
+            1,
+            16
+          ],
+          "value": 2.3914094488926745,
+          "cuts": 3,
+          "checked": 4
+        }
+      }
+    },
+    {
+      "name": "direct_both_1804",
+      "archive": "b3f36c857d0f4fd47aa338adf73496e39f0d403832b1f9cb97f2bfc7dfe836ed",
+      "digest": "e5095210da57b81ae5efadba9dc39d0079f9f8451069111e4800a29471d70233",
+      "scale": 2.298220789582208,
+      "high_norm": [
+        0.038608117853297555,
+        0.04972026720940749,
+        0.06006230948905586
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -0.26969952561758537,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          16,
+          16
+        ],
+        "squared": [
+          16,
+          16
+        ],
+        "joint": [
+          1,
+          16
+        ],
+        "specialist": [
+          17,
+          31
+        ],
+        "robust": [
+          1,
+          16
+        ],
+        "fixed": [
+          16,
+          16
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            1,
+            16
+          ],
+          "value": 0.9073621802035069,
+          "cuts": 7,
+          "checked": 8
+        },
+        "specialist": {
+          "best": [
+            17,
+            31
+          ],
+          "value": 1.9788727649853124,
+          "cuts": 1,
+          "checked": 2
+        },
+        "robust": {
+          "best": [
+            1,
+            16
+          ],
+          "value": 2.409733735175799,
+          "cuts": 5,
+          "checked": 6
+        }
+      }
+    },
+    {
+      "name": "direct_both_1805",
+      "archive": "4f4b94b4c3533cc0a7139dcc2cfd8d9dbb7c1e2715b5cf98006d94d96c444e35",
+      "digest": "a925b89c13beb1374919aa162bf242eef9ddcf6785349dbbef68366b27daa675",
+      "scale": 2.227156598594398,
+      "high_norm": [
+        0.04523506758872204,
+        0.05841566739218276,
+        0.07116782411777982
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -0.01987274483321011,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          16,
+          16
+        ],
+        "squared": [
+          16,
+          16
+        ],
+        "joint": [
+          1,
+          16
+        ],
+        "specialist": [
+          1,
+          15
+        ],
+        "robust": [
+          1,
+          16
+        ],
+        "fixed": [
+          16,
+          16
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            1,
+            16
+          ],
+          "value": 1.0458160303314468,
+          "cuts": 6,
+          "checked": 7
+        },
+        "specialist": {
+          "best": [
+            1,
+            15
+          ],
+          "value": 1.8638246406893355,
+          "cuts": 1,
+          "checked": 2
+        },
+        "robust": {
+          "best": [
+            1,
+            16
+          ],
+          "value": 2.2798669063005264,
+          "cuts": 4,
+          "checked": 5
+        }
+      }
+    },
+    {
+      "name": "direct_both_1806",
+      "archive": "dc6aafd7a32fa47a07bbeaba111da48b89154505b7f0e39f5f4f271fd3f24634",
+      "digest": "a159537cb71d1c933518e32c279066839f54bbbda3ef3b02762a8f1c48227dd3",
+      "scale": 2.24753228742853,
+      "high_norm": [
+        0.044193430402877515,
+        0.052350421821217165,
+        0.05826096015203438
+      ],
+      "consistent": true,
+      "accepted": true,
+      "max_excess": -0.3555244607888658,
+      "policies": {
+        "drop11": [
+          52,
+          52
+        ],
+        "drop12": [
+          52,
+          16
+        ],
+        "drop13": [
+          52,
+          0
+        ],
+        "drop21": [
+          16,
+          52
+        ],
+        "drop22": [
+          16,
+          16
+        ],
+        "drop23": [
+          16,
+          0
+        ],
+        "drop31": [
+          0,
+          52
+        ],
+        "drop32": [
+          0,
+          16
+        ],
+        "drop33": [
+          0,
+          0
+        ],
+        "independent": [
+          16,
+          16
+        ],
+        "squared": [
+          16,
+          16
+        ],
+        "joint": [
+          15,
+          16
+        ],
+        "specialist": [
+          16,
+          15
+        ],
+        "robust": [
+          1,
+          16
+        ],
+        "fixed": [
+          16,
+          16
+        ]
+      },
+      "searches": {
+        "joint": {
+          "best": [
+            15,
+            16
+          ],
+          "value": 0.9821029090933483,
+          "cuts": 9,
+          "checked": 10
+        },
+        "specialist": {
+          "best": [
+            16,
+            15
+          ],
+          "value": 1.8833459201194556,
+          "cuts": 1,
+          "checked": 2
+        },
+        "robust": {
+          "best": [
+            1,
+            16
+          ],
+          "value": 2.2723325234359604,
+          "cuts": 3,
+          "checked": 4
+        }
+      }
+    }
+  ]
+}
