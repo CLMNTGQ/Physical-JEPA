@@ -1,0 +1,169 @@
+{
+  "partitions": 127,
+  "rows": [
+    {
+      "signs": [
+        -1,
+        -1
+      ],
+      "scalar_floor": 3.5,
+      "mean": {
+        "axes": [
+          "b",
+          "c"
+        ],
+        "best_worst_error": 4
+      },
+      "cross_psd": {
+        "axes": [
+          "b",
+          "c"
+        ],
+        "best_worst_error": 4
+      },
+      "per_axis": {
+        "axes": [
+          "b",
+          "c"
+        ],
+        "best_worst_error": 4
+      }
+    },
+    {
+      "signs": [
+        -1,
+        1
+      ],
+      "scalar_floor": 1.5,
+      "mean": {
+        "axes": [
+          "b",
+          "c"
+        ],
+        "best_worst_error": 4
+      },
+      "cross_psd": {
+        "axes": [
+          "a"
+        ],
+        "best_worst_error": 0
+      },
+      "per_axis": {
+        "axes": [
+          "a"
+        ],
+        "best_worst_error": 0
+      }
+    },
+    {
+      "signs": [
+        1,
+        -1
+      ],
+      "scalar_floor": 1.5,
+      "mean": {
+        "axes": [
+          "b",
+          "c"
+        ],
+        "best_worst_error": 4
+      },
+      "cross_psd": {
+        "axes": [
+          "a"
+        ],
+        "best_worst_error": 0
+      },
+      "per_axis": {
+        "axes": [
+          "a"
+        ],
+        "best_worst_error": 0
+      }
+    },
+    {
+      "signs": [
+        1,
+        1
+      ],
+      "scalar_floor": 3.5,
+      "mean": {
+        "axes": [
+          "b",
+          "c"
+        ],
+        "best_worst_error": 4
+      },
+      "cross_psd": {
+        "axes": [
+          "b",
+          "c"
+        ],
+        "best_worst_error": 4
+      },
+      "per_axis": {
+        "axes": [
+          "b",
+          "c"
+        ],
+        "best_worst_error": 4
+      }
+    }
+  ],
+  "mean_errors": {
+    "mean": 4.0,
+    "cross_psd": 2.0,
+    "per_axis": 2.0
+  },
+  "raw_expected": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "clipped_expected": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      5.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      5.0
+    ]
+  ],
+  "shared_raw_expected": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      10.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      10.0
+    ]
+  ]
+}

@@ -2,6 +2,20 @@
 
 These development experiments explain specific forecasts, limits and negative results. The linked designs and evidence retain their original scope. See [the research direction](direction-a.md) for the current scientific position.
 
+## Does a better teacher change the capsule? · 31 December 2026
+
+[Proofs, pp. 38–43](../capsule/architecture/Capsule-JEPA.pdf) · [Code and replay](../capsule/architecture/teacher/README.md) · [First protocol](../capsule/architecture/teacher/PROTOCOL.md) · [Follow-up design](../capsule/architecture/teacher/ALLOCATION.md)
+
+**A better target in a failed primary comparison.** Freeze forecasts before scoring 32 held pairs at two new commands. Across six constructed laws, preserving the joint geometry of support changes lowers the mean maximum interaction error of the five-bit EMA model from 6.892 to 5.743 in separate blocks and from 7.443 to 5.099 with shared bodies. This hybrid explicitly uses measured differences. Neither the [primary comparison](../capsule/architecture/teacher/results.json) nor the margin attribution passes. Local grouping and ridge reach 0.663 and 0.808. The readings expose the four generating attributes and the predictor includes the law's product basis.
+
+**Where the information disappears.** In a [retrospective audit](../capsule/architecture/teacher/attribution.json) a common ridge predictor on decoded centroids improves the same messages to 3.372 and 2.999. The best common reader with access to the answers is limited to 2.417 and 2.628. The upper and lower bounds coincide numerically on all twelve primary panels. This establishes a failure of these particular codes even though their irreducible share of pooled squared error is only 12.3% and 15.8%.
+
+**What the teacher cannot change.** A separate [three-bit study](../capsule/architecture/teacher/allocation.json) forces twelve objects into eight codes. It uses six fresh worlds and tests both known objects and new objects in both roles without refitting. The raw EMA metric loses all four mean comparisons to Euclidean grouping. For the common-reference writer, exact projection preserves the direct metric by Corollary 25. Every direct and projected message agrees on both populations. A [subsequent enumeration](../capsule/architecture/teacher/radius.json) verifies the first possible tie over 159,027 partitions per role and seed. The median relative spectral radius for a tie in either the fitted partition or the new assignments is 2.36%. This is a finite sensitivity result.
+
+**An exact counterexample to scalar weighting.** In a separate [one-bit construction](../capsule/architecture/teacher/repeats.json), any scalar blend of two noisy measurements leads to worst interaction error four even with the best reader. A clipped cross estimate and coordinate-wise weighting both lower that expected optimum to two. The check covers all 127 nonconstant partitions up to label exchange. It also exposes bias from clipping and from shared errors. Retain the coordinate-wise control.
+
+**Decision.** Stop attributing a learned metric to exact projection under this writer. Test which unreliable changes can be removed without suppressing a rare, reproducible effect. Keep the synthetic results separate from the sensor and physical questions. [Plan](../nextstep.md)
+
 ## Can the same capsule serve two contexts? · 31 December 2026
 
 [Proofs, pp. 31–37](../capsule/architecture/Capsule-JEPA.pdf) · [Code and replay](../capsule/architecture/partial/README.md) · [First protocol](../capsule/architecture/partial/PROTOCOL.md) · [Follow-up design](../capsule/architecture/partial/CROSSING.md)

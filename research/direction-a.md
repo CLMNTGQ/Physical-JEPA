@@ -8,6 +8,12 @@ The first study found that a shared reference can affect a decision. A proposed 
 
 ## Current decision · 31 December 2026
 
+**Identify which information a capsule can safely discard.** Exact preservation of the observed support changes improves a five-bit neural forecast relative to the same uncorrected model. The [primary test](../capsule/architecture/teacher/README.md) fails against a cheaper control. The best possible reader of these particular messages cannot close the gap. A separate three-bit study shows a structural limit. For a writer that clusters fitted responses to common partners, an exact geometry constraint makes the teacher and direct encoders identical.
+
+Use independent repetitions of the same reference measurements to separate unreliable variation from a rare reproducible interaction. Require a demonstrated change of code and improved prediction on two unseen roles over scalar and coordinate-wise averaging, a simple cross-product estimator and local grouping. Preserve both contexts and signed support accuracy. Stop the teacher claim if simple filtering explains the result. Physical collection and sensor fitting remain on hold. [Evidence](JOURNAL.md) · [Next test](../nextstep.md)
+
+## Earlier decision · 31 December 2026
+
 **Measure what the teacher tells the writer.** An object message should still predict how a change of support affects different bodies when the command and downstream question arrive later. The [latest tests](../capsule/architecture/partial/README.md) identify a cost of sharing a reader across contexts, even when every missing interaction is recoverable. The robust writer fails its test. The square-and-corner guarantee requires a structure that the frozen predictors violate. A local group bit and a larger table solve the two-block example without learning. They are essential controls.
 
 The [separation loss](../capsule/architecture/partial/latent.py) can restore a gradient at a packet collision. A teacher with full covariance can supply no interaction signal. Check that the target carries independently measurable effects, then compare the margin with direct and fixed targets at matched storage. Require better held interactions without sacrificing signed support accuracy. Discontinue the learning claim if routing a local group or a simple squared-error rule explains the gain. No sensor fitting or physical campaign follows. [Evidence](JOURNAL.md) · [Next test](../nextstep.md)

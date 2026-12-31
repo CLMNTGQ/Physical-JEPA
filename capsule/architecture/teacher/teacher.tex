@@ -1,0 +1,155 @@
+\titleline{What should a teacher preserve?}{One geometry for changes of support under several commands}
+
+A teacher can erase an interaction while retaining full covariance (page 36). It can also invent one. Take the additive observation $y=a+b$ for signs $a,b$. Its double change is zero, whereas $z=y^2$ has a double change of eight. Thus optimizing the largest latent interaction can separate the wrong objects.
+
+Stack all observed future vectors in $Y$ and the detached teacher outputs in $Z$, both with $d$ columns. A block-diagonal orthogonal projector $P$ subtracts each body's mean over its observed supports at each command. Every measured support change and double change is a linear combination of these residuals. Write $X=PY$, $H=PZ$.
+
+\secmark{Proposition 23 \quad The nearest target preserving all these contrasts}
+Require every linear combination of the projected rows to have its measured norm. Equivalently, for a replacement target $T$ require $(PT)(PT)^\top=XX^\top$. One closest target to $Z$ in Frobenius norm is
+\begin{equation}
+ \boxed{\quad T=(I-P)Z+XQ,\qquad
+ X^\top H=U\Sigma V^\top,\qquad Q=UV^\top .\quad}
+\end{equation}
+\lead{Proof.} The part orthogonal to the range of $P$ is unconstrained. Equality of the Gram matrices makes the map from the rows of $X$ to the corresponding rows of $PT$ an isometry on their span. Extend orthonormal bases to obtain $PT=XQ$ with $Q$ orthogonal. Minimizing $\mat{XQ-H}^2$ maximizes $\mathrm{tr}(Q^\top X^\top H)$, bounded by $\sum_i\Sigma_{ii}$ and attained as stated. Rank deficiency can make the extension nonunique. \hfill$\square$
+
+\secmark{The price of using the same readout later}
+Let $C_q=X_q^\top H_q$. A common orientation across commands costs exactly
+\[
+  2\left(\sum_q\|C_q\|_*-\left\|\sum_q C_q\right\|_*\right)
+\]
+more squared distortion than separate orientations, by the same trace calculation. The nuclear norm sums singular values. With $X_1=X_2=x$ and $H_1=-H_2=x$, each command has perfect geometry in isolation. Their best common linear decoder from $H$ to $X$ predicts zero on these rows. The excess is $4\mat{x}^2$.
+
+\lead{Consequence.} A projected target contains an explicit copy of the observed changes up to rotation. All learning in the residual geometry is lost under this exact constraint. The body means can still change, and the orientation can affect optimization. The construction is a hybrid. Its training guarantee says nothing about a new pair.
+
+\figtext{The matrix step is orthogonal Procrustes. Related objectives include \arx{1904.05068}{relational distillation}, \arx{1907.09682}{similarity preservation} and \arx{2612.32418}{orientation in distillation}. See also \arx{2608.05720}{PhyLatent} and \arx{2610.07540}{mode preservation in JEPA}.}
+\newpage
+\titleline{Does a better target give better packets?}{A controlled comparison with two unseen rectangles and two new commands}
+
+In six constructed worlds, each role contains 12 objects. Two local readings expose four attributes and deterministic transformations. The eight-dimensional future combines a bilinear response with a nonlinear term. Reserve two $4\times4$ blocks, either disjoint in both roles or sharing the same bodies. The same six worlds serve both layouts. Observe 112 other pairs at each of three commands. Score the 32 held pairs at $-0.5$ and $0.5$ only.
+
+Run the quadratic architecture at rank five with 3, 5 or 16 bits per role. At each budget compare 16 neural arms and four simpler controls. All neural arms take 168 paired-initialization Adam steps. At inference each packet contains one object's code. A shared linear readout fitted on observed target differences is fixed across commands. Results use training RMS units. No physical target or sensor data enters this study.
+
+\secmark{Five bits per object \quad Primary test}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Disjoint} & \multicolumn{2}{c}{Shared bodies}\\
+Training target and bit loss & Worst & Support & Worst & Support\\
+\midrule
+EMA with selected margin & 6.892 & 2.427 & 7.443 & 2.556\\
+Projected EMA with selected margin & 5.743 & 2.014 & 5.099 & 2.089\\
+Projected EMA without margin & 5.147 & 1.921 & 5.420 & 2.216\\
+Projected EMA with generic margin & 5.203 & 1.750 & 6.221 & 2.029\\
+Projected fixed teacher with margin & 4.833 & 1.829 & 5.447 & 2.116\\
+Direct future with selected margin & 4.628 & 1.732 & 6.080 & 2.261\\
+Fixed signs with a ridge predictor & 3.546 & 1.342 & 4.073 & 1.523\\
+Local grouping with the same ridge form & 0.663 & 0.300 & 0.808 & 0.320\\
+Zero changes & 8.442 & 3.442 & 8.303 & 3.416\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\figtext{Worst averages each world's maximum vector interaction error over both contexts and commands. Support is the pooled RMSE of signed support changes. The selected margin is (22) on a training rectangle. The generic version uses a predetermined pair of pairs.}
+
+\lead{What improved.} Projection with the same margin reduces worst error by 16.7\% and 31.5\%, winning five of six worlds in each layout. Refitting a reader on training predictions leaves gains of 15.7\% and 14.9\%. These comparisons isolate a target construction. They do not isolate an advantage of learning the teacher.
+
+\lead{What failed.} Both the primary comparison and the margin attribution fail. Every local object can occupy its own message at five bits. The simple ridge predictor uses the exposed attributes and a product basis close to the data law. At three bits, where 12 objects must share eight messages, it still leads by 2.851 versus 6.441 and 2.484 versus 6.341. The frozen and direct controls reverse order across settings. The 16-bit margin meets its attribution criteria only in the shared-body layout under the primary reader.
+\newpage
+\titleline{Could any reader rescue these packets?}{A lower bound that applies even to a reader given the answers}
+
+For one command let $C$ stack all scored double changes and let $B$ be the indicator matrix mapping each queried object pair to its ordered pair of messages. An unrestricted common reader assigns a vector to each such message pair. Set $M=CB$, $D=CY$, $R=I-MM^\dagger$, $E=RD$. The same packet pair must produce the same vector across both contexts.
+
+\secmark{Proposition 24 \quad Irreducible error for fixed packets}
+For any table $L$, orthogonality gives
+\[
+ \mat{D-ML}^2=\mat{E}^2+\mat{(I-R)D-ML}^2 .
+\]
+Let $r_i=\|E_i\|_2$ and let $e_*$ be the least possible maximum row error. Then
+\begin{equation}
+ \boxed{\quad \max\left\{\max_i\frac{r_i}{\sum_j|R_{ij}|},
+                   \frac{\sum_i r_i^2}{\sum_i r_i}\right\}
+       \ \le e_* \le\ \max_i r_i .\quad}
+\end{equation}
+\lead{Proof.} Apply each row of $R$ to $D-ML$ and use the triangle inequality. Taking the Frobenius inner product with $E$ gives $\mat{E}^2$ and proves the second lower bound. Use $M^\dagger D$ for the upper bound. Omit zero denominators. The maximum over commands permits a separate table per command. \hfill$\square$
+
+\includegraphics[width=\linewidth]{teacher/attribution.pdf}
+\figtext{Figure 17. Projected EMA with the selected margin. The lower bound uses held outcomes. The reader swap uses only training pairs and the mean local attributes of objects carrying each code. It retains the exact bytes and replaces the learned opening.}
+
+\lead{Five-bit obstruction.} The bounds agree numerically for the candidate in all 12 panels. Its best possible average maximum is 2.417 or 2.628 depending on layout. Even this privileged reader cannot reach 0.663 or 0.808. The reader swap improves the candidate to 3.372 and 2.999. The bits lose information and the learned opening leaves useful information unused.
+
+\lead{Two metrics.} The irreducible fraction of pooled squared interaction error is only 12.3\% and 15.8\%. Most squared error is therefore outside the fixed-packet floor. A single collision can still decide the worst case. This analysis is retrospective and cannot supply a deployable forecast.
+\newpage
+\titleline{Which objects should receive the same code?}{A three-bit writer fitted on common reference partners}
+
+For each object, concatenate its future embeddings over four common partners and three commands, subtracting the mean over the four partners at each command. Regress these signatures on the four locally observable attributes $x$ with an intercept. Let $A$ be the slope for row inputs and $G=AA^\top$. For a group of objects, replacing every fitted signature by the group mean costs exactly $\sum_i(x_i-\mu)G(x_i-\mu)^\top$, where $\mu$ is the group's attribute mean.
+
+Choose eight nonempty groups minimizing this sum by subset dynamic programming. Each recursion fixes the group of the lowest remaining index. The writer sends the index of the closest centroid in metric $G$. A new object needs only its own attributes. Both roles use independent dictionaries. All centroid arms share the same frozen tensor-product predictor.
+
+\secmark{Corollary 25 \quad A limit on teacher attribution}
+For (24) the fitted metric is identical to that from direct measured vectors. On the body side, centering over common supports removes the body-specific offset. On the support side, centering over common bodies leaves an offset shared across all supports, removed by the regression intercept. The remaining signatures differ by blockwise orthogonal rotation. Thus $AA^\top$ is unchanged. With consistent tie breaking the two writers agree even on new objects. \hfill$\square$
+
+\secmark{Six fresh worlds \quad Three bits per role}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Known objects} & \multicolumn{2}{c}{New objects}\\
+Source of the writer metric & Disjoint & Shared & Disjoint & Shared\\
+\midrule
+Original learned model & 6.579 & 7.026 & 9.270 & 9.193\\
+Original bytes with centroid reader & 5.270 & 5.022 & 9.043 & 9.176\\
+Raw EMA signatures & 2.498 & 2.766 & 6.545 & 6.955\\
+Frozen random signatures & 2.550 & 2.348 & 7.254 & 7.805\\
+Projected or direct signatures & 2.316 & 2.469 & 6.733 & 6.468\\
+Local Euclidean grouping & 2.243 & 2.277 & 6.445 & 6.435\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\figtext{Same worst-error metric as page 39. The new population replaces both roles with independent draws from the same world law. No centroids or weights change. Both populations reuse one fit per world and layout.}
+
+The raw EMA metric misses all four comparisons. Direct signatures also fail to improve on local attributes. The projected and direct codes agree in every case. The simple metric uses a stronger input assumption than would be available from arbitrary sensors. Each role receives the actual four generating attributes in its first reading. Generalization to physical observations remains open.
+
+\figtext{Related mathematical precedents include \arx{0811.3617}{distributed functional quantization}. The exact allocation minimizes a fitted signature objective on 12 points. It need not minimize the worst error on later interactions.}
+\newpage
+\titleline{How far is the next code change?}{An exact robustness radius for a finite set of objects}
+
+A change of teacher can perturb the local metric without changing a single packet. Suppose $G$ is positive definite. Work in coordinates $v_i=x_iG^{1/2}$ and allow a symmetric relative perturbation $I+F$ with spectral norm at most $\rho<1$. For a partition $\pi$ let $S_\pi$ sum the outer products of deviations from the corresponding group means in these coordinates.
+
+\secmark{Proposition 26 \quad First possible tie}
+For a unique minimum $\pi_0$, the distance to the first partition tie is
+\begin{equation}
+ \boxed{\qquad \rho_*=\min_{\pi\ne\pi_0}
+ \frac{\mathrm{tr}(S_\pi-S_{\pi_0})}{\|S_\pi-S_{\pi_0}\|_*} .\qquad}
+\end{equation}
+A value of one means there is no tie strictly inside this perturbation range. For a finite collection of new inputs and fixed centroids, replace the scatter difference by $uu^\top-vv^\top$ for each competing displacement $u$ and current winning displacement $v$ written as columns.
+
+\lead{Proof.} The cost gap for a competitor with difference $D$ is $\mathrm{tr}(D)+\mathrm{tr}(FD)$. In an eigenbasis of $D$, every diagonal element of $F$ has magnitude at most $\rho$. Set these elements to the negative signs of the corresponding eigenvalues times $\rho$. This attains a reduction of $\rho\|D\|_*$. The smallest ratio gives the first tie. Means remain optimal at every positive definite metric, so the first decision of either kind has radius equal to the smaller of the two radii. \hfill$\square$
+
+\includegraphics[width=\linewidth]{teacher/radii.pdf}
+\figtext{Figure 18. Direct anchor metric, one bar pair per writer. All 159,027 partitions were checked per role and seed. The two layouts use the same common references, so their normalized metrics agree.}
+
+Across 12 dictionaries, the median radius for changing the fitted partition is 5.07\%. For assigning the twelve new inputs per role with fixed centroids it is 2.72\%. The median of the smaller radius is 2.36\%. These percentages describe relative metric changes. They are neither error rates nor probabilities. The bound concerns a finite set of decisions and supplies no guarantee on unseen inputs outside that set.
+
+\lead{Decision.} A future teacher claim must explain which measured information is unreliable, how it is filtered and which code assignments change. Exact preservation of the full observed geometry leaves no such mechanism for the writer on page 41.
+\newpage
+\titleline{Which differences should the capsule discard?}{An exact one-bit example with two independent measurements}
+
+Suppose the same reference response can be measured twice. With fixed inputs, a fixed scale and aligned output coordinates, let the two fitted slopes be $A_j=A+N_j$. Conditional on the underlying signatures and inputs, assume independent, centered errors. Write $\bar A=(A_1+A_2)/2$. Expanding products gives
+\[
+ G_\times=\tfrac12(A_1A_2^\top+A_2A_1^\top),\qquad
+ \E G_\times=AA^\top,\qquad
+ \bar A\bar A^\top-G_\times=\tfrac14(A_1-A_2)(A_1-A_2)^\top.
+\]
+The cross estimate can have negative eigenvalues. Set them to zero to obtain $G_+$. This step can introduce bias. Shared measurement errors can bias even the raw estimate.
+
+\secmark{Proposition 27 \quad When a single weight must fail}
+Take the eight equally weighted bodies $x=(a,b,c)\in\{-1,1\}^3$, supports $s=\pm1$ with distinct codes, and clean response $s(a,0,0)$. A body has one bit. Its writer minimizes within-group squared distance for the chosen metric. Two measured half-differences between supports are $xA_1$ and $xA_2$ with independent uniform signs $e,f$ common across bodies within each repeat,
+\[
+ A_1=\operatorname{diag}(1,5e,2e),\qquad A_2=\operatorname{diag}(1,2f,5f).
+\]
+Using $\widetilde A\widetilde A^\top$ with \emph{any} scalar blend $\widetilde A=wA_1+(1-w)A_2$, $0\le w\le1$, forces a best possible worst interaction error of four. With $G_+$ the expectation of that optimum is two.
+
+\lead{Proof.} For diagonal weights $g_i$ and a centered, unit-variance binary group label $h$, the between-group variance is $\sum_i g_i(\E[h x_i])^2$. The three signs are orthonormal, so this is at most $\max_i g_i$. A maximizing coordinate attains equality. Any optimizer must be linear in maximizing coordinates. A linear combination of two or more nonzero terms takes at least three values on the cube, so every optimum uses a single maximizing coordinate.
+
+For agreeing signs both nuisance magnitudes are at least two. For opposite signs their maximum is $\max(|7w-2|,|7w-5|)\ge 3/2$. Either way the writer loses $a$. Two bodies with equal code and opposite $a$ force a predicted interaction of zero against a true magnitude of four. A zero reader attains that bound. The cross estimate is $\operatorname{diag}(1,10ef,10ef)$. After clipping it keeps $a$ exactly when the signs disagree, allowing zero error in half the cases. \hfill$\square$
+
+\secmark{A simpler rule ties the result}
+Weight the first slope by $2/7$ on $b$ and $5/7$ on $c$, using the observed magnitudes. This cancels both nuisance terms on disagreement and ties $G_+$ in all four cases. The expected clipped metric is $\operatorname{diag}(1,5,5)$. With shared noise $e=f$, the raw metric is always $\operatorname{diag}(1,10,10)$. All 127 nonconstant partitions up to a label swap were checked. This is a constructed capacity comparison. Any learned approach must also face coordinate-wise filtering.
