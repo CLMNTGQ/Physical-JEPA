@@ -1,0 +1,5252 @@
+{
+  "pilot": {
+    "summary": {
+      "fixed": {
+        "signed": {
+          "pooled": 0.19611059666354522,
+          "relative_reduction": 0.0,
+          "wins": 0,
+          "losses": 0
+        },
+        "double_change": {
+          "pooled": 0.23107400243728046,
+          "relative_reduction": 0.0,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "independent": {
+        "signed": {
+          "pooled": 0.17288184246766047,
+          "relative_reduction": 0.11844721596424934,
+          "wins": 5,
+          "losses": 2
+        },
+        "double_change": {
+          "pooled": 0.21182917068628127,
+          "relative_reduction": 0.08328427926989646,
+          "wins": 7,
+          "losses": 0
+        }
+      },
+      "joint": {
+        "signed": {
+          "pooled": 0.17288184246766047,
+          "relative_reduction": 0.11844721596424934,
+          "wins": 5,
+          "losses": 2
+        },
+        "double_change": {
+          "pooled": 0.21182917068628127,
+          "relative_reduction": 0.08328427926989646,
+          "wins": 7,
+          "losses": 0
+        }
+      }
+    },
+    "rows": [
+      {
+        "radius": 0.5,
+        "speed": 0.24,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.0015914428822339558,
+            "best_constant": 0.0015914428822339558
+          },
+          "support": {
+            "rule": [
+              0,
+              4,
+              5
+            ],
+            "fixed": 4,
+            "minimum": 0.019077969952080037,
+            "best_constant": 0.023252410742315606
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.0261750575225405,
+            "double_change": 0.025150983742688936
+          },
+          "independent": {
+            "signed": 0.030596859656759585,
+            "double_change": 0.022448264884721136
+          },
+          "joint": {
+            "signed": 0.030596859656759585,
+            "double_change": 0.022448264884721136
+          }
+        }
+      },
+      {
+        "radius": 0.5,
+        "speed": 0.42,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.0013353035514731342,
+            "best_constant": 0.0013353035514731342
+          },
+          "support": {
+            "rule": [
+              0,
+              4,
+              5
+            ],
+            "fixed": 4,
+            "minimum": 0.017091587959506,
+            "best_constant": 0.0216608403313457
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.024157449422135203,
+            "double_change": 0.03168290654486181
+          },
+          "independent": {
+            "signed": 0.03787170349832453,
+            "double_change": 0.028277527553725677
+          },
+          "joint": {
+            "signed": 0.03787170349832453,
+            "double_change": 0.028277527553725677
+          }
+        }
+      },
+      {
+        "radius": 0.5,
+        "speed": 0.6,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.0009325553541100312,
+            "best_constant": 0.0009325553541100312
+          },
+          "support": {
+            "rule": [
+              0,
+              4,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.013025871372561056,
+            "best_constant": 0.019353765352555157
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.06903342808060961,
+            "double_change": 0.03926700587371245
+          },
+          "independent": {
+            "signed": 0.054611823341611306,
+            "double_change": 0.03916386435999959
+          },
+          "joint": {
+            "signed": 0.054611823341611306,
+            "double_change": 0.03916386435999959
+          }
+        }
+      },
+      {
+        "radius": 1.0,
+        "speed": 0.24,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.0009316441750413561,
+            "best_constant": 0.0009316441750413561
+          },
+          "support": {
+            "rule": [
+              0,
+              4,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.011892440662023312,
+            "best_constant": 0.016239273581104156
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.15332575214137406,
+            "double_change": 0.16643220780030876
+          },
+          "independent": {
+            "signed": 0.12215784938546487,
+            "double_change": 0.14569071692249336
+          },
+          "joint": {
+            "signed": 0.12215784938546487,
+            "double_change": 0.14569071692249336
+          }
+        }
+      },
+      {
+        "radius": 1.0,
+        "speed": 0.42,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.0008018620339555491,
+            "best_constant": 0.0008018620339555491
+          },
+          "support": {
+            "rule": [
+              0,
+              4,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.010784142248789711,
+            "best_constant": 0.014161577286521218
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.2108332892597799,
+            "double_change": 0.20652586652141394
+          },
+          "independent": {
+            "signed": 0.1531518325187341,
+            "double_change": 0.17736193175460715
+          },
+          "joint": {
+            "signed": 0.1531518325187341,
+            "double_change": 0.17736193175460715
+          }
+        }
+      },
+      {
+        "radius": 1.0,
+        "speed": 0.6,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.0006097908164967721,
+            "best_constant": 0.0006097908164967721
+          },
+          "support": {
+            "rule": [
+              0,
+              4,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.008847259267188065,
+            "best_constant": 0.011720618611352708
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.27509353231857403,
+            "double_change": 0.24261239972532642
+          },
+          "independent": {
+            "signed": 0.20909194793201347,
+            "double_change": 0.21208637533214036
+          },
+          "joint": {
+            "signed": 0.20909194793201347,
+            "double_change": 0.21208637533214036
+          }
+        }
+      },
+      {
+        "radius": 2.0,
+        "speed": 0.24,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.0008074762064614885,
+            "best_constant": 0.0008074762064614885
+          },
+          "support": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.0069124224780939235,
+            "best_constant": 0.0069124224780939235
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.23992481354137857,
+            "double_change": 0.31917363229348517
+          },
+          "independent": {
+            "signed": 0.23992481354137857,
+            "double_change": 0.31917363229348517
+          },
+          "joint": {
+            "signed": 0.23992481354137857,
+            "double_change": 0.31917363229348517
+          }
+        }
+      },
+      {
+        "radius": 2.0,
+        "speed": 0.42,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.0006596681730243139,
+            "best_constant": 0.0006596681730243139
+          },
+          "support": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.006423727416669684,
+            "best_constant": 0.006423727416669684
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.25913686945806663,
+            "double_change": 0.3479382872933335
+          },
+          "independent": {
+            "signed": 0.25913686945806663,
+            "double_change": 0.3479382872933335
+          },
+          "joint": {
+            "signed": 0.25913686945806663,
+            "double_change": 0.3479382872933335
+          }
+        }
+      },
+      {
+        "radius": 2.0,
+        "speed": 0.6,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.0003768667709439436,
+            "best_constant": 0.0003768667709439436
+          },
+          "support": {
+            "rule": [
+              0,
+              4,
+              5
+            ],
+            "fixed": 4,
+            "minimum": 0.004717172471155999,
+            "best_constant": 0.005227155411982945
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.2678585783644321,
+            "double_change": 0.3538816553151551
+          },
+          "independent": {
+            "signed": 0.23838413993799254,
+            "double_change": 0.2835674466499421
+          },
+          "joint": {
+            "signed": 0.23838413993799254,
+            "double_change": 0.2835674466499421
+          }
+        }
+      }
+    ]
+  },
+  "1801": {
+    "summary": {
+      "fixed": {
+        "signed": {
+          "pooled": 0.24503020012875384,
+          "relative_reduction": 0.0,
+          "wins": 0,
+          "losses": 0
+        },
+        "double_change": {
+          "pooled": 0.3129714879888266,
+          "relative_reduction": 0.0,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "independent": {
+        "signed": {
+          "pooled": 0.22903182004265743,
+          "relative_reduction": 0.06529146234908956,
+          "wins": 6,
+          "losses": 1
+        },
+        "double_change": {
+          "pooled": 0.29264795154923623,
+          "relative_reduction": 0.0649373416415362,
+          "wins": 7,
+          "losses": 0
+        }
+      },
+      "joint": {
+        "signed": {
+          "pooled": 0.22903182004265743,
+          "relative_reduction": 0.06529146234908956,
+          "wins": 6,
+          "losses": 1
+        },
+        "double_change": {
+          "pooled": 0.29264795154923623,
+          "relative_reduction": 0.0649373416415362,
+          "wins": 7,
+          "losses": 0
+        }
+      }
+    },
+    "rows": [
+      {
+        "radius": 0.5,
+        "speed": 0.24,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.006161357841603501,
+            "best_constant": 0.006161357841603501
+          },
+          "support": {
+            "rule": [
+              0,
+              4,
+              5
+            ],
+            "fixed": 4,
+            "minimum": 0.028055805297125876,
+            "best_constant": 0.03816273896009639
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.03244228866902577,
+            "double_change": 0.029372740130901277
+          },
+          "independent": {
+            "signed": 0.03860896984161552,
+            "double_change": 0.02561807259430069
+          },
+          "joint": {
+            "signed": 0.03860896984161552,
+            "double_change": 0.02561807259430069
+          }
+        }
+      },
+      {
+        "radius": 0.5,
+        "speed": 0.42,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.0052531615434763985,
+            "best_constant": 0.0052531615434763985
+          },
+          "support": {
+            "rule": [
+              0,
+              4,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.02533837688462634,
+            "best_constant": 0.034566375711794495
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.06737469890177997,
+            "double_change": 0.032945929104960414
+          },
+          "independent": {
+            "signed": 0.047052160508948296,
+            "double_change": 0.030249432357602746
+          },
+          "joint": {
+            "signed": 0.047052160508948296,
+            "double_change": 0.030249432357602746
+          }
+        }
+      },
+      {
+        "radius": 0.5,
+        "speed": 0.6,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.003959955696318613,
+            "best_constant": 0.003959955696318613
+          },
+          "support": {
+            "rule": [
+              0,
+              4,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.02037817473849485,
+            "best_constant": 0.02789998905506351
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.08635256781558795,
+            "double_change": 0.037109323771297
+          },
+          "independent": {
+            "signed": 0.06672132086473895,
+            "double_change": 0.03704548119755343
+          },
+          "joint": {
+            "signed": 0.06672132086473895,
+            "double_change": 0.03704548119755343
+          }
+        }
+      },
+      {
+        "radius": 1.0,
+        "speed": 0.24,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.005114650258385762,
+            "best_constant": 0.005114650258385762
+          },
+          "support": {
+            "rule": [
+              0,
+              4,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.02483680265246358,
+            "best_constant": 0.0339189523137433
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.11464867319330312,
+            "double_change": 0.12670800392824655
+          },
+          "independent": {
+            "signed": 0.09289563568504884,
+            "double_change": 0.11259677316447443
+          },
+          "joint": {
+            "signed": 0.09289563568504884,
+            "double_change": 0.11259677316447443
+          }
+        }
+      },
+      {
+        "radius": 1.0,
+        "speed": 0.42,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.004403341987901042,
+            "best_constant": 0.004403341987901042
+          },
+          "support": {
+            "rule": [
+              0,
+              4,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.022520263809328735,
+            "best_constant": 0.029578259782230193
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.15869165594902174,
+            "double_change": 0.16100956064791366
+          },
+          "independent": {
+            "signed": 0.11888874742709225,
+            "double_change": 0.14173383289988917
+          },
+          "joint": {
+            "signed": 0.11888874742709225,
+            "double_change": 0.14173383289988917
+          }
+        }
+      },
+      {
+        "radius": 1.0,
+        "speed": 0.6,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.003459618758474216,
+            "best_constant": 0.003459618758474216
+          },
+          "support": {
+            "rule": [
+              0,
+              4,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.01849572749234863,
+            "best_constant": 0.024482979681929362
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.2084813271715234,
+            "double_change": 0.19523618773888723
+          },
+          "independent": {
+            "signed": 0.16325839833064024,
+            "double_change": 0.17576264232531097
+          },
+          "joint": {
+            "signed": 0.16325839833064024,
+            "double_change": 0.17576264232531097
+          }
+        }
+      },
+      {
+        "radius": 2.0,
+        "speed": 0.24,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.0010971456237258794,
+            "best_constant": 0.0010971456237258794
+          },
+          "support": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.0037976746995040866,
+            "best_constant": 0.0037976746995040866
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.3574047263377088,
+            "double_change": 0.4773889209996404
+          },
+          "independent": {
+            "signed": 0.3574047263377088,
+            "double_change": 0.4773889209996404
+          },
+          "joint": {
+            "signed": 0.3574047263377088,
+            "double_change": 0.4773889209996404
+          }
+        }
+      },
+      {
+        "radius": 2.0,
+        "speed": 0.42,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.0008929925207300429,
+            "best_constant": 0.0008929925207300429
+          },
+          "support": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.003573775129378442,
+            "best_constant": 0.003573775129378442
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.38934977426837186,
+            "double_change": 0.5251393017374032
+          },
+          "independent": {
+            "signed": 0.38934977426837186,
+            "double_change": 0.5251393017374032
+          },
+          "joint": {
+            "signed": 0.38934977426837186,
+            "double_change": 0.5251393017374032
+          }
+        }
+      },
+      {
+        "radius": 2.0,
+        "speed": 0.6,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.0005182268847594031,
+            "best_constant": 0.0005182268847594031
+          },
+          "support": {
+            "rule": [
+              0,
+              4,
+              5
+            ],
+            "fixed": 4,
+            "minimum": 0.0027907306333049427,
+            "best_constant": 0.0028797773014976914
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.4076596175957423,
+            "double_change": 0.5426485442922846
+          },
+          "independent": {
+            "signed": 0.36768880205791016,
+            "double_change": 0.44778481792033265
+          },
+          "joint": {
+            "signed": 0.36768880205791016,
+            "double_change": 0.44778481792033265
+          }
+        }
+      }
+    ]
+  },
+  "1802": {
+    "summary": {
+      "fixed": {
+        "signed": {
+          "pooled": 0.3045131830195547,
+          "relative_reduction": 0.0,
+          "wins": 0,
+          "losses": 0
+        },
+        "double_change": {
+          "pooled": 0.273333770884205,
+          "relative_reduction": 0.0,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "independent": {
+        "signed": {
+          "pooled": 0.2994808576772939,
+          "relative_reduction": 0.016525804539429867,
+          "wins": 6,
+          "losses": 3
+        },
+        "double_change": {
+          "pooled": 0.28145329710404215,
+          "relative_reduction": -0.029705536178611602,
+          "wins": 5,
+          "losses": 4
+        }
+      },
+      "joint": {
+        "signed": {
+          "pooled": 0.2994808576772939,
+          "relative_reduction": 0.016525804539429867,
+          "wins": 6,
+          "losses": 3
+        },
+        "double_change": {
+          "pooled": 0.28145329710404215,
+          "relative_reduction": -0.029705536178611602,
+          "wins": 5,
+          "losses": 4
+        }
+      }
+    },
+    "rows": [
+      {
+        "radius": 0.5,
+        "speed": 0.24,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              5,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.017136673198299902,
+            "best_constant": 0.017136673198299902
+          },
+          "support": {
+            "rule": [
+              0,
+              4,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.030190258508704194,
+            "best_constant": 0.03902365253160779
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.0983705712062648,
+            "double_change": 0.05700120002611696
+          },
+          "independent": {
+            "signed": 0.07653467425982946,
+            "double_change": 0.05677001162936365
+          },
+          "joint": {
+            "signed": 0.07653467425982946,
+            "double_change": 0.05677001162936365
+          }
+        }
+      },
+      {
+        "radius": 0.5,
+        "speed": 0.42,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              5,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.01788655980412951,
+            "best_constant": 0.01788655980412951
+          },
+          "support": {
+            "rule": [
+              0,
+              4,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.02446170444197824,
+            "best_constant": 0.0334286818316618
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.11911115705815359,
+            "double_change": 0.048736712798584984
+          },
+          "independent": {
+            "signed": 0.10452254618137542,
+            "double_change": 0.048843828819894144
+          },
+          "joint": {
+            "signed": 0.10452254618137542,
+            "double_change": 0.048843828819894144
+          }
+        }
+      },
+      {
+        "radius": 0.5,
+        "speed": 0.6,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "independent": [
+            [
+              2,
+              5,
+              3
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ],
+          "joint": [
+            [
+              2,
+              5,
+              3
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              2,
+              5,
+              3
+            ],
+            "fixed": 5,
+            "minimum": 0.016923308905008067,
+            "best_constant": 0.017027845947718837
+          },
+          "support": {
+            "rule": [
+              0,
+              4,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.016133607831720555,
+            "best_constant": 0.027023079445832203
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.13243141935055033,
+            "double_change": 0.037124951027061766
+          },
+          "independent": {
+            "signed": 0.13331215980796346,
+            "double_change": 0.05095628848596055
+          },
+          "joint": {
+            "signed": 0.13331215980796346,
+            "double_change": 0.05095628848596055
+          }
+        }
+      },
+      {
+        "radius": 1.0,
+        "speed": 0.24,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              5,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.01480506117224743,
+            "best_constant": 0.01480506117224743
+          },
+          "support": {
+            "rule": [
+              0,
+              4,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.0237014570678742,
+            "best_constant": 0.03239812557585313
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.18549530418395696,
+            "double_change": 0.1651649030790427
+          },
+          "independent": {
+            "signed": 0.1580626159140709,
+            "double_change": 0.16492693196130248
+          },
+          "joint": {
+            "signed": 0.1580626159140709,
+            "double_change": 0.16492693196130248
+          }
+        }
+      },
+      {
+        "radius": 1.0,
+        "speed": 0.42,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              5,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.015296604671689754,
+            "best_constant": 0.015296604671689754
+          },
+          "support": {
+            "rule": [
+              0,
+              4,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.019324309213493193,
+            "best_constant": 0.027841478809432225
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.21250532318422863,
+            "double_change": 0.15029611505042068
+          },
+          "independent": {
+            "signed": 0.19696638656547105,
+            "double_change": 0.1503469808717115
+          },
+          "joint": {
+            "signed": 0.19696638656547105,
+            "double_change": 0.1503469808717115
+          }
+        }
+      },
+      {
+        "radius": 1.0,
+        "speed": 0.6,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              5,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.0143555648266939,
+            "best_constant": 0.0143555648266939
+          },
+          "support": {
+            "rule": [
+              0,
+              4,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.012931154443408484,
+            "best_constant": 0.022732288233974156
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.24129172074149668,
+            "double_change": 0.14735763078379852
+          },
+          "independent": {
+            "signed": 0.24477984781287465,
+            "double_change": 0.14570093742738652
+          },
+          "joint": {
+            "signed": 0.24477984781287465,
+            "double_change": 0.14570093742738652
+          }
+        }
+      },
+      {
+        "radius": 2.0,
+        "speed": 0.24,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              1,
+              4,
+              5
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              1,
+              4,
+              5
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              5,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.002791471902164011,
+            "best_constant": 0.002791471902164011
+          },
+          "support": {
+            "rule": [
+              1,
+              4,
+              5
+            ],
+            "fixed": 4,
+            "minimum": 0.012700721855992313,
+            "best_constant": 0.013193979208937522
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.3534885310050579,
+            "double_change": 0.36120160696818815
+          },
+          "independent": {
+            "signed": 0.34378814396933555,
+            "double_change": 0.35793629390018755
+          },
+          "joint": {
+            "signed": 0.34378814396933555,
+            "double_change": 0.35793629390018755
+          }
+        }
+      },
+      {
+        "radius": 2.0,
+        "speed": 0.42,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "independent": [
+            [
+              0,
+              5,
+              3
+            ],
+            [
+              1,
+              4,
+              5
+            ]
+          ],
+          "joint": [
+            [
+              0,
+              5,
+              3
+            ],
+            [
+              1,
+              4,
+              5
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              0,
+              5,
+              3
+            ],
+            "fixed": 5,
+            "minimum": 0.002942134844318254,
+            "best_constant": 0.003152007803021391
+          },
+          "support": {
+            "rule": [
+              1,
+              4,
+              5
+            ],
+            "fixed": 4,
+            "minimum": 0.010190801320686291,
+            "best_constant": 0.01023137214013405
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.4211933098656205,
+            "double_change": 0.35962314680612756
+          },
+          "independent": {
+            "signed": 0.4512744321385468,
+            "double_change": 0.47260799877079107
+          },
+          "joint": {
+            "signed": 0.4512744321385468,
+            "double_change": 0.47260799877079107
+          }
+        }
+      },
+      {
+        "radius": 2.0,
+        "speed": 0.6,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              3,
+              3
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "independent": [
+            [
+              0,
+              5,
+              3
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "joint": [
+            [
+              0,
+              5,
+              3
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              0,
+              5,
+              3
+            ],
+            "fixed": 3,
+            "minimum": 0.002368673172039313,
+            "best_constant": 0.0026971715334828538
+          },
+          "support": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.005662697546256384,
+            "best_constant": 0.005662697546256384
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.5941426842652631,
+            "double_change": 0.5779458793266934
+          },
+          "independent": {
+            "signed": 0.571934247218846,
+            "double_change": 0.5312513032289113
+          },
+          "joint": {
+            "signed": 0.571934247218846,
+            "double_change": 0.5312513032289113
+          }
+        }
+      }
+    ]
+  },
+  "1803": {
+    "summary": {
+      "fixed": {
+        "signed": {
+          "pooled": 0.18603697413054918,
+          "relative_reduction": 0.0,
+          "wins": 0,
+          "losses": 0
+        },
+        "double_change": {
+          "pooled": 0.2547774383860509,
+          "relative_reduction": 0.0,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "independent": {
+        "signed": {
+          "pooled": 0.18603697413054918,
+          "relative_reduction": 0.0,
+          "wins": 0,
+          "losses": 0
+        },
+        "double_change": {
+          "pooled": 0.2547774383860509,
+          "relative_reduction": 0.0,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "joint": {
+        "signed": {
+          "pooled": 0.18603697413054918,
+          "relative_reduction": 0.0,
+          "wins": 0,
+          "losses": 0
+        },
+        "double_change": {
+          "pooled": 0.2547774383860509,
+          "relative_reduction": 0.0,
+          "wins": 0,
+          "losses": 0
+        }
+      }
+    },
+    "rows": [
+      {
+        "radius": 0.5,
+        "speed": 0.24,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              5,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.010623717843159748,
+            "best_constant": 0.010623717843159748
+          },
+          "support": {
+            "rule": [
+              -1,
+              5,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.016190351829002646,
+            "best_constant": 0.016190351829002646
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.0524151626101971,
+            "double_change": 0.046872571578880376
+          },
+          "independent": {
+            "signed": 0.0524151626101971,
+            "double_change": 0.046872571578880376
+          },
+          "joint": {
+            "signed": 0.0524151626101971,
+            "double_change": 0.046872571578880376
+          }
+        }
+      },
+      {
+        "radius": 0.5,
+        "speed": 0.42,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              5,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.009446552900967152,
+            "best_constant": 0.009446552900967152
+          },
+          "support": {
+            "rule": [
+              -1,
+              5,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.015008593845981431,
+            "best_constant": 0.015008593845981431
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.06277764803008551,
+            "double_change": 0.05600426370498949
+          },
+          "independent": {
+            "signed": 0.06277764803008551,
+            "double_change": 0.05600426370498949
+          },
+          "joint": {
+            "signed": 0.06277764803008551,
+            "double_change": 0.05600426370498949
+          }
+        }
+      },
+      {
+        "radius": 0.5,
+        "speed": 0.6,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              5,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.009007604906791186,
+            "best_constant": 0.009007604906791186
+          },
+          "support": {
+            "rule": [
+              -1,
+              5,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.014743212659850482,
+            "best_constant": 0.014743212659850482
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.06898417152961571,
+            "double_change": 0.059376538569298726
+          },
+          "independent": {
+            "signed": 0.06898417152961571,
+            "double_change": 0.059376538569298726
+          },
+          "joint": {
+            "signed": 0.06898417152961571,
+            "double_change": 0.059376538569298726
+          }
+        }
+      },
+      {
+        "radius": 1.0,
+        "speed": 0.24,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              5,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.00904524905718184,
+            "best_constant": 0.00904524905718184
+          },
+          "support": {
+            "rule": [
+              -1,
+              5,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.013928974689540215,
+            "best_constant": 0.013928974689540215
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.11751285240595448,
+            "double_change": 0.15234912012121904
+          },
+          "independent": {
+            "signed": 0.11751285240595448,
+            "double_change": 0.15234912012121904
+          },
+          "joint": {
+            "signed": 0.11751285240595448,
+            "double_change": 0.15234912012121904
+          }
+        }
+      },
+      {
+        "radius": 1.0,
+        "speed": 0.42,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              5,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.008112614111469199,
+            "best_constant": 0.008112614111469199
+          },
+          "support": {
+            "rule": [
+              -1,
+              5,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.012952205598380626,
+            "best_constant": 0.012952205598380626
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.13637866137842417,
+            "double_change": 0.17585308151341694
+          },
+          "independent": {
+            "signed": 0.13637866137842417,
+            "double_change": 0.17585308151341694
+          },
+          "joint": {
+            "signed": 0.13637866137842417,
+            "double_change": 0.17585308151341694
+          }
+        }
+      },
+      {
+        "radius": 1.0,
+        "speed": 0.6,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              5,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.007819077503484255,
+            "best_constant": 0.007819077503484255
+          },
+          "support": {
+            "rule": [
+              -1,
+              5,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.012716605521999661,
+            "best_constant": 0.012716605521999661
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.14428610337514086,
+            "double_change": 0.18197794108385854
+          },
+          "independent": {
+            "signed": 0.14428610337514086,
+            "double_change": 0.18197794108385854
+          },
+          "joint": {
+            "signed": 0.14428610337514086,
+            "double_change": 0.18197794108385854
+          }
+        }
+      },
+      {
+        "radius": 2.0,
+        "speed": 0.24,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              5,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.0019521243818769764,
+            "best_constant": 0.0019521243818769764
+          },
+          "support": {
+            "rule": [
+              -1,
+              5,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.00406269260338879,
+            "best_constant": 0.00406269260338879
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.2678561262955078,
+            "double_change": 0.37560798333684886
+          },
+          "independent": {
+            "signed": 0.2678561262955078,
+            "double_change": 0.37560798333684886
+          },
+          "joint": {
+            "signed": 0.2678561262955078,
+            "double_change": 0.37560798333684886
+          }
+        }
+      },
+      {
+        "radius": 2.0,
+        "speed": 0.42,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              5,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.0016324964005848383,
+            "best_constant": 0.0016324964005848383
+          },
+          "support": {
+            "rule": [
+              -1,
+              5,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.0036343805922469654,
+            "best_constant": 0.0036343805922469654
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.2929636033819459,
+            "double_change": 0.4131257075883614
+          },
+          "independent": {
+            "signed": 0.2929636033819459,
+            "double_change": 0.4131257075883614
+          },
+          "joint": {
+            "signed": 0.2929636033819459,
+            "double_change": 0.4131257075883614
+          }
+        }
+      },
+      {
+        "radius": 2.0,
+        "speed": 0.6,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              5,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.0014155909450975653,
+            "best_constant": 0.0014155909450975653
+          },
+          "support": {
+            "rule": [
+              -1,
+              5,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.0034716456380992017,
+            "best_constant": 0.0034716456380992017
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.29872920299140493,
+            "double_change": 0.41992863680111353
+          },
+          "independent": {
+            "signed": 0.29872920299140493,
+            "double_change": 0.41992863680111353
+          },
+          "joint": {
+            "signed": 0.29872920299140493,
+            "double_change": 0.41992863680111353
+          }
+        }
+      }
+    ]
+  },
+  "1804": {
+    "summary": {
+      "fixed": {
+        "signed": {
+          "pooled": 0.2998913306639252,
+          "relative_reduction": 0.0,
+          "wins": 0,
+          "losses": 0
+        },
+        "double_change": {
+          "pooled": 0.2932954450682181,
+          "relative_reduction": 0.0,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "independent": {
+        "signed": {
+          "pooled": 0.28862900595369284,
+          "relative_reduction": 0.037554685843364854,
+          "wins": 7,
+          "losses": 0
+        },
+        "double_change": {
+          "pooled": 0.31716520263021114,
+          "relative_reduction": -0.0813846855222764,
+          "wins": 4,
+          "losses": 3
+        }
+      },
+      "joint": {
+        "signed": {
+          "pooled": 0.28862900595369284,
+          "relative_reduction": 0.037554685843364854,
+          "wins": 7,
+          "losses": 0
+        },
+        "double_change": {
+          "pooled": 0.31716520263021114,
+          "relative_reduction": -0.0813846855222764,
+          "wins": 4,
+          "losses": 3
+        }
+      }
+    },
+    "rows": [
+      {
+        "radius": 0.5,
+        "speed": 0.24,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              5,
+              4
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              5,
+              4
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.020408301768823654,
+            "best_constant": 0.020408301768823654
+          },
+          "support": {
+            "rule": [
+              0,
+              5,
+              4
+            ],
+            "fixed": 5,
+            "minimum": 0.043740805497936575,
+            "best_constant": 0.05301342118865577
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.05055947999538426,
+            "double_change": 0.045539317403740856
+          },
+          "independent": {
+            "signed": 0.04419672821157441,
+            "double_change": 0.043947464538768265
+          },
+          "joint": {
+            "signed": 0.04419672821157441,
+            "double_change": 0.043947464538768265
+          }
+        }
+      },
+      {
+        "radius": 0.5,
+        "speed": 0.42,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              5,
+              4
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              5,
+              4
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.01793615887951842,
+            "best_constant": 0.01793615887951842
+          },
+          "support": {
+            "rule": [
+              0,
+              5,
+              4
+            ],
+            "fixed": 5,
+            "minimum": 0.036535177958909246,
+            "best_constant": 0.04226725618002018
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.08031905677279505,
+            "double_change": 0.06429825449864368
+          },
+          "independent": {
+            "signed": 0.07399350086783614,
+            "double_change": 0.059101119111152164
+          },
+          "joint": {
+            "signed": 0.07399350086783614,
+            "double_change": 0.059101119111152164
+          }
+        }
+      },
+      {
+        "radius": 0.5,
+        "speed": 0.6,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              5,
+              4
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              5,
+              4
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.014955224592128235,
+            "best_constant": 0.014955224592128235
+          },
+          "support": {
+            "rule": [
+              0,
+              5,
+              4
+            ],
+            "fixed": 5,
+            "minimum": 0.029010195694744327,
+            "best_constant": 0.02970502032213431
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.11021709875198213,
+            "double_change": 0.08164812184749365
+          },
+          "independent": {
+            "signed": 0.09894668246127672,
+            "double_change": 0.07431979440690674
+          },
+          "joint": {
+            "signed": 0.09894668246127672,
+            "double_change": 0.07431979440690674
+          }
+        }
+      },
+      {
+        "radius": 1.0,
+        "speed": 0.24,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              5,
+              4
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              5,
+              4
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.01758952454711178,
+            "best_constant": 0.01758952454711178
+          },
+          "support": {
+            "rule": [
+              0,
+              5,
+              4
+            ],
+            "fixed": 5,
+            "minimum": 0.03756487388610459,
+            "best_constant": 0.04408281020687223
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.13396679952681423,
+            "double_change": 0.1527039227795606
+          },
+          "independent": {
+            "signed": 0.12351281053393631,
+            "double_change": 0.15537927522452996
+          },
+          "joint": {
+            "signed": 0.12351281053393631,
+            "double_change": 0.15537927522452996
+          }
+        }
+      },
+      {
+        "radius": 1.0,
+        "speed": 0.42,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              5,
+              4
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              5,
+              4
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.015505646810419023,
+            "best_constant": 0.015505646810419023
+          },
+          "support": {
+            "rule": [
+              0,
+              5,
+              4
+            ],
+            "fixed": 5,
+            "minimum": 0.03169339811228934,
+            "best_constant": 0.035329582332633135
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.20221470058804186,
+            "double_change": 0.2134318263236851
+          },
+          "independent": {
+            "signed": 0.18043226886095837,
+            "double_change": 0.2068498618943998
+          },
+          "joint": {
+            "signed": 0.18043226886095837,
+            "double_change": 0.2068498618943998
+          }
+        }
+      },
+      {
+        "radius": 1.0,
+        "speed": 0.6,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.012989618935364978,
+            "best_constant": 0.012989618935364978
+          },
+          "support": {
+            "rule": [
+              -1,
+              5,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.025441349870798317,
+            "best_constant": 0.025441349870798317
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.2677614350581928,
+            "double_change": 0.2706434008045434
+          },
+          "independent": {
+            "signed": 0.2677614350581928,
+            "double_change": 0.2706434008045434
+          },
+          "joint": {
+            "signed": 0.2677614350581928,
+            "double_change": 0.2706434008045434
+          }
+        }
+      },
+      {
+        "radius": 2.0,
+        "speed": 0.24,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              5,
+              4
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              5,
+              4
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.0035856901836613725,
+            "best_constant": 0.0035856901836613725
+          },
+          "support": {
+            "rule": [
+              0,
+              5,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.00922550724064972,
+            "best_constant": 0.009771959686063276
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.36375248827569256,
+            "double_change": 0.3960084206168943
+          },
+          "independent": {
+            "signed": 0.3490600909511776,
+            "double_change": 0.4498700877820953
+          },
+          "joint": {
+            "signed": 0.3490600909511776,
+            "double_change": 0.4498700877820953
+          }
+        }
+      },
+      {
+        "radius": 2.0,
+        "speed": 0.42,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              5,
+              4
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              0,
+              5,
+              4
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.003068169335188494,
+            "best_constant": 0.003068169335188494
+          },
+          "support": {
+            "rule": [
+              0,
+              5,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.0071401743338572535,
+            "best_constant": 0.007451568655969304
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.46493523357432076,
+            "double_change": 0.45564575769525145
+          },
+          "independent": {
+            "signed": 0.426553383777365,
+            "double_change": 0.5450370297205642
+          },
+          "joint": {
+            "signed": 0.426553383777365,
+            "double_change": 0.5450370297205642
+          }
+        }
+      },
+      {
+        "radius": 2.0,
+        "speed": 0.6,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.0024331841644732247,
+            "best_constant": 0.0024331841644732247
+          },
+          "support": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.00416849417452409,
+            "best_constant": 0.00416849417452409
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.5560965315046302,
+            "double_change": 0.5047477028111548
+          },
+          "independent": {
+            "signed": 0.5560965315046302,
+            "double_change": 0.5047477028111548
+          },
+          "joint": {
+            "signed": 0.5560965315046302,
+            "double_change": 0.5047477028111548
+          }
+        }
+      }
+    ]
+  },
+  "1805": {
+    "summary": {
+      "fixed": {
+        "signed": {
+          "pooled": 0.2361539148615344,
+          "relative_reduction": 0.0,
+          "wins": 0,
+          "losses": 0
+        },
+        "double_change": {
+          "pooled": 0.28108941469918564,
+          "relative_reduction": 0.0,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "independent": {
+        "signed": {
+          "pooled": 0.2242076679749088,
+          "relative_reduction": 0.050586698482767534,
+          "wins": 6,
+          "losses": 3
+        },
+        "double_change": {
+          "pooled": 0.2607912437267918,
+          "relative_reduction": 0.07221250573991322,
+          "wins": 6,
+          "losses": 3
+        }
+      },
+      "joint": {
+        "signed": {
+          "pooled": 0.2242076679749088,
+          "relative_reduction": 0.050586698482767534,
+          "wins": 6,
+          "losses": 3
+        },
+        "double_change": {
+          "pooled": 0.2607912437267918,
+          "relative_reduction": 0.07221250573991322,
+          "wins": 6,
+          "losses": 3
+        }
+      }
+    },
+    "rows": [
+      {
+        "radius": 0.5,
+        "speed": 0.24,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "independent": [
+            [
+              1,
+              4,
+              5
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "joint": [
+            [
+              1,
+              4,
+              5
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              1,
+              4,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.02467319717170178,
+            "best_constant": 0.029966556868176508
+          },
+          "support": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.015359502148017498,
+            "best_constant": 0.015359502148017498
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.04293608181310052,
+            "double_change": 0.029019206873124603
+          },
+          "independent": {
+            "signed": 0.043300647474693685,
+            "double_change": 0.030083089403817424
+          },
+          "joint": {
+            "signed": 0.043300647474693685,
+            "double_change": 0.030083089403817424
+          }
+        }
+      },
+      {
+        "radius": 0.5,
+        "speed": 0.42,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "independent": [
+            [
+              1,
+              4,
+              5
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "joint": [
+            [
+              1,
+              4,
+              5
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              1,
+              4,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.021639686929019002,
+            "best_constant": 0.02645691897288438
+          },
+          "support": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.014506230399806763,
+            "best_constant": 0.014506230399806763
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.050057754407407846,
+            "double_change": 0.04275880952464551
+          },
+          "independent": {
+            "signed": 0.05087665137336874,
+            "double_change": 0.04465003414640131
+          },
+          "joint": {
+            "signed": 0.05087665137336874,
+            "double_change": 0.04465003414640131
+          }
+        }
+      },
+      {
+        "radius": 0.5,
+        "speed": 0.6,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "independent": [
+            [
+              1,
+              4,
+              5
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "joint": [
+            [
+              1,
+              4,
+              5
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              1,
+              4,
+              5
+            ],
+            "fixed": 4,
+            "minimum": 0.01627330121075293,
+            "best_constant": 0.018228754471254126
+          },
+          "support": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.013713926669296725,
+            "best_constant": 0.013713926669296725
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.0642838735710638,
+            "double_change": 0.06510742044841582
+          },
+          "independent": {
+            "signed": 0.06110252368030298,
+            "double_change": 0.05866157341096244
+          },
+          "joint": {
+            "signed": 0.06110252368030298,
+            "double_change": 0.05866157341096244
+          }
+        }
+      },
+      {
+        "radius": 1.0,
+        "speed": 0.24,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "independent": [
+            [
+              1,
+              4,
+              5
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "joint": [
+            [
+              1,
+              4,
+              5
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              1,
+              4,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.01792493955189315,
+            "best_constant": 0.022558108342028194
+          },
+          "support": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.013452273427758071,
+            "best_constant": 0.013452273427758071
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.12518990007442268,
+            "double_change": 0.14030407763129737
+          },
+          "independent": {
+            "signed": 0.12426089950379385,
+            "double_change": 0.13864254155801226
+          },
+          "joint": {
+            "signed": 0.12426089950379385,
+            "double_change": 0.13864254155801226
+          }
+        }
+      },
+      {
+        "radius": 1.0,
+        "speed": 0.42,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "independent": [
+            [
+              1,
+              4,
+              5
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "joint": [
+            [
+              1,
+              4,
+              5
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              1,
+              4,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.016185936883164866,
+            "best_constant": 0.020557671952946402
+          },
+          "support": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.012817398851259296,
+            "best_constant": 0.012817398851259296
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.17365279378653128,
+            "double_change": 0.21238710577038392
+          },
+          "independent": {
+            "signed": 0.16809861466202178,
+            "double_change": 0.2032535008809612
+          },
+          "joint": {
+            "signed": 0.16809861466202178,
+            "double_change": 0.2032535008809612
+          }
+        }
+      },
+      {
+        "radius": 1.0,
+        "speed": 0.6,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              4,
+              4
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "independent": [
+            [
+              1,
+              4,
+              5
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "joint": [
+            [
+              1,
+              4,
+              5
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              1,
+              4,
+              5
+            ],
+            "fixed": 4,
+            "minimum": 0.01281145820079137,
+            "best_constant": 0.01415742176819851
+          },
+          "support": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.012271183645393207,
+            "best_constant": 0.012271183645393207
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.24146957953383588,
+            "double_change": 0.3123211533288491
+          },
+          "independent": {
+            "signed": 0.2174984843787481,
+            "double_change": 0.27484644540228736
+          },
+          "joint": {
+            "signed": 0.2174984843787481,
+            "double_change": 0.27484644540228736
+          }
+        }
+      },
+      {
+        "radius": 2.0,
+        "speed": 0.24,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "independent": [
+            [
+              1,
+              4,
+              5
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "joint": [
+            [
+              1,
+              4,
+              5
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              1,
+              4,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.007385031002650796,
+            "best_constant": 0.007928113605832359
+          },
+          "support": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.0028509819406446106,
+            "best_constant": 0.0028509819406446106
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.32738229554432724,
+            "double_change": 0.3745487551468803
+          },
+          "independent": {
+            "signed": 0.29822928265310733,
+            "double_change": 0.3221953525020266
+          },
+          "joint": {
+            "signed": 0.29822928265310733,
+            "double_change": 0.3221953525020266
+          }
+        }
+      },
+      {
+        "radius": 2.0,
+        "speed": 0.42,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "independent": [
+            [
+              1,
+              4,
+              5
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "joint": [
+            [
+              1,
+              4,
+              5
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              1,
+              4,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.005961322354588225,
+            "best_constant": 0.00630252193644191
+          },
+          "support": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.0025834114140952822,
+            "best_constant": 0.0025834114140952822
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.3571926935866981,
+            "double_change": 0.4177445047214627
+          },
+          "independent": {
+            "signed": 0.3274352900444894,
+            "double_change": 0.3657389353822975
+          },
+          "joint": {
+            "signed": 0.3274352900444894,
+            "double_change": 0.3657389353822975
+          }
+        }
+      },
+      {
+        "radius": 2.0,
+        "speed": 0.6,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "independent": [
+            [
+              2,
+              5,
+              4
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "joint": [
+            [
+              2,
+              5,
+              4
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              2,
+              5,
+              4
+            ],
+            "fixed": 5,
+            "minimum": 0.0037798905627171287,
+            "best_constant": 0.004044875482531244
+          },
+          "support": {
+            "rule": [
+              -1,
+              4,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.0022275844797529174,
+            "best_constant": 0.0022275844797529174
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.39310964341062976,
+            "double_change": 0.47650463190320635
+          },
+          "independent": {
+            "signed": 0.39631644803084337,
+            "double_change": 0.48178805993913293
+          },
+          "joint": {
+            "signed": 0.39631644803084337,
+            "double_change": 0.48178805993913293
+          }
+        }
+      }
+    ]
+  },
+  "1806": {
+    "summary": {
+      "fixed": {
+        "signed": {
+          "pooled": 0.19354377339240147,
+          "relative_reduction": 0.0,
+          "wins": 0,
+          "losses": 0
+        },
+        "double_change": {
+          "pooled": 0.23155204637306884,
+          "relative_reduction": 0.0,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "independent": {
+        "signed": {
+          "pooled": 0.2143964895925661,
+          "relative_reduction": -0.10774160198833505,
+          "wins": 5,
+          "losses": 4
+        },
+        "double_change": {
+          "pooled": 0.2710245645667699,
+          "relative_reduction": -0.17046931267497523,
+          "wins": 7,
+          "losses": 2
+        }
+      },
+      "joint": {
+        "signed": {
+          "pooled": 0.2143964895925661,
+          "relative_reduction": -0.10774160198833505,
+          "wins": 5,
+          "losses": 4
+        },
+        "double_change": {
+          "pooled": 0.2710245645667699,
+          "relative_reduction": -0.17046931267497523,
+          "wins": 7,
+          "losses": 2
+        }
+      }
+    },
+    "rows": [
+      {
+        "radius": 0.5,
+        "speed": 0.24,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              2,
+              5,
+              4
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              2,
+              5,
+              4
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              5,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.01358236335449375,
+            "best_constant": 0.01358236335449375
+          },
+          "support": {
+            "rule": [
+              2,
+              5,
+              4
+            ],
+            "fixed": 5,
+            "minimum": 0.011349827477686543,
+            "best_constant": 0.01320084328233969
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.04739836483512562,
+            "double_change": 0.05935675664562998
+          },
+          "independent": {
+            "signed": 0.05779875396280134,
+            "double_change": 0.056580085299603906
+          },
+          "joint": {
+            "signed": 0.05779875396280134,
+            "double_change": 0.056580085299603906
+          }
+        }
+      },
+      {
+        "radius": 0.5,
+        "speed": 0.42,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              0,
+              5,
+              4
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              0,
+              5,
+              4
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              5,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.013507403709465085,
+            "best_constant": 0.013507403709465085
+          },
+          "support": {
+            "rule": [
+              0,
+              5,
+              4
+            ],
+            "fixed": 5,
+            "minimum": 0.010120908860719131,
+            "best_constant": 0.013410389416358307
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.058072563135775336,
+            "double_change": 0.05880503285471916
+          },
+          "independent": {
+            "signed": 0.056057527783352205,
+            "double_change": 0.05586905717726203
+          },
+          "joint": {
+            "signed": 0.056057527783352205,
+            "double_change": 0.05586905717726203
+          }
+        }
+      },
+      {
+        "radius": 0.5,
+        "speed": 0.6,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              0,
+              5,
+              4
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              0,
+              5,
+              4
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              5,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.01420448384822176,
+            "best_constant": 0.01420448384822176
+          },
+          "support": {
+            "rule": [
+              0,
+              5,
+              4
+            ],
+            "fixed": 5,
+            "minimum": 0.005879832119345364,
+            "best_constant": 0.013049480624493704
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.07038092927807639,
+            "double_change": 0.047404044892682455
+          },
+          "independent": {
+            "signed": 0.06643472564105139,
+            "double_change": 0.04711628226996392
+          },
+          "joint": {
+            "signed": 0.06643472564105139,
+            "double_change": 0.04711628226996392
+          }
+        }
+      },
+      {
+        "radius": 1.0,
+        "speed": 0.24,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              2,
+              5,
+              4
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              2,
+              5,
+              4
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              5,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.01067270681600847,
+            "best_constant": 0.01067270681600847
+          },
+          "support": {
+            "rule": [
+              2,
+              5,
+              4
+            ],
+            "fixed": 5,
+            "minimum": 0.009699353981516175,
+            "best_constant": 0.011009818488642877
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.13735612262069993,
+            "double_change": 0.17647323166336376
+          },
+          "independent": {
+            "signed": 0.14745575799470967,
+            "double_change": 0.16550317125748165
+          },
+          "joint": {
+            "signed": 0.14745575799470967,
+            "double_change": 0.16550317125748165
+          }
+        }
+      },
+      {
+        "radius": 1.0,
+        "speed": 0.42,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              0,
+              5,
+              4
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              0,
+              5,
+              4
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              5,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.010757987959288336,
+            "best_constant": 0.010757987959288336
+          },
+          "support": {
+            "rule": [
+              0,
+              5,
+              4
+            ],
+            "fixed": 5,
+            "minimum": 0.008147824292632734,
+            "best_constant": 0.011380076956883332
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.15019908327135256,
+            "double_change": 0.1832432514650779
+          },
+          "independent": {
+            "signed": 0.14569763318139742,
+            "double_change": 0.17611232230080864
+          },
+          "joint": {
+            "signed": 0.14569763318139742,
+            "double_change": 0.17611232230080864
+          }
+        }
+      },
+      {
+        "radius": 1.0,
+        "speed": 0.6,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              0,
+              5,
+              4
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              0,
+              5,
+              4
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              5,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.011361969724217703,
+            "best_constant": 0.011361969724217703
+          },
+          "support": {
+            "rule": [
+              0,
+              5,
+              4
+            ],
+            "fixed": 5,
+            "minimum": 0.004740090066403049,
+            "best_constant": 0.011415868417867753
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.16299428656325124,
+            "double_change": 0.176812654270223
+          },
+          "independent": {
+            "signed": 0.16858382483177892,
+            "double_change": 0.17829784243050945
+          },
+          "joint": {
+            "signed": 0.16858382483177892,
+            "double_change": 0.17829784243050945
+          }
+        }
+      },
+      {
+        "radius": 2.0,
+        "speed": 0.24,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              4,
+              4
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              2,
+              5,
+              4
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              2,
+              5,
+              4
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              5,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.0034755942880919555,
+            "best_constant": 0.0034755942880919555
+          },
+          "support": {
+            "rule": [
+              2,
+              5,
+              4
+            ],
+            "fixed": 4,
+            "minimum": 0.0025913071737685665,
+            "best_constant": 0.002643140546688552
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.3057689643354596,
+            "double_change": 0.3548410164633945
+          },
+          "independent": {
+            "signed": 0.28753055311442255,
+            "double_change": 0.3368736118895489
+          },
+          "joint": {
+            "signed": 0.28753055311442255,
+            "double_change": 0.3368736118895489
+          }
+        }
+      },
+      {
+        "radius": 2.0,
+        "speed": 0.42,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "independent": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              0,
+              5,
+              4
+            ]
+          ],
+          "joint": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              0,
+              5,
+              4
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              -1,
+              5,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.003304130406509045,
+            "best_constant": 0.003304130406509045
+          },
+          "support": {
+            "rule": [
+              0,
+              5,
+              4
+            ],
+            "fixed": 5,
+            "minimum": 0.0031295339084344205,
+            "best_constant": 0.0032756596970601876
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.2930701146952961,
+            "double_change": 0.3569425363988258
+          },
+          "independent": {
+            "signed": 0.25932963419990696,
+            "double_change": 0.35089009110610603
+          },
+          "joint": {
+            "signed": 0.25932963419990696,
+            "double_change": 0.35089009110610603
+          }
+        }
+      },
+      {
+        "radius": 2.0,
+        "speed": 0.6,
+        "policies": {
+          "fixed": [
+            [
+              -1,
+              5,
+              5
+            ],
+            [
+              -1,
+              5,
+              5
+            ]
+          ],
+          "independent": [
+            [
+              0,
+              3,
+              5
+            ],
+            [
+              0,
+              5,
+              4
+            ]
+          ],
+          "joint": [
+            [
+              0,
+              3,
+              5
+            ],
+            [
+              0,
+              5,
+              4
+            ]
+          ]
+        },
+        "calibration": {
+          "body": {
+            "rule": [
+              0,
+              3,
+              5
+            ],
+            "fixed": 5,
+            "minimum": 0.0023458618301209744,
+            "best_constant": 0.0035138131190860194
+          },
+          "support": {
+            "rule": [
+              0,
+              5,
+              4
+            ],
+            "fixed": 5,
+            "minimum": 0.001861845288867689,
+            "best_constant": 0.002367082570486279
+          }
+        },
+        "scores": {
+          "fixed": {
+            "signed": 0.2813927309277393,
+            "double_change": 0.352157670693673
+          },
+          "independent": {
+            "signed": 0.42600327765263923,
+            "double_change": 0.5707377444398885
+          },
+          "joint": {
+            "signed": 0.42600327765263923,
+            "double_change": 0.5707377444398885
+          }
+        }
+      }
+    ]
+  }
+}

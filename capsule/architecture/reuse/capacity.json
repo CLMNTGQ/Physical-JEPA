@@ -1,0 +1,261 @@
+{
+  "example": {
+    "fixed": [
+      50.0,
+      72.0,
+      86.0,
+      86.0
+    ],
+    "packet": 36.0,
+    "quadratic": 72.0,
+    "lifted": 36.0
+  },
+  "small": {
+    "pairs": 256,
+    "input_bits": 4,
+    "transmitted": 3,
+    "width": 5,
+    "evaluations_for_explicit_mean": 4,
+    "per_role_features": [
+      7,
+      7
+    ],
+    "maximum_error": 8.881784197001252e-16
+  },
+  "large": {
+    "pairs": 256,
+    "input_bits": 17,
+    "transmitted": 16,
+    "width": 16,
+    "evaluations_for_explicit_mean": 4,
+    "per_role_features": [
+      150,
+      150
+    ],
+    "maximum_error": 3.552713678800501e-15
+  },
+  "double": {
+    "pairs": 256,
+    "input_bits": 18,
+    "transmitted": 16,
+    "width": 16,
+    "evaluations_for_explicit_mean": 16,
+    "per_role_features": [
+      165,
+      165
+    ],
+    "maximum_error": 3.552713678800501e-15
+  },
+  "pilot": {
+    "rows": [
+      {
+        "radius": 0.5,
+        "speed": 0.24,
+        "pre_projection": 0.02109464917188359,
+        "projected": {
+          "packet": 0.03062425888259227,
+          "quadratic": 0.0307219753669697,
+          "lifted": 0.03062425888259227,
+          "missing": 0.0024483746324166283,
+          "remainder": 8.784683187349695e-16,
+          "best_fixed": 0.02604248454745797
+        },
+        "original": {
+          "packet": 0.030596859656759588,
+          "quadratic": 0.037186254135939505,
+          "lifted": 0.03705709012158494,
+          "missing": 0.0211340880050982,
+          "remainder": 0.020905982574943135,
+          "best_fixed": 0.0261750575225405
+        }
+      },
+      {
+        "radius": 0.5,
+        "speed": 0.42,
+        "pre_projection": 0.03505425997718263,
+        "projected": {
+          "packet": 0.03784875688486576,
+          "quadratic": 0.03796841806586112,
+          "lifted": 0.03784875688486576,
+          "missing": 0.003012037963627957,
+          "remainder": 1.76901653257128e-15,
+          "best_fixed": 0.02390334678041127
+        },
+        "original": {
+          "packet": 0.03787170349832452,
+          "quadratic": 0.05162932811897138,
+          "lifted": 0.05146012010795245,
+          "missing": 0.03509019230713053,
+          "remainder": 0.034840752512824494,
+          "best_fixed": 0.024157449422135203
+        }
+      },
+      {
+        "radius": 0.5,
+        "speed": 0.6,
+        "pre_projection": 0.049235783607698966,
+        "projected": {
+          "packet": 0.0545264279187512,
+          "quadratic": 0.05462885496674368,
+          "lifted": 0.0545264279187512,
+          "missing": 0.003343718498729391,
+          "remainder": 2.788710296075169e-15,
+          "best_fixed": 0.03445599883597038
+        },
+        "original": {
+          "packet": 0.05461182334161131,
+          "quadratic": 0.073540006230749,
+          "lifted": 0.07337905634951014,
+          "missing": 0.049251205748928,
+          "remainder": 0.04901055663884284,
+          "best_fixed": 0.03464063347088192
+        }
+      },
+      {
+        "radius": 1.0,
+        "speed": 0.24,
+        "pre_projection": 0.22903240597933094,
+        "projected": {
+          "packet": 0.12127947316835747,
+          "quadratic": 0.12179521750679406,
+          "lifted": 0.12127947316835747,
+          "missing": 0.011196624291854241,
+          "remainder": 1.883986236743903e-15,
+          "best_fixed": 0.1342761092678048
+        },
+        "original": {
+          "packet": 0.12215784938546485,
+          "quadratic": 0.25873165678687604,
+          "lifted": 0.2567704267336516,
+          "missing": 0.2280779034829983,
+          "remainder": 0.22585064064221652,
+          "best_fixed": 0.13850585619636172
+        }
+      },
+      {
+        "radius": 1.0,
+        "speed": 0.42,
+        "pre_projection": 0.31755767719218225,
+        "projected": {
+          "packet": 0.15154957622830126,
+          "quadratic": 0.15229847157011844,
+          "lifted": 0.15154957622830123,
+          "missing": 0.01508477336974211,
+          "remainder": 3.506605250083354e-15,
+          "best_fixed": 0.15020727638846337
+        },
+        "original": {
+          "packet": 0.15315183251873413,
+          "quadratic": 0.35171474021483173,
+          "lifted": 0.34904388948425946,
+          "missing": 0.31661928981118664,
+          "remainder": 0.313649729766269,
+          "best_fixed": 0.15613279365257648
+        }
+      },
+      {
+        "radius": 1.0,
+        "speed": 0.6,
+        "pre_projection": 0.4125596450812349,
+        "projected": {
+          "packet": 0.20726207872625788,
+          "quadratic": 0.20811372256184332,
+          "lifted": 0.20726207872625788,
+          "missing": 0.01880830243850816,
+          "remainder": 5.436782680598844e-15,
+          "best_fixed": 0.1824157502679368
+        },
+        "original": {
+          "packet": 0.20909194793201347,
+          "quadratic": 0.4618655880876721,
+          "lifted": 0.4589757455619507,
+          "missing": 0.4118256655061306,
+          "remainder": 0.4085820509079476,
+          "best_fixed": 0.18833342484819654
+        }
+      },
+      {
+        "radius": 2.0,
+        "speed": 0.24,
+        "pre_projection": 1.2538145230826367,
+        "projected": {
+          "packet": 0.16917933079287617,
+          "quadratic": 0.16963354761418067,
+          "lifted": 0.16917933079287617,
+          "missing": 0.012405422550122351,
+          "remainder": 5.636322640883347e-15,
+          "best_fixed": 0.18847637507667667
+        },
+        "original": {
+          "packet": 0.1787118917530445,
+          "quadratic": 1.2649589218637705,
+          "lifted": 1.2640634257268497,
+          "missing": 1.2522711901775911,
+          "remainder": 1.2513666145484093,
+          "best_fixed": 0.19743921076357143
+        }
+      },
+      {
+        "radius": 2.0,
+        "speed": 0.42,
+        "pre_projection": 1.5024925171571946,
+        "projected": {
+          "packet": 0.193050985046933,
+          "quadratic": 0.1936086751306516,
+          "lifted": 0.19305098504693297,
+          "missing": 0.014684558497110247,
+          "remainder": 8.251153825434226e-15,
+          "best_fixed": 0.2231765431708213
+        },
+        "original": {
+          "packet": 0.20333189594080803,
+          "quadratic": 1.5145067075405385,
+          "lifted": 1.513508175686787,
+          "missing": 1.500795358227896,
+          "remainder": 1.499787697630522,
+          "best_fixed": 0.23523905336101086
+        }
+      },
+      {
+        "radius": 2.0,
+        "speed": 0.6,
+        "pre_projection": 1.6713520695193453,
+        "projected": {
+          "packet": 0.22828458003067875,
+          "quadratic": 0.22904591794515294,
+          "lifted": 0.22828458003067875,
+          "missing": 0.018659663650622833,
+          "remainder": 1.1318787713945289e-14,
+          "best_fixed": 0.2556860452348951
+        },
+        "original": {
+          "packet": 0.2383841399379925,
+          "quadratic": 1.686453020192183,
+          "lifted": 1.6854887310055524,
+          "missing": 1.6695199283450795,
+          "remainder": 1.668545853182564,
+          "best_fixed": 0.2678585783644321
+        }
+      }
+    ],
+    "pooled": {
+      "projected": {
+        "packet": 0.150547606789797,
+        "quadratic": 0.15108197384711974,
+        "lifted": 0.15054760678979698,
+        "missing": 0.012695704447034516,
+        "remainder": 5.627777825785733e-15,
+        "best_fixed": 0.15881892879839604
+      },
+      "original": {
+        "packet": 0.15547745459660697,
+        "quadratic": 0.8914032083185917,
+        "lifted": 0.8905218748404238,
+        "missing": 0.8777393923670275,
+        "remainder": 0.8768443252262418,
+        "best_fixed": 0.16585380511234485
+      },
+      "pre_projection": 0.8787968095658801
+    }
+  }
+}

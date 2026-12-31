@@ -1,0 +1,2863 @@
+{
+  "sealed_sha256": "4a62ff50eb1df856ccc4a817eb607805db8e751c28502e182414b26206397c9c",
+  "primary": {
+    "summary": {
+      "readers": {
+        "completion": {
+          "scores": {
+            "fixed": {
+              "signed": 0.18732557025730032,
+              "maximum": 0.867946769176001,
+              "double_change": 0.20916590909315133,
+              "endpoint": 0.17762010718342974,
+              "trajectory": 0.24491126646707845
+            },
+            "with_parity": {
+              "signed": 0.18732557025730032,
+              "maximum": 0.867946769176001,
+              "double_change": 0.20916590909315133,
+              "endpoint": 0.17762010718342974,
+              "trajectory": 0.24491126646707845
+            },
+            "one": {
+              "signed": 0.15477430352734528,
+              "maximum": 0.7111660163629274,
+              "double_change": 0.1850327426033624,
+              "endpoint": 0.1611862598236248,
+              "trajectory": 0.2167357324571355
+            },
+            "independent": {
+              "signed": 0.15477430352734528,
+              "maximum": 0.7111660163629274,
+              "double_change": 0.1850327426033624,
+              "endpoint": 0.1611862598236248,
+              "trajectory": 0.2167357324571355
+            },
+            "body_only": {
+              "signed": 0.18732557025730032,
+              "maximum": 0.867946769176001,
+              "double_change": 0.20916590909315133,
+              "endpoint": 0.17762010718342974,
+              "trajectory": 0.24491126646707845
+            },
+            "support_only": {
+              "signed": 0.15477430352734528,
+              "maximum": 0.7111660163629274,
+              "double_change": 0.1850327426033624,
+              "endpoint": 0.1611862598236248,
+              "trajectory": 0.2167357324571355
+            },
+            "joint_scalar": {
+              "signed": 0.15477430352734528,
+              "maximum": 0.7111660163629274,
+              "double_change": 0.1850327426033624,
+              "endpoint": 0.1611862598236248,
+              "trajectory": 0.2167357324571355
+            },
+            "joint_trajectory": {
+              "signed": 0.15477430352734528,
+              "maximum": 0.7111660163629274,
+              "double_change": 0.1850327426033624,
+              "endpoint": 0.1611862598236248,
+              "trajectory": 0.2167357324571355
+            },
+            "joint_embedding": {
+              "signed": 0.15477430352734528,
+              "maximum": 0.7111660163629274,
+              "double_change": 0.1850327426033624,
+              "endpoint": 0.1611862598236248,
+              "trajectory": 0.2167357324571355
+            }
+          },
+          "tests": {
+            "independent": {
+              "against": {
+                "fixed": {
+                  "gain": 0.17376841124916564,
+                  "wins": 9,
+                  "passed": true
+                },
+                "with_parity": {
+                  "gain": 0.17376841124916564,
+                  "wins": 9,
+                  "passed": true
+                },
+                "one": {
+                  "gain": 0.0,
+                  "wins": 0,
+                  "passed": false
+                }
+              },
+              "passed": false,
+              "double_ok": true
+            },
+            "one": {
+              "against": {
+                "fixed": {
+                  "gain": 0.17376841124916564,
+                  "wins": 9,
+                  "passed": true
+                },
+                "with_parity": {
+                  "gain": 0.17376841124916564,
+                  "wins": 9,
+                  "passed": true
+                }
+              },
+              "passed": true,
+              "double_ok": true
+            }
+          },
+          "selected": "one"
+        },
+        "single": {
+          "scores": {
+            "fixed": {
+              "signed": 0.18733124048995875,
+              "maximum": 0.867145922137075,
+              "double_change": 0.20917397910704388,
+              "endpoint": 0.17762462059499323,
+              "trajectory": 0.24492259510343523
+            },
+            "with_parity": {
+              "signed": 0.18733124048995875,
+              "maximum": 0.867145922137075,
+              "double_change": 0.20917397910704388,
+              "endpoint": 0.17762462059499323,
+              "trajectory": 0.24492259510343523
+            },
+            "one": {
+              "signed": 0.15477861993298686,
+              "maximum": 0.7111660163629274,
+              "double_change": 0.18503708438623173,
+              "endpoint": 0.16118956178483237,
+              "trajectory": 0.21674469609173286
+            },
+            "independent": {
+              "signed": 0.15477861993298686,
+              "maximum": 0.7111660163629274,
+              "double_change": 0.18503708438623173,
+              "endpoint": 0.16118956178483237,
+              "trajectory": 0.21674469609173286
+            },
+            "body_only": {
+              "signed": 0.18733124048995875,
+              "maximum": 0.867145922137075,
+              "double_change": 0.20917397910704388,
+              "endpoint": 0.17762462059499323,
+              "trajectory": 0.24492259510343523
+            },
+            "support_only": {
+              "signed": 0.15477861993298686,
+              "maximum": 0.7111660163629274,
+              "double_change": 0.18503708438623173,
+              "endpoint": 0.16118956178483237,
+              "trajectory": 0.21674469609173286
+            },
+            "joint_scalar": {
+              "signed": 0.15477861993298686,
+              "maximum": 0.7111660163629274,
+              "double_change": 0.18503708438623173,
+              "endpoint": 0.16118956178483237,
+              "trajectory": 0.21674469609173286
+            },
+            "joint_trajectory": {
+              "signed": 0.15477861993298686,
+              "maximum": 0.7111660163629274,
+              "double_change": 0.18503708438623173,
+              "endpoint": 0.16118956178483237,
+              "trajectory": 0.21674469609173286
+            },
+            "joint_embedding": {
+              "signed": 0.15477861993298686,
+              "maximum": 0.7111660163629274,
+              "double_change": 0.18503708438623173,
+              "endpoint": 0.16118956178483237,
+              "trajectory": 0.21674469609173286
+            }
+          },
+          "tests": {
+            "independent": {
+              "against": {
+                "fixed": {
+                  "gain": 0.17377037845813426,
+                  "wins": 9,
+                  "passed": true
+                },
+                "with_parity": {
+                  "gain": 0.17377037845813426,
+                  "wins": 9,
+                  "passed": true
+                },
+                "one": {
+                  "gain": 0.0,
+                  "wins": 0,
+                  "passed": false
+                }
+              },
+              "passed": false,
+              "double_ok": true
+            },
+            "one": {
+              "against": {
+                "fixed": {
+                  "gain": 0.17377037845813426,
+                  "wins": 9,
+                  "passed": true
+                },
+                "with_parity": {
+                  "gain": 0.17377037845813426,
+                  "wins": 9,
+                  "passed": true
+                }
+              },
+              "passed": true,
+              "double_ok": true
+            }
+          },
+          "selected": "one"
+        }
+      },
+      "selected": "one",
+      "double_ok": true
+    },
+    "rows": [
+      {
+        "radius": 0.5,
+        "speed": 0.24,
+        "completion": {
+          "fixed": {
+            "signed": 0.03882004387550838,
+            "maximum": 0.09292390950035934,
+            "double_change": 0.02474627498413545,
+            "endpoint": 0.08837924380859874,
+            "trajectory": 0.061116064471676834
+          },
+          "with_parity": {
+            "signed": 0.03882004387550838,
+            "maximum": 0.09292390950035934,
+            "double_change": 0.02474627498413545,
+            "endpoint": 0.08837924380859874,
+            "trajectory": 0.061116064471676834
+          },
+          "one": {
+            "signed": 0.03059658081384454,
+            "maximum": 0.08044896817324054,
+            "double_change": 0.022447691725922873,
+            "endpoint": 0.08674945654977095,
+            "trajectory": 0.05856971162941426
+          },
+          "independent": {
+            "signed": 0.03059658081384454,
+            "maximum": 0.08044896817324054,
+            "double_change": 0.022447691725922873,
+            "endpoint": 0.08674945654977095,
+            "trajectory": 0.05856971162941426
+          },
+          "body_only": {
+            "signed": 0.03882004387550838,
+            "maximum": 0.09292390950035934,
+            "double_change": 0.02474627498413545,
+            "endpoint": 0.08837924380859874,
+            "trajectory": 0.061116064471676834
+          },
+          "support_only": {
+            "signed": 0.03059658081384454,
+            "maximum": 0.08044896817324054,
+            "double_change": 0.022447691725922873,
+            "endpoint": 0.08674945654977095,
+            "trajectory": 0.05856971162941426
+          },
+          "joint_scalar": {
+            "signed": 0.03059658081384454,
+            "maximum": 0.08044896817324054,
+            "double_change": 0.022447691725922873,
+            "endpoint": 0.08674945654977095,
+            "trajectory": 0.05856971162941426
+          },
+          "joint_trajectory": {
+            "signed": 0.03059658081384454,
+            "maximum": 0.08044896817324054,
+            "double_change": 0.022447691725922873,
+            "endpoint": 0.08674945654977095,
+            "trajectory": 0.05856971162941426
+          },
+          "joint_embedding": {
+            "signed": 0.03059658081384454,
+            "maximum": 0.08044896817324054,
+            "double_change": 0.022447691725922873,
+            "endpoint": 0.08674945654977095,
+            "trajectory": 0.05856971162941426
+          }
+        },
+        "single": {
+          "fixed": {
+            "signed": 0.03882018161626017,
+            "maximum": 0.09328813023011628,
+            "double_change": 0.024746521952769954,
+            "endpoint": 0.08837957308765368,
+            "trajectory": 0.06111642210303185
+          },
+          "with_parity": {
+            "signed": 0.03882018161626017,
+            "maximum": 0.09328813023011628,
+            "double_change": 0.024746521952769954,
+            "endpoint": 0.08837957308765368,
+            "trajectory": 0.06111642210303185
+          },
+          "one": {
+            "signed": 0.030596723457944074,
+            "maximum": 0.08041099028259668,
+            "double_change": 0.022447900182880388,
+            "endpoint": 0.08674984228697377,
+            "trajectory": 0.05857031449578859
+          },
+          "independent": {
+            "signed": 0.030596723457944074,
+            "maximum": 0.08041099028259668,
+            "double_change": 0.022447900182880388,
+            "endpoint": 0.08674984228697377,
+            "trajectory": 0.05857031449578859
+          },
+          "body_only": {
+            "signed": 0.03882018161626017,
+            "maximum": 0.09328813023011628,
+            "double_change": 0.024746521952769954,
+            "endpoint": 0.08837957308765368,
+            "trajectory": 0.06111642210303185
+          },
+          "support_only": {
+            "signed": 0.030596723457944074,
+            "maximum": 0.08041099028259668,
+            "double_change": 0.022447900182880388,
+            "endpoint": 0.08674984228697377,
+            "trajectory": 0.05857031449578859
+          },
+          "joint_scalar": {
+            "signed": 0.030596723457944074,
+            "maximum": 0.08041099028259668,
+            "double_change": 0.022447900182880388,
+            "endpoint": 0.08674984228697377,
+            "trajectory": 0.05857031449578859
+          },
+          "joint_trajectory": {
+            "signed": 0.030596723457944074,
+            "maximum": 0.08041099028259668,
+            "double_change": 0.022447900182880388,
+            "endpoint": 0.08674984228697377,
+            "trajectory": 0.05857031449578859
+          },
+          "joint_embedding": {
+            "signed": 0.030596723457944074,
+            "maximum": 0.08041099028259668,
+            "double_change": 0.022447900182880388,
+            "endpoint": 0.08674984228697377,
+            "trajectory": 0.05857031449578859
+          }
+        }
+      },
+      {
+        "radius": 0.5,
+        "speed": 0.42,
+        "completion": {
+          "fixed": {
+            "signed": 0.05301731859175198,
+            "maximum": 0.14377806035126595,
+            "double_change": 0.03008807234468597,
+            "endpoint": 0.1312275231759055,
+            "trajectory": 0.08724501653478943
+          },
+          "with_parity": {
+            "signed": 0.05301731859175198,
+            "maximum": 0.14377806035126595,
+            "double_change": 0.03008807234468597,
+            "endpoint": 0.1312275231759055,
+            "trajectory": 0.08724501653478943
+          },
+          "one": {
+            "signed": 0.03787194798963479,
+            "maximum": 0.10581263505961058,
+            "double_change": 0.028279793036905445,
+            "endpoint": 0.12857833031198512,
+            "trajectory": 0.08380014470549424
+          },
+          "independent": {
+            "signed": 0.03787194798963479,
+            "maximum": 0.10581263505961058,
+            "double_change": 0.028279793036905445,
+            "endpoint": 0.12857833031198512,
+            "trajectory": 0.08380014470549424
+          },
+          "body_only": {
+            "signed": 0.05301731859175198,
+            "maximum": 0.14377806035126595,
+            "double_change": 0.03008807234468597,
+            "endpoint": 0.1312275231759055,
+            "trajectory": 0.08724501653478943
+          },
+          "support_only": {
+            "signed": 0.03787194798963479,
+            "maximum": 0.10581263505961058,
+            "double_change": 0.028279793036905445,
+            "endpoint": 0.12857833031198512,
+            "trajectory": 0.08380014470549424
+          },
+          "joint_scalar": {
+            "signed": 0.03787194798963479,
+            "maximum": 0.10581263505961058,
+            "double_change": 0.028279793036905445,
+            "endpoint": 0.12857833031198512,
+            "trajectory": 0.08380014470549424
+          },
+          "joint_trajectory": {
+            "signed": 0.03787194798963479,
+            "maximum": 0.10581263505961058,
+            "double_change": 0.028279793036905445,
+            "endpoint": 0.12857833031198512,
+            "trajectory": 0.08380014470549424
+          },
+          "joint_embedding": {
+            "signed": 0.03787194798963479,
+            "maximum": 0.10581263505961058,
+            "double_change": 0.028279793036905445,
+            "endpoint": 0.12857833031198512,
+            "trajectory": 0.08380014470549424
+          }
+        },
+        "single": {
+          "fixed": {
+            "signed": 0.05301747934698101,
+            "maximum": 0.1442791723443193,
+            "double_change": 0.030088326920994734,
+            "endpoint": 0.13122776952024962,
+            "trajectory": 0.08724551149532851
+          },
+          "with_parity": {
+            "signed": 0.05301747934698101,
+            "maximum": 0.1442791723443193,
+            "double_change": 0.030088326920994734,
+            "endpoint": 0.13122776952024962,
+            "trajectory": 0.08724551149532851
+          },
+          "one": {
+            "signed": 0.037872104788787456,
+            "maximum": 0.10587452758010096,
+            "double_change": 0.028280018630994448,
+            "endpoint": 0.12857862664906386,
+            "trajectory": 0.08380099064841914
+          },
+          "independent": {
+            "signed": 0.037872104788787456,
+            "maximum": 0.10587452758010096,
+            "double_change": 0.028280018630994448,
+            "endpoint": 0.12857862664906386,
+            "trajectory": 0.08380099064841914
+          },
+          "body_only": {
+            "signed": 0.05301747934698101,
+            "maximum": 0.1442791723443193,
+            "double_change": 0.030088326920994734,
+            "endpoint": 0.13122776952024962,
+            "trajectory": 0.08724551149532851
+          },
+          "support_only": {
+            "signed": 0.037872104788787456,
+            "maximum": 0.10587452758010096,
+            "double_change": 0.028280018630994448,
+            "endpoint": 0.12857862664906386,
+            "trajectory": 0.08380099064841914
+          },
+          "joint_scalar": {
+            "signed": 0.037872104788787456,
+            "maximum": 0.10587452758010096,
+            "double_change": 0.028280018630994448,
+            "endpoint": 0.12857862664906386,
+            "trajectory": 0.08380099064841914
+          },
+          "joint_trajectory": {
+            "signed": 0.037872104788787456,
+            "maximum": 0.10587452758010096,
+            "double_change": 0.028280018630994448,
+            "endpoint": 0.12857862664906386,
+            "trajectory": 0.08380099064841914
+          },
+          "joint_embedding": {
+            "signed": 0.037872104788787456,
+            "maximum": 0.10587452758010096,
+            "double_change": 0.028280018630994448,
+            "endpoint": 0.12857862664906386,
+            "trajectory": 0.08380099064841914
+          }
+        }
+      },
+      {
+        "radius": 0.5,
+        "speed": 0.6,
+        "completion": {
+          "fixed": {
+            "signed": 0.06903784072134901,
+            "maximum": 0.19919856578729345,
+            "double_change": 0.03928115471787064,
+            "endpoint": 0.17762589193604922,
+            "trajectory": 0.10857918041049784
+          },
+          "with_parity": {
+            "signed": 0.06903784072134901,
+            "maximum": 0.19919856578729345,
+            "double_change": 0.03928115471787064,
+            "endpoint": 0.17762589193604922,
+            "trajectory": 0.10857918041049784
+          },
+          "one": {
+            "signed": 0.05461343046020542,
+            "maximum": 0.13322391623195529,
+            "double_change": 0.03917057750509858,
+            "endpoint": 0.1750975703819436,
+            "trajectory": 0.10610094025003948
+          },
+          "independent": {
+            "signed": 0.05461343046020542,
+            "maximum": 0.13322391623195529,
+            "double_change": 0.03917057750509858,
+            "endpoint": 0.1750975703819436,
+            "trajectory": 0.10610094025003948
+          },
+          "body_only": {
+            "signed": 0.06903784072134901,
+            "maximum": 0.19919856578729345,
+            "double_change": 0.03928115471787064,
+            "endpoint": 0.17762589193604922,
+            "trajectory": 0.10857918041049784
+          },
+          "support_only": {
+            "signed": 0.05461343046020542,
+            "maximum": 0.13322391623195529,
+            "double_change": 0.03917057750509858,
+            "endpoint": 0.1750975703819436,
+            "trajectory": 0.10610094025003948
+          },
+          "joint_scalar": {
+            "signed": 0.05461343046020542,
+            "maximum": 0.13322391623195529,
+            "double_change": 0.03917057750509858,
+            "endpoint": 0.1750975703819436,
+            "trajectory": 0.10610094025003948
+          },
+          "joint_trajectory": {
+            "signed": 0.05461343046020542,
+            "maximum": 0.13322391623195529,
+            "double_change": 0.03917057750509858,
+            "endpoint": 0.1750975703819436,
+            "trajectory": 0.10610094025003948
+          },
+          "joint_embedding": {
+            "signed": 0.05461343046020542,
+            "maximum": 0.13322391623195529,
+            "double_change": 0.03917057750509858,
+            "endpoint": 0.1750975703819436,
+            "trajectory": 0.10610094025003948
+          }
+        },
+        "single": {
+          "fixed": {
+            "signed": 0.06903810773905307,
+            "maximum": 0.19981345634754355,
+            "double_change": 0.03928136753235258,
+            "endpoint": 0.17762605479565421,
+            "trajectory": 0.10857995894539621
+          },
+          "with_parity": {
+            "signed": 0.06903810773905307,
+            "maximum": 0.19981345634754355,
+            "double_change": 0.03928136753235258,
+            "endpoint": 0.17762605479565421,
+            "trajectory": 0.10857995894539621
+          },
+          "one": {
+            "signed": 0.05461362684340174,
+            "maximum": 0.13356195795627368,
+            "double_change": 0.039170747186386225,
+            "endpoint": 0.1750977427338224,
+            "trajectory": 0.1061021060242934
+          },
+          "independent": {
+            "signed": 0.05461362684340174,
+            "maximum": 0.13356195795627368,
+            "double_change": 0.039170747186386225,
+            "endpoint": 0.1750977427338224,
+            "trajectory": 0.1061021060242934
+          },
+          "body_only": {
+            "signed": 0.06903810773905307,
+            "maximum": 0.19981345634754355,
+            "double_change": 0.03928136753235258,
+            "endpoint": 0.17762605479565421,
+            "trajectory": 0.10857995894539621
+          },
+          "support_only": {
+            "signed": 0.05461362684340174,
+            "maximum": 0.13356195795627368,
+            "double_change": 0.039170747186386225,
+            "endpoint": 0.1750977427338224,
+            "trajectory": 0.1061021060242934
+          },
+          "joint_scalar": {
+            "signed": 0.05461362684340174,
+            "maximum": 0.13356195795627368,
+            "double_change": 0.039170747186386225,
+            "endpoint": 0.1750977427338224,
+            "trajectory": 0.1061021060242934
+          },
+          "joint_trajectory": {
+            "signed": 0.05461362684340174,
+            "maximum": 0.13356195795627368,
+            "double_change": 0.039170747186386225,
+            "endpoint": 0.1750977427338224,
+            "trajectory": 0.1061021060242934
+          },
+          "joint_embedding": {
+            "signed": 0.05461362684340174,
+            "maximum": 0.13356195795627368,
+            "double_change": 0.039170747186386225,
+            "endpoint": 0.1750977427338224,
+            "trajectory": 0.1061021060242934
+          }
+        }
+      },
+      {
+        "radius": 1.0,
+        "speed": 0.24,
+        "completion": {
+          "fixed": {
+            "signed": 0.15333123439731142,
+            "maximum": 0.44882777211118796,
+            "double_change": 0.166427399998224,
+            "endpoint": 0.13657563076799017,
+            "trajectory": 0.20618853790705297
+          },
+          "with_parity": {
+            "signed": 0.15333123439731142,
+            "maximum": 0.44882777211118796,
+            "double_change": 0.166427399998224,
+            "endpoint": 0.13657563076799017,
+            "trajectory": 0.20618853790705297
+          },
+          "one": {
+            "signed": 0.1221600975559597,
+            "maximum": 0.38154534008069474,
+            "double_change": 0.14570432090970575,
+            "endpoint": 0.11982993747896874,
+            "trajectory": 0.1837279542227202
+          },
+          "independent": {
+            "signed": 0.1221600975559597,
+            "maximum": 0.38154534008069474,
+            "double_change": 0.14570432090970575,
+            "endpoint": 0.11982993747896874,
+            "trajectory": 0.1837279542227202
+          },
+          "body_only": {
+            "signed": 0.15333123439731142,
+            "maximum": 0.44882777211118796,
+            "double_change": 0.166427399998224,
+            "endpoint": 0.13657563076799017,
+            "trajectory": 0.20618853790705297
+          },
+          "support_only": {
+            "signed": 0.1221600975559597,
+            "maximum": 0.38154534008069474,
+            "double_change": 0.14570432090970575,
+            "endpoint": 0.11982993747896874,
+            "trajectory": 0.1837279542227202
+          },
+          "joint_scalar": {
+            "signed": 0.1221600975559597,
+            "maximum": 0.38154534008069474,
+            "double_change": 0.14570432090970575,
+            "endpoint": 0.11982993747896874,
+            "trajectory": 0.1837279542227202
+          },
+          "joint_trajectory": {
+            "signed": 0.1221600975559597,
+            "maximum": 0.38154534008069474,
+            "double_change": 0.14570432090970575,
+            "endpoint": 0.11982993747896874,
+            "trajectory": 0.1837279542227202
+          },
+          "joint_embedding": {
+            "signed": 0.1221600975559597,
+            "maximum": 0.38154534008069474,
+            "double_change": 0.14570432090970575,
+            "endpoint": 0.11982993747896874,
+            "trajectory": 0.1837279542227202
+          }
+        },
+        "single": {
+          "fixed": {
+            "signed": 0.1533328045939853,
+            "maximum": 0.44730680003504153,
+            "double_change": 0.16642946173006756,
+            "endpoint": 0.13657977605143987,
+            "trajectory": 0.20619405671647828
+          },
+          "with_parity": {
+            "signed": 0.1533328045939853,
+            "maximum": 0.44730680003504153,
+            "double_change": 0.16642946173006756,
+            "endpoint": 0.13657977605143987,
+            "trajectory": 0.20619405671647828
+          },
+          "one": {
+            "signed": 0.12216466991052072,
+            "maximum": 0.3823015139608099,
+            "double_change": 0.14570850212914732,
+            "endpoint": 0.11983547608269726,
+            "trajectory": 0.18373656968746324
+          },
+          "independent": {
+            "signed": 0.12216466991052072,
+            "maximum": 0.3823015139608099,
+            "double_change": 0.14570850212914732,
+            "endpoint": 0.11983547608269726,
+            "trajectory": 0.18373656968746324
+          },
+          "body_only": {
+            "signed": 0.1533328045939853,
+            "maximum": 0.44730680003504153,
+            "double_change": 0.16642946173006756,
+            "endpoint": 0.13657977605143987,
+            "trajectory": 0.20619405671647828
+          },
+          "support_only": {
+            "signed": 0.12216466991052072,
+            "maximum": 0.3823015139608099,
+            "double_change": 0.14570850212914732,
+            "endpoint": 0.11983547608269726,
+            "trajectory": 0.18373656968746324
+          },
+          "joint_scalar": {
+            "signed": 0.12216466991052072,
+            "maximum": 0.3823015139608099,
+            "double_change": 0.14570850212914732,
+            "endpoint": 0.11983547608269726,
+            "trajectory": 0.18373656968746324
+          },
+          "joint_trajectory": {
+            "signed": 0.12216466991052072,
+            "maximum": 0.3823015139608099,
+            "double_change": 0.14570850212914732,
+            "endpoint": 0.11983547608269726,
+            "trajectory": 0.18373656968746324
+          },
+          "joint_embedding": {
+            "signed": 0.12216466991052072,
+            "maximum": 0.3823015139608099,
+            "double_change": 0.14570850212914732,
+            "endpoint": 0.11983547608269726,
+            "trajectory": 0.18373656968746324
+          }
+        }
+      },
+      {
+        "radius": 1.0,
+        "speed": 0.42,
+        "completion": {
+          "fixed": {
+            "signed": 0.21072891752637277,
+            "maximum": 0.6217340929288309,
+            "double_change": 0.20618451217042633,
+            "endpoint": 0.18975345235529822,
+            "trajectory": 0.2891786611208129
+          },
+          "with_parity": {
+            "signed": 0.21072891752637277,
+            "maximum": 0.6217340929288309,
+            "double_change": 0.20618451217042633,
+            "endpoint": 0.18975345235529822,
+            "trajectory": 0.2891786611208129
+          },
+          "one": {
+            "signed": 0.15309402354601304,
+            "maximum": 0.4763950720200434,
+            "double_change": 0.17721604797967894,
+            "endpoint": 0.1597558273196619,
+            "trajectory": 0.2589972803507894
+          },
+          "independent": {
+            "signed": 0.15309402354601304,
+            "maximum": 0.4763950720200434,
+            "double_change": 0.17721604797967894,
+            "endpoint": 0.1597558273196619,
+            "trajectory": 0.2589972803507894
+          },
+          "body_only": {
+            "signed": 0.21072891752637277,
+            "maximum": 0.6217340929288309,
+            "double_change": 0.20618451217042633,
+            "endpoint": 0.18975345235529822,
+            "trajectory": 0.2891786611208129
+          },
+          "support_only": {
+            "signed": 0.15309402354601304,
+            "maximum": 0.4763950720200434,
+            "double_change": 0.17721604797967894,
+            "endpoint": 0.1597558273196619,
+            "trajectory": 0.2589972803507894
+          },
+          "joint_scalar": {
+            "signed": 0.15309402354601304,
+            "maximum": 0.4763950720200434,
+            "double_change": 0.17721604797967894,
+            "endpoint": 0.1597558273196619,
+            "trajectory": 0.2589972803507894
+          },
+          "joint_trajectory": {
+            "signed": 0.15309402354601304,
+            "maximum": 0.4763950720200434,
+            "double_change": 0.17721604797967894,
+            "endpoint": 0.1597558273196619,
+            "trajectory": 0.2589972803507894
+          },
+          "joint_embedding": {
+            "signed": 0.15309402354601304,
+            "maximum": 0.4763950720200434,
+            "double_change": 0.17721604797967894,
+            "endpoint": 0.1597558273196619,
+            "trajectory": 0.2589972803507894
+          }
+        },
+        "single": {
+          "fixed": {
+            "signed": 0.21073210029001518,
+            "maximum": 0.6214894141054863,
+            "double_change": 0.20618924055302326,
+            "endpoint": 0.18975789641743596,
+            "trajectory": 0.2891886207916885
+          },
+          "with_parity": {
+            "signed": 0.21073210029001518,
+            "maximum": 0.6214894141054863,
+            "double_change": 0.20618924055302326,
+            "endpoint": 0.18975789641743596,
+            "trajectory": 0.2891886207916885
+          },
+          "one": {
+            "signed": 0.15309895267418605,
+            "maximum": 0.4771433707681725,
+            "double_change": 0.17722036330053664,
+            "endpoint": 0.15976119148914594,
+            "trajectory": 0.2590100524075011
+          },
+          "independent": {
+            "signed": 0.15309895267418605,
+            "maximum": 0.4771433707681725,
+            "double_change": 0.17722036330053664,
+            "endpoint": 0.15976119148914594,
+            "trajectory": 0.2590100524075011
+          },
+          "body_only": {
+            "signed": 0.21073210029001518,
+            "maximum": 0.6214894141054863,
+            "double_change": 0.20618924055302326,
+            "endpoint": 0.18975789641743596,
+            "trajectory": 0.2891886207916885
+          },
+          "support_only": {
+            "signed": 0.15309895267418605,
+            "maximum": 0.4771433707681725,
+            "double_change": 0.17722036330053664,
+            "endpoint": 0.15976119148914594,
+            "trajectory": 0.2590100524075011
+          },
+          "joint_scalar": {
+            "signed": 0.15309895267418605,
+            "maximum": 0.4771433707681725,
+            "double_change": 0.17722036330053664,
+            "endpoint": 0.15976119148914594,
+            "trajectory": 0.2590100524075011
+          },
+          "joint_trajectory": {
+            "signed": 0.15309895267418605,
+            "maximum": 0.4771433707681725,
+            "double_change": 0.17722036330053664,
+            "endpoint": 0.15976119148914594,
+            "trajectory": 0.2590100524075011
+          },
+          "joint_embedding": {
+            "signed": 0.15309895267418605,
+            "maximum": 0.4771433707681725,
+            "double_change": 0.17722036330053664,
+            "endpoint": 0.15976119148914594,
+            "trajectory": 0.2590100524075011
+          }
+        }
+      },
+      {
+        "radius": 1.0,
+        "speed": 0.6,
+        "completion": {
+          "fixed": {
+            "signed": 0.2748255313342049,
+            "maximum": 0.7905028457599865,
+            "double_change": 0.24180200289377357,
+            "endpoint": 0.246395057749809,
+            "trajectory": 0.36000557624891133
+          },
+          "with_parity": {
+            "signed": 0.2748255313342049,
+            "maximum": 0.7905028457599865,
+            "double_change": 0.24180200289377357,
+            "endpoint": 0.246395057749809,
+            "trajectory": 0.36000557624891133
+          },
+          "one": {
+            "signed": 0.20896045234985244,
+            "maximum": 0.5637720782859361,
+            "double_change": 0.21179051026370888,
+            "endpoint": 0.21160865641578833,
+            "trajectory": 0.32664622863099313
+          },
+          "independent": {
+            "signed": 0.20896045234985244,
+            "maximum": 0.5637720782859361,
+            "double_change": 0.21179051026370888,
+            "endpoint": 0.21160865641578833,
+            "trajectory": 0.32664622863099313
+          },
+          "body_only": {
+            "signed": 0.2748255313342049,
+            "maximum": 0.7905028457599865,
+            "double_change": 0.24180200289377357,
+            "endpoint": 0.246395057749809,
+            "trajectory": 0.36000557624891133
+          },
+          "support_only": {
+            "signed": 0.20896045234985244,
+            "maximum": 0.5637720782859361,
+            "double_change": 0.21179051026370888,
+            "endpoint": 0.21160865641578833,
+            "trajectory": 0.32664622863099313
+          },
+          "joint_scalar": {
+            "signed": 0.20896045234985244,
+            "maximum": 0.5637720782859361,
+            "double_change": 0.21179051026370888,
+            "endpoint": 0.21160865641578833,
+            "trajectory": 0.32664622863099313
+          },
+          "joint_trajectory": {
+            "signed": 0.20896045234985244,
+            "maximum": 0.5637720782859361,
+            "double_change": 0.21179051026370888,
+            "endpoint": 0.21160865641578833,
+            "trajectory": 0.32664622863099313
+          },
+          "joint_embedding": {
+            "signed": 0.20896045234985244,
+            "maximum": 0.5637720782859361,
+            "double_change": 0.21179051026370888,
+            "endpoint": 0.21160865641578833,
+            "trajectory": 0.32664622863099313
+          }
+        },
+        "single": {
+          "fixed": {
+            "signed": 0.27483080618145406,
+            "maximum": 0.7903319522137604,
+            "double_change": 0.2418104368382719,
+            "endpoint": 0.24640000631166953,
+            "trajectory": 0.360021777724792
+          },
+          "with_parity": {
+            "signed": 0.27483080618145406,
+            "maximum": 0.7903319522137604,
+            "double_change": 0.2418104368382719,
+            "endpoint": 0.24640000631166953,
+            "trajectory": 0.360021777724792
+          },
+          "one": {
+            "signed": 0.20896478802080373,
+            "maximum": 0.5637720782859361,
+            "double_change": 0.21179514769987573,
+            "endpoint": 0.21161290452049003,
+            "trajectory": 0.32666248397188546
+          },
+          "independent": {
+            "signed": 0.20896478802080373,
+            "maximum": 0.5637720782859361,
+            "double_change": 0.21179514769987573,
+            "endpoint": 0.21161290452049003,
+            "trajectory": 0.32666248397188546
+          },
+          "body_only": {
+            "signed": 0.27483080618145406,
+            "maximum": 0.7903319522137604,
+            "double_change": 0.2418104368382719,
+            "endpoint": 0.24640000631166953,
+            "trajectory": 0.360021777724792
+          },
+          "support_only": {
+            "signed": 0.20896478802080373,
+            "maximum": 0.5637720782859361,
+            "double_change": 0.21179514769987573,
+            "endpoint": 0.21161290452049003,
+            "trajectory": 0.32666248397188546
+          },
+          "joint_scalar": {
+            "signed": 0.20896478802080373,
+            "maximum": 0.5637720782859361,
+            "double_change": 0.21179514769987573,
+            "endpoint": 0.21161290452049003,
+            "trajectory": 0.32666248397188546
+          },
+          "joint_trajectory": {
+            "signed": 0.20896478802080373,
+            "maximum": 0.5637720782859361,
+            "double_change": 0.21179514769987573,
+            "endpoint": 0.21161290452049003,
+            "trajectory": 0.32666248397188546
+          },
+          "joint_embedding": {
+            "signed": 0.20896478802080373,
+            "maximum": 0.5637720782859361,
+            "double_change": 0.21179514769987573,
+            "endpoint": 0.21161290452049003,
+            "trajectory": 0.32666248397188546
+          }
+        }
+      },
+      {
+        "radius": 2.0,
+        "speed": 0.24,
+        "completion": {
+          "fixed": {
+            "signed": 0.19544250981690967,
+            "maximum": 0.4922798362048959,
+            "double_change": 0.26498186569532767,
+            "endpoint": 0.15777769419956972,
+            "trajectory": 0.23266721520650172
+          },
+          "with_parity": {
+            "signed": 0.19544250981690967,
+            "maximum": 0.4922798362048959,
+            "double_change": 0.26498186569532767,
+            "endpoint": 0.15777769419956972,
+            "trajectory": 0.23266721520650172
+          },
+          "one": {
+            "signed": 0.17740331465560305,
+            "maximum": 0.43065903315691667,
+            "double_change": 0.24096346644602903,
+            "endpoint": 0.14673405020840927,
+            "trajectory": 0.20346193220609915
+          },
+          "independent": {
+            "signed": 0.17740331465560305,
+            "maximum": 0.43065903315691667,
+            "double_change": 0.24096346644602903,
+            "endpoint": 0.14673405020840927,
+            "trajectory": 0.20346193220609915
+          },
+          "body_only": {
+            "signed": 0.19544250981690967,
+            "maximum": 0.4922798362048959,
+            "double_change": 0.26498186569532767,
+            "endpoint": 0.15777769419956972,
+            "trajectory": 0.23266721520650172
+          },
+          "support_only": {
+            "signed": 0.17740331465560305,
+            "maximum": 0.43065903315691667,
+            "double_change": 0.24096346644602903,
+            "endpoint": 0.14673405020840927,
+            "trajectory": 0.20346193220609915
+          },
+          "joint_scalar": {
+            "signed": 0.17740331465560305,
+            "maximum": 0.43065903315691667,
+            "double_change": 0.24096346644602903,
+            "endpoint": 0.14673405020840927,
+            "trajectory": 0.20346193220609915
+          },
+          "joint_trajectory": {
+            "signed": 0.17740331465560305,
+            "maximum": 0.43065903315691667,
+            "double_change": 0.24096346644602903,
+            "endpoint": 0.14673405020840927,
+            "trajectory": 0.20346193220609915
+          },
+          "joint_embedding": {
+            "signed": 0.17740331465560305,
+            "maximum": 0.43065903315691667,
+            "double_change": 0.24096346644602903,
+            "endpoint": 0.14673405020840927,
+            "trajectory": 0.20346193220609915
+          }
+        },
+        "single": {
+          "fixed": {
+            "signed": 0.19544887878220424,
+            "maximum": 0.49203504526293473,
+            "double_change": 0.26498833045718684,
+            "endpoint": 0.15778337138220366,
+            "trajectory": 0.23268082307353033
+          },
+          "with_parity": {
+            "signed": 0.19544887878220424,
+            "maximum": 0.49203504526293473,
+            "double_change": 0.26498833045718684,
+            "endpoint": 0.15778337138220366,
+            "trajectory": 0.23268082307353033
+          },
+          "one": {
+            "signed": 0.17740835416166242,
+            "maximum": 0.4291792828510488,
+            "double_change": 0.24096731249306785,
+            "endpoint": 0.14673785842418777,
+            "trajectory": 0.20346876730408836
+          },
+          "independent": {
+            "signed": 0.17740835416166242,
+            "maximum": 0.4291792828510488,
+            "double_change": 0.24096731249306785,
+            "endpoint": 0.14673785842418777,
+            "trajectory": 0.20346876730408836
+          },
+          "body_only": {
+            "signed": 0.19544887878220424,
+            "maximum": 0.49203504526293473,
+            "double_change": 0.26498833045718684,
+            "endpoint": 0.15778337138220366,
+            "trajectory": 0.23268082307353033
+          },
+          "support_only": {
+            "signed": 0.17740835416166242,
+            "maximum": 0.4291792828510488,
+            "double_change": 0.24096731249306785,
+            "endpoint": 0.14673785842418777,
+            "trajectory": 0.20346876730408836
+          },
+          "joint_scalar": {
+            "signed": 0.17740835416166242,
+            "maximum": 0.4291792828510488,
+            "double_change": 0.24096731249306785,
+            "endpoint": 0.14673785842418777,
+            "trajectory": 0.20346876730408836
+          },
+          "joint_trajectory": {
+            "signed": 0.17740835416166242,
+            "maximum": 0.4291792828510488,
+            "double_change": 0.24096731249306785,
+            "endpoint": 0.14673785842418777,
+            "trajectory": 0.20346876730408836
+          },
+          "joint_embedding": {
+            "signed": 0.17740835416166242,
+            "maximum": 0.4291792828510488,
+            "double_change": 0.24096731249306785,
+            "endpoint": 0.14673785842418777,
+            "trajectory": 0.20346876730408836
+          }
+        }
+      },
+      {
+        "radius": 2.0,
+        "speed": 0.42,
+        "completion": {
+          "fixed": {
+            "signed": 0.2315467592266363,
+            "maximum": 0.7014502058794996,
+            "double_change": 0.3019707040517621,
+            "endpoint": 0.1915427402666754,
+            "trajectory": 0.2922609544200389
+          },
+          "with_parity": {
+            "signed": 0.2315467592266363,
+            "maximum": 0.7014502058794996,
+            "double_change": 0.3019707040517621,
+            "endpoint": 0.1915427402666754,
+            "trajectory": 0.2922609544200389
+          },
+          "one": {
+            "signed": 0.2017999497122588,
+            "maximum": 0.5611528569948039,
+            "double_change": 0.26788961697193137,
+            "endpoint": 0.17390595259111524,
+            "trajectory": 0.2523938881046815
+          },
+          "independent": {
+            "signed": 0.2017999497122588,
+            "maximum": 0.5611528569948039,
+            "double_change": 0.26788961697193137,
+            "endpoint": 0.17390595259111524,
+            "trajectory": 0.2523938881046815
+          },
+          "body_only": {
+            "signed": 0.2315467592266363,
+            "maximum": 0.7014502058794996,
+            "double_change": 0.3019707040517621,
+            "endpoint": 0.1915427402666754,
+            "trajectory": 0.2922609544200389
+          },
+          "support_only": {
+            "signed": 0.2017999497122588,
+            "maximum": 0.5611528569948039,
+            "double_change": 0.26788961697193137,
+            "endpoint": 0.17390595259111524,
+            "trajectory": 0.2523938881046815
+          },
+          "joint_scalar": {
+            "signed": 0.2017999497122588,
+            "maximum": 0.5611528569948039,
+            "double_change": 0.26788961697193137,
+            "endpoint": 0.17390595259111524,
+            "trajectory": 0.2523938881046815
+          },
+          "joint_trajectory": {
+            "signed": 0.2017999497122588,
+            "maximum": 0.5611528569948039,
+            "double_change": 0.26788961697193137,
+            "endpoint": 0.17390595259111524,
+            "trajectory": 0.2523938881046815
+          },
+          "joint_embedding": {
+            "signed": 0.2017999497122588,
+            "maximum": 0.5611528569948039,
+            "double_change": 0.26788961697193137,
+            "endpoint": 0.17390595259111524,
+            "trajectory": 0.2523938881046815
+          }
+        },
+        "single": {
+          "fixed": {
+            "signed": 0.2315570388679873,
+            "maximum": 0.7009070114105906,
+            "double_change": 0.3019832790553424,
+            "endpoint": 0.19155067064156314,
+            "trajectory": 0.29227827146609675
+          },
+          "with_parity": {
+            "signed": 0.2315570388679873,
+            "maximum": 0.7009070114105906,
+            "double_change": 0.3019832790553424,
+            "endpoint": 0.19155067064156314,
+            "trajectory": 0.29227827146609675
+          },
+          "one": {
+            "signed": 0.20180594865210497,
+            "maximum": 0.5609882205551369,
+            "double_change": 0.2678948877855639,
+            "endpoint": 0.1739102215795414,
+            "trajectory": 0.25240302012383786
+          },
+          "independent": {
+            "signed": 0.20180594865210497,
+            "maximum": 0.5609882205551369,
+            "double_change": 0.2678948877855639,
+            "endpoint": 0.1739102215795414,
+            "trajectory": 0.25240302012383786
+          },
+          "body_only": {
+            "signed": 0.2315570388679873,
+            "maximum": 0.7009070114105906,
+            "double_change": 0.3019832790553424,
+            "endpoint": 0.19155067064156314,
+            "trajectory": 0.29227827146609675
+          },
+          "support_only": {
+            "signed": 0.20180594865210497,
+            "maximum": 0.5609882205551369,
+            "double_change": 0.2678948877855639,
+            "endpoint": 0.1739102215795414,
+            "trajectory": 0.25240302012383786
+          },
+          "joint_scalar": {
+            "signed": 0.20180594865210497,
+            "maximum": 0.5609882205551369,
+            "double_change": 0.2678948877855639,
+            "endpoint": 0.1739102215795414,
+            "trajectory": 0.25240302012383786
+          },
+          "joint_trajectory": {
+            "signed": 0.20180594865210497,
+            "maximum": 0.5609882205551369,
+            "double_change": 0.2678948877855639,
+            "endpoint": 0.1739102215795414,
+            "trajectory": 0.25240302012383786
+          },
+          "joint_embedding": {
+            "signed": 0.20180594865210497,
+            "maximum": 0.5609882205551369,
+            "double_change": 0.2678948877855639,
+            "endpoint": 0.1739102215795414,
+            "trajectory": 0.25240302012383786
+          }
+        }
+      },
+      {
+        "radius": 2.0,
+        "speed": 0.6,
+        "completion": {
+          "fixed": {
+            "signed": 0.2673497240932258,
+            "maximum": 0.867946769176001,
+            "double_change": 0.31719502205495226,
+            "endpoint": 0.2245114451465169,
+            "trajectory": 0.3484320976383375
+          },
+          "with_parity": {
+            "signed": 0.2673497240932258,
+            "maximum": 0.867946769176001,
+            "double_change": 0.31719502205495226,
+            "endpoint": 0.2245114451465169,
+            "trajectory": 0.3484320976383375
+          },
+          "one": {
+            "signed": 0.2366901084147899,
+            "maximum": 0.7111660163629274,
+            "double_change": 0.2792442062848806,
+            "endpoint": 0.20658788741385103,
+            "trajectory": 0.29736571917112786
+          },
+          "independent": {
+            "signed": 0.2366901084147899,
+            "maximum": 0.7111660163629274,
+            "double_change": 0.2792442062848806,
+            "endpoint": 0.20658788741385103,
+            "trajectory": 0.29736571917112786
+          },
+          "body_only": {
+            "signed": 0.2673497240932258,
+            "maximum": 0.867946769176001,
+            "double_change": 0.31719502205495226,
+            "endpoint": 0.2245114451465169,
+            "trajectory": 0.3484320976383375
+          },
+          "support_only": {
+            "signed": 0.2366901084147899,
+            "maximum": 0.7111660163629274,
+            "double_change": 0.2792442062848806,
+            "endpoint": 0.20658788741385103,
+            "trajectory": 0.29736571917112786
+          },
+          "joint_scalar": {
+            "signed": 0.2366901084147899,
+            "maximum": 0.7111660163629274,
+            "double_change": 0.2792442062848806,
+            "endpoint": 0.20658788741385103,
+            "trajectory": 0.29736571917112786
+          },
+          "joint_trajectory": {
+            "signed": 0.2366901084147899,
+            "maximum": 0.7111660163629274,
+            "double_change": 0.2792442062848806,
+            "endpoint": 0.20658788741385103,
+            "trajectory": 0.29736571917112786
+          },
+          "joint_embedding": {
+            "signed": 0.2366901084147899,
+            "maximum": 0.7111660163629274,
+            "double_change": 0.2792442062848806,
+            "endpoint": 0.20658788741385103,
+            "trajectory": 0.29736571917112786
+          }
+        },
+        "single": {
+          "fixed": {
+            "signed": 0.26736296954546107,
+            "maximum": 0.867145922137075,
+            "double_change": 0.3172148894604075,
+            "endpoint": 0.22452071508340515,
+            "trajectory": 0.3484514503691558
+          },
+          "with_parity": {
+            "signed": 0.26736296954546107,
+            "maximum": 0.867145922137075,
+            "double_change": 0.3172148894604075,
+            "endpoint": 0.22452071508340515,
+            "trajectory": 0.3484514503691558
+          },
+          "one": {
+            "signed": 0.2366971548121574,
+            "maximum": 0.7111660163629274,
+            "double_change": 0.2792532225952091,
+            "endpoint": 0.20659257082205112,
+            "trajectory": 0.2973770137708726
+          },
+          "independent": {
+            "signed": 0.2366971548121574,
+            "maximum": 0.7111660163629274,
+            "double_change": 0.2792532225952091,
+            "endpoint": 0.20659257082205112,
+            "trajectory": 0.2973770137708726
+          },
+          "body_only": {
+            "signed": 0.26736296954546107,
+            "maximum": 0.867145922137075,
+            "double_change": 0.3172148894604075,
+            "endpoint": 0.22452071508340515,
+            "trajectory": 0.3484514503691558
+          },
+          "support_only": {
+            "signed": 0.2366971548121574,
+            "maximum": 0.7111660163629274,
+            "double_change": 0.2792532225952091,
+            "endpoint": 0.20659257082205112,
+            "trajectory": 0.2973770137708726
+          },
+          "joint_scalar": {
+            "signed": 0.2366971548121574,
+            "maximum": 0.7111660163629274,
+            "double_change": 0.2792532225952091,
+            "endpoint": 0.20659257082205112,
+            "trajectory": 0.2973770137708726
+          },
+          "joint_trajectory": {
+            "signed": 0.2366971548121574,
+            "maximum": 0.7111660163629274,
+            "double_change": 0.2792532225952091,
+            "endpoint": 0.20659257082205112,
+            "trajectory": 0.2973770137708726
+          },
+          "joint_embedding": {
+            "signed": 0.2366971548121574,
+            "maximum": 0.7111660163629274,
+            "double_change": 0.2792532225952091,
+            "endpoint": 0.20659257082205112,
+            "trajectory": 0.2973770137708726
+          }
+        }
+      }
+    ]
+  },
+  "reverse": {
+    "summary": {
+      "readers": {
+        "completion": {
+          "scores": {
+            "fixed": {
+              "signed": 0.1906381984452034,
+              "maximum": 0.8852809909262547,
+              "double_change": 0.21441286669311016,
+              "endpoint": 0.17928717242545236,
+              "trajectory": 0.24671765369155269
+            },
+            "with_parity": {
+              "signed": 0.1906381984452034,
+              "maximum": 0.8852809909262547,
+              "double_change": 0.21441286669311016,
+              "endpoint": 0.17928717242545236,
+              "trajectory": 0.24671765369155269
+            },
+            "one": {
+              "signed": 0.15615420593674528,
+              "maximum": 0.817252273597818,
+              "double_change": 0.18789106891132273,
+              "endpoint": 0.16175443381547608,
+              "trajectory": 0.2174462672696895
+            },
+            "independent": {
+              "signed": 0.15615420593674528,
+              "maximum": 0.817252273597818,
+              "double_change": 0.18789106891132273,
+              "endpoint": 0.16175443381547608,
+              "trajectory": 0.2174462672696895
+            },
+            "body_only": {
+              "signed": 0.1906381984452034,
+              "maximum": 0.8852809909262547,
+              "double_change": 0.21441286669311016,
+              "endpoint": 0.17928717242545236,
+              "trajectory": 0.24671765369155269
+            },
+            "support_only": {
+              "signed": 0.15615420593674528,
+              "maximum": 0.817252273597818,
+              "double_change": 0.18789106891132273,
+              "endpoint": 0.16175443381547608,
+              "trajectory": 0.2174462672696895
+            },
+            "joint_scalar": {
+              "signed": 0.15615420593674528,
+              "maximum": 0.817252273597818,
+              "double_change": 0.18789106891132273,
+              "endpoint": 0.16175443381547608,
+              "trajectory": 0.2174462672696895
+            },
+            "joint_trajectory": {
+              "signed": 0.15615420593674528,
+              "maximum": 0.817252273597818,
+              "double_change": 0.18789106891132273,
+              "endpoint": 0.16175443381547608,
+              "trajectory": 0.2174462672696895
+            },
+            "joint_embedding": {
+              "signed": 0.15615420593674528,
+              "maximum": 0.817252273597818,
+              "double_change": 0.18789106891132273,
+              "endpoint": 0.16175443381547608,
+              "trajectory": 0.2174462672696895
+            }
+          },
+          "tests": {
+            "independent": {
+              "against": {
+                "fixed": {
+                  "gain": 0.180887108615696,
+                  "wins": 9,
+                  "passed": true
+                },
+                "with_parity": {
+                  "gain": 0.180887108615696,
+                  "wins": 9,
+                  "passed": true
+                },
+                "one": {
+                  "gain": 0.0,
+                  "wins": 0,
+                  "passed": false
+                }
+              },
+              "passed": false,
+              "double_ok": true
+            },
+            "one": {
+              "against": {
+                "fixed": {
+                  "gain": 0.180887108615696,
+                  "wins": 9,
+                  "passed": true
+                },
+                "with_parity": {
+                  "gain": 0.180887108615696,
+                  "wins": 9,
+                  "passed": true
+                }
+              },
+              "passed": true,
+              "double_ok": true
+            }
+          },
+          "selected": "one"
+        },
+        "single": {
+          "scores": {
+            "fixed": {
+              "signed": 0.19064288946105631,
+              "maximum": 0.8834170561481045,
+              "double_change": 0.21441923456621853,
+              "endpoint": 0.17929118309526368,
+              "trajectory": 0.24672789347943486
+            },
+            "with_parity": {
+              "signed": 0.19064288946105631,
+              "maximum": 0.8834170561481045,
+              "double_change": 0.21441923456621853,
+              "endpoint": 0.17929118309526368,
+              "trajectory": 0.24672789347943486
+            },
+            "one": {
+              "signed": 0.15615821893088086,
+              "maximum": 0.8170087187685962,
+              "double_change": 0.18789489696420436,
+              "endpoint": 0.16175762238905672,
+              "trajectory": 0.21745483309067312
+            },
+            "independent": {
+              "signed": 0.15615821893088086,
+              "maximum": 0.8170087187685962,
+              "double_change": 0.18789489696420436,
+              "endpoint": 0.16175762238905672,
+              "trajectory": 0.21745483309067312
+            },
+            "body_only": {
+              "signed": 0.19064288946105631,
+              "maximum": 0.8834170561481045,
+              "double_change": 0.21441923456621853,
+              "endpoint": 0.17929118309526368,
+              "trajectory": 0.24672789347943486
+            },
+            "support_only": {
+              "signed": 0.15615821893088086,
+              "maximum": 0.8170087187685962,
+              "double_change": 0.18789489696420436,
+              "endpoint": 0.16175762238905672,
+              "trajectory": 0.21745483309067312
+            },
+            "joint_scalar": {
+              "signed": 0.15615821893088086,
+              "maximum": 0.8170087187685962,
+              "double_change": 0.18789489696420436,
+              "endpoint": 0.16175762238905672,
+              "trajectory": 0.21745483309067312
+            },
+            "joint_trajectory": {
+              "signed": 0.15615821893088086,
+              "maximum": 0.8170087187685962,
+              "double_change": 0.18789489696420436,
+              "endpoint": 0.16175762238905672,
+              "trajectory": 0.21745483309067312
+            },
+            "joint_embedding": {
+              "signed": 0.15615821893088086,
+              "maximum": 0.8170087187685962,
+              "double_change": 0.18789489696420436,
+              "endpoint": 0.16175762238905672,
+              "trajectory": 0.21745483309067312
+            }
+          },
+          "tests": {
+            "independent": {
+              "against": {
+                "fixed": {
+                  "gain": 0.18088621415497286,
+                  "wins": 9,
+                  "passed": true
+                },
+                "with_parity": {
+                  "gain": 0.18088621415497286,
+                  "wins": 9,
+                  "passed": true
+                },
+                "one": {
+                  "gain": 0.0,
+                  "wins": 0,
+                  "passed": false
+                }
+              },
+              "passed": false,
+              "double_ok": true
+            },
+            "one": {
+              "against": {
+                "fixed": {
+                  "gain": 0.18088621415497286,
+                  "wins": 9,
+                  "passed": true
+                },
+                "with_parity": {
+                  "gain": 0.18088621415497286,
+                  "wins": 9,
+                  "passed": true
+                }
+              },
+              "passed": true,
+              "double_ok": true
+            }
+          },
+          "selected": "one"
+        }
+      },
+      "selected": "one",
+      "double_ok": true
+    },
+    "rows": [
+      {
+        "radius": 0.5,
+        "speed": 0.24,
+        "completion": {
+          "fixed": {
+            "signed": 0.038818632219062094,
+            "maximum": 0.10286023293023039,
+            "double_change": 0.024741689180039713,
+            "endpoint": 0.08837995925585011,
+            "trajectory": 0.061119814332974684
+          },
+          "with_parity": {
+            "signed": 0.038818632219062094,
+            "maximum": 0.10286023293023039,
+            "double_change": 0.024741689180039713,
+            "endpoint": 0.08837995925585011,
+            "trajectory": 0.061119814332974684
+          },
+          "one": {
+            "signed": 0.030597124531618752,
+            "maximum": 0.07950990228641874,
+            "double_change": 0.02244872934220882,
+            "endpoint": 0.0867505971690571,
+            "trajectory": 0.058574377416034405
+          },
+          "independent": {
+            "signed": 0.030597124531618752,
+            "maximum": 0.07950990228641874,
+            "double_change": 0.02244872934220882,
+            "endpoint": 0.0867505971690571,
+            "trajectory": 0.058574377416034405
+          },
+          "body_only": {
+            "signed": 0.038818632219062094,
+            "maximum": 0.10286023293023039,
+            "double_change": 0.024741689180039713,
+            "endpoint": 0.08837995925585011,
+            "trajectory": 0.061119814332974684
+          },
+          "support_only": {
+            "signed": 0.030597124531618752,
+            "maximum": 0.07950990228641874,
+            "double_change": 0.02244872934220882,
+            "endpoint": 0.0867505971690571,
+            "trajectory": 0.058574377416034405
+          },
+          "joint_scalar": {
+            "signed": 0.030597124531618752,
+            "maximum": 0.07950990228641874,
+            "double_change": 0.02244872934220882,
+            "endpoint": 0.0867505971690571,
+            "trajectory": 0.058574377416034405
+          },
+          "joint_trajectory": {
+            "signed": 0.030597124531618752,
+            "maximum": 0.07950990228641874,
+            "double_change": 0.02244872934220882,
+            "endpoint": 0.0867505971690571,
+            "trajectory": 0.058574377416034405
+          },
+          "joint_embedding": {
+            "signed": 0.030597124531618752,
+            "maximum": 0.07950990228641874,
+            "double_change": 0.02244872934220882,
+            "endpoint": 0.0867505971690571,
+            "trajectory": 0.058574377416034405
+          }
+        },
+        "single": {
+          "fixed": {
+            "signed": 0.038818769507071665,
+            "maximum": 0.10318330404387765,
+            "double_change": 0.024741934915878082,
+            "endpoint": 0.08838028885871314,
+            "trajectory": 0.06112017123982485
+          },
+          "with_parity": {
+            "signed": 0.038818769507071665,
+            "maximum": 0.10318330404387765,
+            "double_change": 0.024741934915878082,
+            "endpoint": 0.08838028885871314,
+            "trajectory": 0.06112017123982485
+          },
+          "one": {
+            "signed": 0.0305972666741083,
+            "maximum": 0.079528818845497,
+            "double_change": 0.022448936212317576,
+            "endpoint": 0.08675098330601953,
+            "trajectory": 0.05857497852065211
+          },
+          "independent": {
+            "signed": 0.0305972666741083,
+            "maximum": 0.079528818845497,
+            "double_change": 0.022448936212317576,
+            "endpoint": 0.08675098330601953,
+            "trajectory": 0.05857497852065211
+          },
+          "body_only": {
+            "signed": 0.038818769507071665,
+            "maximum": 0.10318330404387765,
+            "double_change": 0.024741934915878082,
+            "endpoint": 0.08838028885871314,
+            "trajectory": 0.06112017123982485
+          },
+          "support_only": {
+            "signed": 0.0305972666741083,
+            "maximum": 0.079528818845497,
+            "double_change": 0.022448936212317576,
+            "endpoint": 0.08675098330601953,
+            "trajectory": 0.05857497852065211
+          },
+          "joint_scalar": {
+            "signed": 0.0305972666741083,
+            "maximum": 0.079528818845497,
+            "double_change": 0.022448936212317576,
+            "endpoint": 0.08675098330601953,
+            "trajectory": 0.05857497852065211
+          },
+          "joint_trajectory": {
+            "signed": 0.0305972666741083,
+            "maximum": 0.079528818845497,
+            "double_change": 0.022448936212317576,
+            "endpoint": 0.08675098330601953,
+            "trajectory": 0.05857497852065211
+          },
+          "joint_embedding": {
+            "signed": 0.0305972666741083,
+            "maximum": 0.079528818845497,
+            "double_change": 0.022448936212317576,
+            "endpoint": 0.08675098330601953,
+            "trajectory": 0.05857497852065211
+          }
+        }
+      },
+      {
+        "radius": 0.5,
+        "speed": 0.42,
+        "completion": {
+          "fixed": {
+            "signed": 0.05301234510328109,
+            "maximum": 0.15471020013331316,
+            "double_change": 0.03007086910149286,
+            "endpoint": 0.13122795941203552,
+            "trajectory": 0.08725496149340249
+          },
+          "with_parity": {
+            "signed": 0.05301234510328109,
+            "maximum": 0.15471020013331316,
+            "double_change": 0.03007086910149286,
+            "endpoint": 0.13122795941203552,
+            "trajectory": 0.08725496149340249
+          },
+          "one": {
+            "signed": 0.03787142218231071,
+            "maximum": 0.10639911847876216,
+            "double_change": 0.028275050262905325,
+            "endpoint": 0.12857972341635973,
+            "trajectory": 0.08381115521585865
+          },
+          "independent": {
+            "signed": 0.03787142218231071,
+            "maximum": 0.10639911847876216,
+            "double_change": 0.028275050262905325,
+            "endpoint": 0.12857972341635973,
+            "trajectory": 0.08381115521585865
+          },
+          "body_only": {
+            "signed": 0.05301234510328109,
+            "maximum": 0.15471020013331316,
+            "double_change": 0.03007086910149286,
+            "endpoint": 0.13122795941203552,
+            "trajectory": 0.08725496149340249
+          },
+          "support_only": {
+            "signed": 0.03787142218231071,
+            "maximum": 0.10639911847876216,
+            "double_change": 0.028275050262905325,
+            "endpoint": 0.12857972341635973,
+            "trajectory": 0.08381115521585865
+          },
+          "joint_scalar": {
+            "signed": 0.03787142218231071,
+            "maximum": 0.10639911847876216,
+            "double_change": 0.028275050262905325,
+            "endpoint": 0.12857972341635973,
+            "trajectory": 0.08381115521585865
+          },
+          "joint_trajectory": {
+            "signed": 0.03787142218231071,
+            "maximum": 0.10639911847876216,
+            "double_change": 0.028275050262905325,
+            "endpoint": 0.12857972341635973,
+            "trajectory": 0.08381115521585865
+          },
+          "joint_embedding": {
+            "signed": 0.03787142218231071,
+            "maximum": 0.10639911847876216,
+            "double_change": 0.028275050262905325,
+            "endpoint": 0.12857972341635973,
+            "trajectory": 0.08381115521585865
+          }
+        },
+        "single": {
+          "fixed": {
+            "signed": 0.05301250456119387,
+            "maximum": 0.1551535847430574,
+            "double_change": 0.030071119534366076,
+            "endpoint": 0.13122820508416946,
+            "trajectory": 0.08725545346443864
+          },
+          "with_parity": {
+            "signed": 0.05301250456119387,
+            "maximum": 0.1551535847430574,
+            "double_change": 0.030071119534366076,
+            "endpoint": 0.13122820508416946,
+            "trajectory": 0.08725545346443864
+          },
+          "one": {
+            "signed": 0.03787157647584744,
+            "maximum": 0.10644420504747565,
+            "double_change": 0.028275271515014765,
+            "endpoint": 0.1285800189362443,
+            "trajectory": 0.08381199851965024
+          },
+          "independent": {
+            "signed": 0.03787157647584744,
+            "maximum": 0.10644420504747565,
+            "double_change": 0.028275271515014765,
+            "endpoint": 0.1285800189362443,
+            "trajectory": 0.08381199851965024
+          },
+          "body_only": {
+            "signed": 0.05301250456119387,
+            "maximum": 0.1551535847430574,
+            "double_change": 0.030071119534366076,
+            "endpoint": 0.13122820508416946,
+            "trajectory": 0.08725545346443864
+          },
+          "support_only": {
+            "signed": 0.03787157647584744,
+            "maximum": 0.10644420504747565,
+            "double_change": 0.028275271515014765,
+            "endpoint": 0.1285800189362443,
+            "trajectory": 0.08381199851965024
+          },
+          "joint_scalar": {
+            "signed": 0.03787157647584744,
+            "maximum": 0.10644420504747565,
+            "double_change": 0.028275271515014765,
+            "endpoint": 0.1285800189362443,
+            "trajectory": 0.08381199851965024
+          },
+          "joint_trajectory": {
+            "signed": 0.03787157647584744,
+            "maximum": 0.10644420504747565,
+            "double_change": 0.028275271515014765,
+            "endpoint": 0.1285800189362443,
+            "trajectory": 0.08381199851965024
+          },
+          "joint_embedding": {
+            "signed": 0.03787157647584744,
+            "maximum": 0.10644420504747565,
+            "double_change": 0.028275271515014765,
+            "endpoint": 0.1285800189362443,
+            "trajectory": 0.08381199851965024
+          }
+        }
+      },
+      {
+        "radius": 0.5,
+        "speed": 0.6,
+        "completion": {
+          "fixed": {
+            "signed": 0.06902896852358571,
+            "maximum": 0.2098982946861323,
+            "double_change": 0.039252644810736155,
+            "endpoint": 0.17762523513116477,
+            "trajectory": 0.10859718295852382
+          },
+          "with_parity": {
+            "signed": 0.06902896852358571,
+            "maximum": 0.2098982946861323,
+            "double_change": 0.039252644810736155,
+            "endpoint": 0.17762523513116477,
+            "trajectory": 0.10859718295852382
+          },
+          "one": {
+            "signed": 0.054610157228616125,
+            "maximum": 0.14167361527600342,
+            "double_change": 0.039156887719353904,
+            "endpoint": 0.1750981426056643,
+            "trajectory": 0.10611690135203984
+          },
+          "independent": {
+            "signed": 0.054610157228616125,
+            "maximum": 0.14167361527600342,
+            "double_change": 0.039156887719353904,
+            "endpoint": 0.1750981426056643,
+            "trajectory": 0.10611690135203984
+          },
+          "body_only": {
+            "signed": 0.06902896852358571,
+            "maximum": 0.2098982946861323,
+            "double_change": 0.039252644810736155,
+            "endpoint": 0.17762523513116477,
+            "trajectory": 0.10859718295852382
+          },
+          "support_only": {
+            "signed": 0.054610157228616125,
+            "maximum": 0.14167361527600342,
+            "double_change": 0.039156887719353904,
+            "endpoint": 0.1750981426056643,
+            "trajectory": 0.10611690135203984
+          },
+          "joint_scalar": {
+            "signed": 0.054610157228616125,
+            "maximum": 0.14167361527600342,
+            "double_change": 0.039156887719353904,
+            "endpoint": 0.1750981426056643,
+            "trajectory": 0.10611690135203984
+          },
+          "joint_trajectory": {
+            "signed": 0.054610157228616125,
+            "maximum": 0.14167361527600342,
+            "double_change": 0.039156887719353904,
+            "endpoint": 0.1750981426056643,
+            "trajectory": 0.10611690135203984
+          },
+          "joint_embedding": {
+            "signed": 0.054610157228616125,
+            "maximum": 0.14167361527600342,
+            "double_change": 0.039156887719353904,
+            "endpoint": 0.1750981426056643,
+            "trajectory": 0.10611690135203984
+          }
+        },
+        "single": {
+          "fixed": {
+            "signed": 0.06902923413408003,
+            "maximum": 0.21043218616489678,
+            "double_change": 0.03925285649099114,
+            "endpoint": 0.17762539742032785,
+            "trajectory": 0.10859795616210802
+          },
+          "with_parity": {
+            "signed": 0.06902923413408003,
+            "maximum": 0.21043218616489678,
+            "double_change": 0.03925285649099114,
+            "endpoint": 0.17762539742032785,
+            "trajectory": 0.10859795616210802
+          },
+          "one": {
+            "signed": 0.05461035150191035,
+            "maximum": 0.142075583018328,
+            "double_change": 0.03915705584471384,
+            "endpoint": 0.17509831409804177,
+            "trajectory": 0.10611806212437877
+          },
+          "independent": {
+            "signed": 0.05461035150191035,
+            "maximum": 0.142075583018328,
+            "double_change": 0.03915705584471384,
+            "endpoint": 0.17509831409804177,
+            "trajectory": 0.10611806212437877
+          },
+          "body_only": {
+            "signed": 0.06902923413408003,
+            "maximum": 0.21043218616489678,
+            "double_change": 0.03925285649099114,
+            "endpoint": 0.17762539742032785,
+            "trajectory": 0.10859795616210802
+          },
+          "support_only": {
+            "signed": 0.05461035150191035,
+            "maximum": 0.142075583018328,
+            "double_change": 0.03915705584471384,
+            "endpoint": 0.17509831409804177,
+            "trajectory": 0.10611806212437877
+          },
+          "joint_scalar": {
+            "signed": 0.05461035150191035,
+            "maximum": 0.142075583018328,
+            "double_change": 0.03915705584471384,
+            "endpoint": 0.17509831409804177,
+            "trajectory": 0.10611806212437877
+          },
+          "joint_trajectory": {
+            "signed": 0.05461035150191035,
+            "maximum": 0.142075583018328,
+            "double_change": 0.03915705584471384,
+            "endpoint": 0.17509831409804177,
+            "trajectory": 0.10611806212437877
+          },
+          "joint_embedding": {
+            "signed": 0.05461035150191035,
+            "maximum": 0.142075583018328,
+            "double_change": 0.03915705584471384,
+            "endpoint": 0.17509831409804177,
+            "trajectory": 0.10611806212437877
+          }
+        }
+      },
+      {
+        "radius": 1.0,
+        "speed": 0.24,
+        "completion": {
+          "fixed": {
+            "signed": 0.1533179096562896,
+            "maximum": 0.4524590082103881,
+            "double_change": 0.16640894314045,
+            "endpoint": 0.13653349400848117,
+            "trajectory": 0.2063666615681403
+          },
+          "with_parity": {
+            "signed": 0.1533179096562896,
+            "maximum": 0.4524590082103881,
+            "double_change": 0.16640894314045,
+            "endpoint": 0.13653349400848117,
+            "trajectory": 0.2063666615681403
+          },
+          "one": {
+            "signed": 0.12215263902930433,
+            "maximum": 0.38582556637819954,
+            "double_change": 0.14565675668768766,
+            "endpoint": 0.11978663484040546,
+            "trajectory": 0.1838287851011039
+          },
+          "independent": {
+            "signed": 0.12215263902930433,
+            "maximum": 0.38582556637819954,
+            "double_change": 0.14565675668768766,
+            "endpoint": 0.11978663484040546,
+            "trajectory": 0.1838287851011039
+          },
+          "body_only": {
+            "signed": 0.1533179096562896,
+            "maximum": 0.4524590082103881,
+            "double_change": 0.16640894314045,
+            "endpoint": 0.13653349400848117,
+            "trajectory": 0.2063666615681403
+          },
+          "support_only": {
+            "signed": 0.12215263902930433,
+            "maximum": 0.38582556637819954,
+            "double_change": 0.14565675668768766,
+            "endpoint": 0.11978663484040546,
+            "trajectory": 0.1838287851011039
+          },
+          "joint_scalar": {
+            "signed": 0.12215263902930433,
+            "maximum": 0.38582556637819954,
+            "double_change": 0.14565675668768766,
+            "endpoint": 0.11978663484040546,
+            "trajectory": 0.1838287851011039
+          },
+          "joint_trajectory": {
+            "signed": 0.12215263902930433,
+            "maximum": 0.38582556637819954,
+            "double_change": 0.14565675668768766,
+            "endpoint": 0.11978663484040546,
+            "trajectory": 0.1838287851011039
+          },
+          "joint_embedding": {
+            "signed": 0.12215263902930433,
+            "maximum": 0.38582556637819954,
+            "double_change": 0.14565675668768766,
+            "endpoint": 0.11978663484040546,
+            "trajectory": 0.1838287851011039
+          }
+        },
+        "single": {
+          "fixed": {
+            "signed": 0.1533196577860938,
+            "maximum": 0.450746196767966,
+            "double_change": 0.16641120283637983,
+            "endpoint": 0.13653778293144386,
+            "trajectory": 0.20637192404793497
+          },
+          "with_parity": {
+            "signed": 0.1533196577860938,
+            "maximum": 0.450746196767966,
+            "double_change": 0.16641120283637983,
+            "endpoint": 0.13653778293144386,
+            "trajectory": 0.20637192404793497
+          },
+          "one": {
+            "signed": 0.12215725379934528,
+            "maximum": 0.38612153573789687,
+            "double_change": 0.14566093155164153,
+            "endpoint": 0.11979224486773245,
+            "trajectory": 0.1838372124447663
+          },
+          "independent": {
+            "signed": 0.12215725379934528,
+            "maximum": 0.38612153573789687,
+            "double_change": 0.14566093155164153,
+            "endpoint": 0.11979224486773245,
+            "trajectory": 0.1838372124447663
+          },
+          "body_only": {
+            "signed": 0.1533196577860938,
+            "maximum": 0.450746196767966,
+            "double_change": 0.16641120283637983,
+            "endpoint": 0.13653778293144386,
+            "trajectory": 0.20637192404793497
+          },
+          "support_only": {
+            "signed": 0.12215725379934528,
+            "maximum": 0.38612153573789687,
+            "double_change": 0.14566093155164153,
+            "endpoint": 0.11979224486773245,
+            "trajectory": 0.1838372124447663
+          },
+          "joint_scalar": {
+            "signed": 0.12215725379934528,
+            "maximum": 0.38612153573789687,
+            "double_change": 0.14566093155164153,
+            "endpoint": 0.11979224486773245,
+            "trajectory": 0.1838372124447663
+          },
+          "joint_trajectory": {
+            "signed": 0.12215725379934528,
+            "maximum": 0.38612153573789687,
+            "double_change": 0.14566093155164153,
+            "endpoint": 0.11979224486773245,
+            "trajectory": 0.1838372124447663
+          },
+          "joint_embedding": {
+            "signed": 0.12215725379934528,
+            "maximum": 0.38612153573789687,
+            "double_change": 0.14566093155164153,
+            "endpoint": 0.11979224486773245,
+            "trajectory": 0.1838372124447663
+          }
+        }
+      },
+      {
+        "radius": 1.0,
+        "speed": 0.42,
+        "completion": {
+          "fixed": {
+            "signed": 0.21093458355605005,
+            "maximum": 0.6366007350217187,
+            "double_change": 0.2068104977706604,
+            "endpoint": 0.18984695224166273,
+            "trajectory": 0.28984693532467953
+          },
+          "with_parity": {
+            "signed": 0.21093458355605005,
+            "maximum": 0.6366007350217187,
+            "double_change": 0.2068104977706604,
+            "endpoint": 0.18984695224166273,
+            "trajectory": 0.28984693532467953
+          },
+          "one": {
+            "signed": 0.153205453766472,
+            "maximum": 0.4763674589439404,
+            "double_change": 0.17747530585387641,
+            "endpoint": 0.1597846098263576,
+            "trajectory": 0.25945988927640945
+          },
+          "independent": {
+            "signed": 0.153205453766472,
+            "maximum": 0.4763674589439404,
+            "double_change": 0.17747530585387641,
+            "endpoint": 0.1597846098263576,
+            "trajectory": 0.25945988927640945
+          },
+          "body_only": {
+            "signed": 0.21093458355605005,
+            "maximum": 0.6366007350217187,
+            "double_change": 0.2068104977706604,
+            "endpoint": 0.18984695224166273,
+            "trajectory": 0.28984693532467953
+          },
+          "support_only": {
+            "signed": 0.153205453766472,
+            "maximum": 0.4763674589439404,
+            "double_change": 0.17747530585387641,
+            "endpoint": 0.1597846098263576,
+            "trajectory": 0.25945988927640945
+          },
+          "joint_scalar": {
+            "signed": 0.153205453766472,
+            "maximum": 0.4763674589439404,
+            "double_change": 0.17747530585387641,
+            "endpoint": 0.1597846098263576,
+            "trajectory": 0.25945988927640945
+          },
+          "joint_trajectory": {
+            "signed": 0.153205453766472,
+            "maximum": 0.4763674589439404,
+            "double_change": 0.17747530585387641,
+            "endpoint": 0.1597846098263576,
+            "trajectory": 0.25945988927640945
+          },
+          "joint_embedding": {
+            "signed": 0.153205453766472,
+            "maximum": 0.4763674589439404,
+            "double_change": 0.17747530585387641,
+            "endpoint": 0.1597846098263576,
+            "trajectory": 0.25945988927640945
+          }
+        },
+        "single": {
+          "fixed": {
+            "signed": 0.21093785680206195,
+            "maximum": 0.6364849165318578,
+            "double_change": 0.2068153916315768,
+            "endpoint": 0.18985149929018522,
+            "trajectory": 0.2898559809722512
+          },
+          "with_parity": {
+            "signed": 0.21093785680206195,
+            "maximum": 0.6364849165318578,
+            "double_change": 0.2068153916315768,
+            "endpoint": 0.18985149929018522,
+            "trajectory": 0.2898559809722512
+          },
+          "one": {
+            "signed": 0.15321033670972234,
+            "maximum": 0.4763674589439404,
+            "double_change": 0.177479579486175,
+            "endpoint": 0.15979002372923415,
+            "trajectory": 0.25947221558951344
+          },
+          "independent": {
+            "signed": 0.15321033670972234,
+            "maximum": 0.4763674589439404,
+            "double_change": 0.177479579486175,
+            "endpoint": 0.15979002372923415,
+            "trajectory": 0.25947221558951344
+          },
+          "body_only": {
+            "signed": 0.21093785680206195,
+            "maximum": 0.6364849165318578,
+            "double_change": 0.2068153916315768,
+            "endpoint": 0.18985149929018522,
+            "trajectory": 0.2898559809722512
+          },
+          "support_only": {
+            "signed": 0.15321033670972234,
+            "maximum": 0.4763674589439404,
+            "double_change": 0.177479579486175,
+            "endpoint": 0.15979002372923415,
+            "trajectory": 0.25947221558951344
+          },
+          "joint_scalar": {
+            "signed": 0.15321033670972234,
+            "maximum": 0.4763674589439404,
+            "double_change": 0.177479579486175,
+            "endpoint": 0.15979002372923415,
+            "trajectory": 0.25947221558951344
+          },
+          "joint_trajectory": {
+            "signed": 0.15321033670972234,
+            "maximum": 0.4763674589439404,
+            "double_change": 0.177479579486175,
+            "endpoint": 0.15979002372923415,
+            "trajectory": 0.25947221558951344
+          },
+          "joint_embedding": {
+            "signed": 0.15321033670972234,
+            "maximum": 0.4763674589439404,
+            "double_change": 0.177479579486175,
+            "endpoint": 0.15979002372923415,
+            "trajectory": 0.25947221558951344
+          }
+        }
+      },
+      {
+        "radius": 1.0,
+        "speed": 0.6,
+        "completion": {
+          "fixed": {
+            "signed": 0.2753579779032861,
+            "maximum": 0.8110755701497121,
+            "double_change": 0.24332272680890568,
+            "endpoint": 0.2467013328217528,
+            "trajectory": 0.3613500470425718
+          },
+          "with_parity": {
+            "signed": 0.2753579779032861,
+            "maximum": 0.8110755701497121,
+            "double_change": 0.24332272680890568,
+            "endpoint": 0.2467013328217528,
+            "trajectory": 0.3613500470425718
+          },
+          "one": {
+            "signed": 0.20921902483963234,
+            "maximum": 0.5647029759833515,
+            "double_change": 0.21233874992627244,
+            "endpoint": 0.21174711283972517,
+            "trajectory": 0.3274132013792059
+          },
+          "independent": {
+            "signed": 0.20921902483963234,
+            "maximum": 0.5647029759833515,
+            "double_change": 0.21233874992627244,
+            "endpoint": 0.21174711283972517,
+            "trajectory": 0.3274132013792059
+          },
+          "body_only": {
+            "signed": 0.2753579779032861,
+            "maximum": 0.8110755701497121,
+            "double_change": 0.24332272680890568,
+            "endpoint": 0.2467013328217528,
+            "trajectory": 0.3613500470425718
+          },
+          "support_only": {
+            "signed": 0.20921902483963234,
+            "maximum": 0.5647029759833515,
+            "double_change": 0.21233874992627244,
+            "endpoint": 0.21174711283972517,
+            "trajectory": 0.3274132013792059
+          },
+          "joint_scalar": {
+            "signed": 0.20921902483963234,
+            "maximum": 0.5647029759833515,
+            "double_change": 0.21233874992627244,
+            "endpoint": 0.21174711283972517,
+            "trajectory": 0.3274132013792059
+          },
+          "joint_trajectory": {
+            "signed": 0.20921902483963234,
+            "maximum": 0.5647029759833515,
+            "double_change": 0.21233874992627244,
+            "endpoint": 0.21174711283972517,
+            "trajectory": 0.3274132013792059
+          },
+          "joint_embedding": {
+            "signed": 0.20921902483963234,
+            "maximum": 0.5647029759833515,
+            "double_change": 0.21233874992627244,
+            "endpoint": 0.21174711283972517,
+            "trajectory": 0.3274132013792059
+          }
+        },
+        "single": {
+          "fixed": {
+            "signed": 0.27536304473859263,
+            "maximum": 0.8106644341060942,
+            "double_change": 0.24333095169214675,
+            "endpoint": 0.2467061600075567,
+            "trajectory": 0.36136445431824543
+          },
+          "with_parity": {
+            "signed": 0.27536304473859263,
+            "maximum": 0.8106644341060942,
+            "double_change": 0.24333095169214675,
+            "endpoint": 0.2467061600075567,
+            "trajectory": 0.36136445431824543
+          },
+          "one": {
+            "signed": 0.20922323993009226,
+            "maximum": 0.5647029759833515,
+            "double_change": 0.21234331876094634,
+            "endpoint": 0.21175135829355854,
+            "trajectory": 0.32742883582714777
+          },
+          "independent": {
+            "signed": 0.20922323993009226,
+            "maximum": 0.5647029759833515,
+            "double_change": 0.21234331876094634,
+            "endpoint": 0.21175135829355854,
+            "trajectory": 0.32742883582714777
+          },
+          "body_only": {
+            "signed": 0.27536304473859263,
+            "maximum": 0.8106644341060942,
+            "double_change": 0.24333095169214675,
+            "endpoint": 0.2467061600075567,
+            "trajectory": 0.36136445431824543
+          },
+          "support_only": {
+            "signed": 0.20922323993009226,
+            "maximum": 0.5647029759833515,
+            "double_change": 0.21234331876094634,
+            "endpoint": 0.21175135829355854,
+            "trajectory": 0.32742883582714777
+          },
+          "joint_scalar": {
+            "signed": 0.20922323993009226,
+            "maximum": 0.5647029759833515,
+            "double_change": 0.21234331876094634,
+            "endpoint": 0.21175135829355854,
+            "trajectory": 0.32742883582714777
+          },
+          "joint_trajectory": {
+            "signed": 0.20922323993009226,
+            "maximum": 0.5647029759833515,
+            "double_change": 0.21234331876094634,
+            "endpoint": 0.21175135829355854,
+            "trajectory": 0.32742883582714777
+          },
+          "joint_embedding": {
+            "signed": 0.20922323993009226,
+            "maximum": 0.5647029759833515,
+            "double_change": 0.21234331876094634,
+            "endpoint": 0.21175135829355854,
+            "trajectory": 0.32742883582714777
+          }
+        }
+      },
+      {
+        "radius": 2.0,
+        "speed": 0.24,
+        "completion": {
+          "fixed": {
+            "signed": 0.19937257627488522,
+            "maximum": 0.5305027861223426,
+            "double_change": 0.27023375050424286,
+            "endpoint": 0.16026643566548887,
+            "trajectory": 0.2359683113666389
+          },
+          "with_parity": {
+            "signed": 0.19937257627488522,
+            "maximum": 0.5305027861223426,
+            "double_change": 0.27023375050424286,
+            "endpoint": 0.16026643566548887,
+            "trajectory": 0.2359683113666389
+          },
+          "one": {
+            "signed": 0.17996293889921522,
+            "maximum": 0.46955522146167983,
+            "double_change": 0.24447629960142944,
+            "endpoint": 0.14833727786466608,
+            "trajectory": 0.2046393218133874
+          },
+          "independent": {
+            "signed": 0.17996293889921522,
+            "maximum": 0.46955522146167983,
+            "double_change": 0.24447629960142944,
+            "endpoint": 0.14833727786466608,
+            "trajectory": 0.2046393218133874
+          },
+          "body_only": {
+            "signed": 0.19937257627488522,
+            "maximum": 0.5305027861223426,
+            "double_change": 0.27023375050424286,
+            "endpoint": 0.16026643566548887,
+            "trajectory": 0.2359683113666389
+          },
+          "support_only": {
+            "signed": 0.17996293889921522,
+            "maximum": 0.46955522146167983,
+            "double_change": 0.24447629960142944,
+            "endpoint": 0.14833727786466608,
+            "trajectory": 0.2046393218133874
+          },
+          "joint_scalar": {
+            "signed": 0.17996293889921522,
+            "maximum": 0.46955522146167983,
+            "double_change": 0.24447629960142944,
+            "endpoint": 0.14833727786466608,
+            "trajectory": 0.2046393218133874
+          },
+          "joint_trajectory": {
+            "signed": 0.17996293889921522,
+            "maximum": 0.46955522146167983,
+            "double_change": 0.24447629960142944,
+            "endpoint": 0.14833727786466608,
+            "trajectory": 0.2046393218133874
+          },
+          "joint_embedding": {
+            "signed": 0.17996293889921522,
+            "maximum": 0.46955522146167983,
+            "double_change": 0.24447629960142944,
+            "endpoint": 0.14833727786466608,
+            "trajectory": 0.2046393218133874
+          }
+        },
+        "single": {
+          "fixed": {
+            "signed": 0.19937746908057022,
+            "maximum": 0.5286785799923797,
+            "double_change": 0.27023850370918734,
+            "endpoint": 0.16027100822395532,
+            "trajectory": 0.23598028916398078
+          },
+          "with_parity": {
+            "signed": 0.19937746908057022,
+            "maximum": 0.5286785799923797,
+            "double_change": 0.27023850370918734,
+            "endpoint": 0.16027100822395532,
+            "trajectory": 0.23598028916398078
+          },
+          "one": {
+            "signed": 0.1799674231969872,
+            "maximum": 0.46955522146167983,
+            "double_change": 0.24447945312132327,
+            "endpoint": 0.14834067053544758,
+            "trajectory": 0.20464582827278788
+          },
+          "independent": {
+            "signed": 0.1799674231969872,
+            "maximum": 0.46955522146167983,
+            "double_change": 0.24447945312132327,
+            "endpoint": 0.14834067053544758,
+            "trajectory": 0.20464582827278788
+          },
+          "body_only": {
+            "signed": 0.19937746908057022,
+            "maximum": 0.5286785799923797,
+            "double_change": 0.27023850370918734,
+            "endpoint": 0.16027100822395532,
+            "trajectory": 0.23598028916398078
+          },
+          "support_only": {
+            "signed": 0.1799674231969872,
+            "maximum": 0.46955522146167983,
+            "double_change": 0.24447945312132327,
+            "endpoint": 0.14834067053544758,
+            "trajectory": 0.20464582827278788
+          },
+          "joint_scalar": {
+            "signed": 0.1799674231969872,
+            "maximum": 0.46955522146167983,
+            "double_change": 0.24447945312132327,
+            "endpoint": 0.14834067053544758,
+            "trajectory": 0.20464582827278788
+          },
+          "joint_trajectory": {
+            "signed": 0.1799674231969872,
+            "maximum": 0.46955522146167983,
+            "double_change": 0.24447945312132327,
+            "endpoint": 0.14834067053544758,
+            "trajectory": 0.20464582827278788
+          },
+          "joint_embedding": {
+            "signed": 0.1799674231969872,
+            "maximum": 0.46955522146167983,
+            "double_change": 0.24447945312132327,
+            "endpoint": 0.14834067053544758,
+            "trajectory": 0.20464582827278788
+          }
+        }
+      },
+      {
+        "radius": 2.0,
+        "speed": 0.42,
+        "completion": {
+          "fixed": {
+            "signed": 0.23882954695772304,
+            "maximum": 0.7241611847297857,
+            "double_change": 0.31188179355037443,
+            "endpoint": 0.19575257240844027,
+            "trajectory": 0.29655068944904567
+          },
+          "with_parity": {
+            "signed": 0.23882954695772304,
+            "maximum": 0.7241611847297857,
+            "double_change": 0.31188179355037443,
+            "endpoint": 0.19575257240844027,
+            "trajectory": 0.29655068944904567
+          },
+          "one": {
+            "signed": 0.20480021939909412,
+            "maximum": 0.6519543707579789,
+            "double_change": 0.27324808251855137,
+            "endpoint": 0.17541624294079655,
+            "trajectory": 0.2537210791034788
+          },
+          "independent": {
+            "signed": 0.20480021939909412,
+            "maximum": 0.6519543707579789,
+            "double_change": 0.27324808251855137,
+            "endpoint": 0.17541624294079655,
+            "trajectory": 0.2537210791034788
+          },
+          "body_only": {
+            "signed": 0.23882954695772304,
+            "maximum": 0.7241611847297857,
+            "double_change": 0.31188179355037443,
+            "endpoint": 0.19575257240844027,
+            "trajectory": 0.29655068944904567
+          },
+          "support_only": {
+            "signed": 0.20480021939909412,
+            "maximum": 0.6519543707579789,
+            "double_change": 0.27324808251855137,
+            "endpoint": 0.17541624294079655,
+            "trajectory": 0.2537210791034788
+          },
+          "joint_scalar": {
+            "signed": 0.20480021939909412,
+            "maximum": 0.6519543707579789,
+            "double_change": 0.27324808251855137,
+            "endpoint": 0.17541624294079655,
+            "trajectory": 0.2537210791034788
+          },
+          "joint_trajectory": {
+            "signed": 0.20480021939909412,
+            "maximum": 0.6519543707579789,
+            "double_change": 0.27324808251855137,
+            "endpoint": 0.17541624294079655,
+            "trajectory": 0.2537210791034788
+          },
+          "joint_embedding": {
+            "signed": 0.20480021939909412,
+            "maximum": 0.6519543707579789,
+            "double_change": 0.27324808251855137,
+            "endpoint": 0.17541624294079655,
+            "trajectory": 0.2537210791034788
+          }
+        },
+        "single": {
+          "fixed": {
+            "signed": 0.2388373609991128,
+            "maximum": 0.7244850836820778,
+            "double_change": 0.31189078732225795,
+            "endpoint": 0.19575898108689793,
+            "trajectory": 0.2965659498698198
+          },
+          "with_parity": {
+            "signed": 0.2388373609991128,
+            "maximum": 0.7244850836820778,
+            "double_change": 0.31189078732225795,
+            "endpoint": 0.19575898108689793,
+            "trajectory": 0.2965659498698198
+          },
+          "one": {
+            "signed": 0.2048056045256282,
+            "maximum": 0.6517270474012111,
+            "double_change": 0.2732523842298108,
+            "endpoint": 0.17542019119074012,
+            "trajectory": 0.2537296661123992
+          },
+          "independent": {
+            "signed": 0.2048056045256282,
+            "maximum": 0.6517270474012111,
+            "double_change": 0.2732523842298108,
+            "endpoint": 0.17542019119074012,
+            "trajectory": 0.2537296661123992
+          },
+          "body_only": {
+            "signed": 0.2388373609991128,
+            "maximum": 0.7244850836820778,
+            "double_change": 0.31189078732225795,
+            "endpoint": 0.19575898108689793,
+            "trajectory": 0.2965659498698198
+          },
+          "support_only": {
+            "signed": 0.2048056045256282,
+            "maximum": 0.6517270474012111,
+            "double_change": 0.2732523842298108,
+            "endpoint": 0.17542019119074012,
+            "trajectory": 0.2537296661123992
+          },
+          "joint_scalar": {
+            "signed": 0.2048056045256282,
+            "maximum": 0.6517270474012111,
+            "double_change": 0.2732523842298108,
+            "endpoint": 0.17542019119074012,
+            "trajectory": 0.2537296661123992
+          },
+          "joint_trajectory": {
+            "signed": 0.2048056045256282,
+            "maximum": 0.6517270474012111,
+            "double_change": 0.2732523842298108,
+            "endpoint": 0.17542019119074012,
+            "trajectory": 0.2537296661123992
+          },
+          "joint_embedding": {
+            "signed": 0.2048056045256282,
+            "maximum": 0.6517270474012111,
+            "double_change": 0.2732523842298108,
+            "endpoint": 0.17542019119074012,
+            "trajectory": 0.2537296661123992
+          }
+        }
+      },
+      {
+        "radius": 2.0,
+        "speed": 0.6,
+        "completion": {
+          "fixed": {
+            "signed": 0.2781965821050201,
+            "maximum": 0.8852809909262547,
+            "double_change": 0.3327667612136154,
+            "endpoint": 0.23057164873164154,
+            "trajectory": 0.3519777561554994
+          },
+          "with_parity": {
+            "signed": 0.2781965821050201,
+            "maximum": 0.8852809909262547,
+            "double_change": 0.3327667612136154,
+            "endpoint": 0.23057164873164154,
+            "trajectory": 0.3519777561554994
+          },
+          "one": {
+            "signed": 0.24001866277802267,
+            "maximum": 0.817252273597818,
+            "double_change": 0.2875004397798567,
+            "endpoint": 0.20801705529173561,
+            "trajectory": 0.2987747468222641
+          },
+          "independent": {
+            "signed": 0.24001866277802267,
+            "maximum": 0.817252273597818,
+            "double_change": 0.2875004397798567,
+            "endpoint": 0.20801705529173561,
+            "trajectory": 0.2987747468222641
+          },
+          "body_only": {
+            "signed": 0.2781965821050201,
+            "maximum": 0.8852809909262547,
+            "double_change": 0.3327667612136154,
+            "endpoint": 0.23057164873164154,
+            "trajectory": 0.3519777561554994
+          },
+          "support_only": {
+            "signed": 0.24001866277802267,
+            "maximum": 0.817252273597818,
+            "double_change": 0.2875004397798567,
+            "endpoint": 0.20801705529173561,
+            "trajectory": 0.2987747468222641
+          },
+          "joint_scalar": {
+            "signed": 0.24001866277802267,
+            "maximum": 0.817252273597818,
+            "double_change": 0.2875004397798567,
+            "endpoint": 0.20801705529173561,
+            "trajectory": 0.2987747468222641
+          },
+          "joint_trajectory": {
+            "signed": 0.24001866277802267,
+            "maximum": 0.817252273597818,
+            "double_change": 0.2875004397798567,
+            "endpoint": 0.20801705529173561,
+            "trajectory": 0.2987747468222641
+          },
+          "joint_embedding": {
+            "signed": 0.24001866277802267,
+            "maximum": 0.817252273597818,
+            "double_change": 0.2875004397798567,
+            "endpoint": 0.20801705529173561,
+            "trajectory": 0.2987747468222641
+          }
+        },
+        "single": {
+          "fixed": {
+            "signed": 0.2782067227043928,
+            "maximum": 0.8834170561481045,
+            "double_change": 0.33278114768038763,
+            "endpoint": 0.23057925720814387,
+            "trajectory": 0.3519957189107224
+          },
+          "with_parity": {
+            "signed": 0.2782067227043928,
+            "maximum": 0.8834170561481045,
+            "double_change": 0.33278114768038763,
+            "endpoint": 0.23057925720814387,
+            "trajectory": 0.3519957189107224
+          },
+          "one": {
+            "signed": 0.24002497665557426,
+            "maximum": 0.8170087187685962,
+            "double_change": 0.2875079970795429,
+            "endpoint": 0.20802142262073442,
+            "trajectory": 0.2987853162864049
+          },
+          "independent": {
+            "signed": 0.24002497665557426,
+            "maximum": 0.8170087187685962,
+            "double_change": 0.2875079970795429,
+            "endpoint": 0.20802142262073442,
+            "trajectory": 0.2987853162864049
+          },
+          "body_only": {
+            "signed": 0.2782067227043928,
+            "maximum": 0.8834170561481045,
+            "double_change": 0.33278114768038763,
+            "endpoint": 0.23057925720814387,
+            "trajectory": 0.3519957189107224
+          },
+          "support_only": {
+            "signed": 0.24002497665557426,
+            "maximum": 0.8170087187685962,
+            "double_change": 0.2875079970795429,
+            "endpoint": 0.20802142262073442,
+            "trajectory": 0.2987853162864049
+          },
+          "joint_scalar": {
+            "signed": 0.24002497665557426,
+            "maximum": 0.8170087187685962,
+            "double_change": 0.2875079970795429,
+            "endpoint": 0.20802142262073442,
+            "trajectory": 0.2987853162864049
+          },
+          "joint_trajectory": {
+            "signed": 0.24002497665557426,
+            "maximum": 0.8170087187685962,
+            "double_change": 0.2875079970795429,
+            "endpoint": 0.20802142262073442,
+            "trajectory": 0.2987853162864049
+          },
+          "joint_embedding": {
+            "signed": 0.24002497665557426,
+            "maximum": 0.8170087187685962,
+            "double_change": 0.2875079970795429,
+            "endpoint": 0.20802142262073442,
+            "trajectory": 0.2987853162864049
+          }
+        }
+      }
+    ]
+  }
+}

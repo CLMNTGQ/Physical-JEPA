@@ -11,7 +11,7 @@
 \fancyhead[L]{\sffamily\small\bfseries\color{navy}PHYSICAL-JEPA \quad \textcolor{teal}{/}\quad CAPSULE-JEPA}
 \fancyhead[R]{\sffamily\small\color{muted}Architecture note \enspace / \enspace 31 December 2026}
 \fancyfoot[L]{\sffamily\small\color{muted}Research draft \quad \textcolor{teal}{/}\quad Algebra and frozen-model diagnostics}
-\fancyfoot[R]{\sffamily\small\bfseries\color{navy}\thepage\quad/\quad 12}
+\fancyfoot[R]{\sffamily\small\bfseries\color{navy}\thepage\quad/\quad 21}
 \renewcommand{\headrulewidth}{0.3pt}
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
 \setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
@@ -35,7 +35,7 @@ Imagine a load measured on one reference support and a new support measured with
 
 \smallskip
 \includegraphics[width=\linewidth]{opening.pdf}
-\figtext{Figure 1. Candidate inference path. Each packet is 2 bytes. The two projections are shared across commands, with separate weights for the two roles. The target encoder is absent at inference.}
+\figtext{Figure 1. Baseline quadratic inference path. Each packet is 2 bytes. The two projections are shared across commands, with separate weights for the two roles. The target encoder is absent at inference.}
 
 \secmark{One opening operation}
 For role $a\in\{B,S\}$, a writer receives only its own ordered history $h_a$. It produces signed bits $c_a=\operatorname{sign}(W_a(h_a))\in\{-1,+1\}^B$, using $+1$ at zero. Define
@@ -53,7 +53,7 @@ The leading ones allow a command bias and separate effects. The lower-right $r\t
 \lead{A testable prediction.} If a different partner changes the effect of replacing a support, that change must pass through the mixed block. For feature differences $\delta_B,\delta_S$ between the chosen objects, it equals $\delta_B^\top K_{\ell,\times}(q)\delta_S$. This identity makes the behavior of the opening directly testable without knowing the sensor encoder.
 
 \secmark{What this note establishes}
-The error decomposition on page 2 distinguishes a bad message from a limited opening. Page 3 explains why the current training graph cannot isolate arbitrary object effects. Page 4 gives a minimum anchor count and a sharp noise bound. Page 5 tests a six-bit opening on a frozen network. Pages 6 and 7 give a sharp error floor for fixed messages and a guarantee for a simple reader. Pages 8--11 study how to learn the packet itself. Page 12 defines a sensor learning objective and stopping rules. \lead{The new sensor writers have not been trained.} No new physical trajectories were generated.
+Pages 2--11 separate writing and reading errors and test the original model. \lead{Main result, pages 12--14.} A conditional choice of the stored bits changes the features needed to read them. We give an exact dimension and compile one reader for the mean over compatible inputs. Pages 15--20 test selection, stability, transfer and coverage. The pilot gain fails to generalize across fits. Page 21 sets the conditions for sensor learning. \lead{The new sensor writers remain untrained.} Only the original training split was reconstructed.
 \newpage
 \titleline{Where does the information disappear?}{A diagnostic for complete grids of partners}
 
@@ -334,6 +334,8 @@ Suppose two histories $h,k$ come from different reference rigs, each with its ow
 \]
 Necessity follows by the triangle inequality. The midpoint realizes sufficiency. If the desired signed answers differ by $\delta$, a shared observation forces worst absolute error at least $|\delta|/2$. For $(1,2)$ and $(2,4)$ coincidence is possible at zero noise. Append a standard reading of one with the same gain as each history. The minimum distance becomes $2/3$, attained at gains $5/3$ and $1$. Thus the histories separate for $\rho<1/3$. This is an analytical example. Real rigs need a justified observation model and matched measurements.
 \newpage
+\input{reuse/reader.tex}
+\newpage
 \titleline{What would justify learning the sensor writers?}{A falsifiable architecture proposal for a physical world model}
 
 \secmark{Learning objective}
@@ -349,7 +351,7 @@ Omit the cycle term when $c=0$ and explicitly record its absence. The term upwei
 \secmark{Decisions before any new physical campaign}
 \lead{1 \quad Check what the history reveals.} Use matched bodies and independent resets across reference rigs. State which anchors the writer observes and test the ambiguity criterion on page 11 under a justified noise model. The archived training manifest lacks those matched identities.
 
-\lead{2 \quad Check the comparison.} Freeze the calibration budget and the planned contrasts. Audit the realized rank, witness gains and collisions with fixed features. Compare identical packets with a raw bilinear opening, a parameter-matched MLP, projected products and uncompressed products. Compare independent writers with direct targets, a fixed teacher and a learned teacher. Retain the kernel and separate the known-law solver. A test of width alone cannot establish a learning advantage.
+\lead{2 \quad Check the comparison.} Freeze the calibration budget and the planned contrasts. Audit the realized rank, witness gains and collisions with fixed features. Compare the same packets with a raw bilinear opening, a matched MLP, quadratic features and the compiled products. Check the conditional means and dependence assumptions of Theorem 7. Compare independent writers with direct targets, a fixed teacher and a learned teacher. Retain the kernel and separate the known-law solver. A test of width alone cannot establish a learning advantage.
 
 \lead{3 \quad Keep the failure visible.} The previous weighted response curve scored 0.827 mm on the mobile substitution versus 0.262 mm for the original JEPA. Protect the signed support effect at 200 ms. Require lower physical substitution error on new partners across rigs under a frozen protocol. Stop the JEPA-specific claim if a simpler matched control explains the gain.
 
@@ -357,5 +359,5 @@ Omit the cycle term when $c=0$ and explicitly record its absence. The term upwei
 
 \secmark{Intellectual lineage}
 {\small
-\arx{2301.08243}{Assran et al., I-JEPA} and \arx{2602.11389}{Nam et al., Causal-JEPA} motivate predictive and relational embeddings. \arx{2604.03266}{Kaszyński} studies discrete messages about physical properties. \arx{2202.06137}{Jin et al., MIONet} provide a multiple-input operator precedent. The feature dictionary and width reduction build on \arx{2105.10386}{Boolean Fourier analysis} and \href{https://doi.org/10.1137/S0895479896305696}{multilinear SVD}. See also \arx{2307.06457}{Simchowitz et al.} on bilinear shift and \arx{2409.03980}{Chen et al.} on graph-based estimation. Squared block losses and independent clustering have precedents in \href{https://theoryofcomputing.org/articles/v008a026/}{Anagnostopoulos et al.} and task-sensitive coding in \arx{0811.3617}{Misra et al.} Priority for the combined proposal remains open.\par}
+\arx{2301.08243}{Assran et al., I-JEPA} and \arx{2602.11389}{Nam et al., Causal-JEPA} motivate predictive and relational embeddings. \arx{2604.03266}{Kaszyński} studies discrete messages about physical properties. \arx{2202.06137}{Jin et al., MIONet} provide a multiple-input operator precedent. The feature dictionary and width reduction build on \arx{2105.10386}{Boolean Fourier analysis} and \href{https://doi.org/10.1137/S0895479896305696}{multilinear SVD}. See also \arx{2307.06457}{Simchowitz et al.} on bilinear shift and \arx{2409.03980}{Chen et al.} on graph-based estimation. Squared block losses and independent clustering have precedents in \href{https://theoryofcomputing.org/articles/v008a026/}{Anagnostopoulos et al.} and task-sensitive coding in \arx{0811.3617}{Misra et al.} For expected predictions under missing inputs see \arx{1910.02182}{Khosravi et al.} The specific dimension here concerns a finite switch family. Priority remains open.\par}
 \end{document}

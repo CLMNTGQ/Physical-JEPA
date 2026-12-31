@@ -4,7 +4,9 @@
 
 [Architecture note and proofs (PDF)](Capsule-JEPA.pdf) · [Source](Capsule-JEPA.tex) · [PyTorch](model.py) · [Mathematics](graph.py) · [Results](transfer.json) · [Reproduce](#reproduce)
 
-The [adaptive writer](adaptive/README.md) now learns which of two signs to keep from a table of reference responses. Its balanced calibration optimum can be checked independently. The new 16-bit sensor writers have no fitted weights. The only pretrained model queried below is the [earlier 32-bit pilot](../README.md).
+**[A conditional bit changes the reader](reuse/README.md).** Theorem 7 gives the minimum size of a fixed feature dictionary for conditional means after compression. With one switch, sending 16 bits can require 150 features for quadratic predictors. The [compiled opening](reuse/opening.py) recovers the conditional mean in one pass under explicit assumptions. See pages 12–14 for the theorem and pages 17–20 for the failed transfer and the limits of the model.
+
+The [adaptive writer](adaptive/README.md) chooses which of two signs to keep from a table of reference responses. Its balanced calibration optimum can be checked independently. The initial diagnostics below use the [earlier 32-bit pilot](../README.md). A [separate comparison](reuse/TRANSFER.md) covers 35 other fits. The new 16-bit sensor writers have no fitted weights.
 
 ## One operation
 
@@ -84,7 +86,9 @@ The shared projection adds 252 parameters. It beats the raw signs in every cell.
 
 ## Next decision
 
-The [January research plan](PLAN.md) starts with one policy reused at all three speeds and a comparison against a selector that consults a single sign. It then separates transferring the method from copying the same mask to another fitted predictor. The final review covers reference ambiguity, interaction coverage and matched 16-bit writers and openings. [Decision](../../AIDR/10-seal-messages-before-recombination.md) · [Study plan](../../nextstep.md)
+Under the [January plan](PLAN.md), a single five-bit rule reused for three commands improves signed model fidelity by 17.38% on the pilot. With separate unquantized axes, [both transfer tests](reuse/transfer.json) fail on five further fits. Do not copy the pilot rule to sensor codes. On complete pilot tables the compiled triples remove the extra approximation error for the projected quadratic response but improve fidelity to the original network by only about 0.1%.
+
+The [next comparison](../../nextstep.md) should isolate the missing interactions on the same sealed packets with common calibration pairs, a nonlinear control and measured costs. The [rank audit](reuse/design.json) lists which pairs would have to move out of scoring. Keep the [evidence boundary](../../AIDR/10-seal-messages-before-recombination.md) and sensor fitting hold.
 
 ## Reproduce
 
@@ -101,4 +105,4 @@ python writer.py
 python selection.py
 ```
 
-The tests reproduce all four JSON files with tolerances for linear algebra and check the batched predictor against the original independent demo. The audit imports the training parameter generator but never calls the integrator, the training runner or an evaluation draw. The four audit commands print JSON. For the independent LP check, run `python check_lp.py` with SciPy 1.17.0. The PDF sources use ReportLab 4.4 for the checked-in figures and pdfLaTeX for the note. See the [adaptive reproduction instructions](adaptive/README.md#reproduce) for the additional tests and dependencies. To regenerate all figures and the note from this directory run `python figures.py`, `(cd adaptive && python plots.py)` and `pdflatex Capsule-JEPA.tex`. The note includes links to primary work on JEPA, interaction modeling, Boolean Fourier analysis, multidimensional SVD and graph estimation.
+The tests reproduce all four JSON files with tolerances for linear algebra and check the batched predictor against the original independent demo. The audit imports the training parameter generator but never calls the integrator, the training runner or an evaluation draw. The four audit commands print JSON. For the independent LP check, run `python check_lp.py` with SciPy 1.17.0. The PDF sources use ReportLab 4.4 for the checked-in figures and pdfLaTeX for the note. See the [adaptive tests](adaptive/README.md#reproduce) and [conditional reader tests](reuse/README.md#reproduce) for the additional dependencies and optional checkpoint replay. The note includes [the reader chapter](reuse/reader.tex). To regenerate all figures and the note from this directory run `python figures.py`, `(cd adaptive && python plots.py)`, `(cd reuse && python plots.py)` and `pdflatex Capsule-JEPA.tex` twice. The note includes links to primary work on JEPA, interaction modeling, Boolean Fourier analysis, multidimensional SVD and graph estimation.

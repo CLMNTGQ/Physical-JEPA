@@ -8,6 +8,10 @@ The first study found that a shared reference can affect a decision. A proposed 
 
 ## Current decision · 31 December 2026
 
+**Keep the conditional reader theorem and stop the transfer claim for this rule.** [Theorem 7](../capsule/architecture/Capsule-JEPA.pdf) gives the exact common dictionary size after disjoint conditional deletions under stated assumptions. One switch at 16 bits needs 14 extra products for the whole quadratic class. The [compiled opening](../capsule/architecture/reuse/README.md) can evaluate the conditional mean in one bilinear pass. On synthetic five-bit messages the writing rule improves signed fidelity on the pilot by 17.38%. Across five other fits only two qualify, with either recalibration or unchanged policies. The additional products barely improve the original nonlinear table. The [residual analysis](../capsule/architecture/reuse/residual.json) identifies mixed interactions as the dominant missing terms. Compare readers on identical packets and a common identifiable design. Test locality of hidden signs, rank, noise and the strongest simpler explanation before any sensor fitting. Keep the physical target, holds and [plan](../nextstep.md) intact.
+
+## Earlier decision · 31 December 2026
+
 **Keep the independent conditional writer as a candidate.** On the [synthetic six-sign grid](../capsule/architecture/adaptive/README.md), it reduces signed RMSE by 14.77% against global RMS selection. Separate fits reach the same [certified minimum](../capsule/architecture/adaptive/certificate.json) as joint fits among balanced scalar calibration partitions. A follow-up excluding the scored partners' combination and speed from selection retains an 8.00% reduction against a prefix-matched global control. The trajectory control leaves the benefit of a learned target unresolved. Check dependence on the frozen model and coordinate ordering next. The unknown-gain example illustrates an observability test. No matched rig data, new simulations or sensor training were added. [Plan](../nextstep.md) · [Research note](../capsule/architecture/Capsule-JEPA.pdf)
 
 ## Earlier decision · 30 December 2026

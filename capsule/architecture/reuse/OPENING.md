@@ -1,0 +1,7 @@
+# Can the reader use the bit it receives?
+
+Algebra and capacity check, 31 December 2026. Added after the reuse and transfer tests. Keep all earlier decisions intact. This is a question about representing the conditional mean of a given model.
+
+Use independent uniform sign inputs. With a protected selector and two competing coordinates, order the transmitted signs with the selector first and the surviving sign last. Compile the conditional mean of a quadratic feature map into a packet feature map. Check both roles against explicit four-completion averaging at 17 input signs and width 16. Include a small exact counterexample and an exhaustive two-role check on a smaller cube. Do not fit neural weights.
+
+For scale, report on the fully exposed pilot tables at all nine cells. Freeze the one-sign rule found in the first comparison. Before deleting signs, project the scalar response onto degree at most two per role, retaining constants and separate effects. Measure the additional best quadratic prediction error after coding, and the error remaining after adding the predicted triples. Compare to the best fixed deletions on the projected tables. Also report the approximation error before compression and the same feature-span diagnostic on the unmodified pilot. Use the complete tables for all projections. This is a capacity diagnostic only. It cannot change any score or support a physical or held-pair claim.

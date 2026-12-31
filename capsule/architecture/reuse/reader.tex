@@ -1,0 +1,235 @@
+\titleline{A conditional bit changes the reader}{A quadratic predictor can require cubic products after compression}
+
+Consider three input signs $t,a,b$. The selector $t$ is preserved. Keep $z=a$ when $t=+1$ and $z=b$ otherwise. Call this operation a switch. The remaining signs $u_j$ pass through unchanged. Take independent uniform signs and squared error. The best prediction given the packet is the conditional mean. In particular,
+\[
+  \E[a\mid t,z]=\tfrac12(1+t)z,\qquad
+  \E[b\mid t,z]=\tfrac12(1-t)z,\qquad
+  \E[ab\mid t,z]=0.
+\]
+Thus even a linear input term can require a product after transmission.
+
+\secmark{Proposition 6 \quad Exact cost of keeping a quadratic reader}
+Let $F$ be any vector-valued multilinear polynomial of degree at most two on the input signs. Write $v_{aj},v_{bj}$ for its coefficients of $a u_j,b u_j$. Under the canonical packet coordinates $(t,u,z)$, the part of its conditional mean orthogonal to all degree-two packet features, including the constant, is
+\begin{equation}
+  H=\tfrac12 t z\sum_j (v_{aj}-v_{bj})u_j,\qquad
+  \E\|H\|^2=\tfrac14\sum_j\|v_{aj}-v_{bj}\|^2 .
+\end{equation}
+\lead{Proof.} Substitute the three conditional means above. Products containing $t^2$ simplify to constants. Only the displayed triples remain above degree two. The output signs are independent and uniform, so distinct sign products are orthogonal. Projection first onto all packet functions and then onto quadratics adds exactly this squared error to the irreducible packet error. \hfill$\square$
+
+\secmark{A reversal with four fair signs}
+Take $F=5(a+b)+5t(a-b)+6u(a-b)$. Deleting $t,u,a,b$ individually costs $50,72,86,86$ in mean squared error. The switched packet has mean $10z+6tuz$ and residual variance $36$. Its best quadratic reader loses another $36$. This reverses the ranking against the best constant deletion.
+
+\includegraphics[width=\linewidth]{reuse/switch.pdf}
+\figtext{Figure 5. All methods transmit three signs. Adding one product recovers the optimal packet prediction. The values are exact scalar errors for this constructed function.}
+\newpage
+\titleline{How many features does a packet need?}{The dimension of all conditional means under disjoint switches}
+
+A single example could depend on an unfortunate labeling of the message. A dimension argument applies to every invertible relabeling. It also separates the size of a universal dictionary from the width needed by one particular predictor.
+
+\secmark{Theorem 7 \quad Exact dimension for any input degree}
+Start with $B+k$ signs. Apply $k$ disjoint switches, preserving $B-2k$ ordinary signs, to send $B$ bits. Every packet has positive probability. Conditional on the packet, the omitted signs are independent. In each switch the missing sign has a conditional mean in $(-1,1)$ depending only on the local pair $(t,z)$. Packet coordinates may be correlated.
+
+Let $\mathcal F_p$ contain \emph{all} input polynomials of degree at most $p$, including constants. For the conditional expectation operator $C$, the dimension of $C\mathcal F_p$ excluding the constant is
+\begin{equation}
+ \boxed{\quad D(B,k,p)=\sum_{j=1}^{p}[w^j](1+w)^{B-2k}(1+3w)^k .\quad}
+\end{equation}
+Here $[w^j]$ extracts a coefficient. A fixed dictionary followed by an arbitrary affine readout represents this whole image if and only if its span with the constant contains the image. Its minimal size is $D$.
+
+\lead{Proof.} For one switch, take the four conditional images of $1,t,a,b$. The first two span the separate intercepts at $t=\pm1$. A function of $z\in\{-1,1\}$ has one slope at each $t$. At $t=+1$, $a$ has slope one and the missing $b$ has slope $\beta_+$. At $t=-1$ the slopes are $\beta_-$ and one. Their determinant is $1-\beta_+\beta_->0$ by strict full support. Thus a single input factor, together with a constant, can span all four local functions $1,t,z,tz$.
+
+Count a group as active if a term uses any of its input coordinates. Conditional independence and locality make the image of a monomial factor across its active groups. At most $p$ groups can be active. Conversely, each product of nonconstant local characters on $j$ groups has a preimage of degree at most $j$ by multiplying the local linear preimages. Each ordinary sign contributes one choice, each switch three. The resulting packet characters are linearly independent on the full packet cube, giving the polynomial above. Relabeling its points preserves the rank. \hfill$\square$
+
+\secmark{The 16-bit case}
+For one switch at degree two, $D=B+\binom{B}{2}+(B-2)$. At $B=16$, an ordinary quadratic dictionary has 136 features. The 14 extra triples give 150. Using two switches needs 165 features, including a product of four signs. A fixed predictor may use fewer features. The lower bound concerns a common dictionary for the entire input class.
+\newpage
+\titleline{Compile the mean into one opening}{Preserving interaction width while changing the local feature maps}
+
+Let each uncompressed role have projected features $u_a=R_a^\top\phi_a$ from page 1. For a sealed packet $m_a$, precompute a matrix $C_a$ and offset $d_a$ such that
+\[
+  \E[\phi_a\mid m_a]=d_a+C_a\psi_a(m_a),\qquad
+  \bar u_a=R_a^\top d_a+R_a^\top C_a\psi_a(m_a).
+\]
+Build the local substitutions on four possible $(t,z)$ pairs, then multiply across disjoint groups. The dictionary $\psi_a$ uses Theorem 7. The tables of conditional means are frozen shared parameters. There are four scalar means per switch in the biased case. Fair missing signs need none.
+
+\lead{Recombination.} Assume the two omitted parts are independent given both messages and the command, and their respective conditional laws depend only on their own messages. Bilinearity then gives, for each latent coordinate,
+\begin{equation}
+ \E[\widehat z_\ell\mid m_B,m_S,q]=[1,\bar u_B^\top] K_\ell(q)[1,\bar u_S^\top]^\top .
+\end{equation}
+The same kernel and mixed width suffice. Only the local projection weights and offsets change. For fair signs, one switch per role adds $2(150-136)16=448$ shared projection coefficients compared with the raw 16-bit quadratic reader. It adds no packet bits.
+
+\secmark{Numerical checks of the identity}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Signs per role & Features & Width & Completions & Pairs checked & Max.\ absolute gap\\
+\midrule
+$4\to3$ & 7 & 5 & 4 & 256 & $8.89\times10^{-16}$\\
+$17\to16$ & 150 & 16 & 4 & 256 & $3.56\times10^{-15}$\\
+$18\to16$ & 165 & 16 & 16 & 256 & $3.56\times10^{-15}$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\figtext{Conservative upper roundings in float64. The first row checks all input pairs, the others use fixed random signs. Explicit enumeration and one compiled call share the same randomly initialized model. The number of completions is a count of terms, not a measured runtime speedup.}
+
+\lead{Boundary.} With one switch, an error in the hidden sign mean contributes exactly $(\mu-\widehat\mu)^2\|F_+-F_-\|^2/4$ in conditional excess risk. This follows by subtracting the two weighted means. If the true hidden mean depends on three other bits as $u_1u_2u_3/2$, the input $a+b$ has mean $z+u_1u_2u_3/2$. For uniform packets the proposed image leaves a residual MSE of $1/4$. Dependence across roles also introduces a conditional covariance term. Neither failure is repaired merely by widening the projection.
+\newpage
+\titleline{Which sign should decide?}{An exact selection rule on a uniform cube of response profiles}
+
+Collect partner responses, commands and output coordinates into a vector $F(x)$ for a single role with $d$ fair independent signs. For signed support effects, center each body row across supports before forming profiles. Fix the opposite projection if that role has already been compressed. The following costs measure squared projection residuals. The signed difference of two independent support draws multiplies the normalized loss by two.
+
+\secmark{Proposition 8 \quad Optimize over every one-sign selector}
+Write $x^{(i)}$ for $x$ with sign $i$ flipped, and set
+\[
+  D_i F(x)=\tfrac12\big(F(x)-F(x^{(i)})\big),\quad
+  e_i=\E\|D_iF\|^2,\quad g_{it}=\E[x_t\|D_iF\|^2].
+\]
+The best constant deletion costs $e_*=\min_i e_i$. Protect $t$ and drop either $a$ or $b$ according to $x_t$, with $a,b,t$ distinct. The cheaper orientation costs
+\begin{equation}
+ L_{abt}=\tfrac12(e_a+e_b-|g_{at}-g_{bt}|).
+\end{equation}
+Hence a conditional deletion beats \emph{every} constant deletion exactly when some triple satisfies
+\[
+ \boxed{\quad |g_{at}-g_{bt}|> e_a+e_b-2e_* .\quad}
+\]
+\lead{Proof.} Deleting $i$ averages two equiprobable neighbors. Its residual is $D_iF$. The contribution from the half with negative selector is $(e_i-g_{it})/2$, and the positive half contributes $(e_i+g_{it})/2$. Add and minimize over orientations. For each protected $t$ minimize the two halves separately over indices other than $t$. If they coincide this is constant deletion. This takes $O(d^2)$ time \emph{after} forming the moments. \hfill$\square$
+
+\secmark{An architectural interpretation}
+In the sign-product expansion $F(x)=\sum_S f_S\prod_{i\in S}x_i$, orthogonality gives
+\[
+ e_i=\sum_{S\ni i}\|f_S\|^2,\qquad
+ g_{it}=2\sum_{S\ni i,\ t\notin S}\langle f_S,f_{S\cup\{t\}}\rangle\quad(i\ne t).
+\]
+The derivative keeps the terms containing $i$. Multiplication by $x_t$ pairs coefficients differing exactly by $t$. A profile containing only odd degrees, or only even degrees, has no one-sign advantage. For a quadratic profile, $g_{it}=2\langle f_{\{i\}}, f_{\{i,t\}}\rangle$. Large interaction energy alone is insufficient. The alignment between first- and second-order responses determines whether a switch can help. The quadratic moments follow directly from the weights in an orthonormal partner basis.
+\newpage
+\titleline{When is a switch stable?}{From prefix-specific gains to the smallest disturbance that removes a win}
+
+\secmark{How much can a longer prefix buy?}
+Fix the opposite writer and use complete uniform suffix groups. Let $c_{hj}$ be the conditional mean squared residual for prefix $h$ if sign $j$ is retained and $m_h=c_{h5}-c_{h6}$. The excess cost of the best constant choice over a full binary table is
+\[
+ G=\tfrac12\left(\E|m_h|-|\E m_h|\right).
+\]
+This follows from $\min(a,b)=(a+b-|a-b|)/2$. For a single prefix sign with either polarity or a constant, replace $|\E m_h|$ by $\max_{s\in\{1,h_1,\ldots,h_4\}}|\E[s\,m_h]|$ to get the excess over the full table. On a new distribution the regret of a fixed policy is exactly the expected absolute \emph{new} margin on wrong choices. A uniform margin drift bound $\epsilon$ protects every optimal choice with initial magnitude above $\epsilon$.
+
+\secmark{Proposition 9 \quad Sharp distance to a tie}
+For a common table $T$ of support-centered responses, let $P$ and $Q$ denote the \emph{joint} block-mean projections of two policies. Use root mean square norm. Assume a common prefix layout and complete uniform suffixes. The projections commute because each suffix block keeps a subset of the same orthogonal sign products. Set
+\[
+ u=P(I-Q)T,\quad v=Q(I-P)T,\qquad a=\|u\|,\quad b=\|v\|.
+\]
+If $a>b$ and both exclusive subspaces are nonempty, $P$ wins by $a^2-b^2$ in MSE. The smallest centered response perturbations that give a tie are
+\begin{equation}
+ \rho_{\rm reproject}=\frac{a-b}{\sqrt{2}},\qquad
+ \rho_{\rm frozen}=\frac{a^2-b^2}{2\sqrt{a^2+b^2}} .
+\end{equation}
+\lead{Proof.} Shared components cancel. When the block means change with the perturbed table, the two exclusive norms must agree. Moving both to $(a+b)/2$ along their directions costs $(a-b)/\sqrt2$ by orthogonality. The reverse triangle inequality rules out a cheaper change. Use any unit direction if $b=0$. With predictions fixed at $PT,QT$, the tie is a hyperplane with normal $2(u-v)$. Its distance gives the second formula. \hfill$\square$
+
+\lead{Scope.} Taking the minimum over rivals protects a finite comparison on the same table. Disjoint partner blocks need additional assumptions. Two response tables can agree on all calibration pairs and equal sign five or sign six respectively on every hidden pair. The two fixed choices then have opposite rankings. No positive transfer margin follows from calibration alone.
+\newpage
+\titleline{One rule for three later commands}{The simple switch survives on the pilot}
+
+Calibrate once using equal parity of the first four signs, radii 0.5 and 2, and speeds 0.24 and 0.42 m/s. Record the two role policies and all 128 five-bit messages before scoring. Reuse those bytes for opposite-parity pairs at all nine radius and speed settings. Neither these pairs nor their four compatible completions enter calibration. Each object has appeared with other partners. The known radius is shared by the reader. These are exposed synthetic responses of the original network.
+
+\secmark{The rule selected on calibration}
+The body always keeps sign six. The support keeps six if its first sign is negative, five otherwise. The best of 100 one-sign rule pairs, the full independent switches and all three joint objectives give identical packets. The constant controls, with four choices or nine including suffix parity, both keep body sign six and support sign five.
+
+\includegraphics[width=\linewidth]{reuse/margins.pdf}
+\figtext{Figure 6. Conditional projection MSE differences in squared model mm. Every calibration margin agrees with the first sign. On the pooled held table, prefix 9 reverses. A full table chosen in hindsight could recover only $0.00008334$ in mean squared projection loss.}
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Selection & Signed & Double change & Full trace & Worst signed\\
+\midrule
+Fixed, either control & 0.18733 & 0.20917 & 0.24491 & 0.86795\\
+One sign & 0.15477 & 0.18503 & 0.21674 & 0.71117\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\figtext{RMSE in model mm except for the maximum absolute error in the final column. Score differences within the two held rectangles and weight all cells equally.}
+
+\lead{Decision.} Signed error falls by 17.38\% with nine wins, clearing the 5\% and seven-win thresholds for both readers. One frozen call on mean inputs gives 0.15478. Exchanging the parity blocks gives an 18.09\% reduction. The double-change error falls by 11.54\% on the primary split. A four-sign policy adds no benefit.
+
+\lead{A stricter retrospective comparison.} The single best fixed choice on the entire scored grid reaches 0.17514. The switch still leads by 11.63\%. Among nine fixed rivals the smallest pooled tie radii are 0.01189 and 0.01185 model mm in the order of Proposition 9. A different fixed choice in each cell beats the switch in four cells. Uniform superiority across commands and radii fails.
+\newpage
+\titleline{Transfer fails across fitted predictors}{The same five-bit interface can retain different information}
+
+\secmark{How much does the coordinate choice matter?}
+Permuting four preserved signs only relabels switches. Selecting the two competing signs gives 15 choices per role. On the original nine complete-grid folds, the one-sign rule improves on the matched constant rule in 43 of 225 layouts, ties in 181 and loses in one. The median gain is zero. Only 36 layouts reach a 5\% improvement. Independent and joint binary switches differ in 28 of 2,025 calibration comparisons.
+
+\secmark{A separate comparison on five further fits}
+Reconstruct the original training split once to restore the missing readers. All 21 exported pilot arrays agree exactly. For comparability, form an unquantized grid from each role's first six standardized training principal coordinates. Orient the largest absolute training projection positively. Pilot gain on this grid is 12.76\%. Additional fits share the original development data. They are separate training seeds of the same model family.
+
+\includegraphics[width=\linewidth]{reuse/transfer.pdf}
+\figtext{Figure 7. The left comparison refits the rule on each model's permitted blocks. The right comparison moves both the switch and its fixed comparator from the unquantized pilot. The axes can change meaning across fits. Each target is a model output.}
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Five further fits & Fixed & One sign & Reduction & Fits passing\\
+\midrule
+Recalibrate & 0.23730 & 0.22568 & $+4.90\%$ & 2/5\\
+Reuse unchanged & 0.37194 & 0.39416 & $-5.97\%$ & 2/5\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\figtext{Pooled signed RMSE against each frozen model, in its displacement units. The decision requires four qualifying fits and at least 5\% pooled improvement. Both tests fail.}
+
+\lead{Controls.} With recalibration, pooled reductions on six fits range from 1.24\% with a fixed teacher to 5.75\% with a direct trajectory model trained on differences. The latter worsens double changes. Each network supplies its own reference. No advantage specific to JEPA follows.
+
+\lead{Exploratory axis selection.} Searching the 126 distinct one-sign or fixed deletions per role on complete calibration folds gives the same partitions independently and jointly in all 63 comparisons. On the six unquantized fits, pooled signed RMSE falls by 1.94\% but double-change RMSE rises by 1.70\%. Choosing axes does not rescue the transfer claim.
+\newpage
+\titleline{What limits the pilot?}{An exact reader for a restricted model can still miss the dominant error}
+
+\secmark{A full-table capacity check}
+Use all pairs and commands of the exposed pilot and the frozen one-sign policy on page 17. On each complete grid, compare the support-centered scalar response with its projection onto degree at most two per role. For each target compute three more orthogonal projections. The first uses every function of the two packets. The second uses every product of role features up to degree two within each message, including constants. The third adds only the three required $tzu_j$ features on the support. All use the scored responses themselves.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Response & Packet optimum & Quadratic & With triples & Remaining gap$^\ast$\\
+\midrule
+Degree-two projection & 0.15055 & 0.15108 & 0.15055 & $<10^{-12}$\\
+Original pilot & 0.15548 & 0.89140 & 0.89052 & 0.87684\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\figtext{Pooled signed RMSE in model mm. $^\ast$Distance from the best prediction using all packet functions to the best using the added triples. Squared distances add. These are capacity bounds with unrestricted feature coefficients, without a rank bottleneck or a test split.}
+
+\lead{Interpretation.} The triples remove the entire extra loss on the projected target. Their gain over the quadratic reader there is only 0.00053 model mm. On the unmodified network table, 0.87880 model mm of signed approximation error already enters in projecting the response before compression. The extra triples explain little of the gap to the unrestricted packet optimum. The new algebra cannot repair the original model's physical errors.
+
+\secmark{Why independent calibration can fail}
+For centered $T$ and one averaging projection on each role, the joint loss is
+\[
+ \mat{T-PTQ}^2=\mat{(I-P)T}^2+\mat{T(I-Q)}^2-\mat{(I-P)T(I-Q)}^2 .
+\]
+This follows by decomposing the table into four orthogonal blocks. Independent objectives count one discarded component twice. With independent fair signs on each role take $T=2x_1 y_2+2x_2 y_1+x_2 y_2$. Keep one sign per role. Each separate fit uniquely retains the second sign because its one-sided retained energy is five versus four. Together they retain only one unit out of nine. Joint fitting can retain four by selecting opposite indices, reducing MSE from eight to five.
+
+\secmark{Research decision}
+Keep the exact dimension and compiler as architecture results. Test the assumption about the omitted sign on actual sensor codes before using it as a physical model. The first alternative to beat is a nonlinear opening learned on the same sealed packets with a matched computation budget. The example above makes independent optimality a property to check.
+\newpage
+\titleline{Which interactions remain invisible?}{Two distinct limits from the same five-bit packets}
+
+\secmark{Missing features on a complete grid}
+Expand the residual between the packet optimum and the reader with the added triples on page 19 in orthogonal sign products. A term of order $(i,j)$ uses $i$ body signs and $j$ support signs. Column zero vanishes by support centering. The squared coefficients sum to the residual energy.
+
+\includegraphics[width=\linewidth]{reuse/spectrum.pdf}
+\figtext{Figure 8. Retrospective decomposition of the gap on the full pilot grids. A total of 92.47\% comes from interactions. Terms of order at most three in each role account for 94.69\% of the gap. These shares overlap. They concern missing feature energy, not physical forecast errors.}
+
+\secmark{Proposition 10 \quad Missing pairs can hide these features}
+On a complete five-bit cube per role, let $\chi_s$ be the product indexed by a subset $s$ of the ten signs. Let $G$ index the four prefix signs on each role together. Calibration on equal prefix parity observes exactly $\chi_G=1$. For any chosen dictionary of distinct joint products, each pair $\{s,s\mathbin{\triangle}G\}$ in the dictionary loses one identifiable direction.
+
+\lead{Proof.} The empirical inner product on this half of the cube is the uniform full-cube average of $\chi_s\chi_t(1+\chi_G)$. This equals one if $t=s$ or $t=s\mathbin{\triangle}G$ and zero otherwise. The paired columns agree on calibration and have opposite signs on the other half. One representative per pair is orthogonal to the others there. Thus exactly one extra independent row per lost direction is necessary and a choice of that size suffices for noiseless recovery. \hfill$\square$
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Fixed features, including bias & Columns & Rank & Extra pairs & Pairs left\\
+\midrule
+All quadratics & 256 & 238 & 18 & 494\\
+Quadratics plus three support triples & 304 & 286 & 18 & 494\\
+All cubics on each side & 676 & 476 & 200 & 312\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\figtext{For one command and radius, 512 pairs are available on each side of the split. Column-pivoted QR on the transposed restricted character matrix supplies explicit candidate pairs. Reserve them for calibration before any future score. No extra response was queried for this design.}
+
+The rank bound concerns unrestricted coefficients for the specified dictionary. It does not invalidate evaluating a frozen network on compatible completions. A richer learned opening needs an observation design of its own.

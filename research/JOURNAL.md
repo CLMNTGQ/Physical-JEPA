@@ -2,6 +2,16 @@
 
 These development experiments explain specific forecasts, limits and negative results. The linked designs and evidence retain their original scope. See [the research direction](direction-a.md) for the current scientific position.
 
+## Capsule-JEPA · 31 December 2026
+
+[Theorem 7 and proofs, pp. 12–20](../capsule/architecture/Capsule-JEPA.pdf) · [Reproduction](../capsule/architecture/reuse/README.md) · [Protocol](../capsule/architecture/reuse/PROTOCOL.md) · [Transfer](../capsule/architecture/reuse/TRANSFER.md)
+
+A switch decides which of two signs to send, retaining its selector. The image of input polynomials under conditional expectation has an exact dimension for disjoint switches with local, full-support and conditionally independent missing signs. With 16 transmitted bits, one switch needs 150 nonconstant features to span the whole quadratic image. Two need 165. For bilinear recombination under the additional two-role assumptions, the [compiler](../capsule/architecture/reuse/opening.py) agrees with enumerating four or sixteen completions to within 3.56e−15 in float64 on the tested examples. A toy case reverses the ranking of two encodings when one product is added. A separate counterexample rules out independent selection as a general optimum.
+
+One five-bit policy per role serves all three speeds. On the [pilot](../capsule/architecture/reuse/results.json) it improves signed support-change RMSE by 17.38% against both fixed controls on the opposite-parity pairs. The four-sign selector replicates the one-sign messages. The coordinate sweep has median gain zero. For transfer, restore the historical training arrays once, using existing weights and verifying all 21 pilot arrays. No new evaluation trajectories or training. On the separate unquantized grids, [recalibration and unchanged masks](../capsule/architecture/reuse/transfer.json) give +4.90% and −5.97% reductions. Both pass on only two of five further fits. The rule fails to generalize under the planned criteria. Repeated fits share data. Scores target network responses.
+
+[Capacity analysis](../capsule/architecture/reuse/capacity.json) on all exposed tables finds that the extra triples close the gap for a degree-two projection and barely affect the full network. Of the [remaining squared gap](../capsule/architecture/reuse/residual.json) to the unrestricted packet reader, 92.47% involves both roles. Equal-parity calibration hides 18 directions for the quadratic and compiled dictionaries, 200 for cubics on both roles. [Proposed pairs](../capsule/architecture/reuse/design.json) restore noiseless rank. They have not been used to refit a reader. Test at a common observation budget on independent codes before considering sensor fitting. Physical, JEPA-specific and novelty claims remain open.
+
 ## Learning the last bit before choosing a partner · 31 December 2026
 
 [Design](../capsule/architecture/adaptive/DESIGN.md) · [Primary results](../capsule/architecture/adaptive/results.json) · [Proof data](../capsule/architecture/adaptive/certificate.json) · [Follow-ups](../capsule/architecture/adaptive/README.md)
