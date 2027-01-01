@@ -1,0 +1,67 @@
+{
+  "risks": {
+    "2": {
+      "before": 1.0,
+      "after": 1.0,
+      "unknown": 1.0
+    },
+    "3": {
+      "before": 0.0,
+      "after": 1.0,
+      "unknown": 1.0
+    },
+    "4": {
+      "before": 0.0,
+      "after": 0.0,
+      "unknown": 0.7071067811865476
+    }
+  },
+  "four_axes": {
+    "profiles": 16,
+    "rectangles": 18496,
+    "base_only_max": 1.0,
+    "centroid_max": 0.7071067811865476,
+    "preselected_max": 0.0,
+    "collision_pairs": 120
+  },
+  "five_axes": {
+    "profiles": 32,
+    "rectangles": 278784,
+    "base_only_max": 1.0,
+    "centroid_max": 0.816496580927726,
+    "preselected_max": 0.0,
+    "collision_pairs": 496
+  },
+  "two_views": [
+    {
+      "setting": 1.0,
+      "threshold": 0.0,
+      "worst_noise_gain": null
+    },
+    {
+      "setting": 0.9,
+      "threshold": 0.07071067811865474,
+      "worst_noise_gain": 19.000000000000004
+    },
+    {
+      "setting": 0.5,
+      "threshold": 0.3535533905932738,
+      "worst_noise_gain": 3.0
+    },
+    {
+      "setting": 0.0,
+      "threshold": 0.7071067811865476,
+      "worst_noise_gain": 1.0
+    },
+    {
+      "setting": -0.5,
+      "threshold": 1.0606601717798212,
+      "worst_noise_gain": 1.0
+    },
+    {
+      "setting": -1.0,
+      "threshold": 1.4142135623730951,
+      "worst_noise_gain": 1.0
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "error_bound": 0.04,
+  "covered": 12,
+  "isolated": 12,
+  "recovered": 12,
+  "rejected": 12,
+  "rows": [
+    {
+      "seed": 36001,
+      "role": 0,
+      "radius": 0.19377379474265602,
+      "within": true,
+      "planted": {
+        "second": 0.031111153427803954,
+        "third": 0.4161857123387538,
+        "status": "isolated"
+      },
+      "labels_match": true,
+      "continuous": {
+        "second": 0.368808695773563,
+        "third": 0.3779655205646679,
+        "status": "incompatible"
+      }
+    },
+    {
+      "seed": 36001,
+      "role": 1,
+      "radius": 0.1525260531134659,
+      "within": true,
+      "planted": {
+        "second": 0.01706873732499411,
+        "third": 0.285955440959715,
+        "status": "isolated"
+      },
+      "labels_match": true,
+      "continuous": {
+        "second": 0.4021781297361898,
+        "third": 0.4140824433229821,
+        "status": "incompatible"
+      }
+    },
+    {
+      "seed": 36002,
+      "role": 0,
+      "radius": 0.16367243032501227,
+      "within": true,
+      "planted": {
+        "second": 0.030577148053021527,
+        "third": 0.36971908761042727,
+        "status": "isolated"
+      },
+      "labels_match": true,
+      "continuous": {
+        "second": 0.41573467962967864,
+        "third": 0.4280910896531523,
+        "status": "incompatible"
+      }
+    },
+    {
+      "seed": 36002,
+      "role": 1,
+      "radius": 0.1588853612554846,
+      "within": true,
+      "planted": {
+        "second": 0.029557809683684624,
+        "third": 0.38615507331459253,
+        "status": "isolated"
+      },
+      "labels_match": true,
+      "continuous": {
+        "second": 0.4531670687053721,
+        "third": 0.5419078470761872,
+        "status": "incompatible"
+      }
+    },
+    {
+      "seed": 36003,
+      "role": 0,
+      "radius": 0.09729681761856407,
+      "within": true,
+      "planted": {
+        "second": 0.031875399860432786,
+        "third": 0.2113317391053268,
+        "status": "isolated"
+      },
+      "labels_match": true,
+      "continuous": {
+        "second": 0.34023960644996176,
+        "third": 0.34445764323251876,
+        "status": "incompatible"
+      }
+    },
+    {
+      "seed": 36003,
+      "role": 1,
+      "radius": 0.16461221759065947,
+      "within": true,
+      "planted": {
+        "second": 0.02807454545717772,
+        "third": 0.39160370547193035,
+        "status": "isolated"
+      },
+      "labels_match": true,
+      "continuous": {
+        "second": 0.2685135665281802,
+        "third": 0.3198152661956369,
+        "status": "incompatible"
+      }
+    },
+    {
+      "seed": 36004,
+      "role": 0,
+      "radius": 0.06294535999312717,
+      "within": true,
+      "planted": {
+        "second": 0.020718110168698706,
+        "third": 0.126973049703009,
+        "status": "isolated"
+      },
+      "labels_match": true,
+      "continuous": {
+        "second": 0.4779277148766558,
+        "third": 0.5340417352155616,
+        "status": "incompatible"
+      }
+    },
+    {
+      "seed": 36004,
+      "role": 1,
+      "radius": 0.1402841432528234,
+      "within": true,
+      "planted": {
+        "second": 0.032428402686851966,
+        "third": 0.2757279603356483,
+        "status": "isolated"
+      },
+      "labels_match": true,
+      "continuous": {
+        "second": 0.5659104716107539,
+        "third": 0.5759894352187522,
+        "status": "incompatible"
+      }
+    },
+    {
+      "seed": 36005,
+      "role": 0,
+      "radius": 0.18519806989378912,
+      "within": true,
+      "planted": {
+        "second": 0.024632848670870247,
+        "third": 0.5020882499694088,
+        "status": "isolated"
+      },
+      "labels_match": true,
+      "continuous": {
+        "second": 0.39520835016209127,
+        "third": 0.4162410882703017,
+        "status": "incompatible"
+      }
+    },
+    {
+      "seed": 36005,
+      "role": 1,
+      "radius": 0.15956262568877275,
+      "within": true,
+      "planted": {
+        "second": 0.0239391482161755,
+        "third": 0.4010254825619358,
+        "status": "isolated"
+      },
+      "labels_match": true,
+      "continuous": {
+        "second": 0.4791696483219564,
+        "third": 0.5219150472563706,
+        "status": "incompatible"
+      }
+    },
+    {
+      "seed": 36006,
+      "role": 0,
+      "radius": 0.09690155174828208,
+      "within": true,
+      "planted": {
+        "second": 0.024922561015839118,
+        "third": 0.18827578260894143,
+        "status": "isolated"
+      },
+      "labels_match": true,
+      "continuous": {
+        "second": 0.4327424471382217,
+        "third": 0.4558477081285031,
+        "status": "incompatible"
+      }
+    },
+    {
+      "seed": 36006,
+      "role": 1,
+      "radius": 0.14933311011708628,
+      "within": true,
+      "planted": {
+        "second": 0.0182958050223974,
+        "third": 0.30101538933301414,
+        "status": "isolated"
+      },
+      "labels_match": true,
+      "continuous": {
+        "second": 0.4964391391136391,
+        "third": 0.49899297943358994,
+        "status": "incompatible"
+      }
+    }
+  ]
+}
