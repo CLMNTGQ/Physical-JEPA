@@ -1,0 +1,9 @@
+# Independent arithmetic check of the interaction decisions
+
+The [capped search](interaction.json) left 3 of 768 candidate verdicts unresolved at 4096 updates, all on the fresh panels with positive gain. Its classifications stay in the record. The smallest reported floating-point feasibility margin was about $1.53 \times 10^{-8}$. This supplementary numerical check is retrospective. Repeat the same 768 feasibility questions with a second method and accept a verdict only after an integer inequality on the actual stored measurements. No clean responses or new samples are needed.
+
+Let $H$ project onto the complement of the space of code-pair tables plus row and column offsets. Use the same clean-response radius, with the nominal decimal error treated exactly. The archived binary64 observations are dyadic rationals. Scaling by a common denominator $D$ gives $U=DY$ and $t=D\delta$ with integer entries. For these complete eight-by-eight grids the group sizes are one or two, so $64H$ is integral. Verify the projection and its null space using integer matrix arithmetic.
+
+Use reflected projections to propose witnesses. Test a rounded point after projecting it exactly onto the model space. Alternatively project a direction onto its complement and test a separating inequality. Accept feasibility only if every squared residual after scaling is strictly below $t^2$. Accept exclusion only if a contrast on some knot satisfies
+$$|\langle Z,U\rangle| > t\sum_e\lceil\|Z_e\|_2\rceil.$$
+Bound each norm with integer square root and outward rounding. Leave a case unresolved if neither certificate is found. Never use a fit to held responses to break a tie. Record the original counts separately, report any contradiction, and distinguish mathematical compatibility within this model from generalization.
