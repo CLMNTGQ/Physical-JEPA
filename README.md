@@ -10,9 +10,9 @@ MicroDuck has walked on soft ground without a load and carried a load on rigid g
 
 ## Capsule-JEPA
 
-**[Architecture note (PDF)](capsule/architecture/Capsule-JEPA.pdf)** · [Prototype and proofs](capsule/architecture/README.md)
+**[When does knowing what matters save a bit? (PDF)](capsule/architecture/selection_law/Capsule-JEPA-Timing.pdf)** · [Prototype and proofs](capsule/architecture/README.md)
 
-Write each object once. Can two short messages predict what happens when a new load meets a new surface under a command chosen later? [Start on page 44](capsule/architecture/Capsule-JEPA.pdf#page=44). In a [three-bit test](capsule/architecture/reliability/README.md), changing which codes new objects receive protects a rare interaction. A shared disturbance fools the selector. The proposed 16-bit sensor writers remain untrained.
+Write each object once. Can two short messages predict how a new load and surface interact under a command chosen later? In a [finite four-property model](capsule/architecture/selection_law/README.md), knowing which properties matter before storage cuts the exact requirement from four bits to three. A linear rule matches the JEPA on every changed measurement panel. The proposed 16-bit sensor writers remain untrained.
 
 [Can four bytes preserve a physical prediction?](capsule/README.md) On controlled guides, the compressed model stayed within 1.4% of its original endpoint error. The [16-bit response curve](capsule/inertia/README.md) helps on a single-mass guide and fails to beat the original model on a coupled guide. [Run the example](capsule/README.md#open-a-capsule).
 

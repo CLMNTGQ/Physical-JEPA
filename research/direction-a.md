@@ -8,6 +8,12 @@ The first study found that a shared reference can affect a decision. A proposed 
 
 ## Current decision · 1 January 2027
 
+**Move from selecting channels to computing the local representation.** In the [timing study](../capsule/architecture/selection_law/README.md), a reference change makes the relevant property observable under stated conditions. The three-bit JEPA and a linear rule select identical masks on all changed panels. A second design improves held predictions while leaving every selected packet unchanged. This identifies a benefit from the measurements and reader. Stop the learned-advantage claim on this family.
+
+The [next test](../nextstep.md) should first exhibit a task with eight distinguishable interaction profiles per role, where any single deletion fails. Check that the calibration evidence distinguishes the relevant profiles before fitting. Treat an explicit nonlinear feature as the strongest simple explanation. Require better unseen interactions at matched memory against a direct writer and every applicable analytic control. Keep simulation, physical transfer and confirmation on hold. [Research log](JOURNAL.md)
+
+## Earlier decision · 1 January 2027
+
 **Test which observations distinguish a persistent artifact from a physical interaction.** The [three-bit studies](../capsule/architecture/reliability/README.md) show that the way a new input is assigned to an existing code can determine whether a rare effect survives. Penalizing disagreement in the teacher fails. Repeated measurements with a shared disturbance can point the writer toward the wrong property. Storing both candidate properties is a strong control.
 
 Before refitting, construct observationally identical training cases that require incompatible answers. Then change one permitted reference measurement and quantify which cases become distinguishable. Require a direct comparison against averaging, protection of both properties and an analytic selector under equal input and storage budgets. Keep new sensor training and physical collection on hold. [Evidence](JOURNAL.md) · [Next test](../nextstep.md)

@@ -2,6 +2,18 @@
 
 These development experiments explain specific forecasts, limits and negative results. The linked designs and evidence retain their original scope. See [the research direction](direction-a.md) for the current scientific position.
 
+## When does knowing what matters save a bit? · 1 January 2027
+
+[Eight-page note](../capsule/architecture/selection_law/Capsule-JEPA-Timing.pdf) · [Code and replay](../capsule/architecture/selection_law/README.md) · [First protocol](../capsule/architecture/selection_law/PROTOCOL.md) · [Follow-up design](../capsule/architecture/selection_law/COMPATIBILITY.md)
+
+**Memory and evidence.** With two common binary properties and one active among two candidates, the exact worst-case interaction budget is three bits per object if the global law is available before writing, four if disclosed at opening. With no disclosure the complete profile leaves minimax error $1/\sqrt{2}$. Repeated measurements can expose identical data under swapped laws. The [finite check](../capsule/architecture/selection_law/boundary.json) separates the collision from this observation limit. The earlier noisy two-cut check succeeds on 12/12 planted samples and rejects all twelve continuous controls under its assumptions.
+
+**Learned selection fails its test.** On six paired draws with two laws, both noise levels and both measurement settings, each local writer omits one property before seeing the partner and command. With a changed setting, the JEPA, linear and direct selectors agree on 24/24 choices and predictions. With an unchanged setting the primary learns the intended pair of masks in only 1/12 cases at each noise level, against 6/12 for linear selection. Preserve the [negative result](../capsule/architecture/selection_law/scores.json). The panels share seeds and the two layouts reuse the same trained reader.
+
+**A stricter task changes what can be inferred.** A full response must admit a common vector per code pair and command. Preserving interactions alone allows arbitrary row and column effects. On twelve fresh panels with gain +0.5 the former uniquely identifies the planted omissions in all twelve. The latter admits two or four choices per panel. The [first numerical search](../capsule/architecture/selection_law/interaction.json) left 3 of 768 candidate verdicts unresolved across all changed panels. [Integer checks](../capsule/architecture/selection_law/certificates.json) on the recorded measurements confirm the other 765 decisions and resolve the remaining three. This is a retrospective compatibility result under unrestricted per-edge artifacts.
+
+**An acquisition effect.** On the same fresh draws, reversing the second artifact gain to −0.5 gives unique interaction choices in all twelve cases. The [linear forecasts](../capsule/architecture/selection_law/audit.json) reduce mean maximum errors by 63.9% and 64.4% with identical selected packets. The gain comes from the changed evidence and fitted coefficients. The measurement operation has no established physical implementation. A second run reproduced all eight JSON files byte for byte. [Next decision](../nextstep.md)
+
 ## Which interactions survive on a new object? · 1 January 2027
 
 [Note, pp. 44–48](../capsule/architecture/Capsule-JEPA.pdf#page=44) · [Code and replay](../capsule/architecture/reliability/README.md) · [First protocol](../capsule/architecture/reliability/PROTOCOL.md) · [Follow-up design](../capsule/architecture/reliability/PARTITION.md)

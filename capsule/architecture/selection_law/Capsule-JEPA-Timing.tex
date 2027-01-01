@@ -1,0 +1,282 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=22mm,bottom=22mm,headheight=15pt,headsep=13pt,footskip=27pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\definecolor{navy}{HTML}{152C42}
+\definecolor{teal}{HTML}{006C66}
+\definecolor{rust}{HTML}{A04426}
+\definecolor{muted}{HTML}{4A6073}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Capsule-JEPA / When does knowing what matters save a bit?},pdfauthor={Physical-JEPA}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{navy}PHYSICAL-JEPA \quad \textcolor{teal}{/}\quad CAPSULE-JEPA}
+\fancyhead[R]{\sffamily\small\color{muted}Timing study \enspace / \enspace 1 January 2027}
+\fancyfoot[L]{\sffamily\small\color{muted}Research draft \quad \textcolor{teal}{/}\quad Finite memory and identifiability}
+\fancyfoot[R]{\sffamily\small\bfseries\color{navy}\thepage\quad/\quad 8}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\setlength{\emergencystretch}{1.7em}
+\newcommand{\lead}[1]{\textbf{\textcolor{navy}{#1}}}
+\newcommand{\secmark}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{teal}#1\par}\vspace{-2pt}}
+\newcommand{\titleline}[2]{{\sffamily\bfseries\color{navy}\fontsize{21}{25}\selectfont #1\par}{\sffamily\large\color{teal}#2\par}\vspace{4pt}}
+\newcommand{\figtext}[1]{{\small\sffamily\color{muted}#1\par}}
+\newcommand{\mat}[1]{\lVert #1\rVert_F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ds}{\mathcal D}
+\newcommand{\arx}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\asset}[2]{\href{https://github.com/CLMNTGQ/Physical-JEPA/blob/main/capsule/architecture/selection_law/#1}{#2}}
+\newcommand{\nrm}[1]{\left\lVert#1\right\rVert_2}
+\newcommand{\mx}[1]{\left\lVert#1\right\rVert_{2,\infty}}
+\linespread{1.085}
+\begin{document}
+\color{navy}
+\titleline{When does knowing what matters save a bit?}{Capsule-JEPA \enspace / \enspace Learning what to keep before two objects meet}
+
+Suppose a robot can inspect a load and a surface separately. Each inspection leaves a short message. Later, the robot must predict how the load and the surface will interact under a new command. It cannot inspect either object again. What must it learn before it seals the two messages?
+
+\secmark{A four-property example}
+Each object has properties A, B, C and D. The first two always matter. Exactly one of C and D affects the interaction. The other produces a persistent measurement artifact. A single law selects the useful property for the whole population.
+
+\medskip
+\includegraphics[width=\linewidth]{selection_law/timing.pdf}
+\figtext{Figure 1. One example input, 1010. The first two rows show the minimum number of bits for zero worst-case error over the whole population. The last row shows why even the full input may fail. The other object is compressed independently. The partner and command are revealed later.}
+
+\secmark{Three results}
+\lead{Memory.} In an orthogonal product model, learning the law before compression reduces the exact requirement from four bits per object to three. If the law stays hidden, even the complete profile leaves positive worst-case error. Page 2 gives the general formula.
+
+\lead{Learning.} We trained a joint-embedding predictor to select which property to omit. When one reference measurement changes, it recovers the intended choices in all 24 development panels. A linear rule selects exactly the same messages. The planned test for an advantage from the learned target fails.
+
+\lead{Evidence.} In twelve further noisy panels, the entire response identifies one three-bit writer per role. If we ask only for the interaction, two or four choices of writer pair remain possible in each panel. Reversing the assumed artifact gain resolves every ambiguity. The selected bytes stay fixed while prediction improves.
+
+\medskip
+\figtext{Scope. Synthetic binary profiles, bounded errors and a known change in measurement conditions. The robot motivates the question. These results establish neither a physical intervention nor a general advantage for JEPA. \asset{README.md}{Code, protocols and reproduction}}
+
+\newpage
+\titleline{1 \quad The price of learning the law late}{A worst-case result for any deterministic pair of local encoders}
+
+Let both roles range independently over $\{0,1\}^{d+r}$, with $r\geq2$. At a fixed command the first $d$ products $g_jx_ju_j$ have known gains $g_j\geq 1$. Exactly one product $x_su_s$ among the last $r$ is active, with unit gain. All terms occupy separate orthonormal directions. The active index $s$ is global. Write this response as $F_s(x,u)$.
+
+\lead{Target.} The reader predicts a response for each pair of messages. Its interaction is the alternating sum over a rectangle,
+\[
+ \Delta F_s=F_s(x,u)-F_s(x',u)-F_s(x,u')+F_s(x',u').
+\]
+This removes any effect specific to just one role. Each product contributes its gain times $(x_j-x'_j)(u_j-u'_j)$. Minimize the maximum Euclidean error in $\Delta F_s$ over all laws and rectangles. Each role sends one of $M$ messages per object. Shared parameters are unrestricted, subject to the stated timing.
+
+\secmark{Theorem 1 \enspace / \enspace Exact minimax error}
+For $M\geq 2^d$ define $L=2^{d+1}$ and $U=2^{d+r}$. The three columns describe which components receive $s$.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Messages per role & Writers and reader & Reader only & Neither \\
+\midrule
+$2^d\leq M<L$ & 1 & 1 & 1 \\
+$L\leq M<U$ & 0 & 1 & 1 \\
+$U\leq M$ & 0 & 0 & $\sqrt{1-1/r}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Proof.} With early knowledge, distinct patterns of the $d$ common bits and the active bit must receive distinct messages. Otherwise fix two colliding profiles and change the partner on a coordinate where they differ. The predicted rectangle is zero, while the true norm is at least one. With late or absent knowledge, the same argument applies to every distinct pair of full profiles. A differing candidate can be made active after the collision. The pigeonhole principle gives the two thresholds.
+
+Sending just the common bits and omitting the active term incurs at most unit error. Sending the requisite pattern gives exact reading whenever the law is revealed and the threshold is met.
+
+If the law remains hidden, the all-ones versus all-zeros rectangle in each role has $r$ possible candidate answers, the coordinate unit vectors. For any proposed answer $v$, the mean squared distance to them is $\nrm{v-\mathbf 1/r}^2+1-1/r$. The maximum is at least the mean. Conversely, store all bits and average the $r$ possible response functions. On any rectangle the squared error is at most $(1-1/r)^2+(r-1)/r^2$. This attains the bound. \hfill$\square$
+
+\lead{Example.} With two common and two candidate bits, three stored bits yield errors $0,1,1$ in the three columns. Four bits yield $0,0,1/\sqrt{2}$. These are worst-case statements for a known family at a fixed command. The held-pair scores on page 5 measure performance on subsets with a fitted reader.
+
+\figtext{Finite check. \asset{boundary.json}{All 18,496 and 278,784 unordered rectangles} including ties were checked for $(d,r)=(2,2)$ and $(2,3)$. The proof covers arbitrary writers. The numerical check evaluates the constructions and collision witnesses.}
+
+\newpage
+\titleline{2 \quad What a second observation can reveal}{Separate the measurement problem from the memory budget}
+
+For every calibration edge and command, observe two vectors
+\[
+ V_1=F+N+e_1,\qquad V_c=F+cN+e_c,\qquad
+ \max(\nrm{e_1},\nrm{e_c})\leq\epsilon .
+\]
+Here $F$ is the desired response and $N$ is an artifact. Both stay fixed between readings. The known setting $c$ multiplies only the artifact. Bounds apply to each row separately. This assumption permits dependent errors.
+
+\secmark{Two known alternatives}
+Take common terms plus either candidate as the clean response, and let the other candidate be the artifact. For $c=1$, swapping their roles preserves every measured row at every command if we couple the errors. The test interactions can differ. For two possible answers $D_1,D_2$, a single prediction must err by at least $\nrm{D_1-D_2}/2$ in one world. Increasing the message length cannot distinguish these worlds.
+
+More generally, let $A_i,B_i$ be the two noiseless measurement templates, with $i$ ranging over both views and all observed rows. The sets of possible data are disjoint exactly when
+\[
+ \max_i\nrm{A_i-B_i}>2\epsilon .
+\]
+Indeed the triangle inequality forces overlap to satisfy the reversed inequality. In that case the rowwise midpoints belong to both sets. For two unit orthogonal candidates that are both present, the critical error is $|1-c|/\sqrt{2}$. Equality permits ambiguity.
+
+\secmark{Unknown responses and arbitrary artifacts}
+\lead{Lemma 2.} For $c\ne1$, the set of clean responses consistent with one pair of observations is exactly the closed ball with center $Y$ and radius $\delta$,
+\[
+ Y=\frac{V_c-cV_1}{1-c},\qquad \delta=\epsilon\,\frac{1+|c|}{|1-c|}.
+\]
+\lead{Proof.} Subtraction eliminates $N$ and the triangle inequality gives the radius. To see that every point works, put $F=Y+h$ for $\nrm{h}\leq\delta$. Choose
+\[
+ e_c=-\frac{(1-c)h}{1+|c|},\qquad e_1=-\operatorname{sign}(c)e_c,
+ \qquad N=V_1-F-e_1 .
+\]
+Both errors satisfy the bound. Substitution recovers the second observation too. \hfill$\square$
+
+\lead{Implication for design.} A second reading at $c=0.5$ can amplify the noise bound by three. Every $c\leq0$ achieves factor one. At $\epsilon=0.16$, the two radii are $0.48$ and $0.16$. The precise setting has to be known, and changing it must leave the clean response intact. Calibration drift would violate this model.
+
+\figtext{The known-template test can use the generator's structure. Lemma 2 deliberately allows every artifact and every clean response per row. The feasibility results on pages 6--7 use the latter model.}
+
+\newpage
+\titleline{3 \quad Learning which bit to omit}{The neural network ranks sixteen discrete pairs of writers}
+
+Each local input contains four permuted binary channels perturbed by at most $0.04$. Thresholding at $0.5$ recovers their values. A writer drops one channel and packs the rest into three bits. Each role fixes its omission index across all objects. The two indices cost four shared bits in total. The implementation uses one padded byte per object.
+
+\secmark{A joint-embedding predictor during calibration}
+For each of the $4\times4$ choices $m$, map retained bits to signs and put zero in the missing position. Concatenate the two signed vectors only after each message has been made. An encoder $E_\theta$ maps this context $h_m$ through layers of widths $8,32,8$. A predictor $P_\phi$ adds the command $q$ and maps $9,32,8$ with the same GELU nonlinearity. A detached target encoder $E_{\bar\theta}$ tracks $E_\theta$ with decay $0.98$.
+\[
+ \widehat z_m=P_\phi(E_\theta(h_m),q),\qquad
+ z=\operatorname{stopgrad}\bigl[\mathcal N(E_{\bar\theta}(\mathcal N(Y)))\bigr] .
+\]
+$\mathcal N$ subtracts the mean vector across calibration pairs and commands, then divides by a single root mean square. With identical settings, use the two-view mean in place of $Y$. Let $R_m=\widehat z_m-z$ and let $H=I-\mathbf1\mathbf1^\top/8$ center either object axis of the calibration grid. The energy combines prediction and interaction residuals,
+\[
+ L_m=\operatorname{mean}(R_m^2)+\operatorname{mean}\bigl((H R_m H)^2\bigr).
+\]
+Average equally over choices and add $0.05$ times a unit standard-deviation hinge on context embeddings. We train for 96 full-batch Adam updates at $0.003$ with gradient norm capped at five. The online components have 1,136 trainable parameters. The target copy has 552.
+
+\secmark{A measured constraint before selection}
+For each $m$ compute the largest $\nrm{\Delta Y}$ over calibration rectangles forced to zero by equal messages in either role. Call it $W_m$. If exact interaction recovery is possible then $W_m\leq4\delta$ by Lemma 2. Minimize $L_m$ among choices minimizing $[W_m-4\delta]_+$. On repeated settings every choice is eligible. A unique eligible choice leaves the network no say.
+
+\secmark{One reader for all comparisons}
+Fit ridge regression at three command knots on $[1,x]\otimes[1,u]$ using the complete calibration channels, penalty $0.01$. At opening, fill omitted coordinates with calibration means and linearly interpolate coefficients. The reader stores $3\times25\times8$ coefficients and eight means in binary64, or 4,864 bytes shared across objects. No neural component is required at opening.
+
+\secmark{Where learning can make a difference}
+The learnable decision is global. Once calibration ends, each object is encoded locally by its role's chosen mask. Only rankings that change that mask can affect the final prediction. This design makes it possible to measure how much the learned target adds to the observed constraint. The target's covariance participation ratio ranges from 1.56 to 2.97 across changed panels.
+
+\figtext{The linear selector drops the pair with the least energy in the affected mixed coefficients. The same fitted reader and means serve all selectors within a panel. Only the messages and omission indices can differ. \asset{writer.py}{Implementation}}
+
+\newpage
+\titleline{4 \quad The simpler rule ties the JEPA}{Prospective development test \enspace / \enspace 48 panels from six paired draws}
+
+Eight profiles per role provide all 64 calibration pairs at $q=-1,0,1$. The remaining eight profiles per role occur only at evaluation. Each of two layouts has two $4\times4$ blocks at $q=\pm0.5$. Each block has only one pair with a nonzero active product. One layout uses disjoint bodies, the other reuses the same four bodies. Both reuse the same fitted model. The commands require interpolation.
+
+The product gains are $(1.6-0.1q,1.4+0.1q,1+0.2q,1+0.2q)$. Either of the last two products is the artifact. Its second measurement receives gain multiplier $c$. The outputs occupy four directions in a randomly rotated eight-dimensional space. Each view has error of norm $\epsilon$ in a random direction. The two possible laws, two settings and two noise levels share each seed's draws. The writer never receives clean test responses.
+
+\secmark{Mean of the worst interaction error in each panel}
+For each panel take the largest Euclidean error in $\Delta F$ over both blocks, both commands and every within-block rectangle. Average these twelve maxima. Each cell shows separate bodies followed by reused bodies. Lower values are better.
+\begin{center}
+\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}ccllll@{}}
+\toprule
+$c$ & $\epsilon$ & JEPA + constraint & Linear & Keep both & All four bits \\
+\midrule
+$1$   & .02 & 1.645 / 1.645 & .795 / .795 & 1.819 / 1.818 & 1.103 / 1.103 \\
+$1$   & .16 & 1.688 / 1.687 & .910 / .910 & 1.833 / 1.829 & 1.165 / 1.168 \\
+$.5$  & .02 & .110 / .110   & .110 / .110 & 1.463 / 1.467 & .123 / .123 \\
+$.5$  & .16 & .842 / .846   & .842 / .846 & 1.579 / 1.603 & .944 / .945 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\figtext{Keep both uses frequency to locate the two candidate channels and sacrifices a common channel. All four bits uses the same noisy fitted coefficients. This fitted diagnostic can amplify noise. Its error need not attain the four-bit optimum.}
+
+\secmark{Correct selection and accurate prediction are distinct}
+At each noise level, repeating the same setting gives the correct pair of omissions in 1/12 panels for the primary JEPA and 6/12 for the linear rule. The paired laws have identical input arrays. The same decision cannot be correct in both.
+
+With the changed setting, both rules select the intended omissions in 24/24 panels. Direct prediction, a frozen target, the unguarded JEPA and the raw collision criterion all agree. Even ranking mixed coefficients from the uncorrected average selects these messages. Correct selection still loses more than half of one signed rare contrast out of 432 per layout at high noise, and none at low noise.
+
+\lead{Decision.} We required a strict gain against the other three-bit selectors, a changed decision, and no loss on either block, signed support error or rare effects in each layout at both noise levels. All four comparisons fail. At low noise the constraint alone selects a unique choice in 12/12 panels. At high noise it does so in 1/12.
+
+\figtext{\asset{PROTOCOL.md}{Locked design} \quad \asset{forecasts.json}{Forecast digests} \quad \asset{scores.json}{All 15 three-bit methods and the full reader} \quad No significance test on dependent panels.}
+
+\newpage
+\titleline{5 \quad What exactly must the capsule preserve?}{Two compatibility tests answer different scientific questions}
+
+Consider a proposed pair of writers $a(i),b(j)$. At each knot we allow an arbitrary table of responses indexed by the two messages. The uncertainty balls from Lemma 2 are independent constraints per edge. Every statement below concerns the observed complete grid.
+
+\secmark{Theorem 3 \enspace / \enspace Preserving the whole response}
+A candidate is compatible if and only if every group of observations with the same command and message pair has a minimum enclosing ball of radius at most $\delta$.
+
+\lead{Proof.} One common table entry $T$ must meet $\nrm{T-Y_{ij}}\leq\delta$ for every vector in its group. This holds exactly when the smallest enclosing radius meets the bound. Different groups share no unknowns. Lemma 2 constructs the required artifacts and errors. \hfill$\square$
+
+Pairwise distances of at most $2\delta$ are necessary. They can miss a conflict. For three points forming an equilateral triangle of side two, half the diameter is one and the required radius is $2/\sqrt{3}$. Thus $\delta=1.05$ passes the pairwise check and fails the joint check. On the observed panels both checks agree. At most four observations share a cell.
+
+\secmark{Theorem 4 \enspace / \enspace Preserving all interactions}
+Now require every double change of the clean response to match the code table. Define the linear space
+\[
+ \mathcal S=\{S_{ij}=T_{a(i),b(j)}+\alpha_i+\beta_j\}
+\]
+with vector entries and independent parameters at each knot. Let $\mx{X}$ denote the largest Euclidean norm over rows and knots. The necessary and sufficient condition is
+\[
+ d(Y,\mathcal S)=\min_{S\in\mathcal S}\mx{Y-S}\ \leq\ \delta .
+\]
+
+\lead{Proof.} A residual $R=F-T$ has zero double changes exactly when $R_{ij}=R_{i1}+R_{1j}-R_{11}$, by taking the reference row and column. Hence the offsets capture precisely the degrees of freedom left by the interaction task. Apply Lemma 2 to each row of a minimizing table. The converse follows by cancellation. \hfill$\square$
+
+\lead{Why the distinction matters.} An object-specific offset can vary strongly within one code. The whole response can then reject a writer even if every interaction survives. The offsets are witnesses of compatibility. They are never provided to the reader.
+
+\begin{center}
+\small\bfseries\color{teal}
+Whole response feasible \quad $\Longrightarrow$ \quad Interaction feasible
+\quad $\Longrightarrow$ \quad $W_m\leq4\delta$
+\end{center}
+
+\lead{A strict gap on six observations.} Merge two row objects and keep three column codes distinct. Let the three measured row differences form the equilateral triangle above. Then $W_m=2$. Interaction recovery needs one common row difference within $2\delta$ of all three points. With $\delta=0.525$ the rectangle bound passes but the radius required for the row differences exceeds $1.05$.
+
+\figtext{Each inclusion can be strict. The stronger task needs a scientific justification. Neither test assumes the particular ridge reader will recover an admissible table or extrapolate to new objects.}
+
+\newpage
+\titleline{6 \quad A check that can also prove ambiguity}{All 768 candidate verdicts verified on stored measurements}
+
+\lead{Upper bound.} A table in $\mathcal S$ with maximum residual below $\delta$ proves feasibility. Project any trial table onto $\mathcal S$ to obtain a witness. Write $J=\mathbf1\mathbf1^\top/8$ and let $A,B$ average within each message group on the two axes. With $H=I-J$, the orthogonal projection onto $\mathcal S^\perp$ on the complete grid is
+\[
+ QX=HXH-(A-J)X(B-J).
+\]
+Double centering removes the row and column effects. The second term projects onto centered code interactions, since averaging within groups preserves constants. Thus $X-QX$ lies in $\mathcal S$.
+
+\lead{Lower bound.} For any nonzero $Z$ in $\mathcal S^\perp$ and observation index $e$ ranging over pairs and knots, Cauchy--Schwarz gives
+\[
+ d(Y,\mathcal S)\ \geq\ \frac{|\langle Z,Y\rangle|}{\sum_e\nrm{Z_e}} .
+\]
+Indeed $\langle Z,Y\rangle=\langle Z,Y-S\rangle$ for every $S\in\mathcal S$. A value above $\delta$ excludes the candidate. A single collided rectangle gives the special bound $W_m/4$. Optimizing over all such annihilating vectors gives equality by norm duality. Indeed a supporting hyperplane at the closest point of the residual ball separates its interior from $Y-\mathcal S$ whenever the distance is positive.
+
+\secmark{Two numerical searches, one decision criterion}
+Alternating projections between the model and product balls gave 765 decisions under a 4,096-update cap. The smallest accepted floating-point margin was $1.53\times10^{-8}$. Three cases remained unresolved. A separate reflected-projection search supplied candidate witnesses for all cases. We checked them with integer arithmetic.
+
+The measured binary64 numbers are dyadic. For nominal decimal $\epsilon$ and $c=\pm1/2$, choose a denominator $D$ such that $U=DY$ and $t=D\delta$ are integral. Group sizes are one or two, so $64Q$ is integral. We check its symmetry, projection identity, rank and null space. Round trial points on a dyadic grid before exact projection. Compare squared residuals against $t^2$. For rejection use integer $Z$ and check $|\langle Z,U\rangle|>t\sum_e\lceil\nrm{Z_e}\rceil$.
+
+\lead{Result.} Of 48 changed panels times 16 choices, 101 pass and 667 fail. One previously unresolved choice passes and two fail. No prior verdict changes. These are exact checks for the recorded numbers and nominal thresholds.
+
+\begin{center}
+\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Panel group & $c$ & $\epsilon$ & Candidates, weak $\to$ exact & Unique, interaction / full \\
+\midrule
+Initial & $+.5$ & .02 & $12\to12$ & 12 / 12 \\
+Initial & $+.5$ & .16 & $41\to39$ & 1 / 12 \\
+Fresh   & $+.5$ & .16 & $42\to38$ & 0 / 12 \\
+Fresh   & $-.5$ & .16 & $12\to12$ & 12 / 12 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\figtext{Counts per group of twelve. Weak uses $W_m\leq4\delta$. The final column counts unique correct declarations for each task. The planted choice always survives. \asset{interaction.json}{Capped results} \quad \asset{certificates.py}{Integer checks} \quad \asset{certificates.json}{Verdicts}}
+
+\newpage
+\titleline{7 \quad Better forecasts with identical messages}{The benefit comes from the measurements and the fitted reader}
+
+The follow-up uses six new random draws, both laws and error norm $0.16$. For each paired comparison, change only the multiplier of the artifact in the second view. Retain the same underlying clean responses, local channels and noise draws. Fit the same ridge procedure to the corrected measurements and score all panels. No new neural model is trained.
+
+\medskip
+\includegraphics[width=\linewidth]{selection_law/measurement.pdf}
+\figtext{Figure 2. Mean maximum interaction errors for the full-coverage linear selector. Counts refer to uniqueness under Theorem 4, computed retrospectively. Each pair of bars uses the same twelve panels. All cases enter the prediction errors, including those with ambiguous codes.}
+
+\secmark{Three different meanings of success}
+\lead{Identification.} With $c=+0.5$, every fresh panel admits two or four pairs of writers under Theorem 4. Each alternative has some clean table and artifact satisfying the measurements. The whole-response test and its pairwise shortcut each isolate the intended choice in all twelve. The linear selector exploits a product structure that this consistency test leaves open.
+
+\lead{Selection.} The linear rule selects the planted writer on both roles in all twelve cases at both settings, even when the interaction criterion admits several. The archived bytes agree in 12/12 paired comparisons. They also agree with the planted choice revealed only after sealing.
+
+\lead{Prediction.} At $c=-0.5$ the interaction choice becomes unique in all twelve. Error falls by 63.9\% and 64.4\% across the two layouts. Neither setting loses half the signed amplitude on any scored rare contrast. The improved reader uses a less noisy estimate of the response. The assumption of sign reversal remains untested on physical sensors.
+
+\secmark{What would test the encoder itself?}
+Replace coordinate omission with a code that must combine observations. For example, two common properties and the disagreement of the other two give eight useful states. Deleting any one input fails on the full product. A simple Boolean feature succeeds, so it must be a control. Establish distinguishability from calibration data first. Require a learned writer to improve unseen interactions at fixed storage, evidence and reader capacity.
+
+\medskip
+\figtext{Context. \arx{2301.08243}{Assran et al.} introduce I-JEPA. \href{https://dspace.mit.edu/entities/publication/14292628-e392-4318-bb47-fd633a426476}{Doshi et al.} study distributed functional compression. \arx{0811.3617}{Misra et al.} analyze quantization for computation. \arx{2306.00542}{Von K\"ugelgen et al.} study identification from interventions under different assumptions. Our tests concern a restricted finite family. No priority claim is made.}
+
+\figtext{\asset{README.md}{Reproduce the study} \quad \asset{COMPATIBILITY.md}{Fresh protocol} \quad \asset{audit.json}{Scored comparisons} \quad \asset{INTERACTION.md}{Retrospective test} \quad \asset{CERTIFICATES.md}{Arithmetic check}}
+\end{document}

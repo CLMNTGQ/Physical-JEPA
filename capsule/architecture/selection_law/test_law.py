@@ -302,3 +302,102 @@ class CompatibilityTests(TestCase):
             self.assertEqual(summary["unique_wrong"], [0, 0, 0])
         self.assertEqual(audit["same_packets"], 12)
         self.assertTrue(all(audit["no_increase"].values()))
+
+
+class InteractionTests(TestCase):
+    def test_exact_residual_space(self):
+        from certificates import projector
+        from interaction import residual_projector
+        for a, b in CHOICES:
+            left, right = seal(CAL, a), seal(CAL, b)
+            h = projector(left, right)
+            np.testing.assert_array_equal(h, 64*residual_projector(left, right))
+            # The complementary space also equals the span of all double
+            # changes for which at least one pair of codes collides.
+            rows = np.kron(DIFF, DIFF)
+            lost = ((DIFF@left == 0)[:, None] | (DIFF@right == 0)[None, :]).ravel()
+            np.testing.assert_array_equal(rows[lost]@h, 64*rows[lost])
+            self.assertEqual(np.linalg.matrix_rank(rows[lost]), np.trace(h)//64)
+
+    def test_one_rectangle(self):
+        from interaction import bounds, residual_projector
+        # Both left objects encode identically. Best uniform repair costs 1/4.
+        h = residual_projector([0, 0], [0, 1])
+        y = np.array([[[0.], [0.], [0.], [1.]]])
+        for r, verdict in [(.24, "infeasible"), (.26, "feasible"), (.25, "unresolved")]:
+            result = bounds(y, h, r, 2)
+            self.assertEqual(result["status"], verdict)
+            self.assertAlmostEqual(result["lower"], .25)
+            self.assertAlmostEqual(result["upper"], .25)
+
+    def test_offset_invariance(self):
+        from interaction import bounds, residual_projector
+        rng = np.random.default_rng(8149)
+        h = residual_projector(seal(CAL, 1), seal(CAL, 2))
+        y = rng.normal(size=(3, 64, 8))
+        offsets = rng.normal(size=(8, 8))[PAIR[:, 0]]+rng.normal(size=(8, 8))[PAIR[:, 1]]
+        a, b = [bounds(z, h, .1) for z in (y, y+offsets)]
+        for field in ("lower", "upper"):
+            self.assertAlmostEqual(a[field], b[field])
+        self.assertEqual(a["status"], b["status"])
+
+    def test_rational_noise_budget(self):
+        from certificates import integer_views
+        from fractions import Fraction
+        v = np.random.default_rng(77).normal(size=(2, 1, 5, 2))
+        for c, eps in product((.5, -.5), BOUNDS):
+            d, u, t = integer_views(v, c, eps)
+            self.assertEqual(Fraction(t, d), Fraction(str(eps))*(1+abs(Fraction(c)))/(1-Fraction(c)))
+            for a, b, value in zip(v[0].ravel(), v[1].ravel(), u.ravel()):
+                expected = (Fraction(b)-Fraction(c)*Fraction(a))/(1-Fraction(c))
+                self.assertEqual(Fraction(value, d), expected)
+                self.assertIs(type(value), int)
+
+    def test_strict_integer_boundary(self):
+        from certificates import projector, primal, dual
+        # A single checkerboard component with no main effects, all codes equal.
+        z = np.zeros(8, np.uint8)
+        h = projector(z, z)
+        v = np.array([1., -1.]*4)
+        w = np.outer(v, v).reshape(1, 64, 1)
+        d = 2**64
+        u = w.astype(int).astype(object)*d
+        self.assertIsNone(primal(h, w, d, u, d))
+        self.assertIsNone(dual(h, w[0], u[0], d))
+        self.assertIsNotNone(primal(h, w, d, u, d+1))
+        self.assertIsNotNone(dual(h, w[0], u[0], d-1))
+
+    def test_three_capped_cases(self):
+        from certificates import solve
+        from compatibility import panel
+        key = "fresh_0.16_0.5"
+        first, second = [saved(f+".json")["panels"][key]
+                         for f in ("interaction", "certificates")]
+        capped = [j for j in first if first[j]["unresolved"]]
+        self.assertEqual(len(capped), 3)
+        for j in capped:
+            seed, c, law = j.split("_")
+            p = panel((int(seed), float(c), int(law)))
+            replay = solve(bits(p["histories"]), p["views"], float(c), .16)
+            self.assertEqual(replay, second[j]["entries"])
+            self.assertTrue(all(r["status"] != "unresolved" for r in replay))
+
+    def test_all_integer_decisions(self):
+        first, second = [saved(f+".json") for f in ("interaction", "certificates")]
+        for link in ("previous", "fresh"):
+            self.assertEqual(first[link], saved("audit.json")[link])
+            self.assertEqual(first[link], second[link])
+        total, good = 0, 0
+        for group, panels in second["panels"].items():
+            for j, r in panels.items():
+                a = first["panels"][group][j]
+                self.assertTrue(set(a["strong"]) <= set(r["feasible"]) <= set(a["weak"]))
+                self.assertIn(r["planted"], r["feasible"])
+                for i, d in enumerate(r["entries"]):
+                    total += 1
+                    self.assertIn(d["status"], ("feasible", "infeasible"))
+                    good += d["status"] == "feasible"
+                    key = "squared_margin" if d["status"] == "feasible" else "separation_margin"
+                    self.assertGreater(int(d[key]), 0)
+                    self.assertIn(a["entries"][i]["status"], (d["status"], "unresolved"))
+        self.assertEqual((total, good), (768, 101))
