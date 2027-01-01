@@ -6,7 +6,13 @@
 
 The first study found that a shared reference can affect a decision. A proposed scalar loss failed against direct prediction. Wider controls limited the forecast substitution finding. A subsequent study identified a predictor–decoder compatibility issue. Keep that study as an auxiliary diagnostic. It did not establish the central capability. The scientific question stays fixed, and the current change is to the memory and the evaluation.
 
-## Current decision · 31 December 2026
+## Current decision · 1 January 2027
+
+**Test which observations distinguish a persistent artifact from a physical interaction.** The [three-bit studies](../capsule/architecture/reliability/README.md) show that the way a new input is assigned to an existing code can determine whether a rare effect survives. Penalizing disagreement in the teacher fails. Repeated measurements with a shared disturbance can point the writer toward the wrong property. Storing both candidate properties is a strong control.
+
+Before refitting, construct observationally identical training cases that require incompatible answers. Then change one permitted reference measurement and quantify which cases become distinguishable. Require a direct comparison against averaging, protection of both properties and an analytic selector under equal input and storage budgets. Keep new sensor training and physical collection on hold. [Evidence](JOURNAL.md) · [Next test](../nextstep.md)
+
+## Earlier decision · 31 December 2026
 
 **Identify which information a capsule can safely discard.** Exact preservation of the observed support changes improves a five-bit neural forecast relative to the same uncorrected model. The [primary test](../capsule/architecture/teacher/README.md) fails against a cheaper control. The best possible reader of these particular messages cannot close the gap. A separate three-bit study shows a structural limit. For a writer that clusters fitted responses to common partners, an exact geometry constraint makes the teacher and direct encoders identical.
 

@@ -2,6 +2,16 @@
 
 These development experiments explain specific forecasts, limits and negative results. The linked designs and evidence retain their original scope. See [the research direction](direction-a.md) for the current scientific position.
 
+## Which interactions survive on a new object? · 1 January 2027
+
+[Note, pp. 44–48](../capsule/architecture/Capsule-JEPA.pdf#page=44) · [Code and replay](../capsule/architecture/reliability/README.md) · [First protocol](../capsule/architecture/reliability/PROTOCOL.md) · [Follow-up design](../capsule/architecture/reliability/PARTITION.md)
+
+**A failed metric.** Across six constructed laws, a teacher penalizing disagreement between repeated observations fails all four comparisons on new objects. The [interval audit](../capsule/architecture/reliability/scores.json) checks a continuous interpolation from local Euclidean distance to the learned metric. Neither endpoint nor any of the 268 open cells meets all criteria in a single setting. This rules out a simple change of that weight under the specified comparison. Isolated interior ties are excluded.
+
+**A routing result.** Six fresh laws have two rotated binary factors, one producing a rare interaction and one producing a measurement artifact. Requiring codes to preserve the factor with the largest cross score retains at least half the signed amplitude on every tested rare contrast on new objects with independent noise. Local grouping falls below half on 52.8% in each layout. The [direct rule](../capsule/architecture/reliability/gate_scores.json) improves the mean maximum vector error in only one layout and picks the wrong factor twice. With shared artifacts it picks the wrong factor in 12/12 panels. The regularized teacher fails both primary comparisons. Both layouts reuse the same six worlds.
+
+**Attribution and limits.** Keeping both binary factors protects the rare effect in both noise regimes at a cost on overall prediction. Identical training centroids and codes allow a [direct comparison](../capsule/architecture/reliability/robustness.json) on new objects. The direct cross rule changes 30/576 assignments across 24 panels. The singular-value bound concerns the recovery of two affine labels on these finite designs. It cannot tell which is physical. Two complete replays reproduced the two studies' forecast digests and scores byte for byte, one replay per study. Keep the physical and learned-advantage claims closed. [Plan](../nextstep.md)
+
 ## Does a better teacher change the capsule? · 31 December 2026
 
 [Proofs, pp. 38–43](../capsule/architecture/Capsule-JEPA.pdf) · [Code and replay](../capsule/architecture/teacher/README.md) · [First protocol](../capsule/architecture/teacher/PROTOCOL.md) · [Follow-up design](../capsule/architecture/teacher/ALLOCATION.md)

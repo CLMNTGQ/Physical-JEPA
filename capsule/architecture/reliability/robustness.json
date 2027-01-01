@@ -1,0 +1,135 @@
+{
+  "manifest": "bd39edc682c125df1da991bbcdde19daa34b1dcd69f122306cb7b80859fa6355",
+  "comparisons": {
+    "metric": {
+      "identical_centers": 8,
+      "identical_known": 8,
+      "identical_fresh": 0,
+      "changed_known_codes": 156,
+      "changed_fresh_codes": 254
+    },
+    "mean": {
+      "identical_centers": 24,
+      "identical_known": 24,
+      "identical_fresh": 4,
+      "changed_known_codes": 0,
+      "changed_fresh_codes": 32
+    },
+    "cross": {
+      "identical_centers": 24,
+      "identical_known": 24,
+      "identical_fresh": 4,
+      "changed_known_codes": 0,
+      "changed_fresh_codes": 30
+    },
+    "stable": {
+      "identical_centers": 24,
+      "identical_known": 24,
+      "identical_fresh": 4,
+      "changed_known_codes": 0,
+      "changed_fresh_codes": 26
+    },
+    "both": {
+      "identical_centers": 24,
+      "identical_known": 24,
+      "identical_fresh": 0,
+      "changed_known_codes": 0,
+      "changed_fresh_codes": 60
+    },
+    "fixed_bit": {
+      "identical_centers": 0,
+      "identical_known": 0,
+      "identical_fresh": 0,
+      "changed_known_codes": 392,
+      "changed_fresh_codes": 424
+    }
+  },
+  "rows": {
+    "35101_body": {
+      "cuts": 2047,
+      "gap": 0.394641394007426,
+      "smallest": 1.2695480829142534,
+      "max_centered_norm": 1.3987902820481029,
+      "radius": 0.19510167716702675
+    },
+    "35101_support": {
+      "cuts": 2047,
+      "gap": 0.43585687560728537,
+      "smallest": 1.1946475874966351,
+      "max_centered_norm": 1.4448467674248184,
+      "radius": 0.185614838513069
+    },
+    "35102_body": {
+      "cuts": 2047,
+      "gap": 0.37020330208397145,
+      "smallest": 0.94316450958156,
+      "max_centered_norm": 1.7077537432875274,
+      "radius": 0.14703709139075422
+    },
+    "35102_support": {
+      "cuts": 2047,
+      "gap": 0.3913912373605632,
+      "smallest": 1.1180769293205879,
+      "max_centered_norm": 1.5077050909159422,
+      "radius": 0.17483538146744843
+    },
+    "35103_body": {
+      "cuts": 2047,
+      "gap": 0.4951742396329407,
+      "smallest": 1.253743903549601,
+      "max_centered_norm": 1.471815880371652,
+      "radius": 0.18952736401300818
+    },
+    "35103_support": {
+      "cuts": 2047,
+      "gap": 0.4432829469844546,
+      "smallest": 1.1235279956476292,
+      "max_centered_norm": 1.4674398855101665,
+      "radius": 0.1775451812921606
+    },
+    "35104_body": {
+      "cuts": 2047,
+      "gap": 0.15347141189227304,
+      "smallest": 0.572642739867455,
+      "max_centered_norm": 1.582219145290133,
+      "radius": 0.07673570594613652
+    },
+    "35104_support": {
+      "cuts": 2047,
+      "gap": 0.2219386531728179,
+      "smallest": 0.7202252168176437,
+      "max_centered_norm": 1.397315476975906,
+      "radius": 0.11096932658640896
+    },
+    "35105_body": {
+      "cuts": 2047,
+      "gap": 0.22969644797098446,
+      "smallest": 0.9204519519217255,
+      "max_centered_norm": 1.5197067054782023,
+      "radius": 0.11484822398549221
+    },
+    "35105_support": {
+      "cuts": 2047,
+      "gap": 0.48706179193999666,
+      "smallest": 1.1947208496570112,
+      "max_centered_norm": 1.4093550447334577,
+      "radius": 0.1876344298376143
+    },
+    "35106_body": {
+      "cuts": 2047,
+      "gap": 0.41640674414737255,
+      "smallest": 1.1820523282405548,
+      "max_centered_norm": 1.6176974772734238,
+      "radius": 0.1752173963463856
+    },
+    "35106_support": {
+      "cuts": 2047,
+      "gap": 0.2998410946138546,
+      "smallest": 0.8986019753253883,
+      "max_centered_norm": 1.5834452651224966,
+      "radius": 0.14789714730437195
+    }
+  },
+  "minimum": 0.07673570594613652,
+  "median": 0.17502638890691702
+}

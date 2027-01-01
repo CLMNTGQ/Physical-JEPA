@@ -1,0 +1,129 @@
+\titleline{What comes out of a capsule?}{Two objects today, a partner and a command tomorrow}
+
+Imagine trying to predict how a load will move on a new surface. You have seen the load on a reference surface and tested the new surface with a reference load. You have never seen this particular combination.
+
+\includegraphics[width=\linewidth]{reliability/messages.pdf}
+\figtext{Figure 19. Each object receives a short code before the other object and the command are known. Shared weights and dictionaries are stored separately.}
+
+\secmark{The role of the JEPA}
+During training a target encoder sees the observed future. It turns the future into a short vector. A predictor receives the two object codes and a command and tries to predict that vector. A slowly updated copy of the encoder supplies the targets. At inference only the two codes, the command and the shared model are needed.
+
+Think of two loads that move alike on rigid ground but respond differently to foam. If the writer gives them the same code, any common reader must predict the same response for both. The challenge is to decide which differences to keep before the next surface is known.
+
+\secmark{A controlled test with noisy references}
+Here the neural model teaches a distance used to write the codes. We then replace the neural opening with the same ridge predictor for every method, so the comparison concerns what the codes preserve. Three bits index eight centroids for twelve objects in each role. The writer has a difficult choice even before a new object arrives.
+
+Use two noisy measurements at each of 112 observed pairs and three commands. The primary method adds a penalty for disagreement between observed support changes in the two online embeddings and a spread penalty. Cross the resulting teacher signatures as on page 43. Compare with simple distances, the same network without this loss, direct predictors and a fixed teacher. All readers train on the noisy mean.
+
+\lead{What counts as success.} Freeze the codes and predictions before scoring. Replace both populations, hold out two four-by-four blocks and use two new commands. Check the maximum vector interaction error, each block, signed support accuracy and a rare effect present on one pair in sixteen. This is a finite test on artificial vectors. The load and ground example motivates the question. No robot data enter these tests.
+
+\newpage
+\titleline{Can changing the metric rescue the writer?}{An exhaustive path between local and learned distances}
+
+For each of six worlds measure the largest interaction error on new objects and average these maxima. Use two layouts and a rotated view of each. The four settings reuse the same worlds. There are sixteen three-bit methods. The best competing method can differ by setting.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Separate bodies} & \multicolumn{2}{c}{Shared bodies}\\
+Metric source & Native & Rotated & Native & Rotated\\
+\midrule
+Local Euclidean & 4.694 & 4.694 & 4.178 & 4.178\\
+Ordinary paired EMA & 4.963 & 5.356 & 4.489 & 4.584\\
+EMA with disagreement loss & 4.685 & 5.021 & 5.100 & 4.001\\
+Best competitor & 4.548 & 4.666 & 3.754 & 3.754\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\lead{Failure.} The learned candidate fails all four comparisons. A rotation changes 321 of 1,152 packet indices for this method across all panels. Direct crossed signatures change none. These counts use labels ordered by the first group member.
+
+\secmark{Proposition 28 \quad A finite search over a continuous family}
+Put $G(t)=(1-t)I+tG$ for $0\le t\le1$, using the corresponding learned $G$ in each role. With squared distances, fixed group count and a reader that uses centroids independently of $t$, each forecast is piecewise constant.
+
+\lead{Proof.} For a fixed partition the centers are arithmetic means. Its cost is affine in $t$. The minimum over all partitions is a lower envelope of finitely many lines. Within one of its intervals the squared distance of a new point to each center is affine again. Overlay the assignment intervals across both roles and points. All codes and decoded values are fixed on each open interval. To certify a proposed winning line, check every competitor at both ends. Affinity gives the inequality everywhere between. \hfill$\square$
+
+\includegraphics[width=\linewidth]{reliability/path.pdf}
+\figtext{Figure 20. Both endpoints agree with their adjacent cells. Vertical lines mark jumps. We exclude isolated interior ties. Choosing a weight after opening the answers is privileged.}
+
+The best common interval $(0.23361,0.23831)$ gives 4.245 against 4.436 locally and 4.702 at the learned endpoint. No interval passes all criteria in even one setting. Choosing a different interval with knowledge of each case gives 3.824. This leaves open a method for choosing a metric from evidence available before deployment.
+
+\newpage
+\titleline{What if one distinction must survive?}{A constraint on the writer and a check on the reader}
+
+Consider a channel $Y_q(x,u)=\gamma(q)r(x)s(u)$ with binary attributes $r,s$ taking both values. Suppose $\gamma(q)>0$. For a change of both attributes the true interaction magnitude is $\gamma(q)$. A local code is pure for an attribute if every object assigned that code has the same attribute value.
+
+\secmark{Proposition 29 \quad Protection at fixed packet width}
+A common reader can exactly recover all double changes on the full product if and only if both roles have pure codes for their respective attributes. For a family of such channels the minimum number of codes in each role equals the number of distinct joint patterns of its required attributes.
+
+\lead{Proof.} If opposite values share a message, choose two partners with opposite values. The predicted double change must vanish for any deterministic reader while the true magnitude is positive. Apply this argument to each required attribute. Conversely, purity makes every attribute a function of its own code. Their products give a reader attaining equality. Encoding just the joint pattern achieves the count. \hfill$\square$
+
+\secmark{How to retain the remaining detail}
+For each observed class $h$, let $D_h(k)$ be its optimal within-class sum of squared distances with $k$ centers and let $n_h$ count its objects. For $M$ occupied codes between the number of classes and the number of objects, the optimum under purity is
+\begin{equation}
+ \boxed{\quad \min_{\sum_h k_h=M,\ 1\le k_h\le n_h}\;\sum_h D_h(k_h).\quad}
+\end{equation}
+Every feasible partition splits by class and optimal class partitions combine freely. A new point is assigned to its nearest center in its predicted class. It sends only the resulting index. Reserving one literal bit for a three-versus-nine split leaves at most seven occupied codes in an eight-code alphabet. Flexible allocation can use all eight.
+
+\secmark{A separate guarantee for the actual reader}
+For each ordered high-to-low pair of body codes and high-to-low pair of support codes, form the reader's double change $d(q)$. Suppose $d$ and $\gamma$ are linearly interpolated on the same command knots. On a segment, $d(q)/\gamma(q)$ is a convex combination of the two endpoint ratios, with weights proportional to the positive endpoint amplitudes times their interpolation weights. Its exact extrema occur at the knots.
+
+Thus a minimum ratio above one half certifies retention of half the signed amplitude everywhere on these segments, conditional on correct routing. This tests a particular reader against a known channel. It cannot determine which attribute matters from noisy measurements.
+
+\newpage
+\titleline{Can the writer reject a repeatable decoy?}{A fresh test with two hidden binary attributes per object}
+
+Six new worlds expose two continuous and two binary attributes through a rotation. One pair of binary attributes controls a clean interaction of amplitude $2(1+q/4)$. Another pair contributes an artifact of magnitude 2.8 with a random sign at each command and repetition. Rotate the measured output as well. Neither the identity of the desired attributes nor the output axis enters selection.
+
+Find the two affine binary splits in each local input set. For each of the four possible pairs fit the interaction vectors $z_j(q)$ from measurement $j$ at three commands using a tensor-product ridge model. Compare a mean score $\sum_q\|(z_1+z_2)/2\|^2$ with a cross score $\sum_q z_1^\top z_2$. The learned and frozen alternatives use encoded measurements in the same comparison. Protect the highest-scoring pair.
+
+\lead{Isolated calculation.} With exact coefficients and no leakage from other terms the desired score is 12.5. If the two signs agree at $m$ knots, the artifact scores $7.84m$ under the mean and $7.84(2m-3)$ under crossing. Independent signs fool these rules with probabilities $1/2$ and $1/8$ respectively. Shared signs fool both. This argument assumes a specific noise law.
+
+\secmark{Observed trade-off on new objects}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Separate bodies}&\multicolumn{2}{c}{Shared bodies}\\
+Independent noise & Worst & Lost & Worst & Lost\\
+\midrule
+Local grouping & 3.731 & 52.8\% & 3.932 & 52.8\%\\
+Protect by mean & 4.196 & 8.3\% & 4.020 & 11.1\%\\
+Protect by direct cross score & 3.955 & 0\% & 3.774 & 0\%\\
+Protect by regularized EMA & 3.871 & 16.7\% & 3.860 & 16.7\%\\
+Protect both attributes & 4.423 & 0\% & 4.211 & 0\%\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\figtext{Worst is the mean maximum vector interaction error. Lost counts rare contrasts retaining less than half their true signed amplitude. Each layout reuses six worlds.}
+
+\lead{Selection and routing.} Direct crossing, frozen encoding and ordinary paired EMA each identify the desired pair in 10 of 12 panels. Regularized EMA identifies it in eight and fails both primary comparisons. The direct cross rule happens to retain every tested rare contrast despite two selection errors. With shared noise it chooses the decoy in all 12 panels and loses 52.8\% and 55.6\%. Protecting both retains every rare contrast even there.
+
+\lead{Where the benefit occurs.} Direct protection and local grouping have identical centroids and known codes in all 24 panels. Only 30 of 576 new assignments differ. With correct protection the smallest ratio in the knot audit across the tested readers is 0.645. Recovery depends on the planted binary structure. General JEPA superiority remains open.
+
+\newpage
+\titleline{How fragile is the binary assumption?}{Perturbing the local attributes before writing}
+
+The previous test used exact affine cuts. Here is a separate extension for perturbed inputs. Let $X$ contain local attribute rows, $U$ its centered version, and $z$ a centered nonconstant binary labeling normalized to unit length. Identify a labeling and its complement.
+
+\secmark{Proposition 30 \quad Distance to a possible cut}
+The infimum spectral norm of an input perturbation making the labeling affine is
+\begin{equation}
+ \boxed{\qquad d_z(X)=\sigma_{\min}\big((I-zz^\top)U\big).\qquad}
+\end{equation}
+
+\lead{Proof.} Compatibility means that some unit direction $v$ maps through the perturbed centered design to a nonzero multiple of $z$. Projecting away $z$ shows any perturbation must have norm at least $\|(I-zz^\top)Uv\|$. At a minimizing direction subtract $(I-zz^\top)Uv v^\top$ from $X$. This perturbation is centered and attains that cost. If the remaining multiple is zero, add $\delta zv^\top$ and let $\delta$ decrease to zero. \hfill$\square$
+
+Each distance changes by at most the perturbation norm by the triangle inequality and minimization over unit directions. Suppose exactly two labels have distance zero and the third distance is $d_3$. A calibration perturbation $E$ with $\|E\|_2<d_3/2$ preserves the two labels of smallest distance. This does not distinguish the signal from the decoy.
+
+\secmark{From a calibration label to a new input}
+Assume the clean label function has unit slope norm. Write $\tilde X=X+E$, $\tilde x=x+e$ and let $\tilde U$ be the centered observed matrix of full column rank. Fit the recovered labels by least squares with intercept. For column vectors $x$, the prediction weights on the calibration labels are
+\[
+ w=\mathbf1/n+(\tilde U^\dagger)^\top(\tilde x-\bar{\tilde x}_{\rm train}) .
+\]
+They sum to one and $\tilde X^\top w=\tilde x$. Thus the prediction error is at most $\|e\|+\|E\|_2\|w\|$. If both input errors are at most $\epsilon<\sigma=\sigma_{\min}(U)$, and $R$ bounds the clean distances to the training mean, it suffices to require
+\[
+ \epsilon\left(1+\sqrt{1/n+
+    \left(\frac{R+\epsilon(1+1/\sqrt n)}{\sigma-\epsilon}\right)^2}\right)<1/2 .
+\]
+Indeed the smallest singular value falls by at most $\epsilon$, and the training mean moves by at most $\epsilon/\sqrt n$. Thresholding at one half then preserves the label.
+
+\lead{Finite audit.} Over 2,047 cuts per dictionary and twelve dictionaries, the smaller sufficient radius from both tests has minimum 0.0767 and median 0.1750 in input units. These bounds cover the specified new points. They do not ensure correct target selection, unchanged centroids or a stable reader. The extension has yet to face a new outcome test.

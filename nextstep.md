@@ -1,10 +1,10 @@
 # MicroDuck · Two studies and one shared MuJoCo simulator
 
-**31 December 2026 · Controlled development · No robot transfer or confirmation**
+**1 January 2027 · Controlled development · No robot transfer or confirmation**
 
 [Démiurge](https://github.com/CLMNTGQ/Demiurge) supplies simulation and engineering checks. [Physical-JEPA](https://github.com/CLMNTGQ/Physical-JEPA) owns the prediction study and [Probe-or-Step](https://github.com/CLMNTGQ/probe-or-step) owns the decision study. The software is independently runnable. The studies exchange versioned evidence, with separate access rules for model inputs, decisions and evaluation.
 
-## Active directive · 31 December 2026
+## Active directive · 1 January 2027
 
 **Prioritize the [Capsule-JEPA architecture](capsule/architecture/README.md) and its mathematics.** The current work covers finite memory, the interaction operator and what can be learned from the available pairs. Keep the earlier prediction and exploration claims closed. No new physical campaign, sensor training, confirmation draw, learned policy, robot transfer or change to the original manuscript. The [architecture note](capsule/architecture/Capsule-JEPA.pdf) is a separate research draft. The review dates below are proposals.
 
@@ -57,20 +57,15 @@ The [finite-memory pilot](capsule/README.md) reuses the fitted models and expose
 
 **Teacher geometry and compression.** [Pages 38–42](capsule/architecture/Capsule-JEPA.pdf) and [two finite studies](capsule/architecture/teacher/README.md) separate target quality, reading and writing. At five bits the primary candidate improves on unprojected EMA but loses to local grouping. A reader given the answers cannot close the gap using the same bytes. With three bits and common reference partners, a teacher preserving all observed change geometry gives exactly the same metric and messages as direct measurements. The uncorrected learned metric loses the four follow-up comparisons. Retire exact preservation as a source of a distinct learned metric for this writer.
 
-**Next Capsule-JEPA test.** Can a writer distinguish an unreliable reference response from a rare but reproducible interaction before it commits to three bits? A teacher might change the grouping by suppressing unreliable directions. Simple averaging, the noise covariance and the exposed local attributes could explain any benefit.
+**Repeated measurements and protected interactions.** [Pages 44–48](capsule/architecture/Capsule-JEPA.pdf#page=44) and the [complete replay](capsule/architecture/reliability/README.md) report both tests. The regularized JEPA teacher fails both protocols. A direct selection rule protects a rare interaction on new objects with independent noise even when fitted centroids do not move. With shared artifacts it selects the wrong property in all twelve panels. This is a failure of that selector. Other evidence, including variation across commands, remains available in the tested generator.
 
-1. **Direct control derived and checked.** For fixed local inputs and a fixed scale, obtain two independently corrupted signature matrices $S_j=F+E_j$ with conditionally centered errors. Let $A_j$ be the corresponding least-squares slopes with an intercept and $A$ the clean slope. Then
+**Next Capsule-JEPA test.** When does the writer have enough evidence to protect the right interaction? A persistent artifact can look like a reliable physical effect. A second observation helps only if it resolves the ambiguity.
 
-   $$
-   \widehat G_\times=\tfrac12(A_1A_2^\top+A_2A_1^\top),\qquad
-   \mathbb E[\widehat G_\times\mid F,X]=AA^\top .
-   $$
+1. **Bound the ambiguity before training.** Construct two finite laws with identical distributions of allowed training measurements, including all commands, and different clean interaction vectors $D_1,D_2$ on the same held pair of pairs. Any deterministic common forecast then has error at least $\|D_1-D_2\|/2$ in one law by the triangle inequality. Verify with a two-factor example and an unlimited reader. Separate this information limit from a collision due to the bit budget.
+2. **Test a change in evidence.** At the same number of observations replace one repeat with a second reference condition that changes the nuisance while leaving the underlying interaction unchanged. Derive which changes can separate the two laws under bounded errors. Include an unchanged-condition control. Use only reference pairs. Require each local message to remain independent of partner, later command and downstream question. Check the [cut recovery bound](capsule/architecture/reliability/robust.py) on noisy inputs, including cases with no exact binary factor.
+3. **Decide on prediction.** Lock fresh seeds, budgets, layouts, effects and a stopping rule before scoring. Compare the direct estimator, the cheapest analytic selector exploiting the reference change, protection of both features, a frozen encoder and a learned EMA target with the same evidence, three bits and frozen reader. Preserve the mean maximum vector error criterion in both layouts, both context scores, signed support RMSE and amplitude of the rare contrasts. If only the changed reference helps, credit the observation design. Stop the JEPA claim if a simpler method matches it.
 
-   Linearity of the slope and conditional independence cancel the noise terms. For $\bar A=(A_1+A_2)/2$, the difference $\bar A\bar A^\top-\widehat G_\times=(A_1-A_2)(A_1-A_2)^\top/4$ measures the correction. The cross estimate can be indefinite. The [one-bit example on page 43](capsule/architecture/Capsule-JEPA.pdf) and [exhaustive check](capsule/architecture/teacher/repeats.json) show the bias of clipping and the loss of the guarantee under shared noise. Coordinate-wise weighting ties the clipped cross estimate and beats every scalar blend in this example. In the next study, report the negative spectrum and compare both estimators with these controls.
-2. **Make the code change observable.** Freeze new worlds, noise mechanisms, rare-effect contrasts, two held layouts, two new commands, unseen objects in both roles, seeds and thresholds before generating predictions. Use the same evidence for every writer. Keep clean answers hidden until scoring. Compare scalar and coordinate-wise averaging, the cross estimate, local Euclidean grouping, a fixed encoder and a learned teacher. Include a joint rotation of the observed attributes to check dependence on the exposed axes. Use the same eight messages per role, centroid count, frozen ridge reader and available storage. Report any additional training or deployment cost. Use [Proposition 26](capsule/architecture/teacher/radius.py) only with positive definite metrics and a unique optimum. Report actual code changes, including cases where a perturbation exceeds the bound yet changes nothing.
-3. **Judge the prediction.** Lock bytes, predictions and decision rules before scoring. Require a strict improvement over the best simple control in mean maximum vector interaction error on new objects in both layouts, with no regression in either context, pooled signed support RMSE or the protected rare effects. Report known objects separately. If a simple estimator matches the teacher, retain the estimator and stop the learned-metric claim. If a rare interaction is lost, reject the proposed filtering rule even when the average improves.
-
-This is a proposed finite development test. The [original rank design](capsule/architecture/reuse/design.json) and [physical baselines](capsule/inertia/THEORY.md) retain their scopes. Keep sensor fitting, physical collection, confirmation and robot training on hold.
+This is a finite development proposal. The [original rank design](capsule/architecture/reuse/design.json) and [physical baselines](capsule/inertia/THEORY.md) retain their scopes. Keep sensor fitting, physical collection, confirmation and robot training on hold.
 
 ### Pending designs
 
