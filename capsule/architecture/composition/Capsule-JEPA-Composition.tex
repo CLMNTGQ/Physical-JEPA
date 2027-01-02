@@ -1,0 +1,228 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=22mm,bottom=22mm,headheight=15pt,headsep=13pt,footskip=27pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\definecolor{navy}{HTML}{152C42}
+\definecolor{teal}{HTML}{006C66}
+\definecolor{rust}{HTML}{A04426}
+\definecolor{muted}{HTML}{4A6073}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Capsule-JEPA / What should a three-bit capsule compute?},pdfauthor={Physical-JEPA}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{navy}PHYSICAL-JEPA \quad \textcolor{teal}{/}\quad CAPSULE-JEPA}
+\fancyhead[R]{\sffamily\small\color{muted}Composition study \enspace / \enspace 2 January 2027}
+\fancyfoot[L]{\sffamily\small\color{muted}Research draft \quad \textcolor{teal}{/}\quad Composition and target geometry}
+\fancyfoot[R]{\sffamily\small\bfseries\color{navy}\thepage\quad/\quad 8}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\setlength{\emergencystretch}{1.7em}
+\newcommand{\lead}[1]{\textbf{\textcolor{navy}{#1}}}
+\newcommand{\secmark}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{teal}#1\par}\vspace{-2pt}}
+\newcommand{\titleline}[2]{{\sffamily\bfseries\color{navy}\fontsize{21}{25}\selectfont #1\par}{\sffamily\large\color{teal}#2\par}\vspace{4pt}}
+\newcommand{\figtext}[1]{{\small\sffamily\color{muted}#1\par}}
+\newcommand{\mat}[1]{\lVert #1\rVert_F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ds}{\mathcal D}
+\newcommand{\arx}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\asset}[2]{\href{https://github.com/CLMNTGQ/Physical-JEPA/blob/main/capsule/architecture/composition/#1}{#2}}
+\newcommand{\nrm}[1]{\left\lVert#1\right\rVert_2}
+\newcommand{\mx}[1]{\left\lVert#1\right\rVert_{2,\infty}}
+\linespread{1.085}
+\begin{document}
+\color{navy}
+\titleline{What should a three-bit capsule compute?}{Composing local readings and controlling the cost of a JEPA target}
+
+A robot inspects a load and a surface separately. Each inspection leaves three bits. Later, a command arrives and the two objects meet. The robot needs to predict how the effect of replacing the surface depends on the load. Which properties should it remember?
+
+\secmark{A concrete example}
+Four binary readings describe each object. Two matter directly. The other two matter only through their disagreement. Dropping any one reading can erase a real interaction. A writer that computes the disagreement can keep everything required in three bits.
+
+\medskip
+\includegraphics[width=\linewidth]{composition/compose.pdf}
+\figtext{Figure 1. Each object sends three bits once. On opening, the reader converts them to signs and can form three pair products and one triple product. All seven features are functions of the stored bits. The two objects first interact inside the predictor.}
+
+\secmark{Three findings}
+\lead{Learning what to combine.} For a finite family of 420 encoders, six profiles per role reveal which inputs can share a message. Two more, chosen from that evidence, suffice to identify the features needed for a bilinear prediction. A design fixed in advance needs ten profiles per role for a uniform guarantee under the stated assumptions.
+
+\lead{A cost created by the target.} A nonlinear teacher can turn object-specific offsets into apparent interactions. In an exact example this changes the minimum from three bits to four. Removing the offsets first restores three-bit sufficiency. It can still leave a nonlinear target too rich for a narrow reader.
+
+\lead{What to expand.} On structured perturbations around 32 archived reference histories, five frozen teachers each require seven local features for exact reading of the corrected target. At six features the median relative error is 0.18\%. At three it is 4.89\%. The stored messages never change.
+
+\medskip
+\figtext{Scope. The prediction study uses generated interactions. The target study uses trained weights on constructed inputs. A simple explicit dictionary solves the clean prediction test. We establish no advantage for a learned teacher or improvement to physical motion prediction. \asset{README.md}{Code and replay}}
+
+\newpage
+\titleline{1 \quad Which inputs can share a message?}{An interaction determines a partition before it determines a feature map}
+
+At a fixed command $q$, let $Y_q(x,u)$ be a vector response. Its interaction is the change in the effect of a support swap when the body also changes,
+\[
+ \Delta Y_q=Y_q(x,u)-Y_q(x,u')-Y_q(x',u)+Y_q(x',u').
+\]
+Row and column offsets cancel. For a complete grid let $C Y=H_xYH_u$ act at every command and response coordinate, where $H=I-\mathbf1\mathbf1^\top/n$ on the relevant axis. The signatures of a body are the rows of $CY$ concatenated over commands and outputs. A support uses columns.
+
+\secmark{Proposition 1 \enspace / \enspace The minimum number of messages}
+For exact double changes with deterministic independent writers and an unrestricted reader, each role needs exactly as many messages as it has distinct signatures.
+
+\lead{Proof.} Equal body messages force every rectangle using that pair of bodies to vanish. Their response difference must therefore be constant across supports at each command, precisely equality of the centered signatures. The column argument is identical. Conversely, store the class of each object. The centered response is constant within each class pair, so the reader can return that vector and reproduce all double changes. \hfill$\square$
+
+\secmark{Three bits that use four readings}
+Let $z(x)=(x_1,x_2,x_3\oplus x_4)$, with $\oplus$ denoting disagreement, and similarly for $w(u)$. Take the three coordinatewise products of $z$ and $w$ as the response. Every distinct pair of feature vectors differs on some coordinate. A partner change from zero to the corresponding unit vector exposes that coordinate. All eight feature values occur, so three bits per object are necessary and sufficient. Flipping any one raw input can change one of these values. Every deletion therefore fails.
+
+\lead{The hypothesis class.} We let each bit be the parity of a nonempty subset of the four readings. Among $\binom{15}{3}=455$ unordered triples, 35 produce four messages and 420 produce eight. A full triple has one nonzero input difference $h$ that never changes its output. Each group consists of $x$ and $x\oplus h$. There are 15 partitions, each with 28 triples.
+
+\lead{Why the reader matters.} The triples $(A,B,C\oplus D)$ and $(A,B,A\oplus C\oplus D)$ group exactly the same profiles. Writing $p=C\oplus D$, the second triple gives $A$ and $r=A\oplus p$. Recovering $p$ over the reals requires the product in $p=A+r-2Ar$. A reader linear in each side's three raw features can therefore distinguish two equally informative messages by its prediction error.
+
+\figtext{\asset{capacity.json}{Enumeration, deletion witnesses and calibration determinants} \quad \asset{capacity.py}{Finite checks}}
+
+\newpage
+\titleline{2 \quad Eight adaptive profiles or ten fixed ones}{A calibration result for a three-feature bilinear family}
+
+For each output component assume
+\[
+ Y_q(x,u)=z(x)^\top K_qw(u)+a_q(x)+b_q(u)
+\]
+where the triples are unknown and the real matrices are otherwise unrestricted. Assume both centered interaction unfoldings have rank three on the calibration grid. This requires excitation by the observed partners and commands. The column space of the body unfolding is then exactly the span of the centered body features. The other role is symmetric.
+
+\secmark{Theorem 2 \enspace / \enspace Two rounds suffice}
+Measure the complete product of six profiles per role, numbered in binary as $0,1,2,4,8,15$. Their 15 pair differences under bitwise disagreement exhaust all nonzero patterns exactly once. Thus exactly one pair per role shares a message. Its identical signatures reveal $h$. The five distinct classes suffice for local affine rank three, since a plane contains at most four vertices of a three-dimensional cube.
+
+Add one representative from each of two unseen classes per role. Complete the eight-by-eight grid, reusing the 36 earlier pairs. On the seven observed classes the centered feature span now determines the triple. To see this, on all eight classes the seven nonconstant sign parities are orthogonal. A combination of the constant and at most four such characters vanishing on seven classes would be supported on just one point. A nonzero point mass has all eight coefficients nonzero. Thus no extra feature in the same partition can belong to the observed span. \hfill$\square$
+
+\secmark{Theorem 3 \enspace / \enspace A fixed universal design needs ten}
+\lead{Necessity.} With nine observed profiles, seven remain hidden. Their 21 unordered pairs yield at most 15 differences. Two pairs with the same difference form a hidden four-point affine plane. Write the plane as two independent binary constraints with masks $a,b$. Multiply its indicator by a sign parity with mask $c$ outside their span. Its four terms have masks $c,c\oplus a,c\oplus b,c\oplus a\oplus b$. All four coefficients are nonzero. Their relation vanishes on the observed inputs. Any three form a valid triple and have full centered rank there. The change of basis and intercept can be absorbed in the unknown matrices and offsets. Some unseen interactions differ.
+
+\lead{Sufficiency.} Take the ten profiles outside the six-profile pilot. For each of 420 triples, append each of the 12 remaining features to the constant and the triple. All 5,040 integer Gram determinants are positive, with minimum 162. The observed span identifies the unique triple. \hfill$\square$
+
+\figtext{The fixed guarantee ranges over the stated family. Eight is an adaptive upper bound. An arbitrary table requiring coverage of every class under every possible partition needs fifteen fixed inputs per role, since any two omitted profiles can form one entire class.}
+
+\newpage
+\titleline{3 \quad Predictions on unseen profiles}{Sealed test \enspace / \enspace Seven laws at three matched noise levels}
+
+Each role has sixteen possible profiles. After the adaptive design, the eight remaining profiles on each side never occur in calibration. Sealing precedes access to the partner and command. The first law uses disagreement. Six others select independent full triples that collectively use all four inputs per role. Each response is a rotated vector of three weighted products in eight dimensions. Gains vary affinely with the command. Fit on $-1,0,1$ and interpolate at $\pm0.5$. Only calibration receives unknown additive effects. The forecast target is the interaction relative to the zero profiles.
+
+\secmark{Fit and certify}
+Choose the closest pilot pair by maximum double change, then fit the triple whose centered feature span leaves the least residual within that partition. With row error at most $\epsilon$ in Euclidean norm, an equal-message pilot pair must have every double change bounded by $4\epsilon$. For the final grid, let $U$ unfold $CY$ along one role and let $P$ project onto the candidate span. A true candidate must satisfy
+\[
+ \mat{(I-P)U}\leq \sqrt{3\cdot8\cdot8}\,\epsilon .
+\]
+Centering and orthogonal projection contract the Frobenius norm. Apply this bound to \emph{all} 420 triples per role and certify only a unique survivor agreeing with the selected writer.
+
+\lead{The reader.} Fit centered mixed coefficients by pseudoinverse. With correct features, let $l(x)=z(x)^\top(HZ)^\dagger$ and similarly $r(u)$ for the support. Each held rectangle has error at most $\epsilon\|l(x)-l(x')\|_1\|r(u)-r(u')\|_1$ by the triangle inequality. Affine command dependence and convex interpolation preserve this bound.
+
+\secmark{Mean maximum double-change error}
+\begin{center}
+\small\begin{tabular}{@{}lrrr@{}}
+\toprule
+Same calibration data & Clean & $\epsilon=.01$ & $\epsilon=.10$\\
+\midrule
+Drop one input & 4.097 & 4.095 & 4.090\\
+First triple with the correct grouping & 1.602 & 1.604 & 1.631\\
+Group table, zero for missing entries & 2.070 & 2.076 & 2.139\\
+Two-stage fit & $<10^{-12}$ & .018 & .182\\
+Full dictionary search & $<10^{-12}$ & .018 & .182\\
+Known features, fitted reader & $<10^{-12}$ & .018 & .182\\
+\bottomrule
+\end{tabular}
+\end{center}
+All 21 panels identify both triples uniquely. No error bound fails. The table lacks entries for 28 of 64 held pairs per panel. The dictionary ties the two-stage fit, ending the neural comparison here. The advantage of the design concerns what can be identified with limited observations.
+
+\figtext{\asset{PROTOCOL.md}{Protocol} \quad \asset{forecasts.json}{Sealed forecasts} \quad \asset{scores.json}{Per-panel results, both additional layouts and signed effects}}
+\newpage
+\titleline{4 \quad When the teacher creates a fourth bit}{A sharp obstruction to compression, even with unlimited reader capacity}
+
+A natural training target embeds each future first, then compares the embeddings. With an arbitrary nonlinear teacher $g$, this can convert a purely additive input into an interaction. For example, the table with rows $(0,1)$ and $(1,2)$ has zero double change. Squaring its entries gives double change two.
+
+\lead{The general obstruction.} A continuous map preserves zero interaction for every additive table exactly when it is affine. Indeed the rectangle with rows $(0,v)$ and $(u,u+v)$ implies $g(u+v)-g(0)=g(u)-g(0)+g(v)-g(0)$. Continuity gives linearity after subtracting the constant. The converse follows by cancellation.
+
+\secmark{Theorem 4 \enspace / \enspace An exact price for embedding first}
+Let $s,t$ be independent $B$-bit sign vectors and $n,m$ independent nuisance signs. All combinations occur. Write $R=s^\top t$, $Y=R+n+m$ and $g(v)=v+\alpha v^2$, with $0<\alpha\leq1/(4B)$. Under $B$ bits per role and arbitrary deterministic readers, the minimum possible worst absolute error in $\Delta g(Y)$ is
+\[
+ \boxed{16\alpha B}.
+\]
+Thus exact recovery needs $B+1$ bits on each side. The original interaction $\Delta Y$ needs only $B$. For $B=3$ and $\alpha=1/16$, the unavoidable error is three.
+
+\lead{Lower bound.} If a code merges different $s,s'$, flip a single partner sign where they differ. Fix $m=1$. Orient that flip to match $s$ and choose the other partner signs so the sum of the two remaining dot products is nonnegative. Expanding $g$ gives a double change at least four, while the prediction is zero. The same holds for the other role. Otherwise both codes depend only on $s,t$, because all $2^B$ distinct useful values need separate messages. Take opposite all-positive and all-negative profiles on both sides. Setting every nuisance sign to $+1$ or every sign to $-1$ gives the same packets with answers $4B\pm16\alpha B$.
+
+\lead{Upper bound.} Return $g(R)$. After discarding additive terms the error is $2\alpha[(n+m)R+nm]$. When neither nuisance changes across its pair, the double change inside brackets is bounded by $8B$. If either changes, each coordinate contributes at most four, since the sum and difference of two signs cannot both be nonzero. The last product contributes at most four. Thus $4B+4\leq8B$. The upper bound matches. \hfill$\square$
+
+\figtext{In the example, $g$ is strictly increasing on the input range. The obstruction comes from how the target is formed. \asset{target_audit.py}{Dyadic check of every nuisance assignment and rectangle}}
+
+\newpage
+\titleline{5 \quad Expand the stored bits at opening}{An optimal width rule for a family of nonlinear interaction targets}
+
+Let $b$ be a shared reference, independent of both objects. On a complete grid, compare the ordinary centered embedding $C g(Y)$ with two alternatives,
+\[
+ T_{\rm pre}=C g(b+C Y),\qquad T_{\rm tan}=Dg_b[C Y].
+\]
+Both ignore arbitrary row and column additions. The first retains nonlinear dependence on the mixed signal. The second applies a fixed linear map, computed as a Jacobian-vector product. It preserves all signal directions when the derivative is injective on their span. Its target can differ from the nonlinear one.
+
+\secmark{Theorem 5 \enspace / \enspace Exact reading and optimal truncation}
+Suppose the clean mixed input is $\sum_i v_i s_i t_i$ and the two sign codes range independently and uniformly over $\{-1,1\}^B$. Define $f(p)=g(b+\sum_i v_i p_i)$, $\chi_S(p)=\prod_{i\in S}p_i$ and $a_S=2^{-B}\sum_p f(p)\chi_S(p)$. Then
+\[
+ T_{\rm pre}(s,t)=\sum_{S\ne\varnothing}a_S\chi_S(s)\chi_S(t).
+\]
+For a width-$k$ bilinear reader in arbitrary local features, the least relative Frobenius error for a nonzero target is
+\[
+ e_k=\left(\frac{\sum_{j>k}\|a_{(j)}\|_2^2}
+                        {\sum_{j\geq1}\|a_{(j)}\|_2^2}\right)^{1/2},
+ \qquad \|a_{(1)}\|_2\geq\|a_{(2)}\|_2\geq\cdots ,
+\]
+where the ordering excludes the constant term.
+
+\lead{Proof.} Expand $f$ in the orthogonal sign-product basis. Coordinatewise products satisfy $\chi_S(s\odot t)=\chi_S(s)\chi_S(t)$. Centering removes only the constant. On unfolding along the first object, the left factors are mutually orthogonal and so are the right factors $\chi_S(t)\otimes a_S$. Thus the singular values are $2^B\|a_S\|_2$. Any width-$k$ bilinear reader has unfolding rank at most $k$. The matrix approximation bound is attained by keeping the $k$ terms of greatest energy, simultaneously on both sides. \hfill$\square$
+
+\lead{Implementation.} For three bits, eight teacher evaluations at known inputs suffice to compile the entire reader for one command. Store up to seven vector coefficients and their subset indices. The teacher and original histories are absent at opening. The method is exponential in the number of bits and assumes known product directions.
+
+\figtext{The theorem uses the classical \arx{2105.10386}{Boolean Fourier basis} and the \href{https://mathworld.wolfram.com/Eckart-YoungTheorem.html}{Eckart--Young approximation bound}. The \asset{capsule.py}{PyTorch module} includes both target constructions and the compiled reader.}
+
+\newpage
+\titleline{6 \quad Five frozen teachers, 32 anchors}{What the packet can express on synthetic perturbations of stored histories}
+
+We reuse the five archived paired-JEPA target encoders. From each of 32 exposed reference families we take one standardized 160-dimensional history shared by all loads and surfaces. Around this anchor we construct five orthonormal directions. Three carry sign products and two carry independent object offsets. The sign grid is complete. These artificial perturbations isolate the mechanism and have no claim to physical reachability.
+
+\secmark{Representation requirements}
+For each teacher and anchor, compare the exact same input grid under three training rules. The two roles agree in all 160 cases. Counts use relative tolerance $10^{-9}$ with a scale floor of one.
+\begin{center}
+\small\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Construction & Classes & Bits & Bilinear width & Offset drift\\
+\midrule
+Embed first & 16 & 4 & 15 & 7.71\%\\
+Center first & 8 & 3 & 7 & $<10^{-12}$\\
+Derivative at reference & 8 & 3 & 3 & $<10^{-12}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\figtext{Drift is the median relative Frobenius change when the two nuisance offsets are added. Width is the numerical rank of each centered object unfolding. The three rows define different targets.}
+
+\secmark{One fixed nonlinear target, seven choices of width}
+Use the centered nonlinear response without offsets as the common reference. The compiled opening uses only eight evaluations of the teacher per anchor. We compare each width to the direct teacher on the entire product. The gap to the singular-value lower bound never exceeds $4.6\times10^{-15}$ in these checks.
+
+\includegraphics[width=\linewidth]{composition/width.pdf}
+\figtext{Figure 2. Optimal relative Frobenius error with three bits and a shared bilinear reader. Exact means up to numerical precision. The extreme error at width six is 0.91\%.}
+
+At width three the best subset contains the three single signs in every case. The derivative target reaches 4.93\% median error against the common nonlinear target, compared with the optimum of 4.89\%. The minimum singular value of the derivative restricted to the three directions is 0.0985 across all cases. Here the derivative preserves the directions while discarding curvature.
+
+\figtext{\asset{TARGET.md}{Mechanism protocol} \quad \asset{targets.json}{All ranks and offset tests} \quad \asset{cost.json}{Retrospective fixed-target error} \quad \asset{expansion.json}{Compiled widths}}
+
+\newpage
+\titleline{7 \quad What the study establishes}{One message per object, two distinct evaluation questions}
+
+\secmark{What was actually predicted?}
+\lead{Held-profile experiment.} The writer received four bits locally. Only reference interactions informed selection. The two-stage design acquired 64 body--support pairs at each of three commands, compared with 100 for the fixed universal complete design. No physical simulator was run. The two methods have different held sets. The 36\% reduction is a count of calibration pairs under the model assumptions, with no associated accuracy comparison between those two designs.
+
+\lead{Target diagnostic.} The second experiment asks how much memory a specified target requires. It uses a known product law and a complete synthetic grid. The exact seven-feature opening represents the corrected nonlinear target under these assumptions. It has no unseen-pair score. Neither a frozen teacher nor a simple linear map gains new information by centering.
+
+\secmark{Account for the whole architecture}
+The first experiment uses three logical bits per object, padded to one byte, and a nine-bit shared index per role, stored as a 16-bit integer. Its three knots store $3\times3\times3\times8=216$ binary64 coefficients. The fitting dictionaries and all 420 feasibility checks are external to deployment. The group table uses $3\times8\times8\times8$ coefficients.
+
+For the teacher diagnostic, one command with a 32-coordinate target uses $32k$ coefficients and $k$ mode identifiers. At width seven this costs 1,792 bytes of binary64 values and seven index bytes. Changing the width changes shared storage and compute. It never gives the writer access to a future partner. Both cases use the project's original bit packing.
+
+\secmark{Research decision}
+Keep the compositional writer as an analytic control. Test the order of target formation next on a fixed, observable prediction problem. Compare raw centered responses, an affine or random projection, a frozen nonlinear target and the moving-average target under the same evidence, shared budget and signed interaction metric. Require better held predictions before attributing a gain to a learned representation. Investigate incomplete grids separately, since ordinary double centering silently assumes complete observations.
+
+\secmark{Related work and reproduction}
+{\small
+\href{https://dspace.mit.edu/entities/publication/14292628-e392-4318-bb47-fd633a426476}{Doshi et al.} study distributed functional compression. \href{https://proceedings.neurips.cc/paper_files/paper/2001/hash/1e4d36177d71bbb3558e43af9577d70e-Abstract.html}{Littman et al.} describe predictive representations of state. \arx{2301.08243}{I-JEPA} and \arx{2506.09985}{V-JEPA 2} motivate predictive targets. This finite analysis makes no priority claim. The \asset{README.md}{replay guide} links the proofs, source files, protocols and test records. The learned-target advantage remains open.\par}
+\end{document}

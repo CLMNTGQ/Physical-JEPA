@@ -6,7 +6,13 @@
 
 The first study found that a shared reference can affect a decision. A proposed scalar loss failed against direct prediction. Wider controls limited the forecast substitution finding. A subsequent study identified a predictor–decoder compatibility issue. Keep that study as an auxiliary diagnostic. It did not establish the central capability. The scientific question stays fixed, and the current change is to the memory and the evaluation.
 
-## Current decision · 1 January 2027
+## Current decision · 2 January 2027
+
+**Separate the information written from the computation at opening.** The [composition study](../capsule/architecture/composition/README.md) identifies a local three-bit map on a finite family with four indispensable readings. An explicit feature dictionary solves the clean held problem. Keep it as a control and stop the neural comparison on this family.
+
+The [target audit](../capsule/architecture/composition/TARGET.md) shows that a nonlinear teacher can create dependence on irrelevant offsets. Centering first changes the target. For a known product law its nonlinear part can be recovered by expanding the same three bits at opening. The [next test](../nextstep.md) must score each treatment on the same unseen response and bound the information available from incomplete observations. Maintain existing holds on sensor fitting, confirmation and physical transfer.
+
+## Previous decision · 1 January 2027
 
 **Move from selecting channels to computing the local representation.** In the [timing study](../capsule/architecture/selection_law/README.md), a reference change makes the relevant property observable under stated conditions. The three-bit JEPA and a linear rule select identical masks on all changed panels. A second design improves held predictions while leaving every selected packet unchanged. This identifies a benefit from the measurements and reader. Stop the learned-advantage claim on this family.
 

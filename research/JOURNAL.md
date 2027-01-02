@@ -2,6 +2,18 @@
 
 These development experiments explain specific forecasts, limits and negative results. The linked designs and evidence retain their original scope. See [the research direction](direction-a.md) for the current scientific position.
 
+## What should a three-bit capsule compute? · 2 January 2027
+
+[Eight-page note](../capsule/architecture/composition/Capsule-JEPA-Composition.pdf) · [Implementation, records and replay](../capsule/architecture/composition/README.md)
+
+**Prediction.** We fixed the [finite test](../capsule/architecture/composition/PROTOCOL.md) and [forecast digests](../capsule/architecture/composition/forecasts.json) before scoring. The writer uses four local readings and stores three computed bits before the command arrives. For a rank-three bilinear family, six profiles per role reveal the grouping and two adaptively chosen profiles identify the basis. A fixed universal design needs ten per role. This is a count under specified assumptions. The two designs need not leave the same test profiles.
+
+All 21 [panels](../capsule/architecture/composition/scores.json) recover both triples uniquely. The mean maximum interaction error on held profiles is below $10^{-12}$ without noise and 0.182 at calibration radius 0.10. The best-fitting raw deletion scores 4.097 and 4.090 respectively. Exhaustive feature search matches the writer. We stopped the neural comparison as planned.
+
+**Target construction.** In a [separate diagnostic](../capsule/architecture/composition/TARGET.md), five archived teachers act on synthetic perturbations of 32 stored references. Every case requires four bits after embedding object offsets and three when removing those offsets first. These operations define different targets. The latter is exactly expressible with seven local features. In a follow-up [width comparison](../capsule/architecture/composition/expansion.json) on the same corrected nonlinear target, the median relative error falls from 4.89% at three features to 0.18% at six. The complete grid and known directions allow compilation. This measures target fidelity only. A linear map also removes the nuisance when applied to centered responses.
+
+**Decision.** Retain the explicit rule. Evaluate any learned alternative on one common future under the same observations and budget. No new simulation, sensor fit, confirmation or change to the original manuscript.
+
 ## When does knowing what matters save a bit? · 1 January 2027
 
 [Eight-page note](../capsule/architecture/selection_law/Capsule-JEPA-Timing.pdf) · [Code and replay](../capsule/architecture/selection_law/README.md) · [First protocol](../capsule/architecture/selection_law/PROTOCOL.md) · [Follow-up design](../capsule/architecture/selection_law/COMPATIBILITY.md)
