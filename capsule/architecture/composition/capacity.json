@@ -1,0 +1,352 @@
+{
+  "capacity": {
+    "classes": 8,
+    "profile_codes": [
+      0,
+      1,
+      1,
+      0,
+      2,
+      3,
+      3,
+      2,
+      4,
+      5,
+      5,
+      4,
+      6,
+      7,
+      7,
+      6
+    ],
+    "all_triples": 455,
+    "four_classes": 35,
+    "eight_classes": 420,
+    "same_partition": 28,
+    "distinct_partitions": 15,
+    "deletions": [
+      {
+        "masks": [
+          1,
+          2,
+          4
+        ],
+        "collision": [
+          0,
+          8
+        ],
+        "partner": [
+          8,
+          0
+        ],
+        "forced_error": [
+          0,
+          0,
+          -1
+        ]
+      },
+      {
+        "masks": [
+          1,
+          2,
+          8
+        ],
+        "collision": [
+          0,
+          4
+        ],
+        "partner": [
+          4,
+          0
+        ],
+        "forced_error": [
+          0,
+          -1,
+          0
+        ]
+      },
+      {
+        "masks": [
+          1,
+          4,
+          8
+        ],
+        "collision": [
+          0,
+          2
+        ],
+        "partner": [
+          1,
+          0
+        ],
+        "forced_error": [
+          -1,
+          0,
+          0
+        ]
+      },
+      {
+        "masks": [
+          2,
+          4,
+          8
+        ],
+        "collision": [
+          0,
+          1
+        ],
+        "partner": [
+          1,
+          0
+        ],
+        "forced_error": [
+          -1,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "calibration": {
+    "pilot_pairs": [
+      1,
+      2,
+      4,
+      8,
+      15,
+      3,
+      5,
+      9,
+      14,
+      6,
+      10,
+      13,
+      12,
+      11,
+      7
+    ],
+    "adaptive": [
+      {
+        "group": 1,
+        "added": [
+          6,
+          10
+        ],
+        "triples": 28,
+        "pilot_min": 8,
+        "basis_min": 48,
+        "extra_min": 36
+      },
+      {
+        "group": 2,
+        "added": [
+          5,
+          9
+        ],
+        "triples": 28,
+        "pilot_min": 8,
+        "basis_min": 48,
+        "extra_min": 36
+      },
+      {
+        "group": 3,
+        "added": [
+          5,
+          9
+        ],
+        "triples": 28,
+        "pilot_min": 8,
+        "basis_min": 48,
+        "extra_min": 36
+      },
+      {
+        "group": 4,
+        "added": [
+          3,
+          9
+        ],
+        "triples": 28,
+        "pilot_min": 8,
+        "basis_min": 48,
+        "extra_min": 36
+      },
+      {
+        "group": 5,
+        "added": [
+          3,
+          9
+        ],
+        "triples": 28,
+        "pilot_min": 8,
+        "basis_min": 48,
+        "extra_min": 36
+      },
+      {
+        "group": 6,
+        "added": [
+          3,
+          10
+        ],
+        "triples": 28,
+        "pilot_min": 8,
+        "basis_min": 48,
+        "extra_min": 36
+      },
+      {
+        "group": 7,
+        "added": [
+          9,
+          10
+        ],
+        "triples": 28,
+        "pilot_min": 8,
+        "basis_min": 48,
+        "extra_min": 36
+      },
+      {
+        "group": 8,
+        "added": [
+          3,
+          5
+        ],
+        "triples": 28,
+        "pilot_min": 8,
+        "basis_min": 48,
+        "extra_min": 36
+      },
+      {
+        "group": 9,
+        "added": [
+          3,
+          5
+        ],
+        "triples": 28,
+        "pilot_min": 8,
+        "basis_min": 48,
+        "extra_min": 36
+      },
+      {
+        "group": 10,
+        "added": [
+          3,
+          6
+        ],
+        "triples": 28,
+        "pilot_min": 8,
+        "basis_min": 48,
+        "extra_min": 36
+      },
+      {
+        "group": 11,
+        "added": [
+          5,
+          6
+        ],
+        "triples": 28,
+        "pilot_min": 8,
+        "basis_min": 48,
+        "extra_min": 36
+      },
+      {
+        "group": 12,
+        "added": [
+          5,
+          6
+        ],
+        "triples": 28,
+        "pilot_min": 8,
+        "basis_min": 48,
+        "extra_min": 36
+      },
+      {
+        "group": 13,
+        "added": [
+          3,
+          6
+        ],
+        "triples": 28,
+        "pilot_min": 8,
+        "basis_min": 48,
+        "extra_min": 36
+      },
+      {
+        "group": 14,
+        "added": [
+          3,
+          5
+        ],
+        "triples": 28,
+        "pilot_min": 8,
+        "basis_min": 48,
+        "extra_min": 36
+      },
+      {
+        "group": 15,
+        "added": [
+          3,
+          5
+        ],
+        "triples": 28,
+        "pilot_min": 8,
+        "basis_min": 48,
+        "extra_min": 36
+      }
+    ],
+    "fixed": [
+      3,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "fixed_min": 108,
+    "fixed_extra_min": 162,
+    "all_extra": 5040
+  },
+  "indistinguishable": {
+    "profiles": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "first": [
+      1,
+      5,
+      9
+    ],
+    "second": [
+      1,
+      5,
+      13
+    ],
+    "same_calibration": true,
+    "rectangle": [
+      0,
+      13,
+      13,
+      0
+    ],
+    "difference": [
+      0,
+      0,
+      -2
+    ]
+  },
+  "embedding": {
+    "before": 0,
+    "after_square": 2,
+    "rank_before": 3,
+    "rank_after": 6
+  }
+}
